@@ -1,0 +1,145 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type RouteLocation } from 'vue-router';
+
+import { type MountingOptions, shallowMount } from '@vue/test-utils';
+
+import AlertService from '@/shared/alert/alert.service';
+
+import LotoHazardousPointUpdate from './loto-hazardous-point-update.vue';
+
+type LotoHazardousPointUpdateComponentType = InstanceType<typeof LotoHazardousPointUpdate>;
+
+let route: Partial<RouteLocation>;
+const routerGoMock = vi.fn();
+
+vi.mock('vue-router', () => ({
+  useRoute: () => route,
+  useRouter: () => ({ go: routerGoMock }),
+}));
+
+const lotoHazardousPointSample = { id: 123 };
+
+describe('Component Tests', () => {
+  let mountOptions: MountingOptions<LotoHazardousPointUpdateComponentType>['global'];
+  let alertService: AlertService;
+
+  describe('LotoHazardousPoint Management Update Component', () => {
+    let comp: LotoHazardousPointUpdateComponentType;
+    let lotoHazardousPointServiceStub: any;
+
+    beforeEach(() => {
+      route = {};
+      lotoHazardousPointServiceStub = {
+        retrieve: vi.fn(),
+        find: vi.fn(),
+        update: vi.fn(),
+        create: vi.fn(),
+      };
+      lotoHazardousPointServiceStub.retrieve.mockResolvedValueOnce([]);
+
+      alertService = new AlertService({
+        i18n: { t: vi.fn() } as any,
+        toast: {
+          create: vi.fn(),
+        } as any,
+      });
+
+      mountOptions = {
+        stubs: {
+          'font-awesome-icon': true,
+          'b-input-group': true,
+          'b-input-group-prepend': true,
+          'b-form-datepicker': true,
+          'b-form-input': true,
+        },
+        provide: {
+          alertService,
+          lotoHazardousPointService: () => lotoHazardousPointServiceStub,
+          lotoPotentialHazardousService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+          organizationMemberService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+          lotoLabelInformationService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+        },
+      };
+    });
+
+    afterEach(() => {
+      vi.resetAllMocks();
+    });
+
+    describe('save', () => {
+      it('Should call update service on save for existing entity', async () => {
+        // GIVEN
+        const wrapper = shallowMount(LotoHazardousPointUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.lotoHazardousPoint = lotoHazardousPointSample;
+        lotoHazardousPointServiceStub.update.mockResolvedValue(lotoHazardousPointSample);
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(lotoHazardousPointServiceStub.update).toHaveBeenCalledWith(lotoHazardousPointSample);
+        expect(comp.isSaving).toEqual(false);
+      });
+
+      it('Should call create service on save for new entity', async () => {
+        // GIVEN
+        const entity = {};
+        lotoHazardousPointServiceStub.create.mockResolvedValue(entity);
+        const wrapper = shallowMount(LotoHazardousPointUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.lotoHazardousPoint = entity;
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(lotoHazardousPointServiceStub.create).toHaveBeenCalledWith(entity);
+        expect(comp.isSaving).toEqual(false);
+      });
+    });
+
+    describe('Before route enter', () => {
+      it('Should retrieve data', async () => {
+        // GIVEN
+        lotoHazardousPointServiceStub.find.mockResolvedValue(lotoHazardousPointSample);
+        lotoHazardousPointServiceStub.retrieve.mockResolvedValue([lotoHazardousPointSample]);
+
+        // WHEN
+        route = {
+          params: {
+            lotoHazardousPointId: `${lotoHazardousPointSample.id}`,
+          },
+        };
+        const wrapper = shallowMount(LotoHazardousPointUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        // THEN
+        expect(comp.lotoHazardousPoint).toMatchObject(lotoHazardousPointSample);
+      });
+    });
+
+    describe('Previous state', () => {
+      it('Should go previous state', async () => {
+        lotoHazardousPointServiceStub.find.mockResolvedValue(lotoHazardousPointSample);
+        const wrapper = shallowMount(LotoHazardousPointUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        comp.previousState();
+        await comp.$nextTick();
+
+        expect(routerGoMock).toHaveBeenCalledWith(-1);
+      });
+    });
+  });
+});
