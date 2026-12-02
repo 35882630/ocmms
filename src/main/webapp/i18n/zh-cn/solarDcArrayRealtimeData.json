@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "solarDcArrayRealtimeData": {
+      "home": {
+        "title": "Solar Dc Array Realtime Data",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Dc Array Realtime Data",
+        "createOrEditLabel": "创建或编辑 Solar Dc Array Realtime Data",
+        "notFound": "No Solar Dc Array Realtime Data found"
+      },
+      "created": "Solar Dc Array Realtime Data { param } 创建成功",
+      "updated": "Solar Dc Array Realtime Data { param } 更新成功",
+      "deleted": "Solar Dc Array Realtime Data { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Dc Array Realtime Data { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Dc Array Realtime Data"
+      },
+      "id": "ID",
+      "sampledAt": "Sampled At",
+      "voltageV": "Voltage V",
+      "currentA": "Current A",
+      "powerKw": "Power Kw",
+      "normalizedOutputPct": "Normalized Output Pct",
+      "alarmCode": "Alarm Code",
+      "dcArray": "Dc Array"
+    }
+  }
+}

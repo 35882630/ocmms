@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "dashboardChartType": {
+      "home": {
+        "title": "Dashboard Chart Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dashboard Chart Type",
+        "createOrEditLabel": "Create or edit a Dashboard Chart Type",
+        "notFound": "No Dashboard Chart Types found"
+      },
+      "created": "A new Dashboard Chart Type is created with identifier { param }",
+      "updated": "A Dashboard Chart Type is updated with identifier { param }",
+      "deleted": "A Dashboard Chart Type is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Dashboard Chart Type { id }?"
+      },
+      "detail": {
+        "title": "Dashboard Chart Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

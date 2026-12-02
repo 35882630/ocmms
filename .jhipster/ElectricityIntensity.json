@@ -1,0 +1,66 @@
+{
+  "annotations": {
+    "changelogDate": "20261201163851",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dataRecordTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "resultValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "periodStart",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "periodEnd",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "consumptionKwh",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "productionQuantity",
+      "fieldType": "BigDecimal"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ElectricityIntensity",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "plantSection",
+      "relationshipName": "plantSection",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "uom",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "subTopic",
+      "otherEntityName": "dashboardSubTopic",
+      "relationshipName": "dashboardSubTopic",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

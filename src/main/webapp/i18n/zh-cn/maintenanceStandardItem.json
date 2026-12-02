@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "maintenanceStandardItem": {
+      "home": {
+        "title": "Maintenance Standard Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Maintenance Standard Item",
+        "createOrEditLabel": "创建或编辑 Maintenance Standard Item",
+        "notFound": "No Maintenance Standard Items found"
+      },
+      "created": "Maintenance Standard Item { param } 创建成功",
+      "updated": "Maintenance Standard Item { param } 更新成功",
+      "deleted": "Maintenance Standard Item { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Maintenance Standard Item { id } 吗？"
+      },
+      "detail": {
+        "title": "Maintenance Standard Item"
+      },
+      "id": "ID",
+      "itemCode": "Item Code",
+      "sequenceNumber": "Sequence Number",
+      "action": "Action",
+      "acceptanceCriteria": "Acceptance Criteria",
+      "mandatory": "Mandatory",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "standard": "Standard"
+    }
+  }
+}

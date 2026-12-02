@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "RadiationType": {
+      "null": "",
+      "IONIZING": "IONIZING",
+      "NON_IONIZING": "NON_IONIZING"
+    }
+  }
+}

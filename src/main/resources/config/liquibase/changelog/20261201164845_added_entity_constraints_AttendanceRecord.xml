@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity AttendanceRecord.
+    -->
+    <changeSet id="20261201164845-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="member_id"
+                                 baseTableName="attendance_record"
+                                 constraintName="fk_attendance_record__member_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="shift_assignment_id"
+                                 baseTableName="attendance_record"
+                                 constraintName="fk_attendance_record__shift_assignment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="shift_assignment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="leave_request_id"
+                                 baseTableName="attendance_record"
+                                 constraintName="fk_attendance_record__leave_request_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="leave_request"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="check_in_read_id"
+                                 baseTableName="attendance_record"
+                                 constraintName="fk_attendance_record__check_in_read_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="rfid_read_record"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="check_out_read_id"
+                                 baseTableName="attendance_record"
+                                 constraintName="fk_attendance_record__check_out_read_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="rfid_read_record"
+                                 />
+    </changeSet>
+</databaseChangeLog>

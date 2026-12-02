@@ -1,0 +1,100 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162458",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "diagnosisType",
+      "fieldType": "SolarDiagnosisType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW_OUTPUT,LOW_PERFORMANCE_RATIO,PERFORMANCE_DEGRADATION,STRING_IMBALANCE,INVERTER_FAULT,COMMUNICATION_LOSS,OVER_TEMPERATURE,OTHER"
+    },
+    {
+      "fieldName": "severity",
+      "fieldType": "SolarAlarmSeverity",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "INFO,WARNING,MAJOR,CRITICAL"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "SolarDiagnosisStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "OPEN,ACKNOWLEDGED,RESOLVED,FALSE_POSITIVE"
+    },
+    {
+      "fieldName": "detectedAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastDetectedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "resolvedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "expectedPowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "measuredPowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "deviationPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "baselinePerformanceRatioPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "observedPerformanceRatioPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "confidencePct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "summary",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "recommendation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "evidence",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "SolarFaultDiagnosis",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "inverterCode",
+      "otherEntityName": "solarInverter",
+      "relationshipName": "inverter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "arrayCode",
+      "otherEntityName": "solarDcArray",
+      "relationshipName": "dcArray",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

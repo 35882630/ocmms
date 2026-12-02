@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity LotoHazardousPoint.
+    -->
+    <changeSet id="20261112062008-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="loto_potential_hazardous_id"
+                                 baseTableName="loto_hazardous_point"
+                                 constraintName="fk_loto_hazardous_point__loto_potential_hazardous_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="loto_potential_hazardous"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="developed_by_id"
+                                 baseTableName="loto_hazardous_point"
+                                 constraintName="fk_loto_hazardous_point__developed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="reviewed_by_id"
+                                 baseTableName="loto_hazardous_point"
+                                 constraintName="fk_loto_hazardous_point__reviewed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="released_by_id"
+                                 baseTableName="loto_hazardous_point"
+                                 constraintName="fk_loto_hazardous_point__released_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="loto_hazardous_point_id"
+                                 baseTableName="rel_loto_hazardous_point__loto_label_information"
+                                 constraintName="fk_rel_loto_hazardous_point__lo__loto_hazardous_point_b7_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="loto_hazardous_point"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="loto_label_information_id"
+                                 baseTableName="rel_loto_hazardous_point__loto_label_information"
+                                 constraintName="fk_rel_loto_hazardous_point__lo__loto_label_information_35_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="loto_label_information"
+                                 />
+    </changeSet>
+</databaseChangeLog>

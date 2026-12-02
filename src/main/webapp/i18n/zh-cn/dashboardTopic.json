@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "dashboardTopic": {
+      "home": {
+        "title": "Dashboard Topics",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Dashboard Topic",
+        "createOrEditLabel": "创建或编辑 Dashboard Topic",
+        "notFound": "No Dashboard Topics found"
+      },
+      "created": "Dashboard Topic { param } 创建成功",
+      "updated": "Dashboard Topic { param } 更新成功",
+      "deleted": "Dashboard Topic { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Dashboard Topic { id } 吗？"
+      },
+      "detail": {
+        "title": "Dashboard Topic"
+      },
+      "id": "ID",
+      "title": "Title",
+      "department": "Department",
+      "description": "Description",
+      "topic": "Topic",
+      "enabled": "Enabled",
+      "cronExpression": "Cron Expression"
+    }
+  }
+}

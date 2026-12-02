@@ -1,0 +1,39 @@
+{
+  "ocmmsApp": {
+    "project": {
+      "home": {
+        "title": "Projects",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Project",
+        "createOrEditLabel": "创建或编辑 Project",
+        "notFound": "No Projects found"
+      },
+      "created": "Project { param } 创建成功",
+      "updated": "Project { param } 更新成功",
+      "deleted": "Project { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Project { id } 吗？"
+      },
+      "detail": {
+        "title": "Project"
+      },
+      "id": "ID",
+      "projectCode": "Project Code",
+      "name": "Name",
+      "projectType": "Project Type",
+      "status": "Status",
+      "priority": "Priority",
+      "description": "Description",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "actualStart": "Actual Start",
+      "actualFinish": "Actual Finish",
+      "approvedBudget": "Approved Budget",
+      "forecastCost": "Forecast Cost",
+      "actualCost": "Actual Cost",
+      "manager": "Manager",
+      "sponsor": "Sponsor",
+      "customer": "Customer"
+    }
+  }
+}

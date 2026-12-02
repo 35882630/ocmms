@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20261021234721",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "root",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RegulatoryType",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "regulatoryType",
+      "relationshipName": "parentType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

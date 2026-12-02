@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "maintenanceExecutionItem": {
+      "home": {
+        "title": "Maintenance Execution Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Maintenance Execution Item",
+        "createOrEditLabel": "创建或编辑 Maintenance Execution Item",
+        "notFound": "No Maintenance Execution Items found"
+      },
+      "created": "Maintenance Execution Item { param } 创建成功",
+      "updated": "Maintenance Execution Item { param } 更新成功",
+      "deleted": "Maintenance Execution Item { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Maintenance Execution Item { id } 吗？"
+      },
+      "detail": {
+        "title": "Maintenance Execution Item"
+      },
+      "id": "ID",
+      "sequenceNumber": "Sequence Number",
+      "itemName": "Item Name",
+      "expectedCriteria": "Expected Criteria",
+      "measuredValue": "Measured Value",
+      "measuredText": "Measured Text",
+      "actualResult": "Actual Result",
+      "resultStatus": "Result Status",
+      "notes": "Notes",
+      "execution": "Execution",
+      "inspectionStandardItem": "Inspection Standard Item",
+      "maintenanceStandardItem": "Maintenance Standard Item",
+      "overhaulStandardStep": "Overhaul Standard Step"
+    }
+  }
+}

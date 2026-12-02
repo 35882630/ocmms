@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "PermitApprovalStatus": {
+      "null": "",
+      "PENDING": "PENDING",
+      "APPROVED": "APPROVED",
+      "REJECTED": "REJECTED",
+      "RETURNED": "RETURNED",
+      "SKIPPED": "SKIPPED"
+    }
+  }
+}

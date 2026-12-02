@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "qualityIssue": {
+      "home": {
+        "title": "Quality Issues",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Quality Issue",
+        "createOrEditLabel": "Create or edit a Quality Issue",
+        "notFound": "No Quality Issues found"
+      },
+      "created": "A new Quality Issue is created with identifier { param }",
+      "updated": "A Quality Issue is updated with identifier { param }",
+      "deleted": "A Quality Issue is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Quality Issue { id }?"
+      },
+      "detail": {
+        "title": "Quality Issue"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "ocmmsApp": {
+    "materialInventory": {
+      "home": {
+        "title": "Material Inventories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Inventory",
+        "createOrEditLabel": "Create or edit a Material Inventory",
+        "notFound": "No Material Inventories found"
+      },
+      "created": "A new Material Inventory is created with identifier { param }",
+      "updated": "A Material Inventory is updated with identifier { param }",
+      "deleted": "A Material Inventory is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Inventory { id }?"
+      },
+      "detail": {
+        "title": "Material Inventory"
+      },
+      "id": "ID",
+      "totalInstocked": "Total Instocked",
+      "currentStock": "Current Stock",
+      "availableStock": "Available Stock",
+      "minStock": "Min Stock",
+      "maxStock": "Max Stock",
+      "reorderStock": "Reorder Stock",
+      "shelfLifeDay": "Shelf Life Day",
+      "useLife": "Use Life",
+      "code": "Code",
+      "name": "Name",
+      "criticalPart": "Critical Part",
+      "shortDescription": "Short Description",
+      "longDescription": "Long Description",
+      "hazardousMaterial": "Hazardous Material",
+      "instockRequirement": "Instock Requirement",
+      "totalOutstocked": "Total Outstocked",
+      "avgUnitPrice": "Avg Unit Price",
+      "safetyStock": "Safety Stock",
+      "onOrderQuantity": "On Order Quantity",
+      "toOrderQuantity": "To Order Quantity",
+      "owner": "Owner",
+      "abcIndicator": "Abc Indicator",
+      "unitOfMeasure": "Unit Of Measure",
+      "materialType": "Material Type",
+      "materialDiscipline": "Material Discipline",
+      "materialCategory": "Material Category",
+      "instockType": "Instock Type",
+      "unspscCode": "Unspsc Code"
+    }
+  }
+}

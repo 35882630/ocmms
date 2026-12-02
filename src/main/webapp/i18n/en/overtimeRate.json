@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "OvertimeRate": {
+      "null": "",
+      "TIMEANDAHALF": "TIMEANDAHALF",
+      "DOUBLETIME": "DOUBLETIME",
+      "TRIPLETIME": "TRIPLETIME"
+    }
+  }
+}

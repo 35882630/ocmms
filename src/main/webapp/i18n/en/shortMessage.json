@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "shortMessage": {
+      "home": {
+        "title": "Short Messages",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Short Message",
+        "createOrEditLabel": "Create or edit a Short Message",
+        "notFound": "No Short Messages found"
+      },
+      "created": "A new Short Message is created with identifier { param }",
+      "updated": "A Short Message is updated with identifier { param }",
+      "deleted": "A Short Message is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Short Message { id }?"
+      },
+      "detail": {
+        "title": "Short Message"
+      },
+      "id": "ID",
+      "message": "Message",
+      "messageType": "Message Type",
+      "enabled": "Enabled",
+      "startDay": "Start Day",
+      "endDate": "End Date",
+      "memo": "Memo",
+      "submitter": "Submitter",
+      "approver": "Approver"
+    }
+  }
+}

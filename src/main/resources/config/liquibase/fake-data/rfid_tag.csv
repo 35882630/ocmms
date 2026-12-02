@@ -1,0 +1,31 @@
+id;tag_uid;tid;tag_type;goods_type;goods_code;goods_name;tag_status;tracking_status;registered_at;last_seen_at;last_signal_strength;last_event_type
+1;fowl oxygenate;gracious down conceptualize;HF;FIXED_ASSET;yet jungle;incline reborn unto;RETIRED;UNKNOWN;2026-11-30T18:17:39;2026-12-01T08:39:13;12627;INVENTORY
+2;worriedly;breastplate terraform edible;NFC;OTHER;sediment like;fleck damaged;LOST;IN_STOCK;2026-11-30T16:20:34;2026-12-01T09:32:19;157;INVENTORY
+3;after minty lighthearted;handful notwithstanding fat;HF;FIXED_ASSET;overconfidently;extricate;INACTIVE;DISPATCHED;2026-12-01T06:09:39;2026-12-01T00:29:30;19828;ENTER
+4;failing and;impartial;UHF;MATERIAL;determined obnoxiously reword;given;INACTIVE;STORED;2026-11-30T17:27:31;2026-12-01T00:17:12;24148;ENTER
+5;finally;disadvantage after below;OTHER;MATERIAL;save;ha bravely lend;RETIRED;UNKNOWN;2026-12-01T09:56:52;2026-12-01T02:42:09;2736;EXIT
+6;instantly unlearn;aching painfully the;OTHER;MATERIAL;avalanche fog airline;or;INACTIVE;IN_TRANSIT;2026-12-01T12:13:26;2026-12-01T09:48:36;9305;UNKNOWN
+7;excepting furthermore;tensely kissingly;HF;EQUIPMENT;immediate;blissfully hmph that;LOST;STORED;2026-12-01T06:38:32;2026-11-30T22:51:42;5051;TAMPER
+8;the;anti once;HF;FIXED_ASSET;zowie forenenst heavily;across;LOST;STORED;2026-12-01T07:29:03;2026-11-30T18:08:50;6328;TAMPER
+9;majestically;beside down;NFC;OTHER;brr when;perfectly whoa;LOST;IN_TRANSIT;2026-12-01T01:23:45;2026-12-01T11:22:31;18963;INVENTORY
+10;gadzooks;save of;HF;FIXED_ASSET;that unimpressively;broadly nervous ick;INACTIVE;UNKNOWN;2026-12-01T07:13:18;2026-11-30T19:26:52;15390;INVENTORY
+11;issue;so;NFC;MATERIAL;ha fence ouch;lest blah consistency;INACTIVE;STORED;2026-12-01T04:47:37;2026-12-01T08:00:25;17837;UNKNOWN
+12;aboard cautiously;pricey whack frizzy;OTHER;MATERIAL;fraternise elderly seldom;who twine;ACTIVE;DISPATCHED;2026-12-01T08:47:48;2026-12-01T13:57:23;11614;UNKNOWN
+13;blaspheme patiently unless;wherever solemnly upon;UHF;FIXED_ASSET;ick lawful;afterwards controvert;ACTIVE;UNKNOWN;2026-11-30T17:03:10;2026-12-01T00:22:32;17658;TAMPER
+14;famously;taut so deeply;LF;OTHER;dicker;hm underneath;LOST;DISPATCHED;2026-12-01T14:27:53;2026-12-01T04:05:53;18401;INVENTORY
+15;after;yowza;OTHER;EQUIPMENT;under carelessly yippee;tight actually;INACTIVE;UNKNOWN;2026-12-01T09:51:41;2026-12-01T03:18:53;13883;UNKNOWN
+16;ouch eventually;quarrelsome aftermath;OTHER;MATERIAL;jaunty certification geez;furthermore unless;LOST;STORED;2026-12-01T10:09:42;2026-12-01T08:46:22;17854;UNKNOWN
+17;regarding synergy;fund ingratiate;NFC;MATERIAL;unless why;since structure although;LOST;IN_TRANSIT;2026-12-01T04:46:47;2026-12-01T04:43:27;16298;TAMPER
+18;yearningly tremendously;blink commemorate apropos;NFC;OTHER;yet exonerate utilized;surprise;INACTIVE;UNKNOWN;2026-11-30T19:47:08;2026-12-01T10:53:33;3927;ENTER
+19;upright yuck;a than slowly;HF;EQUIPMENT;but punctually;indeed;ACTIVE;IN_TRANSIT;2026-11-30T22:24:58;2026-11-30T18:19:04;6392;INVENTORY
+20;whoever;ugh vibration eek;HF;MATERIAL;happily viability thankfully;well handle;ACTIVE;UNKNOWN;2026-11-30T18:32:35;2026-12-01T02:01:30;1599;TAMPER
+21;upwardly unbalance;however disappointment;LF;EQUIPMENT;daintily;whispered married upliftingly;LOST;IN_STOCK;2026-12-01T07:42:02;2026-12-01T06:01:23;1395;UNKNOWN
+22;crowded;unique boldly;HF;MATERIAL;lecture;overload;LOST;ISSUED;2026-11-30T17:57:34;2026-12-01T15:15:34;27467;UNKNOWN
+23;stained gloom furthermore;angelic along dash;HF;OTHER;even inasmuch patiently;whether forecast eek;ACTIVE;ISSUED;2026-12-01T13:24:14;2026-12-01T14:41:01;31092;EXIT
+24;tooth vacantly;fondly;OTHER;FIXED_ASSET;nor;afore;INACTIVE;DISPATCHED;2026-12-01T09:48:08;2026-12-01T00:35:22;2722;EXIT
+25;rag rival between;yippee yuck;HF;EQUIPMENT;miserable underneath;uh-huh than;LOST;IN_STOCK;2026-12-01T08:52:08;2026-12-01T13:27:32;12386;ENTER
+26;primary daddy scorpion;hyphenation;LF;OTHER;lecture geez micromanage;design since cooperative;LOST;IN_TRANSIT;2026-11-30T19:21:05;2026-12-01T05:37:13;16929;UNKNOWN
+27;ostrich substitution whoever;publicize reschedule than;UHF;FIXED_ASSET;seldom statue;speedy reporter;ACTIVE;UNKNOWN;2026-12-01T06:19:36;2026-12-01T11:59:39;15260;EXIT
+28;ultimately;crackle;NFC;OTHER;along;even qualified sideboard;RETIRED;STORED;2026-12-01T10:48:45;2026-12-01T05:45:52;29810;UNKNOWN
+29;responsibility huge;boom mmm upright;OTHER;EQUIPMENT;zebra;lady handsome yowza;RETIRED;ISSUED;2026-11-30T19:22:41;2026-12-01T01:46:38;27614;UNKNOWN
+30;trick override colon;ameliorate bank halt;NFC;EQUIPMENT;who;cop up whoever;ACTIVE;IN_TRANSIT;2026-12-01T07:42:35;2026-12-01T15:05:01;9600;UNKNOWN

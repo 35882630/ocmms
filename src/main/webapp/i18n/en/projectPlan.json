@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "projectPlan": {
+      "home": {
+        "title": "Project Plans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project Plan",
+        "createOrEditLabel": "Create or edit a Project Plan",
+        "notFound": "No Project Plans found"
+      },
+      "created": "A new Project Plan is created with identifier { param }",
+      "updated": "A Project Plan is updated with identifier { param }",
+      "deleted": "A Project Plan is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project Plan { id }?"
+      },
+      "detail": {
+        "title": "Project Plan"
+      },
+      "id": "ID",
+      "planCode": "Plan Code",
+      "versionNumber": "Version Number",
+      "planType": "Plan Type",
+      "status": "Status",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "baselineStart": "Baseline Start",
+      "baselineFinish": "Baseline Finish",
+      "budgetBaseline": "Budget Baseline",
+      "approvedAt": "Approved At",
+      "changeSummary": "Change Summary",
+      "project": "Project",
+      "approvedBy": "Approved By"
+    }
+  }
+}

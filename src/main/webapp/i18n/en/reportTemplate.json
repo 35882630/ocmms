@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "reportTemplate": {
+      "home": {
+        "title": "Report Templates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Report Template",
+        "createOrEditLabel": "Create or edit a Report Template",
+        "notFound": "No Report Templates found"
+      },
+      "created": "A new Report Template is created with identifier { param }",
+      "updated": "A Report Template is updated with identifier { param }",
+      "deleted": "A Report Template is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Report Template { id }?"
+      },
+      "detail": {
+        "title": "Report Template"
+      },
+      "id": "ID",
+      "entityName": "Entity Name",
+      "description": "Description",
+      "parameters": "Parameters",
+      "sqlQuery": "Sql Query",
+      "reportTemplate": "Report Template",
+      "title": "Title",
+      "subReport": "Sub Report",
+      "subReportEntityName": "Sub Report Entity Name",
+      "mailTemplate": "Mail Template",
+      "reportDefine": "Report Define"
+    }
+  }
+}

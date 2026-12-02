@@ -1,0 +1,84 @@
+{
+  "annotations": {
+    "changelogDate": "20261201163853",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "meterCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "utilityType",
+      "fieldType": "UtilityType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ELECTRICITY,WATER"
+    },
+    {
+      "fieldName": "serialNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "readingMode",
+      "fieldType": "MeterReadingMode",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CUMULATIVE,INTERVAL"
+    },
+    {
+      "fieldName": "multiplier",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "installationDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastReadingAt",
+      "fieldType": "ZonedDateTime"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "UtilityMeter",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "unit",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "plantSection",
+      "relationshipName": "plantSection",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "functionalLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

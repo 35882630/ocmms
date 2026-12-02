@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Equipment.
+    -->
+    <changeSet id="20261022001048-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="manufacturer_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__manufacturer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_section_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__plant_section_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_section"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_category_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__equipment_category_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment_category"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_type_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__equipment_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_location_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__plant_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="weight_uom_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__weight_uom_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="unit_of_measure"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="procurement_information_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__procurement_information_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="procurement_information"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="ehss_critical_type_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__ehss_critical_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="ehss_critical_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="regulatory_type_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__regulatory_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="regulatory_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_status_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__equipment_status_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment_status"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="owner_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__owner_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="fixed_asset_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__fixed_asset_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="fixed_asset"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="equipment"
+                                 constraintName="fk_equipment__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+    </changeSet>
+</databaseChangeLog>

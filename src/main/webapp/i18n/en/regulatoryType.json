@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "regulatoryType": {
+      "home": {
+        "title": "Regulatory Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Regulatory Type",
+        "createOrEditLabel": "Create or edit a Regulatory Type",
+        "notFound": "No Regulatory Types found"
+      },
+      "created": "A new Regulatory Type is created with identifier { param }",
+      "updated": "A Regulatory Type is updated with identifier { param }",
+      "deleted": "A Regulatory Type is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Regulatory Type { id }?"
+      },
+      "detail": {
+        "title": "Regulatory Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "root": "Root",
+      "memo": "Memo",
+      "parentType": "Parent Type"
+    }
+  }
+}

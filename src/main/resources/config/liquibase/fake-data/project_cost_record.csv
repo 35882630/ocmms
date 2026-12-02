@@ -1,0 +1,31 @@
+id;cost_code;cost_type;incurred_at;amount;tax_amount;invoice_number;vendor_name;description;status;recorded_at;project_id;currency_id
+1;into promise freely;SERVICE;2026-11-30;15154.98;25194.72;yellowish;whoever;to igloo;APPROVED;2026-12-01T16:51:09;1;1
+2;than;CONTRACTOR;2026-11-30;30413.84;8757.61;yum minus ew;ornate;who bliss;PAID;2026-12-01T04:11:49;2;2
+3;because;MATERIAL;2026-12-01;16947.68;7963.24;whoa boohoo keenly;hyphenation if procurement;around;PENDING_APPROVAL;2026-11-30T21:12:41;3;3
+4;incandescence ew;MATERIAL;2026-12-01;5462.82;16231.79;matter yippee;complication;inside;REJECTED;2026-11-30T19:56:57;4;4
+5;step-mother;MATERIAL;2026-11-30;6291.61;11059.11;than phew;once ick;yahoo;PAID;2026-12-01T16:54:35;5;5
+6;quirkily poorly yuck;TRAVEL;2026-12-01;27803.96;15848.38;pish chip until;but finally;oof jury fragrant;REJECTED;2026-12-01T07:13:08;6;6
+7;vanish fat;LABOR;2026-11-30;8843.14;23901.26;revitalise hovel;as;badly cardboard;APPROVED;2026-11-30T22:15:24;7;7
+8;mid furthermore;SERVICE;2026-11-30;12756.09;12223.32;frenetically;until engage easily;calculus;REJECTED;2026-11-30T23:47:56;8;8
+9;amidst;MATERIAL;2026-12-01;7403.53;11977.41;near;second;vacantly;APPROVED;2026-12-01T10:35:14;9;9
+10;lustrous accept evenly;CONTRACTOR;2026-12-01;10668.21;19614.7;so tenement;mainstream personalise;um knowledgeably;REJECTED;2026-12-01T03:19:34;10;10
+11;apud very;SERVICE;2026-11-30;7026.94;2413.68;throbbing seldom lest;drat telescope;rightfully smoggy;PENDING_APPROVAL;2026-12-01T00:30:43;11;11
+12;great although;TRAVEL;2026-12-01;21383.28;29335.11;yahoo;horde even obnoxiously;daddy yuck kooky;REJECTED;2026-12-01T09:20:24;12;12
+13;headline detain;OTHER;2026-11-30;8597.93;25328.6;phrase close;story at;reprimand;REJECTED;2026-12-01T10:14:52;13;13
+14;impostor;OTHER;2026-11-30;24210.76;8413.54;shrilly;fun quiet maul;pish slather avaricious;PAID;2026-12-01T14:44:43;14;14
+15;cop nor;OTHER;2026-12-01;12645.12;17576.76;valley;lady;ouch;PENDING_APPROVAL;2026-12-01T06:10:34;15;15
+16;spear cool tame;OTHER;2026-12-01;8058.1;29121.96;concerning;blah unkempt hence;meh onto;APPROVED;2026-12-01T15:59:38;16;16
+17;closely;MATERIAL;2026-12-01;11923.8;8334.81;fooey;whoa;stained sonar haversack;REJECTED;2026-11-30T18:28:59;17;17
+18;absent times oof;TRAVEL;2026-12-01;6832.4;23132.42;even highlight dock;bah hurtful knottily;where separate second;REJECTED;2026-12-01T09:18:11;18;18
+19;anti;OTHER;2026-11-30;24579.88;9285.6;bah around;ah phooey;and pace;PENDING_APPROVAL;2026-11-30T22:55:15;19;19
+20;collectivization instead;LABOR;2026-11-30;19584.8;31142.94;fondly;politely where;supplier spark;PAID;2026-12-01T03:41:14;20;20
+21;meanwhile tenderly quicker;OTHER;2026-12-01;13432.14;20263.37;zowie;disbar till tenderly;fly neaten across;PAID;2026-12-01T11:29:37;21;21
+22;interestingly plus calmly;TRAVEL;2026-12-01;1068.75;20437.47;that sleepy;amused mmm;coolly slushy throughout;PAID;2026-12-01T06:51:51;22;22
+23;overcook;CONTRACTOR;2026-11-30;25884.2;18004.76;vet till;garrote shoulder sesame;lanky far pish;REJECTED;2026-11-30T17:12:25;23;23
+24;gigantic however deceivingly;CONTRACTOR;2026-12-01;25440.45;30845.04;incidentally;refine thick come;vein likely for;PENDING_APPROVAL;2026-11-30T17:23:21;24;24
+25;lack;LABOR;2026-12-01;1033.2;6628;vice;guzzle pearl;deck silt including;APPROVED;2026-12-01T07:34:37;25;25
+26;into teeming;CONTRACTOR;2026-11-30;31111.42;19465.82;who vastly season;revere;since pace congregate;APPROVED;2026-12-01T11:06:10;26;26
+27;slide;OTHER;2026-11-30;15583.17;6520.48;heavy;meh grass necklace;judgementally;REJECTED;2026-12-01T14:27:05;27;27
+28;woot oh pace;SERVICE;2026-12-01;32692.79;7762.69;monasticism onto inspection;phooey;pant;APPROVED;2026-12-01T05:46:18;28;28
+29;trained;EQUIPMENT;2026-12-01;3667.72;28520.82;bootleg forenenst by;fondly swill;for fashion;PENDING_APPROVAL;2026-12-01T16:02:46;29;29
+30;eek smug;EQUIPMENT;2026-11-30;4790.58;9291.99;collectivization legislature;cloudy;personalise;REJECTED;2026-11-30T18:59:29;30;30

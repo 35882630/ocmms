@@ -1,0 +1,41 @@
+{
+  "ocmmsApp": {
+    "projectResourceAllocation": {
+      "home": {
+        "title": "Project Resource Allocations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project Resource Allocation",
+        "createOrEditLabel": "Create or edit a Project Resource Allocation",
+        "notFound": "No Project Resource Allocations found"
+      },
+      "created": "A new Project Resource Allocation is created with identifier { param }",
+      "updated": "A Project Resource Allocation is updated with identifier { param }",
+      "deleted": "A Project Resource Allocation is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project Resource Allocation { id }?"
+      },
+      "detail": {
+        "title": "Project Resource Allocation"
+      },
+      "id": "ID",
+      "allocationCode": "Allocation Code",
+      "resourceType": "Resource Type",
+      "resourceName": "Resource Name",
+      "plannedQuantity": "Planned Quantity",
+      "actualQuantity": "Actual Quantity",
+      "unit": "Unit",
+      "plannedHours": "Planned Hours",
+      "actualHours": "Actual Hours",
+      "plannedCost": "Planned Cost",
+      "actualCost": "Actual Cost",
+      "assignedFrom": "Assigned From",
+      "assignedTo": "Assigned To",
+      "status": "Status",
+      "project": "Project",
+      "projectTask": "Project Task",
+      "member": "Member",
+      "equipment": "Equipment",
+      "materialInventory": "Material Inventory"
+    }
+  }
+}

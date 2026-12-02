@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "workPermitApproval": {
+      "home": {
+        "title": "Work Permit Approvals",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Permit Approval",
+        "createOrEditLabel": "创建或编辑 Work Permit Approval",
+        "notFound": "No Work Permit Approvals found"
+      },
+      "created": "Work Permit Approval { param } 创建成功",
+      "updated": "Work Permit Approval { param } 更新成功",
+      "deleted": "Work Permit Approval { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Permit Approval { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Permit Approval"
+      },
+      "id": "ID",
+      "stepNumber": "Step Number",
+      "stage": "Stage",
+      "status": "Status",
+      "comment": "Comment",
+      "assignedAt": "Assigned At",
+      "decidedAt": "Decided At",
+      "workPermit": "Work Permit",
+      "reviewer": "Reviewer",
+      "actionBy": "Action By"
+    }
+  }
+}

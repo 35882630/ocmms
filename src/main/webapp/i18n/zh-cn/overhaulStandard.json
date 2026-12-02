@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "overhaulStandard": {
+      "home": {
+        "title": "Overhaul Standards",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Overhaul Standard",
+        "createOrEditLabel": "创建或编辑 Overhaul Standard",
+        "notFound": "No Overhaul Standards found"
+      },
+      "created": "Overhaul Standard { param } 创建成功",
+      "updated": "Overhaul Standard { param } 更新成功",
+      "deleted": "Overhaul Standard { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Overhaul Standard { id } 吗？"
+      },
+      "detail": {
+        "title": "Overhaul Standard"
+      },
+      "id": "ID",
+      "standardCode": "Standard Code",
+      "name": "Name",
+      "version": "Version",
+      "status": "Status",
+      "scope": "Scope",
+      "acceptanceCriteria": "Acceptance Criteria",
+      "safetyRequirements": "Safety Requirements",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "validFrom": "Valid From",
+      "validTo": "Valid To",
+      "approvedAt": "Approved At",
+      "notes": "Notes"
+    }
+  }
+}

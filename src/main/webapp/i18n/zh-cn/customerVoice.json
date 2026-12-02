@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "customerVoice": {
+      "home": {
+        "title": "Customer Voices",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Customer Voice",
+        "createOrEditLabel": "创建或编辑 Customer Voice",
+        "notFound": "No Customer Voices found"
+      },
+      "created": "Customer Voice { param } 创建成功",
+      "updated": "Customer Voice { param } 更新成功",
+      "deleted": "Customer Voice { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Customer Voice { id } 吗？"
+      },
+      "detail": {
+        "title": "Customer Voice"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

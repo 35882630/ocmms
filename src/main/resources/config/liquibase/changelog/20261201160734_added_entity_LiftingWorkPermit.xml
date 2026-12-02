@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity LiftingWorkPermit.
+    -->
+    <changeSet id="20261201160734-1" author="jhipster">
+        <createTable tableName="lifting_work_permit">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1500">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="lifting_plan_number" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="load_description" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="load_weight_tons" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="lifting_equipment" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="equipment_inspection_valid" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="operator_qualified" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="rigging_inspected" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="ground_bearing_checked" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="exclusion_zone_established" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="signal_person_name" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="work_permit_id" type="bigint">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_lifting_work_permit__work_permit_id" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261201160734-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/lifting_work_permit.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="lifting_work_permit"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="lifting_plan_number" type="string"/>
+            <column name="load_description" type="string"/>
+            <column name="load_weight_tons" type="numeric"/>
+            <column name="lifting_equipment" type="string"/>
+            <column name="equipment_inspection_valid" type="boolean"/>
+            <column name="operator_qualified" type="boolean"/>
+            <column name="rigging_inspected" type="boolean"/>
+            <column name="ground_bearing_checked" type="boolean"/>
+            <column name="exclusion_zone_established" type="boolean"/>
+            <column name="signal_person_name" type="string"/>
+            <column name="work_permit_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

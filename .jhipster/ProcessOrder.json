@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "changelogDate": "20261022101602",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "processOrder",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "recipeGroup",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "recipeGroupDesc",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "productMaterial",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "productMaterialDesc",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "productBatch",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "grade",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "color",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "mrpController",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "quantity",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "trademark",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ProcessOrder",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "unitOfMeasure",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "organization",
+      "relationshipName": "customer",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "productLabelTemplate",
+      "relationshipName": "productLabelTemplate",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "purchaseRequestPriority": {
+      "home": {
+        "title": "Purchase Request Priorities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Purchase Request Priority",
+        "createOrEditLabel": "创建或编辑 Purchase Request Priority",
+        "notFound": "No Purchase Request Priorities found"
+      },
+      "created": "Purchase Request Priority { param } 创建成功",
+      "updated": "Purchase Request Priority { param } 更新成功",
+      "deleted": "Purchase Request Priority { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Purchase Request Priority { id } 吗？"
+      },
+      "detail": {
+        "title": "Purchase Request Priority"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

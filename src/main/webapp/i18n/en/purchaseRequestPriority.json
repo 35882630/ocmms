@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "purchaseRequestPriority": {
+      "home": {
+        "title": "Purchase Request Priorities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Purchase Request Priority",
+        "createOrEditLabel": "Create or edit a Purchase Request Priority",
+        "notFound": "No Purchase Request Priorities found"
+      },
+      "created": "A new Purchase Request Priority is created with identifier { param }",
+      "updated": "A Purchase Request Priority is updated with identifier { param }",
+      "deleted": "A Purchase Request Priority is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Purchase Request Priority { id }?"
+      },
+      "detail": {
+        "title": "Purchase Request Priority"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

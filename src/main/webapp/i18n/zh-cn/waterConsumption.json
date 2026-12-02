@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "waterConsumption": {
+      "home": {
+        "title": "Water Consumptions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Water Consumption",
+        "createOrEditLabel": "创建或编辑 Water Consumption",
+        "notFound": "No Water Consumptions found"
+      },
+      "created": "Water Consumption { param } 创建成功",
+      "updated": "Water Consumption { param } 更新成功",
+      "deleted": "Water Consumption { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Water Consumption { id } 吗？"
+      },
+      "detail": {
+        "title": "Water Consumption"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "previousReading": "Previous Reading",
+      "currentReading": "Current Reading",
+      "consumptionM3": "Consumption M 3",
+      "recordQuality": "Record Quality",
+      "memo": "Memo",
+      "meter": "Meter",
+      "unit": "Unit"
+    }
+  }
+}

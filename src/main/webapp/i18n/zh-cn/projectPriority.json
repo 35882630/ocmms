@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "ProjectPriority": {
+      "null": "",
+      "LOW": "LOW",
+      "MEDIUM": "MEDIUM",
+      "HIGH": "HIGH",
+      "CRITICAL": "CRITICAL"
+    }
+  }
+}

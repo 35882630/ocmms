@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity OvertimeRegister.
+    -->
+    <changeSet id="20261201164847-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="requester_id"
+                                 baseTableName="overtime_register"
+                                 constraintName="fk_overtime_register__requester_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="approved_by_id"
+                                 baseTableName="overtime_register"
+                                 constraintName="fk_overtime_register__approved_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="confirmed_by_id"
+                                 baseTableName="overtime_register"
+                                 constraintName="fk_overtime_register__confirmed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

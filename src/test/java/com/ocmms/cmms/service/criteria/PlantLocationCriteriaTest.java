@@ -1,0 +1,107 @@
+package com.ocmms.cmms.service.criteria;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.Objects;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import org.assertj.core.api.Condition;
+import org.junit.jupiter.api.Test;
+
+class PlantLocationCriteriaTest {
+
+    @Test
+    void newPlantLocationCriteriaHasAllFiltersNullTest() {
+        var plantLocationCriteria = new PlantLocationCriteria();
+        assertThat(plantLocationCriteria).is(criteriaFiltersAre(Objects::isNull));
+    }
+
+    @Test
+    void plantLocationCriteriaFluentMethodsCreatesFiltersTest() {
+        var plantLocationCriteria = new PlantLocationCriteria();
+
+        setAllFilters(plantLocationCriteria);
+
+        assertThat(plantLocationCriteria).is(criteriaFiltersAre(Objects::nonNull));
+    }
+
+    @Test
+    void plantLocationCriteriaCopyCreatesNullFilterTest() {
+        var plantLocationCriteria = new PlantLocationCriteria();
+        var copy = plantLocationCriteria.copy();
+
+        assertThat(plantLocationCriteria).satisfies(
+            criteria ->
+                assertThat(criteria).is(copyFiltersAre(copy, (a, b) -> a == null || a instanceof Boolean ? a == b : a != b && a.equals(b))),
+            criteria -> assertThat(criteria).isEqualTo(copy),
+            criteria -> assertThat(criteria).hasSameHashCodeAs(copy)
+        );
+
+        assertThat(copy).satisfies(
+            criteria -> assertThat(criteria).is(criteriaFiltersAre(Objects::isNull)),
+            criteria -> assertThat(criteria).isEqualTo(plantLocationCriteria)
+        );
+    }
+
+    @Test
+    void plantLocationCriteriaCopyDuplicatesEveryExistingFilterTest() {
+        var plantLocationCriteria = new PlantLocationCriteria();
+        setAllFilters(plantLocationCriteria);
+
+        var copy = plantLocationCriteria.copy();
+
+        assertThat(plantLocationCriteria).satisfies(
+            criteria ->
+                assertThat(criteria).is(copyFiltersAre(copy, (a, b) -> a == null || a instanceof Boolean ? a == b : a != b && a.equals(b))),
+            criteria -> assertThat(criteria).isEqualTo(copy),
+            criteria -> assertThat(criteria).hasSameHashCodeAs(copy)
+        );
+
+        assertThat(copy).satisfies(
+            criteria -> assertThat(criteria).is(criteriaFiltersAre(Objects::nonNull)),
+            criteria -> assertThat(criteria).isEqualTo(plantLocationCriteria)
+        );
+    }
+
+    @Test
+    void toStringVerifier() {
+        var plantLocationCriteria = new PlantLocationCriteria();
+
+        assertThat(plantLocationCriteria).hasToString("PlantLocationCriteria{}");
+    }
+
+    private static void setAllFilters(PlantLocationCriteria plantLocationCriteria) {
+        plantLocationCriteria.id();
+        plantLocationCriteria.code();
+        plantLocationCriteria.description();
+        plantLocationCriteria.organizationId();
+        plantLocationCriteria.distinct();
+    }
+
+    private static Condition<PlantLocationCriteria> criteriaFiltersAre(Function<Object, Boolean> condition) {
+        return new Condition<>(
+            criteria ->
+                condition.apply(criteria.getId()) &&
+                condition.apply(criteria.getCode()) &&
+                condition.apply(criteria.getDescription()) &&
+                condition.apply(criteria.getOrganizationId()) &&
+                condition.apply(criteria.getDistinct()),
+            "every filter matches"
+        );
+    }
+
+    private static Condition<PlantLocationCriteria> copyFiltersAre(
+        PlantLocationCriteria copy,
+        BiFunction<Object, Object, Boolean> condition
+    ) {
+        return new Condition<>(
+            criteria ->
+                condition.apply(criteria.getId(), copy.getId()) &&
+                condition.apply(criteria.getCode(), copy.getCode()) &&
+                condition.apply(criteria.getDescription(), copy.getDescription()) &&
+                condition.apply(criteria.getOrganizationId(), copy.getOrganizationId()) &&
+                condition.apply(criteria.getDistinct(), copy.getDistinct()),
+            "every filter matches"
+        );
+    }
+}

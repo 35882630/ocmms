@@ -1,0 +1,153 @@
+{
+  "annotations": {
+    "changelogDate": "20261021150331",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "totalInstocked",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "currentStock",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "availableStock",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "minStock",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "maxStock",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "reorderStock",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "shelfLifeDay",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "useLife",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "criticalPart",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "shortDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "longDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "hazardousMaterial",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "instockRequirement",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "totalOutstocked",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "avgUnitPrice",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "safetyStock",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "onOrderQuantity",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "toOrderQuantity",
+      "fieldType": "BigDecimal"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "MaterialInventory",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "owner",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "indicator",
+      "otherEntityName": "abcIndicator",
+      "relationshipName": "abcIndicator",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "unitOfMeasure",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "materialType",
+      "relationshipName": "materialType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "materialDiscipline",
+      "relationshipName": "materialDiscipline",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "materialCategory",
+      "relationshipName": "materialCategory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "instockType",
+      "relationshipName": "instockType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "unspscCode",
+      "relationshipName": "unspscCode",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

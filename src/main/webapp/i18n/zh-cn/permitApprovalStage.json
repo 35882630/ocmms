@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "PermitApprovalStage": {
+      "null": "",
+      "SUPERVISOR": "SUPERVISOR",
+      "SAFETY": "SAFETY",
+      "OPERATIONS": "OPERATIONS",
+      "OTHER": "OTHER"
+    }
+  }
+}

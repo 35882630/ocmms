@@ -1,0 +1,11 @@
+export enum ProjectResourceType {
+  PERSONNEL = 'PERSONNEL',
+
+  EQUIPMENT = 'EQUIPMENT',
+
+  MATERIAL = 'MATERIAL',
+
+  CONTRACTOR = 'CONTRACTOR',
+
+  OTHER = 'OTHER',
+}

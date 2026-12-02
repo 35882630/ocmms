@@ -1,0 +1,69 @@
+{
+  "annotations": {
+    "changelogDate": "20261022061916",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "changedAttribute",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "beforeValue",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "newValue",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "changeReason",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "changeDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ProcessAlarmChangeLog",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "releasedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "reviewedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "developedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "processAlarmDefinition",
+      "relationshipName": "processAlarmDefinition",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

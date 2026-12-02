@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "solarGenerationHistory": {
+      "home": {
+        "title": "Solar Generation Histories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Solar Generation History",
+        "createOrEditLabel": "Create or edit a Solar Generation History",
+        "notFound": "No Solar Generation Histories found"
+      },
+      "created": "A new Solar Generation History is created with identifier { param }",
+      "updated": "A Solar Generation History is updated with identifier { param }",
+      "deleted": "A Solar Generation History is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Solar Generation History { id }?"
+      },
+      "detail": {
+        "title": "Solar Generation History"
+      },
+      "id": "ID",
+      "periodType": "Period Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "energyKwh": "Energy Kwh",
+      "maxPowerKw": "Max Power Kw",
+      "averagePowerKw": "Average Power Kw",
+      "installedDcCapacityKwSnapshot": "Installed Dc Capacity Kw Snapshot",
+      "specificYieldKwhPerKw": "Specific Yield Kwh Per Kw",
+      "performanceRatioPct": "Performance Ratio Pct",
+      "availabilityPct": "Availability Pct",
+      "faultCount": "Fault Count",
+      "inverter": "Inverter"
+    }
+  }
+}

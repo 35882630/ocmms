@@ -1,0 +1,11 @@
+export enum IncidentType {
+  SAFETY = 'SAFETY',
+
+  PROCESS_SAFETY = 'PROCESS_SAFETY',
+
+  SECURITY = 'SECURITY',
+
+  ENVIRONMENT = 'ENVIRONMENT',
+
+  HEALTH = 'HEALTH',
+}

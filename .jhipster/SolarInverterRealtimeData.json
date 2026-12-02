@@ -1,0 +1,106 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162455",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "sampledAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "receivedAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dcPowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "acPowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "dailyEnergyKwh",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "totalEnergyKwh",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "irradianceWm2",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "moduleTemperatureC",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "ambientTemperatureC",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "gridVoltageV",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "gridFrequencyHz",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "powerFactor",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "conversionEfficiencyPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "performanceRatioPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "installedDcCapacityKwSnapshot",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "operationState",
+      "fieldType": "SolarOperationState",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "RUNNING,STANDBY,FAULT,OFFLINE,CURTAILED,UNKNOWN"
+    },
+    {
+      "fieldName": "communicationStatus",
+      "fieldType": "SolarCommunicationStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ONLINE,DELAYED,OFFLINE,UNKNOWN"
+    },
+    {
+      "fieldName": "faultCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dataQuality",
+      "fieldType": "String"
+    }
+  ],
+  "name": "SolarInverterRealtimeData",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "inverterCode",
+      "otherEntityName": "solarInverter",
+      "relationshipName": "inverter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

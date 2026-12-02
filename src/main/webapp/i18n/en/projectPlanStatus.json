@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "ProjectPlanStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "UNDER_REVIEW": "UNDER_REVIEW",
+      "APPROVED": "APPROVED",
+      "SUPERSEDED": "SUPERSEDED"
+    }
+  }
+}

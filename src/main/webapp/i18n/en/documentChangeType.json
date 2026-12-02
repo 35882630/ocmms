@@ -1,0 +1,14 @@
+{
+  "ocmmsApp": {
+    "DocumentChangeType": {
+      "null": "",
+      "CREATED": "CREATED",
+      "CONTENT_UPDATED": "CONTENT_UPDATED",
+      "METADATA_UPDATED": "METADATA_UPDATED",
+      "RENAMED": "RENAMED",
+      "MOVED": "MOVED",
+      "RESTORED": "RESTORED",
+      "ARCHIVED": "ARCHIVED"
+    }
+  }
+}

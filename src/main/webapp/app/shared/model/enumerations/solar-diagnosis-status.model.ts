@@ -1,0 +1,9 @@
+export enum SolarDiagnosisStatus {
+  OPEN = 'OPEN',
+
+  ACKNOWLEDGED = 'ACKNOWLEDGED',
+
+  RESOLVED = 'RESOLVED',
+
+  FALSE_POSITIVE = 'FALSE_POSITIVE',
+}

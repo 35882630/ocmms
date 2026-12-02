@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "processAlarmChangeLog": {
+      "home": {
+        "title": "Process Alarm Change Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Process Alarm Change Log",
+        "createOrEditLabel": "Create or edit a Process Alarm Change Log",
+        "notFound": "No Process Alarm Change Logs found"
+      },
+      "created": "A new Process Alarm Change Log is created with identifier { param }",
+      "updated": "A Process Alarm Change Log is updated with identifier { param }",
+      "deleted": "A Process Alarm Change Log is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Process Alarm Change Log { id }?"
+      },
+      "detail": {
+        "title": "Process Alarm Change Log"
+      },
+      "id": "ID",
+      "changedAttribute": "Changed Attribute",
+      "beforeValue": "Before Value",
+      "newValue": "New Value",
+      "changeReason": "Change Reason",
+      "changeDate": "Change Date",
+      "memo": "Memo",
+      "releasedBy": "Released By",
+      "reviewedBy": "Reviewed By",
+      "developedBy": "Developed By",
+      "processAlarmDefinition": "Process Alarm Definition"
+    }
+  }
+}

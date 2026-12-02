@@ -1,0 +1,104 @@
+{
+  "annotations": {
+    "changelogDate": "20261201154241",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "permitNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "workDescription",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "worksite",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "permitType",
+      "fieldType": "WorkPermitType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HOT_WORK,CONFINED_SPACE,WORK_AT_HEIGHT,ELECTRICAL,EXCAVATION,LOW_TEMPERATURE,RADIATION,LIFTING,GENERAL"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "WorkPermitStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,SUBMITTED,IN_REVIEW,RETURNED,APPROVED,REJECTED,IN_PROGRESS,SUSPENDED,COMPLETED,CANCELLED,EXPIRED"
+    },
+    {
+      "fieldName": "plannedStart",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "plannedEnd",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "submittedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "approvedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "closedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "emergency",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "WorkPermit",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "requester",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "functionalLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "title",
+      "otherEntityName": "document",
+      "relationshipName": "supportingDocuments",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,11 @@
+export enum InspectionMethod {
+  VISUAL = 'VISUAL',
+
+  MEASUREMENT = 'MEASUREMENT',
+
+  FUNCTIONAL_TEST = 'FUNCTIONAL_TEST',
+
+  SENSOR = 'SENSOR',
+
+  OTHER = 'OTHER',
+}

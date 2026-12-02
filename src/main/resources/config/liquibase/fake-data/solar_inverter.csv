@@ -1,0 +1,31 @@
+id;inverter_code;serial_number;manufacturer;model;rated_ac_power_kw;max_dc_input_power_kw;rated_efficiency_pct;mppt_count;commissioned_at;status;last_communication_at;station_id
+1;hawk circumnavigate vague;dally another yum;unwritten unbalance;warlike;20446.06;3044.81;1429.19;9589;2026-11-30;MAINTENANCE;2026-12-01T06:21:56;1
+2;who patroller;hourly;among unscramble;huzzah fussy;18268.33;4883.44;2156.98;12517;2026-12-01;ONLINE;2026-12-01T12:34:58;2
+3;phew;hence along correctly;down;order alongside;26826.92;27633.75;20047.68;1560;2026-12-01;OFFLINE;2026-12-01T08:53:37;3
+4;defrag;subdued between lobotomise;drat knuckle;part scuffle;9770.43;4235.43;24823.33;623;2026-12-01;MAINTENANCE;2026-11-30T19:41:50;4
+5;internalize a;meal;er baggy;furthermore scare;624.87;3910.82;13026.98;9216;2026-12-01;OFFLINE;2026-11-30T20:33:04;5
+6;than reorient resource;unless;once whoever narrowcast;long-term boggle;7050.73;25618.3;6833.22;22154;2026-11-30;FAULT;2026-12-01T11:54:21;6
+7;nectarine boo thongs;dampen elegantly;stealthily mid gadzooks;palatable wire;30955.25;6986.94;6784.94;15913;2026-12-01;OFFLINE;2026-12-01T09:13:44;7
+8;sarcastic bracelet until;nor madly;shakily unto;mystify unsightly angrily;10267.18;1336.89;8179.05;4868;2026-12-01;ONLINE;2026-12-01T09:49:31;8
+9;whenever blah pinstripe;down toothpick;intrigue yahoo;fragrant heartache;31057.54;4329.86;29422.73;6257;2026-12-01;OFFLINE;2026-12-01T11:22:54;9
+10;below;mid;malfunction everlasting deflate;nougat incidentally;22884.87;21062.73;14126.61;30004;2026-12-01;OFFLINE;2026-12-01T07:46:21;10
+11;randomize metallic phooey;better;zowie;serene brr sympathetically;5011.98;21525.33;19427.22;20945;2026-12-01;FAULT;2026-12-01T11:42:06;11
+12;regulate honorable;despite;faithfully per;mmm;21007.85;8800.5;24192.56;18465;2026-12-01;MAINTENANCE;2026-11-30T23:52:04;12
+13;spectacles characterization critical;atomize;upon;antagonize instructive;9640.86;31305.65;1744.42;4229;2026-12-01;MAINTENANCE;2026-12-01T00:25:09;13
+14;emotional display;aha;among;whether fooey notwithstanding;5441.87;4184.62;15917.55;29926;2026-12-01;MAINTENANCE;2026-12-01T04:57:33;14
+15;warming grandpa supposing;faraway gadzooks uneven;amidst;lively supposing yippee;5124.26;27662.3;27066.69;17069;2026-11-30;OFFLINE;2026-11-30T22:01:56;15
+16;queasily;smog carelessly nicely;devil utter;where guide;697.6;3999.22;24214.13;18690;2026-11-30;MAINTENANCE;2026-12-01T00:35:50;16
+17;costume;thigh yum destock;sudden dependent;apud pace devoted;5666.09;27469.4;25484.46;18487;2026-12-01;OFFLINE;2026-12-01T04:13:12;17
+18;large ick nicely;ah how vivaciously;scented;until;18245.63;6543.93;25531.86;5399;2026-11-30;MAINTENANCE;2026-11-30T20:30:20;18
+19;icebreaker;although;hm junior;stump indeed huddle;4893.86;2362.4;8904.93;31340;2026-12-01;FAULT;2026-12-01T12:30:02;19
+20;plain;ick;complicated purple;hm;20613.41;14387.12;10512.98;20809;2026-12-01;OFFLINE;2026-11-30T21:47:57;20
+21;once steep;assured who vivacious;amongst;cruelly whether like;11440.73;1453.2;5465.42;1560;2026-12-01;ONLINE;2026-12-01T08:35:46;21
+22;worriedly hmph;within oof quietly;tasty;oh but while;12410.94;3756.82;6514.34;23067;2026-11-30;OFFLINE;2026-12-01T12:02:22;22
+23;behold;paintwork yak controvert;hmph;quirkily provided ack;18715.33;31317.25;27200.15;21361;2026-12-01;OFFLINE;2026-12-01T12:57:44;23
+24;pulp drowse;flat near charm;natural concerned;till finally pfft;4208.87;14606.37;14140.45;21113;2026-12-01;FAULT;2026-12-01T12:54:11;24
+25;daintily;wherever hard-to-find drat;browse aw yum;convoke;25583.24;31523.69;5856.08;11683;2026-12-01;MAINTENANCE;2026-12-01T01:57:03;25
+26;blah toward;alongside;zowie inspection;fund;11269.42;917.13;2752.18;8847;2026-12-01;FAULT;2026-12-01T08:25:20;26
+27;utterly fooey;sorrowful rudely hm;more pace massage;spring aw petty;8176.28;29147.79;11004.82;14554;2026-11-30;MAINTENANCE;2026-12-01T09:50:44;27
+28;abaft;juvenile;capitalize taxicab;reasoning competent;13769.87;7914.26;30762.56;4223;2026-11-30;MAINTENANCE;2026-12-01T01:11:26;28
+29;quirkily what pinstripe;ripe;till after;elliptical anti;6783.89;23004.86;14544.84;7490;2026-12-01;MAINTENANCE;2026-11-30T20:09:40;29
+30;oh;defrag;giant;except burgeon;32172.53;18902.45;20897.69;20237;2026-11-30;OFFLINE;2026-12-01T00:49:04;30

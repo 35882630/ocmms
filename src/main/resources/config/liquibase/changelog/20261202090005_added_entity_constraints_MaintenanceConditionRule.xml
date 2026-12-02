@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaintenanceConditionRule.
+    -->
+    <changeSet id="20261202090005-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="standard_id"
+                                 baseTableName="maintenance_condition_rule"
+                                 constraintName="fk_maintenance_condition_rule__standard_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="maintenance_standard"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="ot_tag_configuration_id"
+                                 baseTableName="maintenance_condition_rule"
+                                 constraintName="fk_maintenance_condition_rule__ot_tag_configuration_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="ot_tag_configuration"
+                                 />
+    </changeSet>
+</databaseChangeLog>

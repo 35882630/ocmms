@@ -1,0 +1,107 @@
+{
+  "annotations": {
+    "changelogDate": "20261201164845",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "recordCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "workDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "checkInAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "checkOutAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "breakMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "workedMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "overtimeMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "lateMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "earlyLeaveMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "AttendanceStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PRESENT,LATE,EARLY_LEAVE,ABSENT,LEAVE,REST_DAY,PENDING_REVIEW"
+    },
+    {
+      "fieldName": "source",
+      "fieldType": "AttendanceSource",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "RFID,BIOMETRIC_TERMINAL,MANUAL,IMPORT,OTHER"
+    },
+    {
+      "fieldName": "correctionReason",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "AttendanceRecord",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "personnelId",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "member",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "assignmentCode",
+      "otherEntityName": "shiftAssignment",
+      "relationshipName": "shiftAssignment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "requestCode",
+      "otherEntityName": "leaveRequest",
+      "relationshipName": "leaveRequest",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "readAt",
+      "otherEntityName": "rfidReadRecord",
+      "relationshipName": "checkInRead",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "readAt",
+      "otherEntityName": "rfidReadRecord",
+      "relationshipName": "checkOutRead",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

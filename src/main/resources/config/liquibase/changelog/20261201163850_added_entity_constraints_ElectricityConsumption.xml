@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ElectricityConsumption.
+    -->
+    <changeSet id="20261201163850-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="meter_id"
+                                 baseTableName="electricity_consumption"
+                                 constraintName="fk_electricity_consumption__meter_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="utility_meter"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_section_id"
+                                 baseTableName="electricity_consumption"
+                                 constraintName="fk_electricity_consumption__plant_section_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_section"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="uom_id"
+                                 baseTableName="electricity_consumption"
+                                 constraintName="fk_electricity_consumption__uom_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="unit_of_measure"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="dashboard_sub_topic_id"
+                                 baseTableName="electricity_consumption"
+                                 constraintName="fk_electricity_consumption__dashboard_sub_topic_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="dashboard_sub_topic"
+                                 />
+    </changeSet>
+</databaseChangeLog>

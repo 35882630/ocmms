@@ -1,0 +1,39 @@
+{
+  "ocmmsApp": {
+    "fixedAssetInventory": {
+      "home": {
+        "title": "Fixed Asset Inventories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Fixed Asset Inventory",
+        "createOrEditLabel": "创建或编辑 Fixed Asset Inventory",
+        "notFound": "No Fixed Asset Inventories found"
+      },
+      "created": "Fixed Asset Inventory { param } 创建成功",
+      "updated": "Fixed Asset Inventory { param } 更新成功",
+      "deleted": "Fixed Asset Inventory { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Fixed Asset Inventory { id } 吗？"
+      },
+      "detail": {
+        "title": "Fixed Asset Inventory"
+      },
+      "id": "ID",
+      "inventoryCode": "Inventory Code",
+      "name": "Name",
+      "inventoryType": "Inventory Type",
+      "status": "Status",
+      "scopeDescription": "Scope Description",
+      "inventoryDate": "Inventory Date",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "startedAt": "Started At",
+      "submittedAt": "Submitted At",
+      "approvedAt": "Approved At",
+      "closedAt": "Closed At",
+      "includeDisposedAssets": "Include Disposed Assets",
+      "memo": "Memo",
+      "coordinator": "Coordinator",
+      "approvedBy": "Approved By"
+    }
+  }
+}

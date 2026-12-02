@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "rfidReadRecord": {
+      "home": {
+        "title": "Rfid Read Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Rfid Read Record",
+        "createOrEditLabel": "创建或编辑 Rfid Read Record",
+        "notFound": "No Rfid Read Records found"
+      },
+      "created": "Rfid Read Record { param } 创建成功",
+      "updated": "Rfid Read Record { param } 更新成功",
+      "deleted": "Rfid Read Record { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Rfid Read Record { id } 吗？"
+      },
+      "detail": {
+        "title": "Rfid Read Record"
+      },
+      "id": "ID",
+      "sourceEventId": "Source Event Id",
+      "tagUid": "Tag Uid",
+      "eventType": "Event Type",
+      "readAt": "Read At",
+      "receivedAt": "Received At",
+      "antennaNumber": "Antenna Number",
+      "signalStrength": "Signal Strength",
+      "frequencyMhz": "Frequency Mhz",
+      "rawPayload": "Raw Payload",
+      "processingStatus": "Processing Status",
+      "processingMessage": "Processing Message",
+      "trackingStatusSnapshot": "Tracking Status Snapshot",
+      "locationNameAtRead": "Location Name At Read",
+      "rfidTag": "Rfid Tag",
+      "functionalLocationAtRead": "Functional Location At Read",
+      "warehouseAtRead": "Warehouse At Read",
+      "terminal": "Terminal",
+      "equipment": "Equipment",
+      "member": "Member",
+      "accessControlDoor": "Access Control Door"
+    }
+  }
+}

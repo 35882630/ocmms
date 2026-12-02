@@ -1,0 +1,42 @@
+{
+  "ocmmsApp": {
+    "observationHazardous": {
+      "home": {
+        "title": "Observation Hazardous",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Observation Hazardous",
+        "createOrEditLabel": "Create or edit a Observation Hazardous",
+        "notFound": "No Observation Hazardous found"
+      },
+      "created": "A new Observation Hazardous is created with identifier { param }",
+      "updated": "A Observation Hazardous is updated with identifier { param }",
+      "deleted": "A Observation Hazardous is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Observation Hazardous { id }?"
+      },
+      "detail": {
+        "title": "Observation Hazardous"
+      },
+      "id": "ID",
+      "description": "Description",
+      "submitDate": "Submit Date",
+      "observationDateTime": "Observation Date Time",
+      "highPotential": "High Potential",
+      "memo": "Memo",
+      "rewardPoint": "Reward Point",
+      "plannedCompletionTime": "Planned Completion Time",
+      "overDue": "Over Due",
+      "actualCompletionTime": "Actual Completion Time",
+      "code": "Code",
+      "severity": "Severity",
+      "category": "Category",
+      "type": "Type",
+      "status": "Status",
+      "submitter": "Submitter",
+      "owner": "Owner",
+      "functionalLocation": "Functional Location",
+      "equipment": "Equipment",
+      "abcIndicator": "Abc Indicator"
+    }
+  }
+}

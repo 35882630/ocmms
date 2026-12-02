@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "workAtHeightPermit": {
+      "home": {
+        "title": "Work At Height Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work At Height Permit",
+        "createOrEditLabel": "Create or edit a Work At Height Permit",
+        "notFound": "No Work At Height Permits found"
+      },
+      "created": "A new Work At Height Permit is created with identifier { param }",
+      "updated": "A Work At Height Permit is updated with identifier { param }",
+      "deleted": "A Work At Height Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work At Height Permit { id }?"
+      },
+      "detail": {
+        "title": "Work At Height Permit"
+      },
+      "id": "ID",
+      "workHeightMeters": "Work Height Meters",
+      "fallProtectionRequired": "Fall Protection Required",
+      "fallProtectionInspected": "Fall Protection Inspected",
+      "scaffoldUsed": "Scaffold Used",
+      "scaffoldInspectionValid": "Scaffold Inspection Valid",
+      "rescuePlan": "Rescue Plan",
+      "workPermit": "Work Permit"
+    }
+  }
+}

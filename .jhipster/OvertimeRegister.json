@@ -1,0 +1,107 @@
+{
+  "annotations": {
+    "changelogDate": "20261201164847",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "requestCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "startDateTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "endDateTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "overtimeHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "approvedHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "confirmedHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "payroll",
+      "fieldType": "OvertimeRate",
+      "fieldValues": "TIMEANDAHALF,DOUBLETIME,TRIPLETIME"
+    },
+    {
+      "fieldName": "overtimeType",
+      "fieldType": "OvertimeType",
+      "fieldValues": "PLAN,UNPLAN"
+    },
+    {
+      "fieldName": "compensationType",
+      "fieldType": "CompensationType",
+      "fieldValues": "COMPENSATORYLEAVE,OVERTIMEPAY"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "OvertimeRequestStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,SUBMITTED,APPROVED,REJECTED,CONFIRMED,CANCELLED"
+    },
+    {
+      "fieldName": "submittedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "requestDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "requestApproveDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "confirmApproveDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "OvertimeRegister",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "organizationMember",
+      "relationshipName": "requester",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "approvedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "confirmedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

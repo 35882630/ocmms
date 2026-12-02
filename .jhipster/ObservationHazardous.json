@@ -1,0 +1,112 @@
+{
+  "annotations": {
+    "changelogDate": "20261022002153",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "submitDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "observationDateTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "highPotential",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "rewardPoint",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "plannedCompletionTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "overDue",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "actualCompletionTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "severity",
+      "fieldType": "IncidentSeverity",
+      "fieldValues": "A,B,C,D,E"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "IncidentCategory",
+      "fieldValues": "SAFETYOBSERVATION,INCIDENT"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "IncidentType",
+      "fieldValues": "SAFETY,PROCESS_SAFETY,SECURITY,ENVIRONMENT,HEALTH"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ObservationStatus",
+      "fieldValues": "NEW,PENDING,INPROGRESS,OVERDUE,CLOSED"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ObservationHazardous",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "submitter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "owner",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "functionalLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "riskLevel",
+      "otherEntityName": "abcIndicator",
+      "relationshipName": "abcIndicator",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

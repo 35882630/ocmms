@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ProductionShiftSchedule.
+    -->
+    <changeSet id="20261201164843-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="work_shift_id"
+                                 baseTableName="production_shift_schedule"
+                                 constraintName="fk_production_shift_schedule__work_shift_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_shift"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_section_id"
+                                 baseTableName="production_shift_schedule"
+                                 constraintName="fk_production_shift_schedule__plant_section_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_section"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="process_order_id"
+                                 baseTableName="production_shift_schedule"
+                                 constraintName="fk_production_shift_schedule__process_order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="process_order"
+                                 />
+    </changeSet>
+</databaseChangeLog>

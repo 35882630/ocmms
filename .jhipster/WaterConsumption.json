@@ -1,0 +1,71 @@
+{
+  "annotations": {
+    "changelogDate": "20261201163854",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dataRecordTime",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "periodStart",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "periodEnd",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "previousReading",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "currentReading",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "consumptionM3",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "recordQuality",
+      "fieldType": "ConsumptionRecordQuality",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTUAL,ESTIMATED,CORRECTED"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "WaterConsumption",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "meterCode",
+      "otherEntityName": "utilityMeter",
+      "relationshipName": "meter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "unit",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

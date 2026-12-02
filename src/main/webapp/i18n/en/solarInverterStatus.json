@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "SolarInverterStatus": {
+      "null": "",
+      "ONLINE": "ONLINE",
+      "OFFLINE": "OFFLINE",
+      "FAULT": "FAULT",
+      "MAINTENANCE": "MAINTENANCE"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "ConsumptionRecordQuality": {
+      "null": "",
+      "ACTUAL": "ACTUAL",
+      "ESTIMATED": "ESTIMATED",
+      "CORRECTED": "CORRECTED"
+    }
+  }
+}

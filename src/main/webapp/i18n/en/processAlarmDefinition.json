@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "processAlarmDefinition": {
+      "home": {
+        "title": "Process Alarm Definitions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Process Alarm Definition",
+        "createOrEditLabel": "Create or edit a Process Alarm Definition",
+        "notFound": "No Process Alarm Definitions found"
+      },
+      "created": "A new Process Alarm Definition is created with identifier { param }",
+      "updated": "A Process Alarm Definition is updated with identifier { param }",
+      "deleted": "A Process Alarm Definition is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Process Alarm Definition { id }?"
+      },
+      "detail": {
+        "title": "Process Alarm Definition"
+      },
+      "id": "ID",
+      "setValue": "Set Value",
+      "lowLow": "Low Low",
+      "low": "Low",
+      "high": "High",
+      "highHigh": "High High",
+      "description": "Description",
+      "alarmDeadband": "Alarm Deadband",
+      "onDelay": "On Delay",
+      "offDelay": "Off Delay",
+      "alarmGroup": "Alarm Group",
+      "alarmMessage": "Alarm Message",
+      "interlockAction": "Interlock Action",
+      "recommendAction": "Recommend Action",
+      "memo": "Memo",
+      "alarmAction": "Alarm Action",
+      "otDevice": "Ot Device",
+      "equipment": "Equipment"
+    }
+  }
+}

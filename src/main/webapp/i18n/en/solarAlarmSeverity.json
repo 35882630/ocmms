@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "SolarAlarmSeverity": {
+      "null": "",
+      "INFO": "INFO",
+      "WARNING": "WARNING",
+      "MAJOR": "MAJOR",
+      "CRITICAL": "CRITICAL"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "equipmentType": {
+      "home": {
+        "title": "Equipment Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Equipment Type",
+        "createOrEditLabel": "创建或编辑 Equipment Type",
+        "notFound": "No Equipment Types found"
+      },
+      "created": "Equipment Type { param } 创建成功",
+      "updated": "Equipment Type { param } 更新成功",
+      "deleted": "Equipment Type { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Equipment Type { id } 吗？"
+      },
+      "detail": {
+        "title": "Equipment Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "root": "Root",
+      "memo": "Memo",
+      "parentEquipmentType": "Parent Equipment Type"
+    }
+  }
+}

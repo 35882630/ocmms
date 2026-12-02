@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "shortMessage": {
+      "home": {
+        "title": "Short Messages",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Short Message",
+        "createOrEditLabel": "创建或编辑 Short Message",
+        "notFound": "No Short Messages found"
+      },
+      "created": "Short Message { param } 创建成功",
+      "updated": "Short Message { param } 更新成功",
+      "deleted": "Short Message { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Short Message { id } 吗？"
+      },
+      "detail": {
+        "title": "Short Message"
+      },
+      "id": "ID",
+      "message": "Message",
+      "messageType": "Message Type",
+      "enabled": "Enabled",
+      "startDay": "Start Day",
+      "endDate": "End Date",
+      "memo": "Memo",
+      "submitter": "Submitter",
+      "approver": "Approver"
+    }
+  }
+}

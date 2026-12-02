@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "solarInverterRealtimeData": {
+      "home": {
+        "title": "Solar Inverter Realtime Data",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Solar Inverter Realtime Data",
+        "createOrEditLabel": "Create or edit a Solar Inverter Realtime Data",
+        "notFound": "No Solar Inverter Realtime Data found"
+      },
+      "created": "A new Solar Inverter Realtime Data is created with identifier { param }",
+      "updated": "A Solar Inverter Realtime Data is updated with identifier { param }",
+      "deleted": "A Solar Inverter Realtime Data is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Solar Inverter Realtime Data { id }?"
+      },
+      "detail": {
+        "title": "Solar Inverter Realtime Data"
+      },
+      "id": "ID",
+      "sampledAt": "Sampled At",
+      "receivedAt": "Received At",
+      "dcPowerKw": "Dc Power Kw",
+      "acPowerKw": "Ac Power Kw",
+      "dailyEnergyKwh": "Daily Energy Kwh",
+      "totalEnergyKwh": "Total Energy Kwh",
+      "irradianceWm2": "Irradiance Wm 2",
+      "moduleTemperatureC": "Module Temperature C",
+      "ambientTemperatureC": "Ambient Temperature C",
+      "gridVoltageV": "Grid Voltage V",
+      "gridFrequencyHz": "Grid Frequency Hz",
+      "powerFactor": "Power Factor",
+      "conversionEfficiencyPct": "Conversion Efficiency Pct",
+      "performanceRatioPct": "Performance Ratio Pct",
+      "installedDcCapacityKwSnapshot": "Installed Dc Capacity Kw Snapshot",
+      "operationState": "Operation State",
+      "communicationStatus": "Communication Status",
+      "faultCode": "Fault Code",
+      "dataQuality": "Data Quality",
+      "inverter": "Inverter"
+    }
+  }
+}

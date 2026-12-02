@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "SafetyDayType": {
+      "null": "",
+      "NOSHOW": "NOSHOW",
+      "CURRENT": "CURRENT",
+      "HISTORICAL": "HISTORICAL"
+    }
+  }
+}

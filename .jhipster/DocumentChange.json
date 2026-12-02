@@ -1,0 +1,100 @@
+{
+  "annotations": {
+    "changelogDate": "20261201161118",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "changeType",
+      "fieldType": "DocumentChangeType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CREATED,CONTENT_UPDATED,METADATA_UPDATED,RENAMED,MOVED,RESTORED,ARCHIVED"
+    },
+    {
+      "fieldName": "changedAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "summary",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "changedFields",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "previousTitle",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "currentTitle",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "previousParentCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "currentParentCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "previousVersionNumber",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "currentVersionNumber",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "previousContentHash",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "currentContentHash",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "beforeMetadata",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "afterMetadata",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "DocumentChange",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "documentCode",
+      "otherEntityName": "document",
+      "relationshipName": "document",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "versionNumber",
+      "otherEntityName": "documentVersion",
+      "relationshipName": "documentVersion",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "changedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

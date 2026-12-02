@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "ElectricityType": {
+      "null": "",
+      "EXTERNAL_GREEN_POWER": "EXTERNAL_GREEN_POWER",
+      "INTERNAL_SOLAR_POWER": "INTERNAL_SOLAR_POWER",
+      "GRID_POWER": "GRID_POWER"
+    }
+  }
+}

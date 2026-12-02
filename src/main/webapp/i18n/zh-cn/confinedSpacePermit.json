@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "confinedSpacePermit": {
+      "home": {
+        "title": "Confined Space Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Confined Space Permit",
+        "createOrEditLabel": "创建或编辑 Confined Space Permit",
+        "notFound": "No Confined Space Permits found"
+      },
+      "created": "Confined Space Permit { param } 创建成功",
+      "updated": "Confined Space Permit { param } 更新成功",
+      "deleted": "Confined Space Permit { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Confined Space Permit { id } 吗？"
+      },
+      "detail": {
+        "title": "Confined Space Permit"
+      },
+      "id": "ID",
+      "spaceDescription": "Space Description",
+      "oxygenPercent": "Oxygen Percent",
+      "combustibleGasPercentLEL": "Combustible Gas Percent LEL",
+      "toxicGasPpm": "Toxic Gas Ppm",
+      "ventilationProvided": "Ventilation Provided",
+      "attendantName": "Attendant Name",
+      "rescuePlan": "Rescue Plan",
+      "isolationVerified": "Isolation Verified",
+      "workPermit": "Work Permit"
+    }
+  }
+}

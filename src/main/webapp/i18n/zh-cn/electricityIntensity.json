@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "electricityIntensity": {
+      "home": {
+        "title": "Electricity Intensities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Electricity Intensity",
+        "createOrEditLabel": "创建或编辑 Electricity Intensity",
+        "notFound": "No Electricity Intensities found"
+      },
+      "created": "Electricity Intensity { param } 创建成功",
+      "updated": "Electricity Intensity { param } 更新成功",
+      "deleted": "Electricity Intensity { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Electricity Intensity { id } 吗？"
+      },
+      "detail": {
+        "title": "Electricity Intensity"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "consumptionKwh": "Consumption Kwh",
+      "productionQuantity": "Production Quantity",
+      "plantSection": "Plant Section",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

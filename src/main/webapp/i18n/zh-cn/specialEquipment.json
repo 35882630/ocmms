@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "specialEquipment": {
+      "home": {
+        "title": "Special Equipments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Special Equipment",
+        "createOrEditLabel": "创建或编辑 Special Equipment",
+        "notFound": "No Special Equipments found"
+      },
+      "created": "Special Equipment { param } 创建成功",
+      "updated": "Special Equipment { param } 更新成功",
+      "deleted": "Special Equipment { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Special Equipment { id } 吗？"
+      },
+      "detail": {
+        "title": "Special Equipment"
+      },
+      "id": "ID",
+      "buildDate": "Build Date",
+      "buildUnitName": "Build Unit Name",
+      "buildUnitUnitCode": "Build Unit Unit Code",
+      "unitName": "Unit Name",
+      "desUseDate": "Des Use Date"
+    }
+  }
+}

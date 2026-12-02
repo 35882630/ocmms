@@ -1,0 +1,13 @@
+{
+  "ocmmsApp": {
+    "SolarOperationState": {
+      "null": "",
+      "RUNNING": "RUNNING",
+      "STANDBY": "STANDBY",
+      "FAULT": "FAULT",
+      "OFFLINE": "OFFLINE",
+      "CURTAILED": "CURTAILED",
+      "UNKNOWN": "UNKNOWN"
+    }
+  }
+}

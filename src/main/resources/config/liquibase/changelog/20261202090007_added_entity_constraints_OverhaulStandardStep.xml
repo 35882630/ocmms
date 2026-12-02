@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity OverhaulStandardStep.
+    -->
+    <changeSet id="20261202090007-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="standard_id"
+                                 baseTableName="overhaul_standard_step"
+                                 constraintName="fk_overhaul_standard_step__standard_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="overhaul_standard"
+                                 />
+    </changeSet>
+</databaseChangeLog>

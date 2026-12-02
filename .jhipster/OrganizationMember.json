@@ -1,0 +1,65 @@
+{
+  "annotations": {
+    "changelogDate": "20261021113113",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "department",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "personnelId",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "fullName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "enrollmentDate",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "resignationDate",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memberType",
+      "fieldType": "MemberType",
+      "fieldValues": "CONTRACTOR,FTE,OUTSOURCED,SUPPLIER"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "OrganizationMember",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "user",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipWithBuiltInEntity": true
+    },
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "organization",
+      "relationshipName": "organization",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

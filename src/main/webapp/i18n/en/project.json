@@ -1,0 +1,39 @@
+{
+  "ocmmsApp": {
+    "project": {
+      "home": {
+        "title": "Projects",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project",
+        "createOrEditLabel": "Create or edit a Project",
+        "notFound": "No Projects found"
+      },
+      "created": "A new Project is created with identifier { param }",
+      "updated": "A Project is updated with identifier { param }",
+      "deleted": "A Project is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project { id }?"
+      },
+      "detail": {
+        "title": "Project"
+      },
+      "id": "ID",
+      "projectCode": "Project Code",
+      "name": "Name",
+      "projectType": "Project Type",
+      "status": "Status",
+      "priority": "Priority",
+      "description": "Description",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "actualStart": "Actual Start",
+      "actualFinish": "Actual Finish",
+      "approvedBudget": "Approved Budget",
+      "forecastCost": "Forecast Cost",
+      "actualCost": "Actual Cost",
+      "manager": "Manager",
+      "sponsor": "Sponsor",
+      "customer": "Customer"
+    }
+  }
+}

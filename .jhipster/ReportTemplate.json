@@ -1,0 +1,63 @@
+{
+  "annotations": {
+    "changelogDate": "20261112050529",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "entityName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "parameters",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "sqlQuery",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "reportTemplate",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "title",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "subReport",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "subReportEntityName",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ReportTemplate",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "title",
+      "otherEntityName": "mailTemplate",
+      "relationshipName": "mailTemplate",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityField": "title",
+      "otherEntityName": "reportDefine",
+      "relationshipName": "reportDefine",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

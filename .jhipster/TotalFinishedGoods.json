@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20261102023023",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dataRecordTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "resultValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "TotalFinishedGoods",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "uom",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "subTopic",
+      "otherEntityName": "dashboardSubTopic",
+      "relationshipName": "dashboardSubTopic",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

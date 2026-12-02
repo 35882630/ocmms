@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "overhaulStandard": {
+      "home": {
+        "title": "Overhaul Standards",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Overhaul Standard",
+        "createOrEditLabel": "Create or edit a Overhaul Standard",
+        "notFound": "No Overhaul Standards found"
+      },
+      "created": "A new Overhaul Standard is created with identifier { param }",
+      "updated": "A Overhaul Standard is updated with identifier { param }",
+      "deleted": "A Overhaul Standard is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Overhaul Standard { id }?"
+      },
+      "detail": {
+        "title": "Overhaul Standard"
+      },
+      "id": "ID",
+      "standardCode": "Standard Code",
+      "name": "Name",
+      "version": "Version",
+      "status": "Status",
+      "scope": "Scope",
+      "acceptanceCriteria": "Acceptance Criteria",
+      "safetyRequirements": "Safety Requirements",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "validFrom": "Valid From",
+      "validTo": "Valid To",
+      "approvedAt": "Approved At",
+      "notes": "Notes"
+    }
+  }
+}

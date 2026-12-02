@@ -1,0 +1,85 @@
+{
+  "annotations": {
+    "changelogDate": "20261201164846",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "periodType",
+      "fieldType": "WorkHourPeriodType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DAY,WEEK,MONTH,YEAR"
+    },
+    {
+      "fieldName": "periodStart",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "periodEnd",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "scheduledHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "actualHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "regularHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "overtimeHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "approvedOvertimeHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "leaveHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "absenceHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "lateCount",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "calculatedAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "WorkHourSummary",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "personnelId",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "member",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "plantSection",
+      "relationshipName": "plantSection",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

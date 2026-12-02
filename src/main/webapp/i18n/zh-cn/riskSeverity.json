@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "RiskSeverity": {
+      "null": "",
+      "NEGLIGIBLE": "NEGLIGIBLE",
+      "MINOR": "MINOR",
+      "MODERATE": "MODERATE",
+      "MAJOR": "MAJOR",
+      "SEVERE": "SEVERE"
+    }
+  }
+}

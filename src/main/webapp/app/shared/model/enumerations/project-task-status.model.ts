@@ -1,0 +1,11 @@
+export enum ProjectTaskStatus {
+  NOT_STARTED = 'NOT_STARTED',
+
+  IN_PROGRESS = 'IN_PROGRESS',
+
+  BLOCKED = 'BLOCKED',
+
+  COMPLETED = 'COMPLETED',
+
+  CANCELLED = 'CANCELLED',
+}

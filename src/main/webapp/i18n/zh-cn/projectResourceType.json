@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "ProjectResourceType": {
+      "null": "",
+      "PERSONNEL": "PERSONNEL",
+      "EQUIPMENT": "EQUIPMENT",
+      "MATERIAL": "MATERIAL",
+      "CONTRACTOR": "CONTRACTOR",
+      "OTHER": "OTHER"
+    }
+  }
+}

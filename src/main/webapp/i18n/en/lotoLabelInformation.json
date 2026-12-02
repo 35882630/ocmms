@@ -1,0 +1,41 @@
+{
+  "ocmmsApp": {
+    "lotoLabelInformation": {
+      "home": {
+        "title": "Loto Label Informations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Loto Label Information",
+        "createOrEditLabel": "Create or edit a Loto Label Information",
+        "notFound": "No Loto Label Informations found"
+      },
+      "created": "A new Loto Label Information is created with identifier { param }",
+      "updated": "A Loto Label Information is updated with identifier { param }",
+      "deleted": "A Loto Label Information is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Loto Label Information { id }?"
+      },
+      "detail": {
+        "title": "Loto Label Information"
+      },
+      "id": "ID",
+      "barContent": "Bar Content",
+      "lotoTag": "Loto Tag",
+      "nextReviewDate": "Next Review Date",
+      "note": "Note",
+      "deviceDescription": "Device Description",
+      "location": "Location",
+      "memo": "Memo",
+      "status": "Status",
+      "developedDate": "Developed Date",
+      "reviewedDate": "Reviewed Date",
+      "processComment": "Process Comment",
+      "releasedDate": "Released Date",
+      "version": "Version",
+      "developedBy": "Developed By",
+      "reviewedBy": "Reviewed By",
+      "releasedBy": "Released By",
+      "lotoGeneralInformation": "Loto General Information",
+      "lotoHazardousPoint": "Loto Hazardous Point"
+    }
+  }
+}

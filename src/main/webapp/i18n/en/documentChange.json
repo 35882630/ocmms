@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "documentChange": {
+      "home": {
+        "title": "Document Changes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Document Change",
+        "createOrEditLabel": "Create or edit a Document Change",
+        "notFound": "No Document Changes found"
+      },
+      "created": "A new Document Change is created with identifier { param }",
+      "updated": "A Document Change is updated with identifier { param }",
+      "deleted": "A Document Change is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Document Change { id }?"
+      },
+      "detail": {
+        "title": "Document Change"
+      },
+      "id": "ID",
+      "changeType": "Change Type",
+      "changedAt": "Changed At",
+      "summary": "Summary",
+      "changedFields": "Changed Fields",
+      "previousTitle": "Previous Title",
+      "currentTitle": "Current Title",
+      "previousParentCode": "Previous Parent Code",
+      "currentParentCode": "Current Parent Code",
+      "previousVersionNumber": "Previous Version Number",
+      "currentVersionNumber": "Current Version Number",
+      "previousContentHash": "Previous Content Hash",
+      "currentContentHash": "Current Content Hash",
+      "beforeMetadata": "Before Metadata",
+      "afterMetadata": "After Metadata",
+      "document": "Document",
+      "documentVersion": "Document Version",
+      "changedBy": "Changed By"
+    }
+  }
+}

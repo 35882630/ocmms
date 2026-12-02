@@ -1,0 +1,128 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090008",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "planCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "planType",
+      "fieldType": "EquipmentMaintenanceType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "INSPECTION,PREVENTIVE,PREDICTIVE,OVERHAUL"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "MaintenancePlanStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,PLANNED,APPROVED,IN_PROGRESS,COMPLETED,CANCELLED,OVERDUE"
+    },
+    {
+      "fieldName": "triggerSource",
+      "fieldType": "MaintenanceTriggerSource",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "SCHEDULED,MANUAL,OT_CONDITION_RULE"
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "ProjectPriority",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL"
+    },
+    {
+      "fieldName": "plannedStart",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "plannedFinish",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "triggeredAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "triggerDescription",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "triggerValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "estimatedDurationHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "recurrenceValue",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "recurrenceUnit",
+      "fieldType": "MaintenanceIntervalUnit",
+      "fieldValues": "HOURS,DAYS,WEEKS,MONTHS,YEARS"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "EquipmentMaintenancePlan",
+  "relationships": [
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "standardCode",
+      "otherEntityName": "inspectionStandard",
+      "relationshipName": "inspectionStandard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "standardCode",
+      "otherEntityName": "maintenanceStandard",
+      "relationshipName": "maintenanceStandard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "ruleCode",
+      "otherEntityName": "maintenanceConditionRule",
+      "relationshipName": "conditionRule",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "standardCode",
+      "otherEntityName": "overhaulStandard",
+      "relationshipName": "overhaulStandard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "assignedTo",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

@@ -1,0 +1,16 @@
+{
+  "ocmmsApp": {
+    "WorkPermitType": {
+      "null": "",
+      "HOT_WORK": "HOT_WORK",
+      "CONFINED_SPACE": "CONFINED_SPACE",
+      "WORK_AT_HEIGHT": "WORK_AT_HEIGHT",
+      "ELECTRICAL": "ELECTRICAL",
+      "EXCAVATION": "EXCAVATION",
+      "LOW_TEMPERATURE": "LOW_TEMPERATURE",
+      "RADIATION": "RADIATION",
+      "LIFTING": "LIFTING",
+      "GENERAL": "GENERAL"
+    }
+  }
+}

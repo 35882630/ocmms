@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "MeterReadingMode": {
+      "null": "",
+      "CUMULATIVE": "CUMULATIVE",
+      "INTERVAL": "INTERVAL"
+    }
+  }
+}

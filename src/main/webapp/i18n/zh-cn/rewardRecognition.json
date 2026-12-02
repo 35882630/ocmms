@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "rewardRecognition": {
+      "home": {
+        "title": "Reward Recognitions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Reward Recognition",
+        "createOrEditLabel": "创建或编辑 Reward Recognition",
+        "notFound": "No Reward Recognitions found"
+      },
+      "created": "Reward Recognition { param } 创建成功",
+      "updated": "Reward Recognition { param } 更新成功",
+      "deleted": "Reward Recognition { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Reward Recognition { id } 吗？"
+      },
+      "detail": {
+        "title": "Reward Recognition"
+      },
+      "id": "ID",
+      "description": "Description",
+      "department": "Department",
+      "avatar": "Avatar",
+      "enabled": "Enabled",
+      "memo": "Memo",
+      "member": "Member",
+      "release": "Release"
+    }
+  }
+}

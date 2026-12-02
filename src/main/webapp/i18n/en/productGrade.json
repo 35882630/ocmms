@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "productGrade": {
+      "home": {
+        "title": "Product Grades",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Product Grade",
+        "createOrEditLabel": "Create or edit a Product Grade",
+        "notFound": "No Product Grades found"
+      },
+      "created": "A new Product Grade is created with identifier { param }",
+      "updated": "A Product Grade is updated with identifier { param }",
+      "deleted": "A Product Grade is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Product Grade { id }?"
+      },
+      "detail": {
+        "title": "Product Grade"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

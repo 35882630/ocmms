@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "projectExecutionRecord": {
+      "home": {
+        "title": "Project Execution Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Project Execution Record",
+        "createOrEditLabel": "创建或编辑 Project Execution Record",
+        "notFound": "No Project Execution Records found"
+      },
+      "created": "Project Execution Record { param } 创建成功",
+      "updated": "Project Execution Record { param } 更新成功",
+      "deleted": "Project Execution Record { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Project Execution Record { id } 吗？"
+      },
+      "detail": {
+        "title": "Project Execution Record"
+      },
+      "id": "ID",
+      "executionDate": "Execution Date",
+      "progressPct": "Progress Pct",
+      "workedHours": "Worked Hours",
+      "completedWork": "Completed Work",
+      "issues": "Issues",
+      "nextSteps": "Next Steps",
+      "status": "Status",
+      "recordedAt": "Recorded At",
+      "projectTask": "Project Task",
+      "recordedBy": "Recorded By"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "MaintenanceStrategy": {
+      "null": "",
+      "PREVENTIVE": "PREVENTIVE",
+      "PREDICTIVE": "PREDICTIVE"
+    }
+  }
+}

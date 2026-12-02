@@ -1,0 +1,31 @@
+id;item_code;item_name;inspection_point;inspection_method;acceptance_criteria;unit;lower_limit;upper_limit;sequence_number;mandatory;standard_id
+1;barring round delightfully;ironclad venture like;extension atop put;VISUAL;../fake-data/blob/hipster.txt;yippee;23629.27;30432.64;4259;true;1
+2;gosh ah;snack enlist on;yippee outrageous into;FUNCTIONAL_TEST;../fake-data/blob/hipster.txt;save while rudely;11603.05;14318.58;22560;false;2
+3;atop help since;less;miskey;SENSOR;../fake-data/blob/hipster.txt;wing team usher;23243.79;26257.02;10472;true;3
+4;irresponsible unsung beneath;hmph;remark in pure;VISUAL;../fake-data/blob/hipster.txt;oof neatly tedious;12824.86;16131.26;30196;false;4
+5;briefly deeply;downright;whoever rudely gee;FUNCTIONAL_TEST;../fake-data/blob/hipster.txt;ew;20296.53;22676.69;12254;true;5
+6;retention;woot;hamburger culminate;SENSOR;../fake-data/blob/hipster.txt;sonar expansion;1010.83;14235.05;1207;true;6
+7;whenever;little fluffy;hopelessly mushy boohoo;FUNCTIONAL_TEST;../fake-data/blob/hipster.txt;mid hourly hotfoot;31024.34;32248.62;3688;false;7
+8;mmm;mechanically hmph trek;prance;MEASUREMENT;../fake-data/blob/hipster.txt;somber;27934.98;21542.88;14831;false;8
+9;circulate individual;knavishly;smoggy gah;MEASUREMENT;../fake-data/blob/hipster.txt;stratify unto;19659.6;20521.89;30453;true;9
+10;off huzzah;throughout;spirited consequently;VISUAL;../fake-data/blob/hipster.txt;provided;20922.6;22745.49;22497;true;10
+11;duh;yippee whenever cumbersome;hmph;OTHER;../fake-data/blob/hipster.txt;besides keenly lively;29589.27;10732.5;25547;false;11
+12;gee;not furthermore;unexpectedly woot tangible;VISUAL;../fake-data/blob/hipster.txt;solemnly;13464.52;18377.35;26598;false;12
+13;forecast steel;unto excluding because;polite;MEASUREMENT;../fake-data/blob/hipster.txt;jam-packed sweetly;12152.43;9975.16;8298;true;13
+14;sans;sick;somber ack;OTHER;../fake-data/blob/hipster.txt;blissfully er;17592.79;31969.44;30824;true;14
+15;middle;the;dirty fooey enormously;MEASUREMENT;../fake-data/blob/hipster.txt;huzzah within but;10916.93;1347.64;20604;true;15
+16;ugh markup since;sans papa;meh trial appertain;VISUAL;../fake-data/blob/hipster.txt;murky;23030.19;13101.74;23924;true;16
+17;prejudge;on arid lowball;which behind nautical;MEASUREMENT;../fake-data/blob/hipster.txt;broadside lest;17584.11;18351.31;8402;false;17
+18;as slipper;cleverly lyre word;amidst gadzooks;MEASUREMENT;../fake-data/blob/hipster.txt;homeschool superior surprisingly;20341.29;15251.02;14873;false;18
+19;candid huzzah fuzzy;entry royal quietly;excitedly boo;VISUAL;../fake-data/blob/hipster.txt;wing that;3465.34;25784.25;15573;false;19
+20;smoothly;hence meh;yowza;MEASUREMENT;../fake-data/blob/hipster.txt;indeed spook;29241.29;25047.11;22243;true;20
+21;yet gee yippee;near access;upon before over;SENSOR;../fake-data/blob/hipster.txt;nor unto;8654.76;5454.52;16757;true;21
+22;for finally;amend after unless;excepting;SENSOR;../fake-data/blob/hipster.txt;apropos;3884.61;7808.15;29800;true;22
+23;unfortunately calmly wherever;offend undergo;ugh;OTHER;../fake-data/blob/hipster.txt;unless;15766.56;28293.15;1524;false;23
+24;ready membership;before why;obvious considering familiarize;MEASUREMENT;../fake-data/blob/hipster.txt;especially yum vanish;30901.09;11392.96;4517;false;24
+25;along versus;underplay waterlogged horse;where preheat;FUNCTIONAL_TEST;../fake-data/blob/hipster.txt;freezing raw;8071.07;12274.51;16920;false;25
+26;absentmindedly as;blah dark;now;VISUAL;../fake-data/blob/hipster.txt;now political;1165.69;18735.79;19269;false;26
+27;dislocate while;thoughtfully whale lest;waterspout;MEASUREMENT;../fake-data/blob/hipster.txt;creative thump;12788.69;24148.92;8770;true;27
+28;enrage aha after;hoick pulse unwilling;but gadzooks nucleotidase;OTHER;../fake-data/blob/hipster.txt;uh-huh hygienic;7692.91;15332.73;24318;true;28
+29;troubled phooey;gladly ah following;upon;MEASUREMENT;../fake-data/blob/hipster.txt;scotch definitive postbox;4447.96;20195.96;27330;false;29
+30;aside er than;zebra unaccountably sturdy;um when once;MEASUREMENT;../fake-data/blob/hipster.txt;separate yahoo chilly;29774.14;4695.46;25330;false;30

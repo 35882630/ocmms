@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "reportDefine": {
+      "home": {
+        "title": "Report Defines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Report Define",
+        "createOrEditLabel": "创建或编辑 Report Define",
+        "notFound": "No Report Defines found"
+      },
+      "created": "Report Define { param } 创建成功",
+      "updated": "Report Define { param } 更新成功",
+      "deleted": "Report Define { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Report Define { id } 吗？"
+      },
+      "detail": {
+        "title": "Report Define"
+      },
+      "id": "ID",
+      "name": "Name",
+      "parameters": "Parameters",
+      "title": "Title",
+      "entityName": "Entity Name",
+      "reportTemplate": "Report Template"
+    }
+  }
+}

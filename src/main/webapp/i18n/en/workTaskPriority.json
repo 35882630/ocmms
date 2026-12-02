@@ -1,0 +1,27 @@
+{
+  "ocmmsApp": {
+    "workTaskPriority": {
+      "home": {
+        "title": "Work Task Priorities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Task Priority",
+        "createOrEditLabel": "Create or edit a Work Task Priority",
+        "notFound": "No Work Task Priorities found"
+      },
+      "created": "A new Work Task Priority is created with identifier { param }",
+      "updated": "A Work Task Priority is updated with identifier { param }",
+      "deleted": "A Work Task Priority is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work Task Priority { id }?"
+      },
+      "detail": {
+        "title": "Work Task Priority"
+      },
+      "id": "ID",
+      "priority": "Priority",
+      "schedule": "Schedule",
+      "complete": "Complete",
+      "description": "Description"
+    }
+  }
+}

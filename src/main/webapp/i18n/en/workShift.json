@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "workShift": {
+      "home": {
+        "title": "Work Shifts",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Shift",
+        "createOrEditLabel": "Create or edit a Work Shift",
+        "notFound": "No Work Shifts found"
+      },
+      "created": "A new Work Shift is created with identifier { param }",
+      "updated": "A Work Shift is updated with identifier { param }",
+      "deleted": "A Work Shift is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work Shift { id }?"
+      },
+      "detail": {
+        "title": "Work Shift"
+      },
+      "id": "ID",
+      "shiftCode": "Shift Code",
+      "name": "Name",
+      "shiftType": "Shift Type",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "breakMinutes": "Break Minutes",
+      "crossesMidnight": "Crosses Midnight",
+      "active": "Active"
+    }
+  }
+}

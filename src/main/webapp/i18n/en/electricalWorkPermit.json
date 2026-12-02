@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "electricalWorkPermit": {
+      "home": {
+        "title": "Electrical Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Electrical Work Permit",
+        "createOrEditLabel": "Create or edit a Electrical Work Permit",
+        "notFound": "No Electrical Work Permits found"
+      },
+      "created": "A new Electrical Work Permit is created with identifier { param }",
+      "updated": "A Electrical Work Permit is updated with identifier { param }",
+      "deleted": "A Electrical Work Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Electrical Work Permit { id }?"
+      },
+      "detail": {
+        "title": "Electrical Work Permit"
+      },
+      "id": "ID",
+      "equipmentOrCircuit": "Equipment Or Circuit",
+      "voltage": "Voltage",
+      "isolationVerified": "Isolation Verified",
+      "lotoApplied": "Loto Applied",
+      "absenceOfVoltageVerified": "Absence Of Voltage Verified",
+      "groundingApplied": "Grounding Applied",
+      "arcFlashPpeAvailable": "Arc Flash Ppe Available",
+      "workPermit": "Work Permit"
+    }
+  }
+}

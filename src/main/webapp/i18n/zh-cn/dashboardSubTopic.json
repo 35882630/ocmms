@@ -1,0 +1,39 @@
+{
+  "ocmmsApp": {
+    "dashboardSubTopic": {
+      "home": {
+        "title": "Dashboard Sub Topics",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Dashboard Sub Topic",
+        "createOrEditLabel": "创建或编辑 Dashboard Sub Topic",
+        "notFound": "No Dashboard Sub Topics found"
+      },
+      "created": "Dashboard Sub Topic { param } 创建成功",
+      "updated": "Dashboard Sub Topic { param } 更新成功",
+      "deleted": "Dashboard Sub Topic { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Dashboard Sub Topic { id } 吗？"
+      },
+      "detail": {
+        "title": "Dashboard Sub Topic"
+      },
+      "id": "ID",
+      "department": "Department",
+      "title": "Title",
+      "subTopic": "Sub Topic",
+      "description": "Description",
+      "sequence": "Sequence",
+      "periodCount": "Period Count",
+      "uom": "Uom",
+      "format": "Format",
+      "legend": "Legend",
+      "enabled": "Enabled",
+      "serviceClass": "Service Class",
+      "periodType": "Period Type",
+      "chartType": "Chart Type",
+      "dashboardTopic": "Dashboard Topic",
+      "owner": "Owner",
+      "otTagName": "Ot Tag Name"
+    }
+  }
+}

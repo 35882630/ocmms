@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "ppeType": {
+      "home": {
+        "title": "Ppe Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ppe Type",
+        "createOrEditLabel": "Create or edit a Ppe Type",
+        "notFound": "No Ppe Types found"
+      },
+      "created": "A new Ppe Type is created with identifier { param }",
+      "updated": "A Ppe Type is updated with identifier { param }",
+      "deleted": "A Ppe Type is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Ppe Type { id }?"
+      },
+      "detail": {
+        "title": "Ppe Type"
+      },
+      "id": "ID",
+      "ppeCode": "Ppe Code",
+      "name": "Name",
+      "category": "Category",
+      "description": "Description",
+      "standard": "Standard",
+      "active": "Active"
+    }
+  }
+}

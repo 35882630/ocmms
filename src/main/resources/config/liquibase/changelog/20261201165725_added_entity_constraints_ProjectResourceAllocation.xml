@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ProjectResourceAllocation.
+    -->
+    <changeSet id="20261201165725-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="project_id"
+                                 baseTableName="project_resource_allocation"
+                                 constraintName="fk_project_resource_allocation__project_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="project"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="project_task_id"
+                                 baseTableName="project_resource_allocation"
+                                 constraintName="fk_project_resource_allocation__project_task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="project_task"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="member_id"
+                                 baseTableName="project_resource_allocation"
+                                 constraintName="fk_project_resource_allocation__member_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="project_resource_allocation"
+                                 constraintName="fk_project_resource_allocation__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="project_resource_allocation"
+                                 constraintName="fk_project_resource_allocation__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+    </changeSet>
+</databaseChangeLog>

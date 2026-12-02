@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20261021134748",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "doorIndexCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "doorName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "functionType",
+      "fieldType": "DoorFunctionType",
+      "fieldValues": "GUARD_GATE,IT_ROOM,OT_ROOM,CONTROL_ROOM,OFFICE_ROOM,MEETING_ROOM"
+    },
+    {
+      "fieldName": "inAndOutType",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "AccessControlDoor",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

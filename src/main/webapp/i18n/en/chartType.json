@@ -1,0 +1,14 @@
+{
+  "ocmmsApp": {
+    "ChartType": {
+      "null": "",
+      "LINE": "LINE",
+      "BAR": "BAR",
+      "PIE": "PIE",
+      "GAUGE": "GAUGE",
+      "TEXT": "TEXT",
+      "TABLE": "TABLE",
+      "FUNNEL": "FUNNEL"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+export enum EquipmentMaintenanceType {
+  INSPECTION = 'INSPECTION',
+
+  PREVENTIVE = 'PREVENTIVE',
+
+  PREDICTIVE = 'PREDICTIVE',
+
+  OVERHAUL = 'OVERHAUL',
+}

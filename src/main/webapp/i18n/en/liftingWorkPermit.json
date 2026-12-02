@@ -1,0 +1,34 @@
+{
+  "ocmmsApp": {
+    "liftingWorkPermit": {
+      "home": {
+        "title": "Lifting Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Lifting Work Permit",
+        "createOrEditLabel": "Create or edit a Lifting Work Permit",
+        "notFound": "No Lifting Work Permits found"
+      },
+      "created": "A new Lifting Work Permit is created with identifier { param }",
+      "updated": "A Lifting Work Permit is updated with identifier { param }",
+      "deleted": "A Lifting Work Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Lifting Work Permit { id }?"
+      },
+      "detail": {
+        "title": "Lifting Work Permit"
+      },
+      "id": "ID",
+      "liftingPlanNumber": "Lifting Plan Number",
+      "loadDescription": "Load Description",
+      "loadWeightTons": "Load Weight Tons",
+      "liftingEquipment": "Lifting Equipment",
+      "equipmentInspectionValid": "Equipment Inspection Valid",
+      "operatorQualified": "Operator Qualified",
+      "riggingInspected": "Rigging Inspected",
+      "groundBearingChecked": "Ground Bearing Checked",
+      "exclusionZoneEstablished": "Exclusion Zone Established",
+      "signalPersonName": "Signal Person Name",
+      "workPermit": "Work Permit"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type RouteLocation } from 'vue-router';
+
+import { type MountingOptions, shallowMount } from '@vue/test-utils';
+
+import AlertService from '@/shared/alert/alert.service';
+
+import ReportDefineUpdate from './report-define-update.vue';
+
+type ReportDefineUpdateComponentType = InstanceType<typeof ReportDefineUpdate>;
+
+let route: Partial<RouteLocation>;
+const routerGoMock = vi.fn();
+
+vi.mock('vue-router', () => ({
+  useRoute: () => route,
+  useRouter: () => ({ go: routerGoMock }),
+}));
+
+const reportDefineSample = { id: 123 };
+
+describe('Component Tests', () => {
+  let mountOptions: MountingOptions<ReportDefineUpdateComponentType>['global'];
+  let alertService: AlertService;
+
+  describe('ReportDefine Management Update Component', () => {
+    let comp: ReportDefineUpdateComponentType;
+    let reportDefineServiceStub: any;
+
+    beforeEach(() => {
+      route = {};
+      reportDefineServiceStub = {
+        retrieve: vi.fn(),
+        find: vi.fn(),
+        update: vi.fn(),
+        create: vi.fn(),
+      };
+      reportDefineServiceStub.retrieve.mockResolvedValueOnce([]);
+
+      alertService = new AlertService({
+        i18n: { t: vi.fn() } as any,
+        toast: {
+          create: vi.fn(),
+        } as any,
+      });
+
+      mountOptions = {
+        stubs: {
+          'font-awesome-icon': true,
+          'b-input-group': true,
+          'b-input-group-prepend': true,
+          'b-form-datepicker': true,
+          'b-form-input': true,
+        },
+        provide: {
+          alertService,
+          reportDefineService: () => reportDefineServiceStub,
+          reportTemplateService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+        },
+      };
+    });
+
+    afterEach(() => {
+      vi.resetAllMocks();
+    });
+
+    describe('save', () => {
+      it('Should call update service on save for existing entity', async () => {
+        // GIVEN
+        const wrapper = shallowMount(ReportDefineUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.reportDefine = reportDefineSample;
+        reportDefineServiceStub.update.mockResolvedValue(reportDefineSample);
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(reportDefineServiceStub.update).toHaveBeenCalledWith(reportDefineSample);
+        expect(comp.isSaving).toEqual(false);
+      });
+
+      it('Should call create service on save for new entity', async () => {
+        // GIVEN
+        const entity = {};
+        reportDefineServiceStub.create.mockResolvedValue(entity);
+        const wrapper = shallowMount(ReportDefineUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.reportDefine = entity;
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(reportDefineServiceStub.create).toHaveBeenCalledWith(entity);
+        expect(comp.isSaving).toEqual(false);
+      });
+    });
+
+    describe('Before route enter', () => {
+      it('Should retrieve data', async () => {
+        // GIVEN
+        reportDefineServiceStub.find.mockResolvedValue(reportDefineSample);
+        reportDefineServiceStub.retrieve.mockResolvedValue([reportDefineSample]);
+
+        // WHEN
+        route = {
+          params: {
+            reportDefineId: `${reportDefineSample.id}`,
+          },
+        };
+        const wrapper = shallowMount(ReportDefineUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        // THEN
+        expect(comp.reportDefine).toMatchObject(reportDefineSample);
+      });
+    });
+
+    describe('Previous state', () => {
+      it('Should go previous state', async () => {
+        reportDefineServiceStub.find.mockResolvedValue(reportDefineSample);
+        const wrapper = shallowMount(ReportDefineUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        comp.previousState();
+        await comp.$nextTick();
+
+        expect(routerGoMock).toHaveBeenCalledWith(-1);
+      });
+    });
+  });
+});

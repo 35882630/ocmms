@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "MemberType": {
+      "null": "",
+      "CONTRACTOR": "CONTRACTOR",
+      "FTE": "FTE",
+      "OUTSOURCED": "OUTSOURCED",
+      "SUPPLIER": "SUPPLIER"
+    }
+  }
+}

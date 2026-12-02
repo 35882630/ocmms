@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "EquipmentMaintenanceType": {
+      "null": "",
+      "INSPECTION": "INSPECTION",
+      "PREVENTIVE": "PREVENTIVE",
+      "PREDICTIVE": "PREDICTIVE",
+      "OVERHAUL": "OVERHAUL"
+    }
+  }
+}

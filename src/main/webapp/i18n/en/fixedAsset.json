@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "fixedAsset": {
+      "home": {
+        "title": "Fixed Assets",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Fixed Asset",
+        "createOrEditLabel": "Create or edit a Fixed Asset",
+        "notFound": "No Fixed Assets found"
+      },
+      "created": "A new Fixed Asset is created with identifier { param }",
+      "updated": "A Fixed Asset is updated with identifier { param }",
+      "deleted": "A Fixed Asset is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Fixed Asset { id }?"
+      },
+      "detail": {
+        "title": "Fixed Asset"
+      },
+      "id": "ID",
+      "assetCode": "Asset Code",
+      "description": "Description",
+      "localDescription": "Local Description",
+      "acquiredDate": "Acquired Date",
+      "capitalizedDate": "Capitalized Date",
+      "capitalizedValue": "Capitalized Value",
+      "depreciationYear": "Depreciation Year",
+      "projectNumber": "Project Number",
+      "contract": "Contract",
+      "department": "Department",
+      "location": "Location",
+      "room": "Room",
+      "memo": "Memo",
+      "disposedDate": "Disposed Date",
+      "assetStatus": "Asset Status",
+      "assetType": "Asset Type",
+      "organization": "Organization",
+      "focalPoint": "Focal Point",
+      "capitalizedCurrency": "Capitalized Currency",
+      "costCenter": "Cost Center"
+    }
+  }
+}

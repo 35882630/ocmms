@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "radiationWorkPermit": {
+      "home": {
+        "title": "Radiation Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Radiation Work Permit",
+        "createOrEditLabel": "创建或编辑 Radiation Work Permit",
+        "notFound": "No Radiation Work Permits found"
+      },
+      "created": "Radiation Work Permit { param } 创建成功",
+      "updated": "Radiation Work Permit { param } 更新成功",
+      "deleted": "Radiation Work Permit { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Radiation Work Permit { id } 吗？"
+      },
+      "detail": {
+        "title": "Radiation Work Permit"
+      },
+      "id": "ID",
+      "radiationSource": "Radiation Source",
+      "radiationType": "Radiation Type",
+      "doseRateMicrosievertPerHour": "Dose Rate Microsievert Per Hour",
+      "dosimeterRequired": "Dosimeter Required",
+      "dosimeterAvailable": "Dosimeter Available",
+      "radiationSurveyCompleted": "Radiation Survey Completed",
+      "controlledAreaEstablished": "Controlled Area Established",
+      "radiationSafetyOfficer": "Radiation Safety Officer",
+      "emergencyPlan": "Emergency Plan",
+      "workPermit": "Work Permit"
+    }
+  }
+}

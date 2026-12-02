@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "rewardRecognition": {
+      "home": {
+        "title": "Reward Recognitions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Reward Recognition",
+        "createOrEditLabel": "Create or edit a Reward Recognition",
+        "notFound": "No Reward Recognitions found"
+      },
+      "created": "A new Reward Recognition is created with identifier { param }",
+      "updated": "A Reward Recognition is updated with identifier { param }",
+      "deleted": "A Reward Recognition is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Reward Recognition { id }?"
+      },
+      "detail": {
+        "title": "Reward Recognition"
+      },
+      "id": "ID",
+      "description": "Description",
+      "department": "Department",
+      "avatar": "Avatar",
+      "enabled": "Enabled",
+      "memo": "Memo",
+      "member": "Member",
+      "release": "Release"
+    }
+  }
+}

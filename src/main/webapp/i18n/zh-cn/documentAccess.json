@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "documentAccess": {
+      "home": {
+        "title": "Document Accesses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Document Access",
+        "createOrEditLabel": "创建或编辑 Document Access",
+        "notFound": "No Document Accesses found"
+      },
+      "created": "Document Access { param } 创建成功",
+      "updated": "Document Access { param } 更新成功",
+      "deleted": "Document Access { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Document Access { id } 吗？"
+      },
+      "detail": {
+        "title": "Document Access"
+      },
+      "id": "ID",
+      "permission": "Permission",
+      "grantedAt": "Granted At",
+      "document": "Document",
+      "member": "Member",
+      "grantedBy": "Granted By"
+    }
+  }
+}

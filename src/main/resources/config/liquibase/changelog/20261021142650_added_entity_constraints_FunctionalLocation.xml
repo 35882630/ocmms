@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity FunctionalLocation.
+    -->
+    <changeSet id="20261021142650-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="abc_indicator_id"
+                                 baseTableName="functional_location"
+                                 constraintName="fk_functional_location__abc_indicator_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="abc_indicator"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="organization_id"
+                                 baseTableName="functional_location"
+                                 constraintName="fk_functional_location__organization_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_section_id"
+                                 baseTableName="functional_location"
+                                 constraintName="fk_functional_location__plant_section_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_section"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_location_id"
+                                 baseTableName="functional_location"
+                                 constraintName="fk_functional_location__plant_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="owner_id"
+                                 baseTableName="functional_location"
+                                 constraintName="fk_functional_location__owner_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="parent_location_id"
+                                 baseTableName="functional_location"
+                                 constraintName="fk_functional_location__parent_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+    </changeSet>
+</databaseChangeLog>

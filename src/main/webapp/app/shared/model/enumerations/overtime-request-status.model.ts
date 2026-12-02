@@ -1,0 +1,13 @@
+export enum OvertimeRequestStatus {
+  DRAFT = 'DRAFT',
+
+  SUBMITTED = 'SUBMITTED',
+
+  APPROVED = 'APPROVED',
+
+  REJECTED = 'REJECTED',
+
+  CONFIRMED = 'CONFIRMED',
+
+  CANCELLED = 'CANCELLED',
+}

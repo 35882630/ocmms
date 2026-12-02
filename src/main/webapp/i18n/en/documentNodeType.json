@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "DocumentNodeType": {
+      "null": "",
+      "FOLDER": "FOLDER",
+      "FILE": "FILE"
+    }
+  }
+}

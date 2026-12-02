@@ -1,0 +1,23 @@
+export enum PpeCategory {
+  HEAD = 'HEAD',
+
+  EYE_FACE = 'EYE_FACE',
+
+  HEARING = 'HEARING',
+
+  RESPIRATORY = 'RESPIRATORY',
+
+  HAND = 'HAND',
+
+  BODY = 'BODY',
+
+  FOOT = 'FOOT',
+
+  FALL_PROTECTION = 'FALL_PROTECTION',
+
+  RADIATION = 'RADIATION',
+
+  THERMAL = 'THERMAL',
+
+  OTHER = 'OTHER',
+}

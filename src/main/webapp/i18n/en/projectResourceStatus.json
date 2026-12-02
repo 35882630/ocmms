@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "ProjectResourceStatus": {
+      "null": "",
+      "PLANNED": "PLANNED",
+      "ALLOCATED": "ALLOCATED",
+      "RELEASED": "RELEASED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

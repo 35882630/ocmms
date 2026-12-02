@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "overhaulStandardStep": {
+      "home": {
+        "title": "Overhaul Standard Steps",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Overhaul Standard Step",
+        "createOrEditLabel": "创建或编辑 Overhaul Standard Step",
+        "notFound": "No Overhaul Standard Steps found"
+      },
+      "created": "Overhaul Standard Step { param } 创建成功",
+      "updated": "Overhaul Standard Step { param } 更新成功",
+      "deleted": "Overhaul Standard Step { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Overhaul Standard Step { id } 吗？"
+      },
+      "detail": {
+        "title": "Overhaul Standard Step"
+      },
+      "id": "ID",
+      "stepCode": "Step Code",
+      "sequenceNumber": "Sequence Number",
+      "name": "Name",
+      "description": "Description",
+      "acceptanceCriteria": "Acceptance Criteria",
+      "mandatory": "Mandatory",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "standard": "Standard"
+    }
+  }
+}

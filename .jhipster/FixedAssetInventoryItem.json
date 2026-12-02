@@ -1,0 +1,136 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090012",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "lineNumber",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "resultStatus",
+      "fieldType": "FixedAssetInventoryResult",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING,MATCHED,MISMATCH,MISSING,UNREGISTERED,EXCLUDED"
+    },
+    {
+      "fieldName": "inventoryMethod",
+      "fieldType": "FixedAssetInventoryMethod",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "MANUAL,BARCODE,RFID,OTHER"
+    },
+    {
+      "fieldName": "expectedDepartment",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualDepartment",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedLocation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualLocation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedRoom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualRoom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedCustodian",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualCustodian",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedAssetStatus",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedAssetCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedSerialNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedCondition",
+      "fieldType": "FixedAssetObservedCondition",
+      "fieldValues": "UNKNOWN,GOOD,FAIR,POOR,DAMAGED,NOT_APPLICABLE"
+    },
+    {
+      "fieldName": "locationMatches",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "custodianMatches",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "conditionMatches",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "tagVerified",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "countedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "FixedAssetInventoryItem",
+  "relationships": [
+    {
+      "otherEntityField": "inventoryCode",
+      "otherEntityName": "fixedAssetInventory",
+      "relationshipName": "inventory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "assetCode",
+      "otherEntityName": "fixedAsset",
+      "relationshipName": "fixedAsset",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "countedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tagUid",
+      "otherEntityName": "rfidTag",
+      "relationshipName": "rfidTag",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

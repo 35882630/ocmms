@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity WorkTask.
+    -->
+    <changeSet id="20261022050413-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="observation_hazardous_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__observation_hazardous_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="observation_hazardous"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="functional_location_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__functional_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_task_priority_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__work_task_priority_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_task_priority"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="owner_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__owner_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="observation_status_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__observation_status_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="observation_status"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="approver_id"
+                                 baseTableName="work_task"
+                                 constraintName="fk_work_task__approver_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_task_id"
+                                 baseTableName="rel_work_task__work_task_categories"
+                                 constraintName="fk_rel_work_task__work_task_categories__work_task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_task"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_task_categories_id"
+                                 baseTableName="rel_work_task__work_task_categories"
+                                 constraintName="fk_rel_work_task__work_task_categories__work_task_categories_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_task_category"
+                                 />
+    </changeSet>
+</databaseChangeLog>

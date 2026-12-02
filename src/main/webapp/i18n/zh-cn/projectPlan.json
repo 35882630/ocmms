@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "projectPlan": {
+      "home": {
+        "title": "Project Plans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Project Plan",
+        "createOrEditLabel": "创建或编辑 Project Plan",
+        "notFound": "No Project Plans found"
+      },
+      "created": "Project Plan { param } 创建成功",
+      "updated": "Project Plan { param } 更新成功",
+      "deleted": "Project Plan { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Project Plan { id } 吗？"
+      },
+      "detail": {
+        "title": "Project Plan"
+      },
+      "id": "ID",
+      "planCode": "Plan Code",
+      "versionNumber": "Version Number",
+      "planType": "Plan Type",
+      "status": "Status",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "baselineStart": "Baseline Start",
+      "baselineFinish": "Baseline Finish",
+      "budgetBaseline": "Budget Baseline",
+      "approvedAt": "Approved At",
+      "changeSummary": "Change Summary",
+      "project": "Project",
+      "approvedBy": "Approved By"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "ocmmsApp": {
+    "fixedAssetInventoryItem": {
+      "home": {
+        "title": "Fixed Asset Inventory Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Fixed Asset Inventory Item",
+        "createOrEditLabel": "Create or edit a Fixed Asset Inventory Item",
+        "notFound": "No Fixed Asset Inventory Items found"
+      },
+      "created": "A new Fixed Asset Inventory Item is created with identifier { param }",
+      "updated": "A Fixed Asset Inventory Item is updated with identifier { param }",
+      "deleted": "A Fixed Asset Inventory Item is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Fixed Asset Inventory Item { id }?"
+      },
+      "detail": {
+        "title": "Fixed Asset Inventory Item"
+      },
+      "id": "ID",
+      "lineNumber": "Line Number",
+      "resultStatus": "Result Status",
+      "inventoryMethod": "Inventory Method",
+      "expectedDepartment": "Expected Department",
+      "actualDepartment": "Actual Department",
+      "expectedLocation": "Expected Location",
+      "actualLocation": "Actual Location",
+      "expectedRoom": "Expected Room",
+      "actualRoom": "Actual Room",
+      "expectedCustodian": "Expected Custodian",
+      "actualCustodian": "Actual Custodian",
+      "expectedAssetStatus": "Expected Asset Status",
+      "observedAssetCode": "Observed Asset Code",
+      "observedDescription": "Observed Description",
+      "observedSerialNumber": "Observed Serial Number",
+      "observedCondition": "Observed Condition",
+      "locationMatches": "Location Matches",
+      "custodianMatches": "Custodian Matches",
+      "conditionMatches": "Condition Matches",
+      "tagVerified": "Tag Verified",
+      "countedAt": "Counted At",
+      "notes": "Notes",
+      "inventory": "Inventory",
+      "fixedAsset": "Fixed Asset",
+      "countedBy": "Counted By",
+      "rfidTag": "Rfid Tag"
+    }
+  }
+}

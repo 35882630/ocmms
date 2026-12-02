@@ -1,0 +1,41 @@
+{
+  "ocmmsApp": {
+    "projectResourceAllocation": {
+      "home": {
+        "title": "Project Resource Allocations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Project Resource Allocation",
+        "createOrEditLabel": "创建或编辑 Project Resource Allocation",
+        "notFound": "No Project Resource Allocations found"
+      },
+      "created": "Project Resource Allocation { param } 创建成功",
+      "updated": "Project Resource Allocation { param } 更新成功",
+      "deleted": "Project Resource Allocation { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Project Resource Allocation { id } 吗？"
+      },
+      "detail": {
+        "title": "Project Resource Allocation"
+      },
+      "id": "ID",
+      "allocationCode": "Allocation Code",
+      "resourceType": "Resource Type",
+      "resourceName": "Resource Name",
+      "plannedQuantity": "Planned Quantity",
+      "actualQuantity": "Actual Quantity",
+      "unit": "Unit",
+      "plannedHours": "Planned Hours",
+      "actualHours": "Actual Hours",
+      "plannedCost": "Planned Cost",
+      "actualCost": "Actual Cost",
+      "assignedFrom": "Assigned From",
+      "assignedTo": "Assigned To",
+      "status": "Status",
+      "project": "Project",
+      "projectTask": "Project Task",
+      "member": "Member",
+      "equipment": "Equipment",
+      "materialInventory": "Material Inventory"
+    }
+  }
+}

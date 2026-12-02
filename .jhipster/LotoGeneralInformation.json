@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "changelogDate": "20261112054142",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "logoUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "preparation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "restorationEnergySource",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "safetyReminder",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "shutdown",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "title",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "execution",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "pointReminder",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "LotoGeneralInformation",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

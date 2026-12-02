@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "projectSummary": {
+      "home": {
+        "title": "Project Summaries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project Summary",
+        "createOrEditLabel": "Create or edit a Project Summary",
+        "notFound": "No Project Summaries found"
+      },
+      "created": "A new Project Summary is created with identifier { param }",
+      "updated": "A Project Summary is updated with identifier { param }",
+      "deleted": "A Project Summary is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project Summary { id }?"
+      },
+      "detail": {
+        "title": "Project Summary"
+      },
+      "id": "ID",
+      "summaryCode": "Summary Code",
+      "summaryType": "Summary Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "overallStatus": "Overall Status",
+      "executiveSummary": "Executive Summary",
+      "completedMilestones": "Completed Milestones",
+      "risksAndIssues": "Risks And Issues",
+      "lessonsLearned": "Lessons Learned",
+      "nextSteps": "Next Steps",
+      "finalCost": "Final Cost",
+      "reportedAt": "Reported At",
+      "project": "Project",
+      "reportedBy": "Reported By"
+    }
+  }
+}

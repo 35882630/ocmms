@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "OtTagType": {
+      "null": "",
+      "RO": "RO",
+      "WO": "WO",
+      "RW": "RW"
+    }
+  }
+}

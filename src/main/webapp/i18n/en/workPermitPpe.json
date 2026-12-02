@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "workPermitPpe": {
+      "home": {
+        "title": "Work Permit Ppes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Permit Ppe",
+        "createOrEditLabel": "Create or edit a Work Permit Ppe",
+        "notFound": "No Work Permit Ppes found"
+      },
+      "created": "A new Work Permit Ppe is created with identifier { param }",
+      "updated": "A Work Permit Ppe is updated with identifier { param }",
+      "deleted": "A Work Permit Ppe is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work Permit Ppe { id }?"
+      },
+      "detail": {
+        "title": "Work Permit Ppe"
+      },
+      "id": "ID",
+      "quantityRequired": "Quantity Required",
+      "verified": "Verified",
+      "verificationNote": "Verification Note",
+      "verifiedAt": "Verified At",
+      "workPermit": "Work Permit",
+      "ppeType": "Ppe Type",
+      "verifiedBy": "Verified By"
+    }
+  }
+}

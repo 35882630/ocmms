@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "onSiteHeadCount": {
+      "home": {
+        "title": "On Site Head Counts",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new On Site Head Count",
+        "createOrEditLabel": "Create or edit a On Site Head Count",
+        "notFound": "No On Site Head Counts found"
+      },
+      "created": "A new On Site Head Count is created with identifier { param }",
+      "updated": "A On Site Head Count is updated with identifier { param }",
+      "deleted": "A On Site Head Count is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete On Site Head Count { id }?"
+      },
+      "detail": {
+        "title": "On Site Head Count"
+      },
+      "id": "ID",
+      "orgIndexCode": "Org Index Code",
+      "orgGroupName": "Org Group Name",
+      "orgName": "Org Name",
+      "orgGroupIndexCode": "Org Group Index Code",
+      "orgCount": "Org Count",
+      "memo": "Memo"
+    }
+  }
+}

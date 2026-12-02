@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaterialInventory.
+    -->
+    <changeSet id="20261021150331-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="owner_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__owner_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="abc_indicator_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__abc_indicator_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="abc_indicator"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="unit_of_measure_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__unit_of_measure_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="unit_of_measure"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_type_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__material_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_discipline_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__material_discipline_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_discipline"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_category_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__material_category_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_category"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="instock_type_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__instock_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="instock_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="unspsc_code_id"
+                                 baseTableName="material_inventory"
+                                 constraintName="fk_material_inventory__unspsc_code_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="unspsc_code"
+                                 />
+    </changeSet>
+</databaseChangeLog>

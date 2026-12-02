@@ -1,0 +1,101 @@
+package com.ocmms.cmms.service.criteria;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.Objects;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import org.assertj.core.api.Condition;
+import org.junit.jupiter.api.Test;
+
+class AssetStatusCriteriaTest {
+
+    @Test
+    void newAssetStatusCriteriaHasAllFiltersNullTest() {
+        var assetStatusCriteria = new AssetStatusCriteria();
+        assertThat(assetStatusCriteria).is(criteriaFiltersAre(Objects::isNull));
+    }
+
+    @Test
+    void assetStatusCriteriaFluentMethodsCreatesFiltersTest() {
+        var assetStatusCriteria = new AssetStatusCriteria();
+
+        setAllFilters(assetStatusCriteria);
+
+        assertThat(assetStatusCriteria).is(criteriaFiltersAre(Objects::nonNull));
+    }
+
+    @Test
+    void assetStatusCriteriaCopyCreatesNullFilterTest() {
+        var assetStatusCriteria = new AssetStatusCriteria();
+        var copy = assetStatusCriteria.copy();
+
+        assertThat(assetStatusCriteria).satisfies(
+            criteria ->
+                assertThat(criteria).is(copyFiltersAre(copy, (a, b) -> a == null || a instanceof Boolean ? a == b : a != b && a.equals(b))),
+            criteria -> assertThat(criteria).isEqualTo(copy),
+            criteria -> assertThat(criteria).hasSameHashCodeAs(copy)
+        );
+
+        assertThat(copy).satisfies(
+            criteria -> assertThat(criteria).is(criteriaFiltersAre(Objects::isNull)),
+            criteria -> assertThat(criteria).isEqualTo(assetStatusCriteria)
+        );
+    }
+
+    @Test
+    void assetStatusCriteriaCopyDuplicatesEveryExistingFilterTest() {
+        var assetStatusCriteria = new AssetStatusCriteria();
+        setAllFilters(assetStatusCriteria);
+
+        var copy = assetStatusCriteria.copy();
+
+        assertThat(assetStatusCriteria).satisfies(
+            criteria ->
+                assertThat(criteria).is(copyFiltersAre(copy, (a, b) -> a == null || a instanceof Boolean ? a == b : a != b && a.equals(b))),
+            criteria -> assertThat(criteria).isEqualTo(copy),
+            criteria -> assertThat(criteria).hasSameHashCodeAs(copy)
+        );
+
+        assertThat(copy).satisfies(
+            criteria -> assertThat(criteria).is(criteriaFiltersAre(Objects::nonNull)),
+            criteria -> assertThat(criteria).isEqualTo(assetStatusCriteria)
+        );
+    }
+
+    @Test
+    void toStringVerifier() {
+        var assetStatusCriteria = new AssetStatusCriteria();
+
+        assertThat(assetStatusCriteria).hasToString("AssetStatusCriteria{}");
+    }
+
+    private static void setAllFilters(AssetStatusCriteria assetStatusCriteria) {
+        assetStatusCriteria.id();
+        assetStatusCriteria.code();
+        assetStatusCriteria.description();
+        assetStatusCriteria.distinct();
+    }
+
+    private static Condition<AssetStatusCriteria> criteriaFiltersAre(Function<Object, Boolean> condition) {
+        return new Condition<>(
+            criteria ->
+                condition.apply(criteria.getId()) &&
+                condition.apply(criteria.getCode()) &&
+                condition.apply(criteria.getDescription()) &&
+                condition.apply(criteria.getDistinct()),
+            "every filter matches"
+        );
+    }
+
+    private static Condition<AssetStatusCriteria> copyFiltersAre(AssetStatusCriteria copy, BiFunction<Object, Object, Boolean> condition) {
+        return new Condition<>(
+            criteria ->
+                condition.apply(criteria.getId(), copy.getId()) &&
+                condition.apply(criteria.getCode(), copy.getCode()) &&
+                condition.apply(criteria.getDescription(), copy.getDescription()) &&
+                condition.apply(criteria.getDistinct(), copy.getDistinct()),
+            "every filter matches"
+        );
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "workTaskCategory": {
+      "home": {
+        "title": "Work Task Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Task Category",
+        "createOrEditLabel": "Create or edit a Work Task Category",
+        "notFound": "No Work Task Categories found"
+      },
+      "created": "A new Work Task Category is created with identifier { param }",
+      "updated": "A Work Task Category is updated with identifier { param }",
+      "deleted": "A Work Task Category is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work Task Category { id }?"
+      },
+      "detail": {
+        "title": "Work Task Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "workTask": "Work Task"
+    }
+  }
+}

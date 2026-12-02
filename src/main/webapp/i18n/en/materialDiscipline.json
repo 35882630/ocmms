@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "materialDiscipline": {
+      "home": {
+        "title": "Material Disciplines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Discipline",
+        "createOrEditLabel": "Create or edit a Material Discipline",
+        "notFound": "No Material Disciplines found"
+      },
+      "created": "A new Material Discipline is created with identifier { param }",
+      "updated": "A Material Discipline is updated with identifier { param }",
+      "deleted": "A Material Discipline is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Discipline { id }?"
+      },
+      "detail": {
+        "title": "Material Discipline"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

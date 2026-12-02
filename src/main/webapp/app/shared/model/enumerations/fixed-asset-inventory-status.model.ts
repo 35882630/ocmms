@@ -1,0 +1,15 @@
+export enum FixedAssetInventoryStatus {
+  DRAFT = 'DRAFT',
+
+  PLANNED = 'PLANNED',
+
+  IN_PROGRESS = 'IN_PROGRESS',
+
+  SUBMITTED = 'SUBMITTED',
+
+  APPROVED = 'APPROVED',
+
+  CLOSED = 'CLOSED',
+
+  CANCELLED = 'CANCELLED',
+}

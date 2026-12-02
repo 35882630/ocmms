@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090001",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "standardCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "version",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "MaintenanceStandardStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,ACTIVE,SUPERSEDED,RETIRED"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "frequencyValue",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "frequencyUnit",
+      "fieldType": "MaintenanceIntervalUnit",
+      "fieldValues": "HOURS,DAYS,WEEKS,MONTHS,YEARS"
+    },
+    {
+      "fieldName": "validFrom",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "validTo",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "approvedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "InspectionStandard",
+  "relationships": [],
+  "searchEngine": "no"
+}

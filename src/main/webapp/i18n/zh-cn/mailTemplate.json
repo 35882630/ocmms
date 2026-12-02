@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "mailTemplate": {
+      "home": {
+        "title": "Mail Templates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Mail Template",
+        "createOrEditLabel": "创建或编辑 Mail Template",
+        "notFound": "No Mail Templates found"
+      },
+      "created": "Mail Template { param } 创建成功",
+      "updated": "Mail Template { param } 更新成功",
+      "deleted": "Mail Template { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Mail Template { id } 吗？"
+      },
+      "detail": {
+        "title": "Mail Template"
+      },
+      "id": "ID",
+      "content": "Content",
+      "title": "Title",
+      "template": "Template",
+      "name": "Name",
+      "recepientAddress": "Recepient Address",
+      "copyAddress": "Copy Address",
+      "reportTemplate": "Report Template"
+    }
+  }
+}

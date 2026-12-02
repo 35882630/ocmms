@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "solarFaultDiagnosis": {
+      "home": {
+        "title": "Solar Fault Diagnoses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Fault Diagnosis",
+        "createOrEditLabel": "创建或编辑 Solar Fault Diagnosis",
+        "notFound": "No Solar Fault Diagnoses found"
+      },
+      "created": "Solar Fault Diagnosis { param } 创建成功",
+      "updated": "Solar Fault Diagnosis { param } 更新成功",
+      "deleted": "Solar Fault Diagnosis { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Fault Diagnosis { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Fault Diagnosis"
+      },
+      "id": "ID",
+      "diagnosisType": "Diagnosis Type",
+      "severity": "Severity",
+      "status": "Status",
+      "detectedAt": "Detected At",
+      "lastDetectedAt": "Last Detected At",
+      "resolvedAt": "Resolved At",
+      "expectedPowerKw": "Expected Power Kw",
+      "measuredPowerKw": "Measured Power Kw",
+      "deviationPct": "Deviation Pct",
+      "baselinePerformanceRatioPct": "Baseline Performance Ratio Pct",
+      "observedPerformanceRatioPct": "Observed Performance Ratio Pct",
+      "confidencePct": "Confidence Pct",
+      "summary": "Summary",
+      "recommendation": "Recommendation",
+      "evidence": "Evidence",
+      "inverter": "Inverter",
+      "dcArray": "Dc Array"
+    }
+  }
+}

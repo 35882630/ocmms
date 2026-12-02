@@ -1,0 +1,50 @@
+{
+  "ocmmsApp": {
+    "equipment": {
+      "home": {
+        "title": "Equipment",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Equipment",
+        "createOrEditLabel": "Create or edit a Equipment",
+        "notFound": "No Equipment found"
+      },
+      "created": "A new Equipment is created with identifier { param }",
+      "updated": "A Equipment is updated with identifier { param }",
+      "deleted": "A Equipment is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Equipment { id }?"
+      },
+      "detail": {
+        "title": "Equipment"
+      },
+      "id": "ID",
+      "tag": "Tag",
+      "description": "Description",
+      "modelNumber": "Model Number",
+      "serialNumber": "Serial Number",
+      "memo": "Memo",
+      "manufactureDate": "Manufacture Date",
+      "dimension": "Dimension",
+      "grossWeight": "Gross Weight",
+      "onServiceDate": "On Service Date",
+      "ehssCritical": "Ehss Critical",
+      "regulatory": "Regulatory",
+      "warrantyStartDate": "Warranty Start Date",
+      "warrantyEndDate": "Warranty End Date",
+      "disposedDate": "Disposed Date",
+      "manufacturer": "Manufacturer",
+      "plantSection": "Plant Section",
+      "equipmentCategory": "Equipment Category",
+      "equipmentType": "Equipment Type",
+      "plantLocation": "Plant Location",
+      "weightUom": "Weight Uom",
+      "procurementInformation": "Procurement Information",
+      "ehssCriticalType": "Ehss Critical Type",
+      "regulatoryType": "Regulatory Type",
+      "equipmentStatus": "Equipment Status",
+      "owner": "Owner",
+      "fixedAsset": "Fixed Asset",
+      "materialInventory": "Material Inventory"
+    }
+  }
+}

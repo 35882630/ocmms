@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "documentVersion": {
+      "home": {
+        "title": "Document Versions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Document Version",
+        "createOrEditLabel": "Create or edit a Document Version",
+        "notFound": "No Document Versions found"
+      },
+      "created": "A new Document Version is created with identifier { param }",
+      "updated": "A Document Version is updated with identifier { param }",
+      "deleted": "A Document Version is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Document Version { id }?"
+      },
+      "detail": {
+        "title": "Document Version"
+      },
+      "id": "ID",
+      "versionNumber": "Version Number",
+      "versionLabel": "Version Label",
+      "changeType": "Change Type",
+      "previousVersionNumber": "Previous Version Number",
+      "originalFileName": "Original File Name",
+      "storageKey": "Storage Key",
+      "contentType": "Content Type",
+      "sizeBytes": "Size Bytes",
+      "sha256": "Sha 256",
+      "changeSummary": "Change Summary",
+      "createdAt": "Created At",
+      "document": "Document",
+      "uploadedBy": "Uploaded By"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "ObservationStatus": {
+      "null": "",
+      "NEW": "NEW",
+      "PENDING": "PENDING",
+      "INPROGRESS": "INPROGRESS",
+      "OVERDUE": "OVERDUE",
+      "CLOSED": "CLOSED"
+    }
+  }
+}

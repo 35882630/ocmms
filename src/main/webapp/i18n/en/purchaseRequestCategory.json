@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "purchaseRequestCategory": {
+      "home": {
+        "title": "Purchase Request Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Purchase Request Category",
+        "createOrEditLabel": "Create or edit a Purchase Request Category",
+        "notFound": "No Purchase Request Categories found"
+      },
+      "created": "A new Purchase Request Category is created with identifier { param }",
+      "updated": "A Purchase Request Category is updated with identifier { param }",
+      "deleted": "A Purchase Request Category is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Purchase Request Category { id }?"
+      },
+      "detail": {
+        "title": "Purchase Request Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

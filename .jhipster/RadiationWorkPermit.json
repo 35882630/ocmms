@@ -1,0 +1,70 @@
+{
+  "annotations": {
+    "changelogDate": "20261201160733",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "radiationSource",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "radiationType",
+      "fieldType": "RadiationType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "IONIZING,NON_IONIZING"
+    },
+    {
+      "fieldName": "doseRateMicrosievertPerHour",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dosimeterRequired",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dosimeterAvailable",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "radiationSurveyCompleted",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "controlledAreaEstablished",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "radiationSafetyOfficer",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "emergencyPlan",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "RadiationWorkPermit",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "permitNumber",
+      "otherEntityName": "workPermit",
+      "relationshipName": "workPermit",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

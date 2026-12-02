@@ -1,0 +1,362 @@
+package com.ocmms.cmms.service.criteria;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.Optional;
+import org.springdoc.core.annotations.ParameterObject;
+import tech.jhipster.service.Criteria;
+import tech.jhipster.service.filter.*;
+
+/**
+ * Criteria class for the {@link com.ocmms.cmms.domain.WaterIntensity} entity. This class is used
+ * in {@link com.ocmms.cmms.web.rest.WaterIntensityResource} to receive all the possible filtering options from
+ * the Http GET request parameters.
+ * For example the following could be a valid request:
+ * {@code /water-intensities?id.greaterThan=5&attr1.contains=something&attr2.specified=false}
+ * As Spring is unable to properly convert the types, unless specific {@link Filter} class are used, we need to use
+ * fix type specific filters.
+ */
+@ParameterObject
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class WaterIntensityCriteria implements Serializable, Criteria {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private LongFilter id;
+
+    private BigDecimalFilter resultValue;
+
+    private ZonedDateTimeFilter dataRecordTime;
+
+    private StringFilter memo;
+
+    private ZonedDateTimeFilter periodStart;
+
+    private ZonedDateTimeFilter periodEnd;
+
+    private BigDecimalFilter consumptionM3;
+
+    private BigDecimalFilter productionQuantity;
+
+    private LongFilter plantSectionId;
+
+    private LongFilter uomId;
+
+    private LongFilter dashboardSubTopicId;
+
+    private Boolean distinct;
+
+    public WaterIntensityCriteria() {}
+
+    public WaterIntensityCriteria(WaterIntensityCriteria other) {
+        this.id = other.optionalId().map(LongFilter::copy).orElse(null);
+        this.resultValue = other.optionalResultValue().map(BigDecimalFilter::copy).orElse(null);
+        this.dataRecordTime = other.optionalDataRecordTime().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.periodStart = other.optionalPeriodStart().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.periodEnd = other.optionalPeriodEnd().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.consumptionM3 = other.optionalConsumptionM3().map(BigDecimalFilter::copy).orElse(null);
+        this.productionQuantity = other.optionalProductionQuantity().map(BigDecimalFilter::copy).orElse(null);
+        this.plantSectionId = other.optionalPlantSectionId().map(LongFilter::copy).orElse(null);
+        this.uomId = other.optionalUomId().map(LongFilter::copy).orElse(null);
+        this.dashboardSubTopicId = other.optionalDashboardSubTopicId().map(LongFilter::copy).orElse(null);
+        this.distinct = other.distinct;
+    }
+
+    @Override
+    public WaterIntensityCriteria copy() {
+        return new WaterIntensityCriteria(this);
+    }
+
+    public LongFilter getId() {
+        return id;
+    }
+
+    public Optional<LongFilter> optionalId() {
+        return Optional.ofNullable(id);
+    }
+
+    public LongFilter id() {
+        if (id == null) {
+            setId(new LongFilter());
+        }
+        return id;
+    }
+
+    public void setId(LongFilter id) {
+        this.id = id;
+    }
+
+    public BigDecimalFilter getResultValue() {
+        return resultValue;
+    }
+
+    public Optional<BigDecimalFilter> optionalResultValue() {
+        return Optional.ofNullable(resultValue);
+    }
+
+    public BigDecimalFilter resultValue() {
+        if (resultValue == null) {
+            setResultValue(new BigDecimalFilter());
+        }
+        return resultValue;
+    }
+
+    public void setResultValue(BigDecimalFilter resultValue) {
+        this.resultValue = resultValue;
+    }
+
+    public ZonedDateTimeFilter getDataRecordTime() {
+        return dataRecordTime;
+    }
+
+    public Optional<ZonedDateTimeFilter> optionalDataRecordTime() {
+        return Optional.ofNullable(dataRecordTime);
+    }
+
+    public ZonedDateTimeFilter dataRecordTime() {
+        if (dataRecordTime == null) {
+            setDataRecordTime(new ZonedDateTimeFilter());
+        }
+        return dataRecordTime;
+    }
+
+    public void setDataRecordTime(ZonedDateTimeFilter dataRecordTime) {
+        this.dataRecordTime = dataRecordTime;
+    }
+
+    public StringFilter getMemo() {
+        return memo;
+    }
+
+    public Optional<StringFilter> optionalMemo() {
+        return Optional.ofNullable(memo);
+    }
+
+    public StringFilter memo() {
+        if (memo == null) {
+            setMemo(new StringFilter());
+        }
+        return memo;
+    }
+
+    public void setMemo(StringFilter memo) {
+        this.memo = memo;
+    }
+
+    public ZonedDateTimeFilter getPeriodStart() {
+        return periodStart;
+    }
+
+    public Optional<ZonedDateTimeFilter> optionalPeriodStart() {
+        return Optional.ofNullable(periodStart);
+    }
+
+    public ZonedDateTimeFilter periodStart() {
+        if (periodStart == null) {
+            setPeriodStart(new ZonedDateTimeFilter());
+        }
+        return periodStart;
+    }
+
+    public void setPeriodStart(ZonedDateTimeFilter periodStart) {
+        this.periodStart = periodStart;
+    }
+
+    public ZonedDateTimeFilter getPeriodEnd() {
+        return periodEnd;
+    }
+
+    public Optional<ZonedDateTimeFilter> optionalPeriodEnd() {
+        return Optional.ofNullable(periodEnd);
+    }
+
+    public ZonedDateTimeFilter periodEnd() {
+        if (periodEnd == null) {
+            setPeriodEnd(new ZonedDateTimeFilter());
+        }
+        return periodEnd;
+    }
+
+    public void setPeriodEnd(ZonedDateTimeFilter periodEnd) {
+        this.periodEnd = periodEnd;
+    }
+
+    public BigDecimalFilter getConsumptionM3() {
+        return consumptionM3;
+    }
+
+    public Optional<BigDecimalFilter> optionalConsumptionM3() {
+        return Optional.ofNullable(consumptionM3);
+    }
+
+    public BigDecimalFilter consumptionM3() {
+        if (consumptionM3 == null) {
+            setConsumptionM3(new BigDecimalFilter());
+        }
+        return consumptionM3;
+    }
+
+    public void setConsumptionM3(BigDecimalFilter consumptionM3) {
+        this.consumptionM3 = consumptionM3;
+    }
+
+    public BigDecimalFilter getProductionQuantity() {
+        return productionQuantity;
+    }
+
+    public Optional<BigDecimalFilter> optionalProductionQuantity() {
+        return Optional.ofNullable(productionQuantity);
+    }
+
+    public BigDecimalFilter productionQuantity() {
+        if (productionQuantity == null) {
+            setProductionQuantity(new BigDecimalFilter());
+        }
+        return productionQuantity;
+    }
+
+    public void setProductionQuantity(BigDecimalFilter productionQuantity) {
+        this.productionQuantity = productionQuantity;
+    }
+
+    public LongFilter getPlantSectionId() {
+        return plantSectionId;
+    }
+
+    public Optional<LongFilter> optionalPlantSectionId() {
+        return Optional.ofNullable(plantSectionId);
+    }
+
+    public LongFilter plantSectionId() {
+        if (plantSectionId == null) {
+            setPlantSectionId(new LongFilter());
+        }
+        return plantSectionId;
+    }
+
+    public void setPlantSectionId(LongFilter plantSectionId) {
+        this.plantSectionId = plantSectionId;
+    }
+
+    public LongFilter getUomId() {
+        return uomId;
+    }
+
+    public Optional<LongFilter> optionalUomId() {
+        return Optional.ofNullable(uomId);
+    }
+
+    public LongFilter uomId() {
+        if (uomId == null) {
+            setUomId(new LongFilter());
+        }
+        return uomId;
+    }
+
+    public void setUomId(LongFilter uomId) {
+        this.uomId = uomId;
+    }
+
+    public LongFilter getDashboardSubTopicId() {
+        return dashboardSubTopicId;
+    }
+
+    public Optional<LongFilter> optionalDashboardSubTopicId() {
+        return Optional.ofNullable(dashboardSubTopicId);
+    }
+
+    public LongFilter dashboardSubTopicId() {
+        if (dashboardSubTopicId == null) {
+            setDashboardSubTopicId(new LongFilter());
+        }
+        return dashboardSubTopicId;
+    }
+
+    public void setDashboardSubTopicId(LongFilter dashboardSubTopicId) {
+        this.dashboardSubTopicId = dashboardSubTopicId;
+    }
+
+    public Boolean getDistinct() {
+        return distinct;
+    }
+
+    public Optional<Boolean> optionalDistinct() {
+        return Optional.ofNullable(distinct);
+    }
+
+    public Boolean distinct() {
+        if (distinct == null) {
+            setDistinct(true);
+        }
+        return distinct;
+    }
+
+    public void setDistinct(Boolean distinct) {
+        this.distinct = distinct;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final WaterIntensityCriteria that = (WaterIntensityCriteria) o;
+        return (
+            Objects.equals(id, that.id) &&
+            Objects.equals(resultValue, that.resultValue) &&
+            Objects.equals(dataRecordTime, that.dataRecordTime) &&
+            Objects.equals(memo, that.memo) &&
+            Objects.equals(periodStart, that.periodStart) &&
+            Objects.equals(periodEnd, that.periodEnd) &&
+            Objects.equals(consumptionM3, that.consumptionM3) &&
+            Objects.equals(productionQuantity, that.productionQuantity) &&
+            Objects.equals(plantSectionId, that.plantSectionId) &&
+            Objects.equals(uomId, that.uomId) &&
+            Objects.equals(dashboardSubTopicId, that.dashboardSubTopicId) &&
+            Objects.equals(distinct, that.distinct)
+        );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+            id,
+            resultValue,
+            dataRecordTime,
+            memo,
+            periodStart,
+            periodEnd,
+            consumptionM3,
+            productionQuantity,
+            plantSectionId,
+            uomId,
+            dashboardSubTopicId,
+            distinct
+        );
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "WaterIntensityCriteria{" +
+            optionalId().map(f -> "id=" + f + ", ").orElse("") +
+            optionalResultValue().map(f -> "resultValue=" + f + ", ").orElse("") +
+            optionalDataRecordTime().map(f -> "dataRecordTime=" + f + ", ").orElse("") +
+            optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalPeriodStart().map(f -> "periodStart=" + f + ", ").orElse("") +
+            optionalPeriodEnd().map(f -> "periodEnd=" + f + ", ").orElse("") +
+            optionalConsumptionM3().map(f -> "consumptionM3=" + f + ", ").orElse("") +
+            optionalProductionQuantity().map(f -> "productionQuantity=" + f + ", ").orElse("") +
+            optionalPlantSectionId().map(f -> "plantSectionId=" + f + ", ").orElse("") +
+            optionalUomId().map(f -> "uomId=" + f + ", ").orElse("") +
+            optionalDashboardSubTopicId().map(f -> "dashboardSubTopicId=" + f + ", ").orElse("") +
+            optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
+        "}";
+    }
+}

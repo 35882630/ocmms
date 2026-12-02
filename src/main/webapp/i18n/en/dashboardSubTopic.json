@@ -1,0 +1,39 @@
+{
+  "ocmmsApp": {
+    "dashboardSubTopic": {
+      "home": {
+        "title": "Dashboard Sub Topics",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dashboard Sub Topic",
+        "createOrEditLabel": "Create or edit a Dashboard Sub Topic",
+        "notFound": "No Dashboard Sub Topics found"
+      },
+      "created": "A new Dashboard Sub Topic is created with identifier { param }",
+      "updated": "A Dashboard Sub Topic is updated with identifier { param }",
+      "deleted": "A Dashboard Sub Topic is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Dashboard Sub Topic { id }?"
+      },
+      "detail": {
+        "title": "Dashboard Sub Topic"
+      },
+      "id": "ID",
+      "department": "Department",
+      "title": "Title",
+      "subTopic": "Sub Topic",
+      "description": "Description",
+      "sequence": "Sequence",
+      "periodCount": "Period Count",
+      "uom": "Uom",
+      "format": "Format",
+      "legend": "Legend",
+      "enabled": "Enabled",
+      "serviceClass": "Service Class",
+      "periodType": "Period Type",
+      "chartType": "Chart Type",
+      "dashboardTopic": "Dashboard Topic",
+      "owner": "Owner",
+      "otTagName": "Ot Tag Name"
+    }
+  }
+}

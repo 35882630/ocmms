@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity FixedAssetInventory.
+    -->
+    <changeSet id="20261202090011-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="coordinator_id"
+                                 baseTableName="fixed_asset_inventory"
+                                 constraintName="fk_fixed_asset_inventory__coordinator_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="approved_by_id"
+                                 baseTableName="fixed_asset_inventory"
+                                 constraintName="fk_fixed_asset_inventory__approved_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

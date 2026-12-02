@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "CompensationType": {
+      "null": "",
+      "COMPENSATORYLEAVE": "COMPENSATORYLEAVE",
+      "OVERTIMEPAY": "OVERTIMEPAY"
+    }
+  }
+}

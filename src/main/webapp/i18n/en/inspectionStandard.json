@@ -1,0 +1,34 @@
+{
+  "ocmmsApp": {
+    "inspectionStandard": {
+      "home": {
+        "title": "Inspection Standards",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Inspection Standard",
+        "createOrEditLabel": "Create or edit a Inspection Standard",
+        "notFound": "No Inspection Standards found"
+      },
+      "created": "A new Inspection Standard is created with identifier { param }",
+      "updated": "A Inspection Standard is updated with identifier { param }",
+      "deleted": "A Inspection Standard is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Inspection Standard { id }?"
+      },
+      "detail": {
+        "title": "Inspection Standard"
+      },
+      "id": "ID",
+      "standardCode": "Standard Code",
+      "name": "Name",
+      "version": "Version",
+      "status": "Status",
+      "description": "Description",
+      "frequencyValue": "Frequency Value",
+      "frequencyUnit": "Frequency Unit",
+      "validFrom": "Valid From",
+      "validTo": "Valid To",
+      "approvedAt": "Approved At",
+      "notes": "Notes"
+    }
+  }
+}

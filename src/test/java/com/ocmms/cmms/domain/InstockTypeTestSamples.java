@@ -1,0 +1,26 @@
+package com.ocmms.cmms.domain;
+
+import java.util.Random;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
+
+public class InstockTypeTestSamples {
+
+    private static final Random random = new Random();
+    private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
+
+    public static InstockType getInstockTypeSample1() {
+        return new InstockType().id(1L).code("code1").description("description1");
+    }
+
+    public static InstockType getInstockTypeSample2() {
+        return new InstockType().id(2L).code("code2").description("description2");
+    }
+
+    public static InstockType getInstockTypeRandomSampleGenerator() {
+        return new InstockType()
+            .id(longCount.incrementAndGet())
+            .code(UUID.randomUUID().toString())
+            .description(UUID.randomUUID().toString());
+    }
+}

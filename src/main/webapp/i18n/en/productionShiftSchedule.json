@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "productionShiftSchedule": {
+      "home": {
+        "title": "Production Shift Schedules",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Production Shift Schedule",
+        "createOrEditLabel": "Create or edit a Production Shift Schedule",
+        "notFound": "No Production Shift Schedules found"
+      },
+      "created": "A new Production Shift Schedule is created with identifier { param }",
+      "updated": "A Production Shift Schedule is updated with identifier { param }",
+      "deleted": "A Production Shift Schedule is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Production Shift Schedule { id }?"
+      },
+      "detail": {
+        "title": "Production Shift Schedule"
+      },
+      "id": "ID",
+      "scheduleCode": "Schedule Code",
+      "workDate": "Work Date",
+      "plannedStart": "Planned Start",
+      "plannedEnd": "Planned End",
+      "plannedQuantity": "Planned Quantity",
+      "status": "Status",
+      "memo": "Memo",
+      "workShift": "Work Shift",
+      "plantSection": "Plant Section",
+      "processOrder": "Process Order"
+    }
+  }
+}

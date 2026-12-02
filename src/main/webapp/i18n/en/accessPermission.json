@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "AccessPermission": {
+      "null": "",
+      "READ": "READ",
+      "EDIT": "EDIT",
+      "MANAGE": "MANAGE"
+    }
+  }
+}

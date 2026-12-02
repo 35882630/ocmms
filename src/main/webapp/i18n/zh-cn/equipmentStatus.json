@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "equipmentStatus": {
+      "home": {
+        "title": "Equipment Statuses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Equipment Status",
+        "createOrEditLabel": "创建或编辑 Equipment Status",
+        "notFound": "No Equipment Statuses found"
+      },
+      "created": "Equipment Status { param } 创建成功",
+      "updated": "Equipment Status { param } 更新成功",
+      "deleted": "Equipment Status { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Equipment Status { id } 吗？"
+      },
+      "detail": {
+        "title": "Equipment Status"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "memo": "Memo"
+    }
+  }
+}

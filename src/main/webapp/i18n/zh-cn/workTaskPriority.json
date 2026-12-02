@@ -1,0 +1,27 @@
+{
+  "ocmmsApp": {
+    "workTaskPriority": {
+      "home": {
+        "title": "Work Task Priorities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Task Priority",
+        "createOrEditLabel": "创建或编辑 Work Task Priority",
+        "notFound": "No Work Task Priorities found"
+      },
+      "created": "Work Task Priority { param } 创建成功",
+      "updated": "Work Task Priority { param } 更新成功",
+      "deleted": "Work Task Priority { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Task Priority { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Task Priority"
+      },
+      "id": "ID",
+      "priority": "Priority",
+      "schedule": "Schedule",
+      "complete": "Complete",
+      "description": "Description"
+    }
+  }
+}

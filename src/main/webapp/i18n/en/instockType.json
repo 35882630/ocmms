@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "instockType": {
+      "home": {
+        "title": "Instock Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Instock Type",
+        "createOrEditLabel": "Create or edit a Instock Type",
+        "notFound": "No Instock Types found"
+      },
+      "created": "A new Instock Type is created with identifier { param }",
+      "updated": "A Instock Type is updated with identifier { param }",
+      "deleted": "A Instock Type is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Instock Type { id }?"
+      },
+      "detail": {
+        "title": "Instock Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

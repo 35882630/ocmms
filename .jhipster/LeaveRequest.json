@@ -1,0 +1,83 @@
+{
+  "annotations": {
+    "changelogDate": "20261201164841",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "requestCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "leaveType",
+      "fieldType": "LeaveType",
+      "fieldValues": "ANNUALLEAVE,LEAVEINLIEU,SICKLEAVE,CHILDCARELEAVE"
+    },
+    {
+      "fieldName": "startDateTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "endDateTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "approveDateTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "requestDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "durationHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "attachments",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "LeaveRequestStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,SUBMITTED,APPROVED,REJECTED,CANCELLED"
+    },
+    {
+      "fieldName": "submittedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "decisionComment",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "LeaveRequest",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "requestor",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "approver",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

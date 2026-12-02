@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "shiftAssignment": {
+      "home": {
+        "title": "Shift Assignments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Shift Assignment",
+        "createOrEditLabel": "创建或编辑 Shift Assignment",
+        "notFound": "No Shift Assignments found"
+      },
+      "created": "Shift Assignment { param } 创建成功",
+      "updated": "Shift Assignment { param } 更新成功",
+      "deleted": "Shift Assignment { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Shift Assignment { id } 吗？"
+      },
+      "detail": {
+        "title": "Shift Assignment"
+      },
+      "id": "ID",
+      "assignmentCode": "Assignment Code",
+      "assignmentRole": "Assignment Role",
+      "status": "Status",
+      "assignedAt": "Assigned At",
+      "memo": "Memo",
+      "schedule": "Schedule",
+      "member": "Member"
+    }
+  }
+}

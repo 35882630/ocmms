@@ -1,0 +1,67 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090006",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "standardCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "version",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "MaintenanceStandardStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,ACTIVE,SUPERSEDED,RETIRED"
+    },
+    {
+      "fieldName": "scope",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "acceptanceCriteria",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "safetyRequirements",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "estimatedDurationHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "validFrom",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "validTo",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "approvedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "OverhaulStandard",
+  "relationships": [],
+  "searchEngine": "no"
+}

@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "solarPowerStation": {
+      "home": {
+        "title": "Solar Power Stations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Solar Power Station",
+        "createOrEditLabel": "Create or edit a Solar Power Station",
+        "notFound": "No Solar Power Stations found"
+      },
+      "created": "A new Solar Power Station is created with identifier { param }",
+      "updated": "A Solar Power Station is updated with identifier { param }",
+      "deleted": "A Solar Power Station is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Solar Power Station { id }?"
+      },
+      "detail": {
+        "title": "Solar Power Station"
+      },
+      "id": "ID",
+      "stationCode": "Station Code",
+      "name": "Name",
+      "location": "Location",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "ratedAcCapacityKw": "Rated Ac Capacity Kw",
+      "installedDcCapacityKw": "Installed Dc Capacity Kw",
+      "commissionedAt": "Commissioned At",
+      "timezone": "Timezone",
+      "status": "Status"
+    }
+  }
+}

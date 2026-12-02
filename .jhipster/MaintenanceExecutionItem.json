@@ -1,0 +1,78 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090010",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "sequenceNumber",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "itemName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "expectedCriteria",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "measuredValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "measuredText",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualResult",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "resultStatus",
+      "fieldType": "MaintenanceResultStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PASS,FAIL,CONDITIONAL,NOT_APPLICABLE"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "MaintenanceExecutionItem",
+  "relationships": [
+    {
+      "otherEntityField": "executionCode",
+      "otherEntityName": "maintenanceExecution",
+      "relationshipName": "execution",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "itemCode",
+      "otherEntityName": "inspectionStandardItem",
+      "relationshipName": "inspectionStandardItem",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "itemCode",
+      "otherEntityName": "maintenanceStandardItem",
+      "relationshipName": "maintenanceStandardItem",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "stepCode",
+      "otherEntityName": "overhaulStandardStep",
+      "relationshipName": "overhaulStandardStep",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

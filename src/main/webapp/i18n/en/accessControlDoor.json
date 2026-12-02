@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "accessControlDoor": {
+      "home": {
+        "title": "Access Control Doors",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Access Control Door",
+        "createOrEditLabel": "Create or edit a Access Control Door",
+        "notFound": "No Access Control Doors found"
+      },
+      "created": "A new Access Control Door is created with identifier { param }",
+      "updated": "A Access Control Door is updated with identifier { param }",
+      "deleted": "A Access Control Door is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Access Control Door { id }?"
+      },
+      "detail": {
+        "title": "Access Control Door"
+      },
+      "id": "ID",
+      "doorIndexCode": "Door Index Code",
+      "doorName": "Door Name",
+      "memo": "Memo",
+      "description": "Description",
+      "functionType": "Function Type",
+      "inAndOutType": "In And Out Type"
+    }
+  }
+}

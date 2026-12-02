@@ -1,0 +1,42 @@
+{
+  "ocmmsApp": {
+    "observationHazardous": {
+      "home": {
+        "title": "Observation Hazardous",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Observation Hazardous",
+        "createOrEditLabel": "创建或编辑 Observation Hazardous",
+        "notFound": "No Observation Hazardous found"
+      },
+      "created": "Observation Hazardous { param } 创建成功",
+      "updated": "Observation Hazardous { param } 更新成功",
+      "deleted": "Observation Hazardous { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Observation Hazardous { id } 吗？"
+      },
+      "detail": {
+        "title": "Observation Hazardous"
+      },
+      "id": "ID",
+      "description": "Description",
+      "submitDate": "Submit Date",
+      "observationDateTime": "Observation Date Time",
+      "highPotential": "High Potential",
+      "memo": "Memo",
+      "rewardPoint": "Reward Point",
+      "plannedCompletionTime": "Planned Completion Time",
+      "overDue": "Over Due",
+      "actualCompletionTime": "Actual Completion Time",
+      "code": "Code",
+      "severity": "Severity",
+      "category": "Category",
+      "type": "Type",
+      "status": "Status",
+      "submitter": "Submitter",
+      "owner": "Owner",
+      "functionalLocation": "Functional Location",
+      "equipment": "Equipment",
+      "abcIndicator": "Abc Indicator"
+    }
+  }
+}

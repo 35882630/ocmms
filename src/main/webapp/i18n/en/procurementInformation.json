@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "procurementInformation": {
+      "home": {
+        "title": "Procurement Informations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Procurement Information",
+        "createOrEditLabel": "Create or edit a Procurement Information",
+        "notFound": "No Procurement Informations found"
+      },
+      "created": "A new Procurement Information is created with identifier { param }",
+      "updated": "A Procurement Information is updated with identifier { param }",
+      "deleted": "A Procurement Information is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Procurement Information { id }?"
+      },
+      "detail": {
+        "title": "Procurement Information"
+      },
+      "id": "ID",
+      "requisitionDate": "Requisition Date",
+      "requisition": "Requisition",
+      "purchaseOrderDate": "Purchase Order Date",
+      "purchaseOrder": "Purchase Order",
+      "quantity": "Quantity",
+      "instocked": "Instocked",
+      "unitPrice": "Unit Price",
+      "memo": "Memo",
+      "requester": "Requester",
+      "materialInventory": "Material Inventory",
+      "currency": "Currency",
+      "purchaseRequestPriority": "Purchase Request Priority",
+      "purchaseRequestCategory": "Purchase Request Category",
+      "supplier": "Supplier"
+    }
+  }
+}

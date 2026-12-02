@@ -1,0 +1,89 @@
+{
+  "annotations": {
+    "changelogDate": "20261201160731",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "riskNumber",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "hazard",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "potentialConsequence",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "likelihood",
+      "fieldType": "RiskLikelihood",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "RARE,UNLIKELY,POSSIBLE,LIKELY,ALMOST_CERTAIN"
+    },
+    {
+      "fieldName": "severity",
+      "fieldType": "RiskSeverity",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NEGLIGIBLE,MINOR,MODERATE,MAJOR,SEVERE"
+    },
+    {
+      "fieldName": "initialRiskLevel",
+      "fieldType": "RiskLevel",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL"
+    },
+    {
+      "fieldName": "controlMeasures",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "residualRiskLevel",
+      "fieldType": "RiskLevel",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL"
+    },
+    {
+      "fieldName": "responsiblePerson",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "controlVerified",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "reviewedAt",
+      "fieldType": "ZonedDateTime"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "WorkPermitRiskAnalysis",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "permitNumber",
+      "otherEntityName": "workPermit",
+      "relationshipName": "workPermit",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "assessedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "alarmPriority": {
+      "home": {
+        "title": "Alarm Priorities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Alarm Priority",
+        "createOrEditLabel": "Create or edit a Alarm Priority",
+        "notFound": "No Alarm Priorities found"
+      },
+      "created": "A new Alarm Priority is created with identifier { param }",
+      "updated": "A Alarm Priority is updated with identifier { param }",
+      "deleted": "A Alarm Priority is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Alarm Priority { id }?"
+      },
+      "detail": {
+        "title": "Alarm Priority"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

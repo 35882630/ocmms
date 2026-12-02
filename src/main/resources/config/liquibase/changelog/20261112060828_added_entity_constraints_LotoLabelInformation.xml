@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity LotoLabelInformation.
+    -->
+    <changeSet id="20261112060828-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="developed_by_id"
+                                 baseTableName="loto_label_information"
+                                 constraintName="fk_loto_label_information__developed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="reviewed_by_id"
+                                 baseTableName="loto_label_information"
+                                 constraintName="fk_loto_label_information__reviewed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="released_by_id"
+                                 baseTableName="loto_label_information"
+                                 constraintName="fk_loto_label_information__released_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="loto_general_information_id"
+                                 baseTableName="loto_label_information"
+                                 constraintName="fk_loto_label_information__loto_general_information_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="loto_general_information"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,99 @@
+{
+  "annotations": {
+    "changelogDate": "20261201165722",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "projectCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "projectType",
+      "fieldType": "ProjectType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CAPITAL,MAINTENANCE,IT,IMPROVEMENT,OTHER"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ProjectStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,PLANNED,ACTIVE,ON_HOLD,COMPLETED,CANCELLED"
+    },
+    {
+      "fieldName": "priority",
+      "fieldType": "ProjectPriority",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "plannedStart",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "plannedFinish",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "actualStart",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "actualFinish",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "approvedBudget",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "forecastCost",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "actualCost",
+      "fieldType": "BigDecimal"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Project",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "manager",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "sponsor",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "organization",
+      "relationshipName": "customer",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

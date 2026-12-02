@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "functionalLocation": {
+      "home": {
+        "title": "Functional Locations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Functional Location",
+        "createOrEditLabel": "Create or edit a Functional Location",
+        "notFound": "No Functional Locations found"
+      },
+      "created": "A new Functional Location is created with identifier { param }",
+      "updated": "A Functional Location is updated with identifier { param }",
+      "deleted": "A Functional Location is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Functional Location { id }?"
+      },
+      "detail": {
+        "title": "Functional Location"
+      },
+      "id": "ID",
+      "root": "Root",
+      "tag": "Tag",
+      "description": "Description",
+      "memo": "Memo",
+      "abcIndicator": "Abc Indicator",
+      "organization": "Organization",
+      "plantSection": "Plant Section",
+      "plantLocation": "Plant Location",
+      "owner": "Owner",
+      "parentLocation": "Parent Location"
+    }
+  }
+}

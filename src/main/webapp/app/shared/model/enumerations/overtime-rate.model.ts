@@ -1,0 +1,7 @@
+export enum OvertimeRate {
+  TIMEANDAHALF = 'TIMEANDAHALF',
+
+  DOUBLETIME = 'DOUBLETIME',
+
+  TRIPLETIME = 'TRIPLETIME',
+}

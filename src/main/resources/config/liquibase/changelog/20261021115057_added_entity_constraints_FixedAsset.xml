@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity FixedAsset.
+    -->
+    <changeSet id="20261021115057-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="asset_status_id"
+                                 baseTableName="fixed_asset"
+                                 constraintName="fk_fixed_asset__asset_status_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="asset_status"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="asset_type_id"
+                                 baseTableName="fixed_asset"
+                                 constraintName="fk_fixed_asset__asset_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="asset_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="organization_id"
+                                 baseTableName="fixed_asset"
+                                 constraintName="fk_fixed_asset__organization_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="focal_point_id"
+                                 baseTableName="fixed_asset"
+                                 constraintName="fk_fixed_asset__focal_point_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="capitalized_currency_id"
+                                 baseTableName="fixed_asset"
+                                 constraintName="fk_fixed_asset__capitalized_currency_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="currency"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="cost_center_id"
+                                 baseTableName="fixed_asset"
+                                 constraintName="fk_fixed_asset__cost_center_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="cost_center"
+                                 />
+    </changeSet>
+</databaseChangeLog>

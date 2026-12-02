@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "UtilityCostType": {
+      "null": "",
+      "CONSUMPTION": "CONSUMPTION",
+      "DEMAND": "DEMAND",
+      "FIXED": "FIXED",
+      "TAX": "TAX",
+      "ADJUSTMENT": "ADJUSTMENT"
+    }
+  }
+}

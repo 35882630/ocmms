@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "dashboardPeriodType": {
+      "home": {
+        "title": "Dashboard Period Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dashboard Period Type",
+        "createOrEditLabel": "Create or edit a Dashboard Period Type",
+        "notFound": "No Dashboard Period Types found"
+      },
+      "created": "A new Dashboard Period Type is created with identifier { param }",
+      "updated": "A Dashboard Period Type is updated with identifier { param }",
+      "deleted": "A Dashboard Period Type is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Dashboard Period Type { id }?"
+      },
+      "detail": {
+        "title": "Dashboard Period Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

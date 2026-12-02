@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "workPermitRiskAnalysis": {
+      "home": {
+        "title": "Work Permit Risk Analyses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Permit Risk Analysis",
+        "createOrEditLabel": "创建或编辑 Work Permit Risk Analysis",
+        "notFound": "No Work Permit Risk Analyses found"
+      },
+      "created": "Work Permit Risk Analysis { param } 创建成功",
+      "updated": "Work Permit Risk Analysis { param } 更新成功",
+      "deleted": "Work Permit Risk Analysis { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Permit Risk Analysis { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Permit Risk Analysis"
+      },
+      "id": "ID",
+      "riskNumber": "Risk Number",
+      "hazard": "Hazard",
+      "potentialConsequence": "Potential Consequence",
+      "likelihood": "Likelihood",
+      "severity": "Severity",
+      "initialRiskLevel": "Initial Risk Level",
+      "controlMeasures": "Control Measures",
+      "residualRiskLevel": "Residual Risk Level",
+      "responsiblePerson": "Responsible Person",
+      "controlVerified": "Control Verified",
+      "reviewedAt": "Reviewed At",
+      "workPermit": "Work Permit",
+      "assessedBy": "Assessed By"
+    }
+  }
+}

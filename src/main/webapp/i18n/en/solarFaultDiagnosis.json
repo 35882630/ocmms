@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "solarFaultDiagnosis": {
+      "home": {
+        "title": "Solar Fault Diagnoses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Solar Fault Diagnosis",
+        "createOrEditLabel": "Create or edit a Solar Fault Diagnosis",
+        "notFound": "No Solar Fault Diagnoses found"
+      },
+      "created": "A new Solar Fault Diagnosis is created with identifier { param }",
+      "updated": "A Solar Fault Diagnosis is updated with identifier { param }",
+      "deleted": "A Solar Fault Diagnosis is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Solar Fault Diagnosis { id }?"
+      },
+      "detail": {
+        "title": "Solar Fault Diagnosis"
+      },
+      "id": "ID",
+      "diagnosisType": "Diagnosis Type",
+      "severity": "Severity",
+      "status": "Status",
+      "detectedAt": "Detected At",
+      "lastDetectedAt": "Last Detected At",
+      "resolvedAt": "Resolved At",
+      "expectedPowerKw": "Expected Power Kw",
+      "measuredPowerKw": "Measured Power Kw",
+      "deviationPct": "Deviation Pct",
+      "baselinePerformanceRatioPct": "Baseline Performance Ratio Pct",
+      "observedPerformanceRatioPct": "Observed Performance Ratio Pct",
+      "confidencePct": "Confidence Pct",
+      "summary": "Summary",
+      "recommendation": "Recommendation",
+      "evidence": "Evidence",
+      "inverter": "Inverter",
+      "dcArray": "Dc Array"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "RfidTerminalType": {
+      "null": "",
+      "FIXED": "FIXED",
+      "HANDHELD": "HANDHELD",
+      "GATE": "GATE",
+      "MOBILE": "MOBILE"
+    }
+  }
+}

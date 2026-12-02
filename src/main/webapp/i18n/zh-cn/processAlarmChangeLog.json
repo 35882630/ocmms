@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "processAlarmChangeLog": {
+      "home": {
+        "title": "Process Alarm Change Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Process Alarm Change Log",
+        "createOrEditLabel": "创建或编辑 Process Alarm Change Log",
+        "notFound": "No Process Alarm Change Logs found"
+      },
+      "created": "Process Alarm Change Log { param } 创建成功",
+      "updated": "Process Alarm Change Log { param } 更新成功",
+      "deleted": "Process Alarm Change Log { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Process Alarm Change Log { id } 吗？"
+      },
+      "detail": {
+        "title": "Process Alarm Change Log"
+      },
+      "id": "ID",
+      "changedAttribute": "Changed Attribute",
+      "beforeValue": "Before Value",
+      "newValue": "New Value",
+      "changeReason": "Change Reason",
+      "changeDate": "Change Date",
+      "memo": "Memo",
+      "releasedBy": "Released By",
+      "reviewedBy": "Reviewed By",
+      "developedBy": "Developed By",
+      "processAlarmDefinition": "Process Alarm Definition"
+    }
+  }
+}

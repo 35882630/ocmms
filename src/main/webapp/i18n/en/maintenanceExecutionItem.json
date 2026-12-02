@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "maintenanceExecutionItem": {
+      "home": {
+        "title": "Maintenance Execution Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Maintenance Execution Item",
+        "createOrEditLabel": "Create or edit a Maintenance Execution Item",
+        "notFound": "No Maintenance Execution Items found"
+      },
+      "created": "A new Maintenance Execution Item is created with identifier { param }",
+      "updated": "A Maintenance Execution Item is updated with identifier { param }",
+      "deleted": "A Maintenance Execution Item is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Maintenance Execution Item { id }?"
+      },
+      "detail": {
+        "title": "Maintenance Execution Item"
+      },
+      "id": "ID",
+      "sequenceNumber": "Sequence Number",
+      "itemName": "Item Name",
+      "expectedCriteria": "Expected Criteria",
+      "measuredValue": "Measured Value",
+      "measuredText": "Measured Text",
+      "actualResult": "Actual Result",
+      "resultStatus": "Result Status",
+      "notes": "Notes",
+      "execution": "Execution",
+      "inspectionStandardItem": "Inspection Standard Item",
+      "maintenanceStandardItem": "Maintenance Standard Item",
+      "overhaulStandardStep": "Overhaul Standard Step"
+    }
+  }
+}

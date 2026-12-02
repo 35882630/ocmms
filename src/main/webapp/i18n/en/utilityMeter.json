@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "utilityMeter": {
+      "home": {
+        "title": "Utility Meters",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Utility Meter",
+        "createOrEditLabel": "Create or edit a Utility Meter",
+        "notFound": "No Utility Meters found"
+      },
+      "created": "A new Utility Meter is created with identifier { param }",
+      "updated": "A Utility Meter is updated with identifier { param }",
+      "deleted": "A Utility Meter is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Utility Meter { id }?"
+      },
+      "detail": {
+        "title": "Utility Meter"
+      },
+      "id": "ID",
+      "meterCode": "Meter Code",
+      "name": "Name",
+      "utilityType": "Utility Type",
+      "serialNumber": "Serial Number",
+      "readingMode": "Reading Mode",
+      "multiplier": "Multiplier",
+      "installationDate": "Installation Date",
+      "active": "Active",
+      "lastReadingAt": "Last Reading At",
+      "unit": "Unit",
+      "plantSection": "Plant Section",
+      "functionalLocation": "Functional Location"
+    }
+  }
+}

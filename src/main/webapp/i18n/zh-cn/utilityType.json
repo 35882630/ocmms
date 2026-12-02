@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "UtilityType": {
+      "null": "",
+      "ELECTRICITY": "ELECTRICITY",
+      "WATER": "WATER"
+    }
+  }
+}

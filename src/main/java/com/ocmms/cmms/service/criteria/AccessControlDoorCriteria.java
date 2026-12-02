@@ -1,0 +1,271 @@
+package com.ocmms.cmms.service.criteria;
+
+import com.ocmms.cmms.domain.enumeration.DoorFunctionType;
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.Optional;
+import org.springdoc.core.annotations.ParameterObject;
+import tech.jhipster.service.Criteria;
+import tech.jhipster.service.filter.*;
+
+/**
+ * Criteria class for the {@link com.ocmms.cmms.domain.AccessControlDoor} entity. This class is used
+ * in {@link com.ocmms.cmms.web.rest.AccessControlDoorResource} to receive all the possible filtering options from
+ * the Http GET request parameters.
+ * For example the following could be a valid request:
+ * {@code /access-control-doors?id.greaterThan=5&attr1.contains=something&attr2.specified=false}
+ * As Spring is unable to properly convert the types, unless specific {@link Filter} class are used, we need to use
+ * fix type specific filters.
+ */
+@ParameterObject
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class AccessControlDoorCriteria implements Serializable, Criteria {
+
+    /**
+     * Class for filtering DoorFunctionType
+     */
+    public static class DoorFunctionTypeFilter extends Filter<DoorFunctionType> {
+
+        public DoorFunctionTypeFilter() {}
+
+        public DoorFunctionTypeFilter(DoorFunctionTypeFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public DoorFunctionTypeFilter copy() {
+            return new DoorFunctionTypeFilter(this);
+        }
+    }
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private LongFilter id;
+
+    private StringFilter doorIndexCode;
+
+    private StringFilter doorName;
+
+    private StringFilter memo;
+
+    private StringFilter description;
+
+    private DoorFunctionTypeFilter functionType;
+
+    private StringFilter inAndOutType;
+
+    private Boolean distinct;
+
+    public AccessControlDoorCriteria() {}
+
+    public AccessControlDoorCriteria(AccessControlDoorCriteria other) {
+        this.id = other.optionalId().map(LongFilter::copy).orElse(null);
+        this.doorIndexCode = other.optionalDoorIndexCode().map(StringFilter::copy).orElse(null);
+        this.doorName = other.optionalDoorName().map(StringFilter::copy).orElse(null);
+        this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.description = other.optionalDescription().map(StringFilter::copy).orElse(null);
+        this.functionType = other.optionalFunctionType().map(DoorFunctionTypeFilter::copy).orElse(null);
+        this.inAndOutType = other.optionalInAndOutType().map(StringFilter::copy).orElse(null);
+        this.distinct = other.distinct;
+    }
+
+    @Override
+    public AccessControlDoorCriteria copy() {
+        return new AccessControlDoorCriteria(this);
+    }
+
+    public LongFilter getId() {
+        return id;
+    }
+
+    public Optional<LongFilter> optionalId() {
+        return Optional.ofNullable(id);
+    }
+
+    public LongFilter id() {
+        if (id == null) {
+            setId(new LongFilter());
+        }
+        return id;
+    }
+
+    public void setId(LongFilter id) {
+        this.id = id;
+    }
+
+    public StringFilter getDoorIndexCode() {
+        return doorIndexCode;
+    }
+
+    public Optional<StringFilter> optionalDoorIndexCode() {
+        return Optional.ofNullable(doorIndexCode);
+    }
+
+    public StringFilter doorIndexCode() {
+        if (doorIndexCode == null) {
+            setDoorIndexCode(new StringFilter());
+        }
+        return doorIndexCode;
+    }
+
+    public void setDoorIndexCode(StringFilter doorIndexCode) {
+        this.doorIndexCode = doorIndexCode;
+    }
+
+    public StringFilter getDoorName() {
+        return doorName;
+    }
+
+    public Optional<StringFilter> optionalDoorName() {
+        return Optional.ofNullable(doorName);
+    }
+
+    public StringFilter doorName() {
+        if (doorName == null) {
+            setDoorName(new StringFilter());
+        }
+        return doorName;
+    }
+
+    public void setDoorName(StringFilter doorName) {
+        this.doorName = doorName;
+    }
+
+    public StringFilter getMemo() {
+        return memo;
+    }
+
+    public Optional<StringFilter> optionalMemo() {
+        return Optional.ofNullable(memo);
+    }
+
+    public StringFilter memo() {
+        if (memo == null) {
+            setMemo(new StringFilter());
+        }
+        return memo;
+    }
+
+    public void setMemo(StringFilter memo) {
+        this.memo = memo;
+    }
+
+    public StringFilter getDescription() {
+        return description;
+    }
+
+    public Optional<StringFilter> optionalDescription() {
+        return Optional.ofNullable(description);
+    }
+
+    public StringFilter description() {
+        if (description == null) {
+            setDescription(new StringFilter());
+        }
+        return description;
+    }
+
+    public void setDescription(StringFilter description) {
+        this.description = description;
+    }
+
+    public DoorFunctionTypeFilter getFunctionType() {
+        return functionType;
+    }
+
+    public Optional<DoorFunctionTypeFilter> optionalFunctionType() {
+        return Optional.ofNullable(functionType);
+    }
+
+    public DoorFunctionTypeFilter functionType() {
+        if (functionType == null) {
+            setFunctionType(new DoorFunctionTypeFilter());
+        }
+        return functionType;
+    }
+
+    public void setFunctionType(DoorFunctionTypeFilter functionType) {
+        this.functionType = functionType;
+    }
+
+    public StringFilter getInAndOutType() {
+        return inAndOutType;
+    }
+
+    public Optional<StringFilter> optionalInAndOutType() {
+        return Optional.ofNullable(inAndOutType);
+    }
+
+    public StringFilter inAndOutType() {
+        if (inAndOutType == null) {
+            setInAndOutType(new StringFilter());
+        }
+        return inAndOutType;
+    }
+
+    public void setInAndOutType(StringFilter inAndOutType) {
+        this.inAndOutType = inAndOutType;
+    }
+
+    public Boolean getDistinct() {
+        return distinct;
+    }
+
+    public Optional<Boolean> optionalDistinct() {
+        return Optional.ofNullable(distinct);
+    }
+
+    public Boolean distinct() {
+        if (distinct == null) {
+            setDistinct(true);
+        }
+        return distinct;
+    }
+
+    public void setDistinct(Boolean distinct) {
+        this.distinct = distinct;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final AccessControlDoorCriteria that = (AccessControlDoorCriteria) o;
+        return (
+            Objects.equals(id, that.id) &&
+            Objects.equals(doorIndexCode, that.doorIndexCode) &&
+            Objects.equals(doorName, that.doorName) &&
+            Objects.equals(memo, that.memo) &&
+            Objects.equals(description, that.description) &&
+            Objects.equals(functionType, that.functionType) &&
+            Objects.equals(inAndOutType, that.inAndOutType) &&
+            Objects.equals(distinct, that.distinct)
+        );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, doorIndexCode, doorName, memo, description, functionType, inAndOutType, distinct);
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "AccessControlDoorCriteria{" +
+            optionalId().map(f -> "id=" + f + ", ").orElse("") +
+            optionalDoorIndexCode().map(f -> "doorIndexCode=" + f + ", ").orElse("") +
+            optionalDoorName().map(f -> "doorName=" + f + ", ").orElse("") +
+            optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalDescription().map(f -> "description=" + f + ", ").orElse("") +
+            optionalFunctionType().map(f -> "functionType=" + f + ", ").orElse("") +
+            optionalInAndOutType().map(f -> "inAndOutType=" + f + ", ").orElse("") +
+            optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
+        "}";
+    }
+}

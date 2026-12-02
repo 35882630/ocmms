@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity UtilityCostRecord.
+    -->
+    <changeSet id="20261201163855-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="meter_id"
+                                 baseTableName="utility_cost_record"
+                                 constraintName="fk_utility_cost_record__meter_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="utility_meter"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="currency_id"
+                                 baseTableName="utility_cost_record"
+                                 constraintName="fk_utility_cost_record__currency_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="currency"
+                                 />
+    </changeSet>
+</databaseChangeLog>

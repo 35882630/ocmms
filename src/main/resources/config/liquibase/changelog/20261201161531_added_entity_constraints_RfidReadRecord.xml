@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity RfidReadRecord.
+    -->
+    <changeSet id="20261201161531-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="rfid_tag_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__rfid_tag_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="rfid_tag"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="functional_location_at_read_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__functional_location_at_read_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="warehouse_at_read_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__warehouse_at_read_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="warehouse"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="terminal_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__terminal_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="rfid_reader_terminal"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="member_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__member_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="access_control_door_id"
+                                 baseTableName="rfid_read_record"
+                                 constraintName="fk_rfid_read_record__access_control_door_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="access_control_door"
+                                 />
+    </changeSet>
+</databaseChangeLog>

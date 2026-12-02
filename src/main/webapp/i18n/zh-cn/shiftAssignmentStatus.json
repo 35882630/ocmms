@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "ShiftAssignmentStatus": {
+      "null": "",
+      "ASSIGNED": "ASSIGNED",
+      "CONFIRMED": "CONFIRMED",
+      "SWAPPED": "SWAPPED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

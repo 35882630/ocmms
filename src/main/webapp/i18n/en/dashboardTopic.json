@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "dashboardTopic": {
+      "home": {
+        "title": "Dashboard Topics",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dashboard Topic",
+        "createOrEditLabel": "Create or edit a Dashboard Topic",
+        "notFound": "No Dashboard Topics found"
+      },
+      "created": "A new Dashboard Topic is created with identifier { param }",
+      "updated": "A Dashboard Topic is updated with identifier { param }",
+      "deleted": "A Dashboard Topic is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Dashboard Topic { id }?"
+      },
+      "detail": {
+        "title": "Dashboard Topic"
+      },
+      "id": "ID",
+      "title": "Title",
+      "department": "Department",
+      "description": "Description",
+      "topic": "Topic",
+      "enabled": "Enabled",
+      "cronExpression": "Cron Expression"
+    }
+  }
+}

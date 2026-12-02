@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity WorkPermitPpe.
+    -->
+    <changeSet id="20261201160730-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="work_permit_id"
+                                 baseTableName="work_permit_ppe"
+                                 constraintName="fk_work_permit_ppe__work_permit_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_permit"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="ppe_type_id"
+                                 baseTableName="work_permit_ppe"
+                                 constraintName="fk_work_permit_ppe__ppe_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="ppe_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="verified_by_id"
+                                 baseTableName="work_permit_ppe"
+                                 constraintName="fk_work_permit_ppe__verified_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

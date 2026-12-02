@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "LotoStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "REVIEWING": "REVIEWING",
+      "APPROVING": "APPROVING",
+      "COMPLETED": "COMPLETED",
+      "REJECTED": "REJECTED"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "annotations": {
+    "changelogDate": "20261022061202",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "setValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "lowLow",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "low",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "high",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "highHigh",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "alarmDeadband",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "onDelay",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "offDelay",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "alarmGroup",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "alarmMessage",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "interlockAction",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "recommendAction",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "alarmAction",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ProcessAlarmDefinition",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "otDevice",
+      "relationshipName": "otDevice",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

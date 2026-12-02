@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "document": {
+      "home": {
+        "title": "Documents",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Document",
+        "createOrEditLabel": "创建或编辑 Document",
+        "notFound": "No Documents found"
+      },
+      "created": "Document { param } 创建成功",
+      "updated": "Document { param } 更新成功",
+      "deleted": "Document { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Document { id } 吗？"
+      },
+      "detail": {
+        "title": "Document"
+      },
+      "id": "ID",
+      "documentCode": "Document Code",
+      "title": "Title",
+      "description": "Description",
+      "category": "Category",
+      "status": "Status",
+      "nodeType": "Node Type",
+      "sortOrder": "Sort Order",
+      "currentVersion": "Current Version",
+      "parent": "Parent",
+      "owner": "Owner",
+      "children": "Children",
+      "workPermit": "Work Permit"
+    }
+  }
+}

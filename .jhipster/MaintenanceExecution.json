@@ -1,0 +1,85 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090009",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "executionCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "MaintenanceExecutionStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NOT_STARTED,IN_PROGRESS,COMPLETED,BLOCKED,CANCELLED"
+    },
+    {
+      "fieldName": "result",
+      "fieldType": "MaintenanceResultStatus",
+      "fieldValues": "PASS,FAIL,CONDITIONAL,NOT_APPLICABLE"
+    },
+    {
+      "fieldName": "actualStart",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "actualFinish",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "findings",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "workPerformed",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "downtimeMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "laborHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "totalCost",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "followUpRequired",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "followUpDescription",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "signoffNotes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "MaintenanceExecution",
+  "relationships": [
+    {
+      "otherEntityField": "planCode",
+      "otherEntityName": "equipmentMaintenancePlan",
+      "relationshipName": "plan",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "executedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

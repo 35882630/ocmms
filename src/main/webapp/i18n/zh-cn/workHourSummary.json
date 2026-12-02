@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "workHourSummary": {
+      "home": {
+        "title": "Work Hour Summaries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Hour Summary",
+        "createOrEditLabel": "创建或编辑 Work Hour Summary",
+        "notFound": "No Work Hour Summaries found"
+      },
+      "created": "Work Hour Summary { param } 创建成功",
+      "updated": "Work Hour Summary { param } 更新成功",
+      "deleted": "Work Hour Summary { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Hour Summary { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Hour Summary"
+      },
+      "id": "ID",
+      "periodType": "Period Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "scheduledHours": "Scheduled Hours",
+      "actualHours": "Actual Hours",
+      "regularHours": "Regular Hours",
+      "overtimeHours": "Overtime Hours",
+      "approvedOvertimeHours": "Approved Overtime Hours",
+      "leaveHours": "Leave Hours",
+      "absenceHours": "Absence Hours",
+      "lateCount": "Late Count",
+      "calculatedAt": "Calculated At",
+      "member": "Member",
+      "plantSection": "Plant Section"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "MaintenanceStandardStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "ACTIVE": "ACTIVE",
+      "SUPERSEDED": "SUPERSEDED",
+      "RETIRED": "RETIRED"
+    }
+  }
+}

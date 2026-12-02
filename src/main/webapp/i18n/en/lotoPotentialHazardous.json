@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "lotoPotentialHazardous": {
+      "home": {
+        "title": "Loto Potential Hazardous",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Loto Potential Hazardous",
+        "createOrEditLabel": "Create or edit a Loto Potential Hazardous",
+        "notFound": "No Loto Potential Hazardous found"
+      },
+      "created": "A new Loto Potential Hazardous is created with identifier { param }",
+      "updated": "A Loto Potential Hazardous is updated with identifier { param }",
+      "deleted": "A Loto Potential Hazardous is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Loto Potential Hazardous { id }?"
+      },
+      "detail": {
+        "title": "Loto Potential Hazardous"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

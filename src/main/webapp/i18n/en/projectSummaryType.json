@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "ProjectSummaryType": {
+      "null": "",
+      "WEEKLY": "WEEKLY",
+      "MONTHLY": "MONTHLY",
+      "MILESTONE": "MILESTONE",
+      "CLOSEOUT": "CLOSEOUT"
+    }
+  }
+}

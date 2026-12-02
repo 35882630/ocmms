@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "documentAccess": {
+      "home": {
+        "title": "Document Accesses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Document Access",
+        "createOrEditLabel": "Create or edit a Document Access",
+        "notFound": "No Document Accesses found"
+      },
+      "created": "A new Document Access is created with identifier { param }",
+      "updated": "A Document Access is updated with identifier { param }",
+      "deleted": "A Document Access is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Document Access { id }?"
+      },
+      "detail": {
+        "title": "Document Access"
+      },
+      "id": "ID",
+      "permission": "Permission",
+      "grantedAt": "Granted At",
+      "document": "Document",
+      "member": "Member",
+      "grantedBy": "Granted By"
+    }
+  }
+}

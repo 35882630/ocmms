@@ -1,0 +1,229 @@
+package com.ocmms.cmms.service.criteria;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.Optional;
+import org.springdoc.core.annotations.ParameterObject;
+import tech.jhipster.service.Criteria;
+import tech.jhipster.service.filter.*;
+
+/**
+ * Criteria class for the {@link com.ocmms.cmms.domain.PlantSection} entity. This class is used
+ * in {@link com.ocmms.cmms.web.rest.PlantSectionResource} to receive all the possible filtering options from
+ * the Http GET request parameters.
+ * For example the following could be a valid request:
+ * {@code /plant-sections?id.greaterThan=5&attr1.contains=something&attr2.specified=false}
+ * As Spring is unable to properly convert the types, unless specific {@link Filter} class are used, we need to use
+ * fix type specific filters.
+ */
+@ParameterObject
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class PlantSectionCriteria implements Serializable, Criteria {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private LongFilter id;
+
+    private StringFilter description;
+
+    private StringFilter code;
+
+    private StringFilter sectionPhoneNumber;
+
+    private StringFilter memo;
+
+    private LongFilter organizationId;
+
+    private Boolean distinct;
+
+    public PlantSectionCriteria() {}
+
+    public PlantSectionCriteria(PlantSectionCriteria other) {
+        this.id = other.optionalId().map(LongFilter::copy).orElse(null);
+        this.description = other.optionalDescription().map(StringFilter::copy).orElse(null);
+        this.code = other.optionalCode().map(StringFilter::copy).orElse(null);
+        this.sectionPhoneNumber = other.optionalSectionPhoneNumber().map(StringFilter::copy).orElse(null);
+        this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.organizationId = other.optionalOrganizationId().map(LongFilter::copy).orElse(null);
+        this.distinct = other.distinct;
+    }
+
+    @Override
+    public PlantSectionCriteria copy() {
+        return new PlantSectionCriteria(this);
+    }
+
+    public LongFilter getId() {
+        return id;
+    }
+
+    public Optional<LongFilter> optionalId() {
+        return Optional.ofNullable(id);
+    }
+
+    public LongFilter id() {
+        if (id == null) {
+            setId(new LongFilter());
+        }
+        return id;
+    }
+
+    public void setId(LongFilter id) {
+        this.id = id;
+    }
+
+    public StringFilter getDescription() {
+        return description;
+    }
+
+    public Optional<StringFilter> optionalDescription() {
+        return Optional.ofNullable(description);
+    }
+
+    public StringFilter description() {
+        if (description == null) {
+            setDescription(new StringFilter());
+        }
+        return description;
+    }
+
+    public void setDescription(StringFilter description) {
+        this.description = description;
+    }
+
+    public StringFilter getCode() {
+        return code;
+    }
+
+    public Optional<StringFilter> optionalCode() {
+        return Optional.ofNullable(code);
+    }
+
+    public StringFilter code() {
+        if (code == null) {
+            setCode(new StringFilter());
+        }
+        return code;
+    }
+
+    public void setCode(StringFilter code) {
+        this.code = code;
+    }
+
+    public StringFilter getSectionPhoneNumber() {
+        return sectionPhoneNumber;
+    }
+
+    public Optional<StringFilter> optionalSectionPhoneNumber() {
+        return Optional.ofNullable(sectionPhoneNumber);
+    }
+
+    public StringFilter sectionPhoneNumber() {
+        if (sectionPhoneNumber == null) {
+            setSectionPhoneNumber(new StringFilter());
+        }
+        return sectionPhoneNumber;
+    }
+
+    public void setSectionPhoneNumber(StringFilter sectionPhoneNumber) {
+        this.sectionPhoneNumber = sectionPhoneNumber;
+    }
+
+    public StringFilter getMemo() {
+        return memo;
+    }
+
+    public Optional<StringFilter> optionalMemo() {
+        return Optional.ofNullable(memo);
+    }
+
+    public StringFilter memo() {
+        if (memo == null) {
+            setMemo(new StringFilter());
+        }
+        return memo;
+    }
+
+    public void setMemo(StringFilter memo) {
+        this.memo = memo;
+    }
+
+    public LongFilter getOrganizationId() {
+        return organizationId;
+    }
+
+    public Optional<LongFilter> optionalOrganizationId() {
+        return Optional.ofNullable(organizationId);
+    }
+
+    public LongFilter organizationId() {
+        if (organizationId == null) {
+            setOrganizationId(new LongFilter());
+        }
+        return organizationId;
+    }
+
+    public void setOrganizationId(LongFilter organizationId) {
+        this.organizationId = organizationId;
+    }
+
+    public Boolean getDistinct() {
+        return distinct;
+    }
+
+    public Optional<Boolean> optionalDistinct() {
+        return Optional.ofNullable(distinct);
+    }
+
+    public Boolean distinct() {
+        if (distinct == null) {
+            setDistinct(true);
+        }
+        return distinct;
+    }
+
+    public void setDistinct(Boolean distinct) {
+        this.distinct = distinct;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final PlantSectionCriteria that = (PlantSectionCriteria) o;
+        return (
+            Objects.equals(id, that.id) &&
+            Objects.equals(description, that.description) &&
+            Objects.equals(code, that.code) &&
+            Objects.equals(sectionPhoneNumber, that.sectionPhoneNumber) &&
+            Objects.equals(memo, that.memo) &&
+            Objects.equals(organizationId, that.organizationId) &&
+            Objects.equals(distinct, that.distinct)
+        );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, description, code, sectionPhoneNumber, memo, organizationId, distinct);
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "PlantSectionCriteria{" +
+            optionalId().map(f -> "id=" + f + ", ").orElse("") +
+            optionalDescription().map(f -> "description=" + f + ", ").orElse("") +
+            optionalCode().map(f -> "code=" + f + ", ").orElse("") +
+            optionalSectionPhoneNumber().map(f -> "sectionPhoneNumber=" + f + ", ").orElse("") +
+            optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalOrganizationId().map(f -> "organizationId=" + f + ", ").orElse("") +
+            optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
+        "}";
+    }
+}

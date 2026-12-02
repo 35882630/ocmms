@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "materialDiscipline": {
+      "home": {
+        "title": "Material Disciplines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Discipline",
+        "createOrEditLabel": "创建或编辑 Material Discipline",
+        "notFound": "No Material Disciplines found"
+      },
+      "created": "Material Discipline { param } 创建成功",
+      "updated": "Material Discipline { param } 更新成功",
+      "deleted": "Material Discipline { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Discipline { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Discipline"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

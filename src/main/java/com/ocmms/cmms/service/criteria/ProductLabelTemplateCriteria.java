@@ -1,0 +1,337 @@
+package com.ocmms.cmms.service.criteria;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.Optional;
+import org.springdoc.core.annotations.ParameterObject;
+import tech.jhipster.service.Criteria;
+import tech.jhipster.service.filter.*;
+
+/**
+ * Criteria class for the {@link com.ocmms.cmms.domain.ProductLabelTemplate} entity. This class is used
+ * in {@link com.ocmms.cmms.web.rest.ProductLabelTemplateResource} to receive all the possible filtering options from
+ * the Http GET request parameters.
+ * For example the following could be a valid request:
+ * {@code /product-label-templates?id.greaterThan=5&attr1.contains=something&attr2.specified=false}
+ * As Spring is unable to properly convert the types, unless specific {@link Filter} class are used, we need to use
+ * fix type specific filters.
+ */
+@ParameterObject
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class ProductLabelTemplateCriteria implements Serializable, Criteria {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private LongFilter id;
+
+    private StringFilter labelTextFirstLine;
+
+    private StringFilter labelTextSecondLine;
+
+    private StringFilter labelBarcodeText;
+
+    private StringFilter labelDesc;
+
+    private StringFilter code;
+
+    private StringFilter memo;
+
+    private LongFilter developedById;
+
+    private LongFilter approvedById;
+
+    private LongFilter organizationId;
+
+    private Boolean distinct;
+
+    public ProductLabelTemplateCriteria() {}
+
+    public ProductLabelTemplateCriteria(ProductLabelTemplateCriteria other) {
+        this.id = other.optionalId().map(LongFilter::copy).orElse(null);
+        this.labelTextFirstLine = other.optionalLabelTextFirstLine().map(StringFilter::copy).orElse(null);
+        this.labelTextSecondLine = other.optionalLabelTextSecondLine().map(StringFilter::copy).orElse(null);
+        this.labelBarcodeText = other.optionalLabelBarcodeText().map(StringFilter::copy).orElse(null);
+        this.labelDesc = other.optionalLabelDesc().map(StringFilter::copy).orElse(null);
+        this.code = other.optionalCode().map(StringFilter::copy).orElse(null);
+        this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.developedById = other.optionalDevelopedById().map(LongFilter::copy).orElse(null);
+        this.approvedById = other.optionalApprovedById().map(LongFilter::copy).orElse(null);
+        this.organizationId = other.optionalOrganizationId().map(LongFilter::copy).orElse(null);
+        this.distinct = other.distinct;
+    }
+
+    @Override
+    public ProductLabelTemplateCriteria copy() {
+        return new ProductLabelTemplateCriteria(this);
+    }
+
+    public LongFilter getId() {
+        return id;
+    }
+
+    public Optional<LongFilter> optionalId() {
+        return Optional.ofNullable(id);
+    }
+
+    public LongFilter id() {
+        if (id == null) {
+            setId(new LongFilter());
+        }
+        return id;
+    }
+
+    public void setId(LongFilter id) {
+        this.id = id;
+    }
+
+    public StringFilter getLabelTextFirstLine() {
+        return labelTextFirstLine;
+    }
+
+    public Optional<StringFilter> optionalLabelTextFirstLine() {
+        return Optional.ofNullable(labelTextFirstLine);
+    }
+
+    public StringFilter labelTextFirstLine() {
+        if (labelTextFirstLine == null) {
+            setLabelTextFirstLine(new StringFilter());
+        }
+        return labelTextFirstLine;
+    }
+
+    public void setLabelTextFirstLine(StringFilter labelTextFirstLine) {
+        this.labelTextFirstLine = labelTextFirstLine;
+    }
+
+    public StringFilter getLabelTextSecondLine() {
+        return labelTextSecondLine;
+    }
+
+    public Optional<StringFilter> optionalLabelTextSecondLine() {
+        return Optional.ofNullable(labelTextSecondLine);
+    }
+
+    public StringFilter labelTextSecondLine() {
+        if (labelTextSecondLine == null) {
+            setLabelTextSecondLine(new StringFilter());
+        }
+        return labelTextSecondLine;
+    }
+
+    public void setLabelTextSecondLine(StringFilter labelTextSecondLine) {
+        this.labelTextSecondLine = labelTextSecondLine;
+    }
+
+    public StringFilter getLabelBarcodeText() {
+        return labelBarcodeText;
+    }
+
+    public Optional<StringFilter> optionalLabelBarcodeText() {
+        return Optional.ofNullable(labelBarcodeText);
+    }
+
+    public StringFilter labelBarcodeText() {
+        if (labelBarcodeText == null) {
+            setLabelBarcodeText(new StringFilter());
+        }
+        return labelBarcodeText;
+    }
+
+    public void setLabelBarcodeText(StringFilter labelBarcodeText) {
+        this.labelBarcodeText = labelBarcodeText;
+    }
+
+    public StringFilter getLabelDesc() {
+        return labelDesc;
+    }
+
+    public Optional<StringFilter> optionalLabelDesc() {
+        return Optional.ofNullable(labelDesc);
+    }
+
+    public StringFilter labelDesc() {
+        if (labelDesc == null) {
+            setLabelDesc(new StringFilter());
+        }
+        return labelDesc;
+    }
+
+    public void setLabelDesc(StringFilter labelDesc) {
+        this.labelDesc = labelDesc;
+    }
+
+    public StringFilter getCode() {
+        return code;
+    }
+
+    public Optional<StringFilter> optionalCode() {
+        return Optional.ofNullable(code);
+    }
+
+    public StringFilter code() {
+        if (code == null) {
+            setCode(new StringFilter());
+        }
+        return code;
+    }
+
+    public void setCode(StringFilter code) {
+        this.code = code;
+    }
+
+    public StringFilter getMemo() {
+        return memo;
+    }
+
+    public Optional<StringFilter> optionalMemo() {
+        return Optional.ofNullable(memo);
+    }
+
+    public StringFilter memo() {
+        if (memo == null) {
+            setMemo(new StringFilter());
+        }
+        return memo;
+    }
+
+    public void setMemo(StringFilter memo) {
+        this.memo = memo;
+    }
+
+    public LongFilter getDevelopedById() {
+        return developedById;
+    }
+
+    public Optional<LongFilter> optionalDevelopedById() {
+        return Optional.ofNullable(developedById);
+    }
+
+    public LongFilter developedById() {
+        if (developedById == null) {
+            setDevelopedById(new LongFilter());
+        }
+        return developedById;
+    }
+
+    public void setDevelopedById(LongFilter developedById) {
+        this.developedById = developedById;
+    }
+
+    public LongFilter getApprovedById() {
+        return approvedById;
+    }
+
+    public Optional<LongFilter> optionalApprovedById() {
+        return Optional.ofNullable(approvedById);
+    }
+
+    public LongFilter approvedById() {
+        if (approvedById == null) {
+            setApprovedById(new LongFilter());
+        }
+        return approvedById;
+    }
+
+    public void setApprovedById(LongFilter approvedById) {
+        this.approvedById = approvedById;
+    }
+
+    public LongFilter getOrganizationId() {
+        return organizationId;
+    }
+
+    public Optional<LongFilter> optionalOrganizationId() {
+        return Optional.ofNullable(organizationId);
+    }
+
+    public LongFilter organizationId() {
+        if (organizationId == null) {
+            setOrganizationId(new LongFilter());
+        }
+        return organizationId;
+    }
+
+    public void setOrganizationId(LongFilter organizationId) {
+        this.organizationId = organizationId;
+    }
+
+    public Boolean getDistinct() {
+        return distinct;
+    }
+
+    public Optional<Boolean> optionalDistinct() {
+        return Optional.ofNullable(distinct);
+    }
+
+    public Boolean distinct() {
+        if (distinct == null) {
+            setDistinct(true);
+        }
+        return distinct;
+    }
+
+    public void setDistinct(Boolean distinct) {
+        this.distinct = distinct;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final ProductLabelTemplateCriteria that = (ProductLabelTemplateCriteria) o;
+        return (
+            Objects.equals(id, that.id) &&
+            Objects.equals(labelTextFirstLine, that.labelTextFirstLine) &&
+            Objects.equals(labelTextSecondLine, that.labelTextSecondLine) &&
+            Objects.equals(labelBarcodeText, that.labelBarcodeText) &&
+            Objects.equals(labelDesc, that.labelDesc) &&
+            Objects.equals(code, that.code) &&
+            Objects.equals(memo, that.memo) &&
+            Objects.equals(developedById, that.developedById) &&
+            Objects.equals(approvedById, that.approvedById) &&
+            Objects.equals(organizationId, that.organizationId) &&
+            Objects.equals(distinct, that.distinct)
+        );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+            id,
+            labelTextFirstLine,
+            labelTextSecondLine,
+            labelBarcodeText,
+            labelDesc,
+            code,
+            memo,
+            developedById,
+            approvedById,
+            organizationId,
+            distinct
+        );
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "ProductLabelTemplateCriteria{" +
+            optionalId().map(f -> "id=" + f + ", ").orElse("") +
+            optionalLabelTextFirstLine().map(f -> "labelTextFirstLine=" + f + ", ").orElse("") +
+            optionalLabelTextSecondLine().map(f -> "labelTextSecondLine=" + f + ", ").orElse("") +
+            optionalLabelBarcodeText().map(f -> "labelBarcodeText=" + f + ", ").orElse("") +
+            optionalLabelDesc().map(f -> "labelDesc=" + f + ", ").orElse("") +
+            optionalCode().map(f -> "code=" + f + ", ").orElse("") +
+            optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalDevelopedById().map(f -> "developedById=" + f + ", ").orElse("") +
+            optionalApprovedById().map(f -> "approvedById=" + f + ", ").orElse("") +
+            optionalOrganizationId().map(f -> "organizationId=" + f + ", ").orElse("") +
+            optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
+        "}";
+    }
+}

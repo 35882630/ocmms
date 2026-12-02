@@ -1,0 +1,71 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090005",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "ruleCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "monitoredParameter",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "comparisonOperator",
+      "fieldType": "ConditionComparisonOperator",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "GREATER_THAN,GREATER_THAN_OR_EQUAL,LESS_THAN,LESS_THAN_OR_EQUAL,EQUAL,OUTSIDE_RANGE"
+    },
+    {
+      "fieldName": "thresholdValue",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "upperThresholdValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "persistenceMinutes",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "enabled",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "MaintenanceConditionRule",
+  "relationships": [
+    {
+      "otherEntityField": "standardCode",
+      "otherEntityName": "maintenanceStandard",
+      "relationshipName": "standard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "tagName",
+      "otherEntityName": "otTagConfiguration",
+      "relationshipName": "otTagConfiguration",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

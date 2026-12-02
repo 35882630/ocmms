@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "plantLocation": {
+      "home": {
+        "title": "Plant Locations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Plant Location",
+        "createOrEditLabel": "Create or edit a Plant Location",
+        "notFound": "No Plant Locations found"
+      },
+      "created": "A new Plant Location is created with identifier { param }",
+      "updated": "A Plant Location is updated with identifier { param }",
+      "deleted": "A Plant Location is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Plant Location { id }?"
+      },
+      "detail": {
+        "title": "Plant Location"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "organization": "Organization"
+    }
+  }
+}

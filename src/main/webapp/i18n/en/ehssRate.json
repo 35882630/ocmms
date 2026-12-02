@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "ehssRate": {
+      "home": {
+        "title": "Ehss Rates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ehss Rate",
+        "createOrEditLabel": "Create or edit a Ehss Rate",
+        "notFound": "No Ehss Rates found"
+      },
+      "created": "A new Ehss Rate is created with identifier { param }",
+      "updated": "A Ehss Rate is updated with identifier { param }",
+      "deleted": "A Ehss Rate is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Ehss Rate { id }?"
+      },
+      "detail": {
+        "title": "Ehss Rate"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

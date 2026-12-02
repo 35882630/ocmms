@@ -1,0 +1,5 @@
+export enum IncidentCategory {
+  SAFETYOBSERVATION = 'SAFETYOBSERVATION',
+
+  INCIDENT = 'INCIDENT',
+}

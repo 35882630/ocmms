@@ -1,0 +1,74 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162452",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "inverterCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "serialNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "manufacturer",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "model",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ratedAcPowerKw",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "maxDcInputPowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "ratedEfficiencyPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "mpptCount",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "commissionedAt",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "SolarInverterStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ONLINE,OFFLINE,FAULT,MAINTENANCE"
+    },
+    {
+      "fieldName": "lastCommunicationAt",
+      "fieldType": "ZonedDateTime"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "SolarInverter",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "stationCode",
+      "otherEntityName": "solarPowerStation",
+      "relationshipName": "station",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

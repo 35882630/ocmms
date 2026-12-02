@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "RfidProcessingStatus": {
+      "null": "",
+      "RECEIVED": "RECEIVED",
+      "PROCESSED": "PROCESSED",
+      "DUPLICATE": "DUPLICATE",
+      "FAILED": "FAILED"
+    }
+  }
+}

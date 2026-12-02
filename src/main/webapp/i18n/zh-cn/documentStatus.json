@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "DocumentStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "ACTIVE": "ACTIVE",
+      "ARCHIVED": "ARCHIVED"
+    }
+  }
+}

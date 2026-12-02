@@ -1,0 +1,34 @@
+{
+  "ocmmsApp": {
+    "solarDcArray": {
+      "home": {
+        "title": "Solar Dc Arrays",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Solar Dc Array",
+        "createOrEditLabel": "Create or edit a Solar Dc Array",
+        "notFound": "No Solar Dc Arrays found"
+      },
+      "created": "A new Solar Dc Array is created with identifier { param }",
+      "updated": "A Solar Dc Array is updated with identifier { param }",
+      "deleted": "A Solar Dc Array is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Solar Dc Array { id }?"
+      },
+      "detail": {
+        "title": "Solar Dc Array"
+      },
+      "id": "ID",
+      "arrayCode": "Array Code",
+      "stringCount": "String Count",
+      "modulesPerString": "Modules Per String",
+      "ratedDcCapacityKw": "Rated Dc Capacity Kw",
+      "azimuthDegrees": "Azimuth Degrees",
+      "tiltDegrees": "Tilt Degrees",
+      "validFrom": "Valid From",
+      "validTo": "Valid To",
+      "active": "Active",
+      "inverter": "Inverter",
+      "panelModel": "Panel Model"
+    }
+  }
+}

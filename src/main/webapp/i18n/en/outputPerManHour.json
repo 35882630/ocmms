@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "outputPerManHour": {
+      "home": {
+        "title": "Output Per Man Hours",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Output Per Man Hour",
+        "createOrEditLabel": "Create or edit a Output Per Man Hour",
+        "notFound": "No Output Per Man Hours found"
+      },
+      "created": "A new Output Per Man Hour is created with identifier { param }",
+      "updated": "A Output Per Man Hour is updated with identifier { param }",
+      "deleted": "A Output Per Man Hour is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Output Per Man Hour { id }?"
+      },
+      "detail": {
+        "title": "Output Per Man Hour"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

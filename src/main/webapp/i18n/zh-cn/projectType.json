@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "ProjectType": {
+      "null": "",
+      "CAPITAL": "CAPITAL",
+      "MAINTENANCE": "MAINTENANCE",
+      "IT": "IT",
+      "IMPROVEMENT": "IMPROVEMENT",
+      "OTHER": "OTHER"
+    }
+  }
+}

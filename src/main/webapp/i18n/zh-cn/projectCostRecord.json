@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "projectCostRecord": {
+      "home": {
+        "title": "Project Cost Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Project Cost Record",
+        "createOrEditLabel": "创建或编辑 Project Cost Record",
+        "notFound": "No Project Cost Records found"
+      },
+      "created": "Project Cost Record { param } 创建成功",
+      "updated": "Project Cost Record { param } 更新成功",
+      "deleted": "Project Cost Record { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Project Cost Record { id } 吗？"
+      },
+      "detail": {
+        "title": "Project Cost Record"
+      },
+      "id": "ID",
+      "costCode": "Cost Code",
+      "costType": "Cost Type",
+      "incurredAt": "Incurred At",
+      "amount": "Amount",
+      "taxAmount": "Tax Amount",
+      "invoiceNumber": "Invoice Number",
+      "vendorName": "Vendor Name",
+      "description": "Description",
+      "status": "Status",
+      "recordedAt": "Recorded At",
+      "project": "Project",
+      "projectTask": "Project Task",
+      "resourceAllocation": "Resource Allocation",
+      "currency": "Currency",
+      "approvedBy": "Approved By"
+    }
+  }
+}

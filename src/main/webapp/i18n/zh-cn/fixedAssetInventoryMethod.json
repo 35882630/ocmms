@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "FixedAssetInventoryMethod": {
+      "null": "",
+      "MANUAL": "MANUAL",
+      "BARCODE": "BARCODE",
+      "RFID": "RFID",
+      "OTHER": "OTHER"
+    }
+  }
+}

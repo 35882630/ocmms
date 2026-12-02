@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "lowTemperatureWorkPermit": {
+      "home": {
+        "title": "Low Temperature Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Low Temperature Work Permit",
+        "createOrEditLabel": "Create or edit a Low Temperature Work Permit",
+        "notFound": "No Low Temperature Work Permits found"
+      },
+      "created": "A new Low Temperature Work Permit is created with identifier { param }",
+      "updated": "A Low Temperature Work Permit is updated with identifier { param }",
+      "deleted": "A Low Temperature Work Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Low Temperature Work Permit { id }?"
+      },
+      "detail": {
+        "title": "Low Temperature Work Permit"
+      },
+      "id": "ID",
+      "workTemperatureCelsius": "Work Temperature Celsius",
+      "exposureDurationMinutes": "Exposure Duration Minutes",
+      "thermalProtectionAvailable": "Thermal Protection Available",
+      "warmUpBreakPlan": "Warm Up Break Plan",
+      "emergencyWarmingPlan": "Emergency Warming Plan",
+      "buddySystemRequired": "Buddy System Required",
+      "buddyAssigned": "Buddy Assigned",
+      "workPermit": "Work Permit"
+    }
+  }
+}

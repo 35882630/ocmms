@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "plantSection": {
+      "home": {
+        "title": "Plant Sections",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Plant Section",
+        "createOrEditLabel": "创建或编辑 Plant Section",
+        "notFound": "No Plant Sections found"
+      },
+      "created": "Plant Section { param } 创建成功",
+      "updated": "Plant Section { param } 更新成功",
+      "deleted": "Plant Section { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Plant Section { id } 吗？"
+      },
+      "detail": {
+        "title": "Plant Section"
+      },
+      "id": "ID",
+      "description": "Description",
+      "code": "Code",
+      "sectionPhoneNumber": "Section Phone Number",
+      "memo": "Memo",
+      "organization": "Organization"
+    }
+  }
+}

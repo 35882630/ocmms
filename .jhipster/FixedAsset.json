@@ -1,0 +1,116 @@
+{
+  "annotations": {
+    "changelogDate": "20261021115057",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "assetCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "localDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "acquiredDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "capitalizedDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "capitalizedValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "depreciationYear",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "projectNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "contract",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "department",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "room",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "disposedDate",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "FixedAsset",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "assetStatus",
+      "relationshipName": "assetStatus",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "assetType",
+      "relationshipName": "assetType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "organization",
+      "relationshipName": "organization",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "focalPoint",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "currency",
+      "relationshipName": "capitalizedCurrency",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "costCenter",
+      "relationshipName": "costCenter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

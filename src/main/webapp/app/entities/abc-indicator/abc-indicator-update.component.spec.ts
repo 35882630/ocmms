@@ -1,0 +1,136 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type RouteLocation } from 'vue-router';
+
+import { type MountingOptions, shallowMount } from '@vue/test-utils';
+
+import AlertService from '@/shared/alert/alert.service';
+
+import AbcIndicatorUpdate from './abc-indicator-update.vue';
+
+type AbcIndicatorUpdateComponentType = InstanceType<typeof AbcIndicatorUpdate>;
+
+let route: Partial<RouteLocation>;
+const routerGoMock = vi.fn();
+
+vi.mock('vue-router', () => ({
+  useRoute: () => route,
+  useRouter: () => ({ go: routerGoMock }),
+}));
+
+const abcIndicatorSample = { id: 123 };
+
+describe('Component Tests', () => {
+  let mountOptions: MountingOptions<AbcIndicatorUpdateComponentType>['global'];
+  let alertService: AlertService;
+
+  describe('AbcIndicator Management Update Component', () => {
+    let comp: AbcIndicatorUpdateComponentType;
+    let abcIndicatorServiceStub: any;
+
+    beforeEach(() => {
+      route = {};
+      abcIndicatorServiceStub = {
+        retrieve: vi.fn(),
+        find: vi.fn(),
+        update: vi.fn(),
+        create: vi.fn(),
+      };
+      abcIndicatorServiceStub.retrieve.mockResolvedValueOnce([]);
+
+      alertService = new AlertService({
+        i18n: { t: vi.fn() } as any,
+        toast: {
+          create: vi.fn(),
+        } as any,
+      });
+
+      mountOptions = {
+        stubs: {
+          'font-awesome-icon': true,
+          'b-input-group': true,
+          'b-input-group-prepend': true,
+          'b-form-datepicker': true,
+          'b-form-input': true,
+        },
+        provide: {
+          alertService,
+          abcIndicatorService: () => abcIndicatorServiceStub,
+        },
+      };
+    });
+
+    afterEach(() => {
+      vi.resetAllMocks();
+    });
+
+    describe('save', () => {
+      it('Should call update service on save for existing entity', async () => {
+        // GIVEN
+        const wrapper = shallowMount(AbcIndicatorUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.abcIndicator = abcIndicatorSample;
+        abcIndicatorServiceStub.update.mockResolvedValue(abcIndicatorSample);
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(abcIndicatorServiceStub.update).toHaveBeenCalledWith(abcIndicatorSample);
+        expect(comp.isSaving).toEqual(false);
+      });
+
+      it('Should call create service on save for new entity', async () => {
+        // GIVEN
+        const entity = {};
+        abcIndicatorServiceStub.create.mockResolvedValue(entity);
+        const wrapper = shallowMount(AbcIndicatorUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.abcIndicator = entity;
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(abcIndicatorServiceStub.create).toHaveBeenCalledWith(entity);
+        expect(comp.isSaving).toEqual(false);
+      });
+    });
+
+    describe('Before route enter', () => {
+      it('Should retrieve data', async () => {
+        // GIVEN
+        abcIndicatorServiceStub.find.mockResolvedValue(abcIndicatorSample);
+        abcIndicatorServiceStub.retrieve.mockResolvedValue([abcIndicatorSample]);
+
+        // WHEN
+        route = {
+          params: {
+            abcIndicatorId: `${abcIndicatorSample.id}`,
+          },
+        };
+        const wrapper = shallowMount(AbcIndicatorUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        // THEN
+        expect(comp.abcIndicator).toMatchObject(abcIndicatorSample);
+      });
+    });
+
+    describe('Previous state', () => {
+      it('Should go previous state', async () => {
+        abcIndicatorServiceStub.find.mockResolvedValue(abcIndicatorSample);
+        const wrapper = shallowMount(AbcIndicatorUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        comp.previousState();
+        await comp.$nextTick();
+
+        expect(routerGoMock).toHaveBeenCalledWith(-1);
+      });
+    });
+  });
+});

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity WorkPermitRiskAnalysis.
+    -->
+    <changeSet id="20261201160731-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="work_permit_id"
+                                 baseTableName="work_permit_risk_analysis"
+                                 constraintName="fk_work_permit_risk_analysis__work_permit_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_permit"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="assessed_by_id"
+                                 baseTableName="work_permit_risk_analysis"
+                                 constraintName="fk_work_permit_risk_analysis__assessed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

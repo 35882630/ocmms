@@ -1,0 +1,99 @@
+{
+  "annotations": {
+    "changelogDate": "20261201155909",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "terminalCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "manufacturer",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "model",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "serialNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "terminalType",
+      "fieldType": "RfidTerminalType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "FIXED,HANDHELD,GATE,MOBILE"
+    },
+    {
+      "fieldName": "protocol",
+      "fieldType": "RfidProtocol",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HTTP,MQTT,TCP,OPC_UA,MODBUS,OTHER"
+    },
+    {
+      "fieldName": "endpointUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "credentialReference",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "decoderKey",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "configuration",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "antennaCount",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "firmwareVersion",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "enabled",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastHeartbeatAt",
+      "fieldType": "ZonedDateTime"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RfidReaderTerminal",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "warehouse",
+      "relationshipName": "warehouse",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "functionalLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

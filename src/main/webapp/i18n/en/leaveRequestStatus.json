@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "LeaveRequestStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "SUBMITTED": "SUBMITTED",
+      "APPROVED": "APPROVED",
+      "REJECTED": "REJECTED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

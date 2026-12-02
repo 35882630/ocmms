@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "safetyOperationDay": {
+      "home": {
+        "title": "Safety Operation Days",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Safety Operation Day",
+        "createOrEditLabel": "创建或编辑 Safety Operation Day",
+        "notFound": "No Safety Operation Days found"
+      },
+      "created": "Safety Operation Day { param } 创建成功",
+      "updated": "Safety Operation Day { param } 更新成功",
+      "deleted": "Safety Operation Day { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Safety Operation Day { id } 吗？"
+      },
+      "detail": {
+        "title": "Safety Operation Day"
+      },
+      "id": "ID",
+      "safetyDayType": "Safety Day Type",
+      "startDay": "Start Day",
+      "days": "Days",
+      "endDay": "End Day",
+      "memo": "Memo"
+    }
+  }
+}

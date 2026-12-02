@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "fixedAsset": {
+      "home": {
+        "title": "Fixed Assets",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Fixed Asset",
+        "createOrEditLabel": "创建或编辑 Fixed Asset",
+        "notFound": "No Fixed Assets found"
+      },
+      "created": "Fixed Asset { param } 创建成功",
+      "updated": "Fixed Asset { param } 更新成功",
+      "deleted": "Fixed Asset { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Fixed Asset { id } 吗？"
+      },
+      "detail": {
+        "title": "Fixed Asset"
+      },
+      "id": "ID",
+      "assetCode": "Asset Code",
+      "description": "Description",
+      "localDescription": "Local Description",
+      "acquiredDate": "Acquired Date",
+      "capitalizedDate": "Capitalized Date",
+      "capitalizedValue": "Capitalized Value",
+      "depreciationYear": "Depreciation Year",
+      "projectNumber": "Project Number",
+      "contract": "Contract",
+      "department": "Department",
+      "location": "Location",
+      "room": "Room",
+      "memo": "Memo",
+      "disposedDate": "Disposed Date",
+      "assetStatus": "Asset Status",
+      "assetType": "Asset Type",
+      "organization": "Organization",
+      "focalPoint": "Focal Point",
+      "capitalizedCurrency": "Capitalized Currency",
+      "costCenter": "Cost Center"
+    }
+  }
+}

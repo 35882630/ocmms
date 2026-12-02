@@ -1,0 +1,74 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162454",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "arrayCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "stringCount",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "modulesPerString",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "ratedDcCapacityKw",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "azimuthDegrees",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "tiltDegrees",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "validFrom",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "validTo",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "SolarDcArray",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "inverterCode",
+      "otherEntityName": "solarInverter",
+      "relationshipName": "inverter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "modelCode",
+      "otherEntityName": "solarPanelModel",
+      "relationshipName": "panelModel",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

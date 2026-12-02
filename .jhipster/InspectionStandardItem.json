@@ -1,0 +1,68 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090002",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "itemCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "itemName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "inspectionPoint",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "inspectionMethod",
+      "fieldType": "InspectionMethod",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "VISUAL,MEASUREMENT,FUNCTIONAL_TEST,SENSOR,OTHER"
+    },
+    {
+      "fieldName": "acceptanceCriteria",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "unit",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lowerLimit",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "upperLimit",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "sequenceNumber",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "mandatory",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "InspectionStandardItem",
+  "relationships": [
+    {
+      "otherEntityField": "standardCode",
+      "otherEntityName": "inspectionStandard",
+      "relationshipName": "standard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no"
+}

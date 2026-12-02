@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "rfidReaderTerminal": {
+      "home": {
+        "title": "Rfid Reader Terminals",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Rfid Reader Terminal",
+        "createOrEditLabel": "Create or edit a Rfid Reader Terminal",
+        "notFound": "No Rfid Reader Terminals found"
+      },
+      "created": "A new Rfid Reader Terminal is created with identifier { param }",
+      "updated": "A Rfid Reader Terminal is updated with identifier { param }",
+      "deleted": "A Rfid Reader Terminal is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Rfid Reader Terminal { id }?"
+      },
+      "detail": {
+        "title": "Rfid Reader Terminal"
+      },
+      "id": "ID",
+      "terminalCode": "Terminal Code",
+      "name": "Name",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "serialNumber": "Serial Number",
+      "terminalType": "Terminal Type",
+      "protocol": "Protocol",
+      "endpointUrl": "Endpoint Url",
+      "credentialReference": "Credential Reference",
+      "decoderKey": "Decoder Key",
+      "configuration": "Configuration",
+      "antennaCount": "Antenna Count",
+      "firmwareVersion": "Firmware Version",
+      "enabled": "Enabled",
+      "lastHeartbeatAt": "Last Heartbeat At",
+      "warehouse": "Warehouse",
+      "functionalLocation": "Functional Location"
+    }
+  }
+}

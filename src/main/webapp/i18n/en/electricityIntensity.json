@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "electricityIntensity": {
+      "home": {
+        "title": "Electricity Intensities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Electricity Intensity",
+        "createOrEditLabel": "Create or edit a Electricity Intensity",
+        "notFound": "No Electricity Intensities found"
+      },
+      "created": "A new Electricity Intensity is created with identifier { param }",
+      "updated": "A Electricity Intensity is updated with identifier { param }",
+      "deleted": "A Electricity Intensity is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Electricity Intensity { id }?"
+      },
+      "detail": {
+        "title": "Electricity Intensity"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "consumptionKwh": "Consumption Kwh",
+      "productionQuantity": "Production Quantity",
+      "plantSection": "Plant Section",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

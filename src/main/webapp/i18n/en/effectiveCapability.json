@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "effectiveCapability": {
+      "home": {
+        "title": "Effective Capabilities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Effective Capability",
+        "createOrEditLabel": "Create or edit a Effective Capability",
+        "notFound": "No Effective Capabilities found"
+      },
+      "created": "A new Effective Capability is created with identifier { param }",
+      "updated": "A Effective Capability is updated with identifier { param }",
+      "deleted": "A Effective Capability is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Effective Capability { id }?"
+      },
+      "detail": {
+        "title": "Effective Capability"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "unitOfMeasure": {
+      "home": {
+        "title": "Unit Of Measures",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Unit Of Measure",
+        "createOrEditLabel": "Create or edit a Unit Of Measure",
+        "notFound": "No Unit Of Measures found"
+      },
+      "created": "A new Unit Of Measure is created with identifier { param }",
+      "updated": "A Unit Of Measure is updated with identifier { param }",
+      "deleted": "A Unit Of Measure is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Unit Of Measure { id }?"
+      },
+      "detail": {
+        "title": "Unit Of Measure"
+      },
+      "id": "ID",
+      "symbol": "Symbol",
+      "unit": "Unit",
+      "system": "System",
+      "type": "Type",
+      "description": "Description",
+      "measurement": "Measurement"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "projectExecutionRecord": {
+      "home": {
+        "title": "Project Execution Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project Execution Record",
+        "createOrEditLabel": "Create or edit a Project Execution Record",
+        "notFound": "No Project Execution Records found"
+      },
+      "created": "A new Project Execution Record is created with identifier { param }",
+      "updated": "A Project Execution Record is updated with identifier { param }",
+      "deleted": "A Project Execution Record is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project Execution Record { id }?"
+      },
+      "detail": {
+        "title": "Project Execution Record"
+      },
+      "id": "ID",
+      "executionDate": "Execution Date",
+      "progressPct": "Progress Pct",
+      "workedHours": "Worked Hours",
+      "completedWork": "Completed Work",
+      "issues": "Issues",
+      "nextSteps": "Next Steps",
+      "status": "Status",
+      "recordedAt": "Recorded At",
+      "projectTask": "Project Task",
+      "recordedBy": "Recorded By"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity SolarInverter.
+    -->
+    <changeSet id="20261201162452-1" author="jhipster">
+        <createTable tableName="solar_inverter">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1500">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="inverter_code" type="varchar(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_solar_inverter__inverter_code" />
+            </column>
+            <column name="serial_number" type="varchar(255)">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_solar_inverter__serial_number" />
+            </column>
+            <column name="manufacturer" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="model" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="rated_ac_power_kw" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="max_dc_input_power_kw" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="rated_efficiency_pct" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="mppt_count" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="commissioned_at" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_communication_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="station_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="solar_inverter" columnName="last_communication_at" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261201162452-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/solar_inverter.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="solar_inverter"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="inverter_code" type="string"/>
+            <column name="serial_number" type="string"/>
+            <column name="manufacturer" type="string"/>
+            <column name="model" type="string"/>
+            <column name="rated_ac_power_kw" type="numeric"/>
+            <column name="max_dc_input_power_kw" type="numeric"/>
+            <column name="rated_efficiency_pct" type="numeric"/>
+            <column name="mppt_count" type="numeric"/>
+            <column name="commissioned_at" type="date"/>
+            <column name="status" type="string"/>
+            <column name="last_communication_at" type="date"/>
+            <column name="station_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,89 @@
+{
+  "annotations": {
+    "changelogDate": "20261112062008",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "method",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "note",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "pointTag",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "verification",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "energyDimension",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "energyRelease",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "LotoStatus",
+      "fieldValues": "DRAFT,REVIEWING,APPROVING,COMPLETED,REJECTED"
+    },
+    {
+      "fieldName": "version",
+      "fieldType": "Long"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "LotoHazardousPoint",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "lotoPotentialHazardous",
+      "relationshipName": "lotoPotentialHazardous",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "developedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "reviewedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "releasedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "lotoTag",
+      "otherEntityName": "lotoLabelInformation",
+      "relationshipName": "lotoLabelInformation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

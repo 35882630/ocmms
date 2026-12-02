@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "radiationWorkPermit": {
+      "home": {
+        "title": "Radiation Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Radiation Work Permit",
+        "createOrEditLabel": "Create or edit a Radiation Work Permit",
+        "notFound": "No Radiation Work Permits found"
+      },
+      "created": "A new Radiation Work Permit is created with identifier { param }",
+      "updated": "A Radiation Work Permit is updated with identifier { param }",
+      "deleted": "A Radiation Work Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Radiation Work Permit { id }?"
+      },
+      "detail": {
+        "title": "Radiation Work Permit"
+      },
+      "id": "ID",
+      "radiationSource": "Radiation Source",
+      "radiationType": "Radiation Type",
+      "doseRateMicrosievertPerHour": "Dose Rate Microsievert Per Hour",
+      "dosimeterRequired": "Dosimeter Required",
+      "dosimeterAvailable": "Dosimeter Available",
+      "radiationSurveyCompleted": "Radiation Survey Completed",
+      "controlledAreaEstablished": "Controlled Area Established",
+      "radiationSafetyOfficer": "Radiation Safety Officer",
+      "emergencyPlan": "Emergency Plan",
+      "workPermit": "Work Permit"
+    }
+  }
+}

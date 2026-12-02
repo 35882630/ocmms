@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "accessControlDoor": {
+      "home": {
+        "title": "Access Control Doors",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Access Control Door",
+        "createOrEditLabel": "创建或编辑 Access Control Door",
+        "notFound": "No Access Control Doors found"
+      },
+      "created": "Access Control Door { param } 创建成功",
+      "updated": "Access Control Door { param } 更新成功",
+      "deleted": "Access Control Door { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Access Control Door { id } 吗？"
+      },
+      "detail": {
+        "title": "Access Control Door"
+      },
+      "id": "ID",
+      "doorIndexCode": "Door Index Code",
+      "doorName": "Door Name",
+      "memo": "Memo",
+      "description": "Description",
+      "functionType": "Function Type",
+      "inAndOutType": "In And Out Type"
+    }
+  }
+}

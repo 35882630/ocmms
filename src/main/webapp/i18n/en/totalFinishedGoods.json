@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "totalFinishedGoods": {
+      "home": {
+        "title": "Total Finished Goods",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Total Finished Goods",
+        "createOrEditLabel": "Create or edit a Total Finished Goods",
+        "notFound": "No Total Finished Goods found"
+      },
+      "created": "A new Total Finished Goods is created with identifier { param }",
+      "updated": "A Total Finished Goods is updated with identifier { param }",
+      "deleted": "A Total Finished Goods is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Total Finished Goods { id }?"
+      },
+      "detail": {
+        "title": "Total Finished Goods"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

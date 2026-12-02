@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "materialCategory": {
+      "home": {
+        "title": "Material Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Category",
+        "createOrEditLabel": "创建或编辑 Material Category",
+        "notFound": "No Material Categories found"
+      },
+      "created": "Material Category { param } 创建成功",
+      "updated": "Material Category { param } 更新成功",
+      "deleted": "Material Category { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Category { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "memo": "Memo"
+    }
+  }
+}

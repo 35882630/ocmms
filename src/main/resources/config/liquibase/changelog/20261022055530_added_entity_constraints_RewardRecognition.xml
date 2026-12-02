@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity RewardRecognition.
+    -->
+    <changeSet id="20261022055530-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="member_id"
+                                 baseTableName="reward_recognition"
+                                 constraintName="fk_reward_recognition__member_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="release_id"
+                                 baseTableName="reward_recognition"
+                                 constraintName="fk_reward_recognition__release_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "equipmentCategory": {
+      "home": {
+        "title": "Equipment Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Equipment Category",
+        "createOrEditLabel": "Create or edit a Equipment Category",
+        "notFound": "No Equipment Categories found"
+      },
+      "created": "A new Equipment Category is created with identifier { param }",
+      "updated": "A Equipment Category is updated with identifier { param }",
+      "deleted": "A Equipment Category is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Equipment Category { id }?"
+      },
+      "detail": {
+        "title": "Equipment Category"
+      },
+      "id": "ID",
+      "description": "Description",
+      "code": "Code"
+    }
+  }
+}

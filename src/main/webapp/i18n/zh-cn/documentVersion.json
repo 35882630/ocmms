@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "documentVersion": {
+      "home": {
+        "title": "Document Versions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Document Version",
+        "createOrEditLabel": "创建或编辑 Document Version",
+        "notFound": "No Document Versions found"
+      },
+      "created": "Document Version { param } 创建成功",
+      "updated": "Document Version { param } 更新成功",
+      "deleted": "Document Version { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Document Version { id } 吗？"
+      },
+      "detail": {
+        "title": "Document Version"
+      },
+      "id": "ID",
+      "versionNumber": "Version Number",
+      "versionLabel": "Version Label",
+      "changeType": "Change Type",
+      "previousVersionNumber": "Previous Version Number",
+      "originalFileName": "Original File Name",
+      "storageKey": "Storage Key",
+      "contentType": "Content Type",
+      "sizeBytes": "Size Bytes",
+      "sha256": "Sha 256",
+      "changeSummary": "Change Summary",
+      "createdAt": "Created At",
+      "document": "Document",
+      "uploadedBy": "Uploaded By"
+    }
+  }
+}

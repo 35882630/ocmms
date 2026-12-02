@@ -1,0 +1,126 @@
+import { type Ref, computed, defineComponent, inject, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRoute, useRouter } from 'vue-router';
+
+import { useVuelidate } from '@vuelidate/core';
+
+import DashboardSubTopicService from '@/entities/dashboard-sub-topic/dashboard-sub-topic.service';
+import UnitOfMeasureService from '@/entities/unit-of-measure/unit-of-measure.service';
+import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat, useValidation } from '@/shared/composables';
+import { type IDashboardSubTopic } from '@/shared/model/dashboard-sub-topic.model';
+import { EhssRate, type IEhssRate } from '@/shared/model/ehss-rate.model';
+import { type IUnitOfMeasure } from '@/shared/model/unit-of-measure.model';
+
+import EhssRateService from './ehss-rate.service';
+
+export default defineComponent({
+  name: 'EhssRateUpdate',
+  setup() {
+    const ehssRateService = inject('ehssRateService', () => new EhssRateService());
+    const alertService = inject('alertService', () => useAlertService(), true);
+
+    const ehssRate: Ref<IEhssRate> = ref(new EhssRate());
+
+    const unitOfMeasureService = inject('unitOfMeasureService', () => new UnitOfMeasureService());
+
+    const unitOfMeasures: Ref<IUnitOfMeasure[]> = ref([]);
+
+    const dashboardSubTopicService = inject('dashboardSubTopicService', () => new DashboardSubTopicService());
+
+    const dashboardSubTopics: Ref<IDashboardSubTopic[]> = ref([]);
+    const isSaving = ref(false);
+    const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'en'), true);
+
+    const route = useRoute();
+    const router = useRouter();
+
+    const previousState = () => router.go(-1);
+
+    const retrieveEhssRate = async ehssRateId => {
+      try {
+        const res = await ehssRateService().find(ehssRateId);
+        res.dataRecordTime = new Date(res.dataRecordTime);
+        ehssRate.value = res;
+      } catch (error) {
+        alertService.showHttpError(error.response);
+      }
+    };
+
+    if (route.params?.ehssRateId) {
+      retrieveEhssRate(route.params.ehssRateId);
+    }
+
+    const initRelationships = () => {
+      unitOfMeasureService()
+        .retrieve()
+        .then(res => {
+          unitOfMeasures.value = res.data;
+        });
+      dashboardSubTopicService()
+        .retrieve()
+        .then(res => {
+          dashboardSubTopics.value = res.data;
+        });
+    };
+
+    initRelationships();
+
+    const { t: t$ } = useI18n();
+    const validations = useValidation();
+    const validationRules = {
+      dataRecordTime: {},
+      resultValue: {},
+      memo: {},
+      uom: {},
+      dashboardSubTopic: {},
+    };
+    const v$ = useVuelidate(validationRules, ehssRate as any);
+    v$.value.$validate();
+
+    return {
+      ehssRateService,
+      alertService,
+      ehssRate,
+      previousState,
+      isSaving,
+      currentLanguage,
+      unitOfMeasures,
+      dashboardSubTopics,
+      v$,
+      ...useDateFormat({ entityRef: ehssRate }),
+      t$,
+    };
+  },
+  created(): void {},
+  methods: {
+    save(): void {
+      this.isSaving = true;
+      if (this.ehssRate.id) {
+        this.ehssRateService()
+          .update(this.ehssRate)
+          .then(param => {
+            this.isSaving = false;
+            this.previousState();
+            this.alertService.showInfo(this.t$('ocmmsApp.ehssRate.updated', { param: param.id }));
+          })
+          .catch(error => {
+            this.isSaving = false;
+            this.alertService.showHttpError(error.response);
+          });
+      } else {
+        this.ehssRateService()
+          .create(this.ehssRate)
+          .then(param => {
+            this.isSaving = false;
+            this.previousState();
+            this.alertService.showSuccess(this.t$('ocmmsApp.ehssRate.created', { param: param.id }).toString());
+          })
+          .catch(error => {
+            this.isSaving = false;
+            this.alertService.showHttpError(error.response);
+          });
+      }
+    },
+  },
+});

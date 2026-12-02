@@ -1,0 +1,13 @@
+export enum DoorFunctionType {
+  GUARD_GATE = 'GUARD_GATE',
+
+  IT_ROOM = 'IT_ROOM',
+
+  OT_ROOM = 'OT_ROOM',
+
+  CONTROL_ROOM = 'CONTROL_ROOM',
+
+  OFFICE_ROOM = 'OFFICE_ROOM',
+
+  MEETING_ROOM = 'MEETING_ROOM',
+}

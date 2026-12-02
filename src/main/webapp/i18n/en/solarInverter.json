@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "solarInverter": {
+      "home": {
+        "title": "Solar Inverters",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Solar Inverter",
+        "createOrEditLabel": "Create or edit a Solar Inverter",
+        "notFound": "No Solar Inverters found"
+      },
+      "created": "A new Solar Inverter is created with identifier { param }",
+      "updated": "A Solar Inverter is updated with identifier { param }",
+      "deleted": "A Solar Inverter is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Solar Inverter { id }?"
+      },
+      "detail": {
+        "title": "Solar Inverter"
+      },
+      "id": "ID",
+      "inverterCode": "Inverter Code",
+      "serialNumber": "Serial Number",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "ratedAcPowerKw": "Rated Ac Power Kw",
+      "maxDcInputPowerKw": "Max Dc Input Power Kw",
+      "ratedEfficiencyPct": "Rated Efficiency Pct",
+      "mpptCount": "Mppt Count",
+      "commissionedAt": "Commissioned At",
+      "status": "Status",
+      "lastCommunicationAt": "Last Communication At",
+      "station": "Station"
+    }
+  }
+}

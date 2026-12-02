@@ -1,0 +1,175 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import axios from 'axios';
+import dayjs from 'dayjs';
+
+import { DATE_TIME_FORMAT } from '@/shared/composables/date-format';
+import { EhssRate } from '@/shared/model/ehss-rate.model';
+
+import EhssRateService from './ehss-rate.service';
+
+const error = {
+  response: {
+    status: null,
+    data: {
+      type: null,
+    },
+  },
+};
+
+const axiosStub = {
+  get: vi.spyOn(axios, 'get'),
+  post: vi.spyOn(axios, 'post'),
+  put: vi.spyOn(axios, 'put'),
+  patch: vi.spyOn(axios, 'patch'),
+  delete: vi.spyOn(axios, 'delete'),
+};
+
+describe('Service Tests', () => {
+  describe('EhssRate Service', () => {
+    let service: EhssRateService;
+    let elemDefault;
+    let currentDate: Date;
+
+    beforeEach(() => {
+      service = new EhssRateService();
+      currentDate = new Date();
+      elemDefault = new EhssRate(123, currentDate, 0, 'AAAAAAA');
+    });
+
+    describe('Service methods', () => {
+      it('should find an element', async () => {
+        const returnedFromService = { dataRecordTime: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        axiosStub.get.mockResolvedValue({ data: returnedFromService });
+
+        return service.find(123).then(res => {
+          expect(res).toMatchObject(elemDefault);
+        });
+      });
+
+      it('should not find an element', async () => {
+        axiosStub.get.mockRejectedValue(error);
+        return service
+          .find(123)
+          .then()
+          .catch(err => {
+            expect(err).toMatchObject(error);
+          });
+      });
+
+      it('should create a EhssRate', async () => {
+        const returnedFromService = { id: 123, dataRecordTime: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        const expected = { dataRecordTime: currentDate, ...returnedFromService };
+
+        axiosStub.post.mockResolvedValue({ data: returnedFromService });
+        return service.create({}).then(res => {
+          expect(res).toMatchObject(expected);
+        });
+      });
+
+      it('should not create a EhssRate', async () => {
+        axiosStub.post.mockRejectedValue(error);
+
+        return service
+          .create({})
+          .then()
+          .catch(err => {
+            expect(err).toMatchObject(error);
+          });
+      });
+
+      it('should update a EhssRate', async () => {
+        const returnedFromService = {
+          dataRecordTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          resultValue: 1,
+          memo: 'BBBBBB',
+          ...elemDefault,
+        };
+
+        const expected = { dataRecordTime: currentDate, ...returnedFromService };
+        axiosStub.put.mockResolvedValue({ data: returnedFromService });
+
+        return service.update(expected).then(res => {
+          expect(res).toMatchObject(expected);
+        });
+      });
+
+      it('should not update a EhssRate', async () => {
+        axiosStub.put.mockRejectedValue(error);
+
+        return service
+          .update({})
+          .then()
+          .catch(err => {
+            expect(err).toMatchObject(error);
+          });
+      });
+
+      it('should partial update a EhssRate', async () => {
+        const patchObject = { resultValue: 1, memo: 'BBBBBB', ...new EhssRate() };
+        const returnedFromService = Object.assign(patchObject, elemDefault);
+
+        const expected = { dataRecordTime: currentDate, ...returnedFromService };
+        axiosStub.patch.mockResolvedValue({ data: returnedFromService });
+
+        return service.partialUpdate(patchObject).then(res => {
+          expect(res).toMatchObject(expected);
+        });
+      });
+
+      it('should not partial update a EhssRate', async () => {
+        axiosStub.patch.mockRejectedValue(error);
+
+        return service
+          .partialUpdate({})
+          .then()
+          .catch(err => {
+            expect(err).toMatchObject(error);
+          });
+      });
+
+      it('should return a list of EhssRate', async () => {
+        const returnedFromService = {
+          dataRecordTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          resultValue: 1,
+          memo: 'BBBBBB',
+          ...elemDefault,
+        };
+        const expected = { dataRecordTime: currentDate, ...returnedFromService };
+        axiosStub.get.mockResolvedValue([returnedFromService]);
+        return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
+          expect(res).toContainEqual(expected);
+        });
+      });
+
+      it('should not return a list of EhssRate', async () => {
+        axiosStub.get.mockRejectedValue(error);
+
+        return service
+          .retrieve()
+          .then()
+          .catch(err => {
+            expect(err).toMatchObject(error);
+          });
+      });
+
+      it('should delete a EhssRate', async () => {
+        axiosStub.delete.mockResolvedValue({ ok: true });
+        return service.delete(123).then(res => {
+          expect(res.ok).toBeTruthy();
+        });
+      });
+
+      it('should not delete a EhssRate', async () => {
+        axiosStub.delete.mockRejectedValue(error);
+
+        return service
+          .delete(123)
+          .then()
+          .catch(err => {
+            expect(err).toMatchObject(error);
+          });
+      });
+    });
+  });
+});

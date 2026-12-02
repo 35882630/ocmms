@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity EquipmentMaintenancePlan.
+    -->
+    <changeSet id="20261202090008-1" author="jhipster">
+        <createTable tableName="equipment_maintenance_plan">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1500">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="plan_code" type="varchar(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_equipment_maintenance_plan__plan_code" />
+            </column>
+            <column name="title" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="plan_type" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="trigger_source" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="priority" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="planned_start" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="planned_finish" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="triggered_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="trigger_description" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="trigger_value" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="estimated_duration_hours" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="recurrence_value" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="recurrence_unit" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="memo" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="equipment_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="inspection_standard_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="maintenance_standard_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="condition_rule_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="overhaul_standard_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="assigned_to_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="equipment_maintenance_plan" columnName="planned_start" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="equipment_maintenance_plan" columnName="planned_finish" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="equipment_maintenance_plan" columnName="triggered_at" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261202090008-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/equipment_maintenance_plan.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="equipment_maintenance_plan"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="plan_code" type="string"/>
+            <column name="title" type="string"/>
+            <column name="plan_type" type="string"/>
+            <column name="status" type="string"/>
+            <column name="trigger_source" type="string"/>
+            <column name="priority" type="string"/>
+            <column name="planned_start" type="date"/>
+            <column name="planned_finish" type="date"/>
+            <column name="triggered_at" type="date"/>
+            <column name="trigger_description" type="clob"/>
+            <column name="trigger_value" type="numeric"/>
+            <column name="estimated_duration_hours" type="numeric"/>
+            <column name="recurrence_value" type="numeric"/>
+            <column name="recurrence_unit" type="string"/>
+            <column name="memo" type="clob"/>
+            <column name="equipment_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

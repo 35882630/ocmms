@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "electricityConsumption": {
+      "home": {
+        "title": "Electricity Consumptions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Electricity Consumption",
+        "createOrEditLabel": "Create or edit a Electricity Consumption",
+        "notFound": "No Electricity Consumptions found"
+      },
+      "created": "A new Electricity Consumption is created with identifier { param }",
+      "updated": "A Electricity Consumption is updated with identifier { param }",
+      "deleted": "A Electricity Consumption is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Electricity Consumption { id }?"
+      },
+      "detail": {
+        "title": "Electricity Consumption"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "electricityType": "Electricity Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "previousReading": "Previous Reading",
+      "currentReading": "Current Reading",
+      "consumptionKwh": "Consumption Kwh",
+      "recordQuality": "Record Quality",
+      "meter": "Meter",
+      "plantSection": "Plant Section",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

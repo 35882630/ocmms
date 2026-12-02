@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20261022055821",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "safetyDayType",
+      "fieldType": "SafetyDayType",
+      "fieldValues": "NOSHOW,CURRENT,HISTORICAL"
+    },
+    {
+      "fieldName": "startDay",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "days",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "endDay",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "SafetyOperationDay",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

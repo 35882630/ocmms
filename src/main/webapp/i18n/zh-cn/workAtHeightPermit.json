@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "workAtHeightPermit": {
+      "home": {
+        "title": "Work At Height Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work At Height Permit",
+        "createOrEditLabel": "创建或编辑 Work At Height Permit",
+        "notFound": "No Work At Height Permits found"
+      },
+      "created": "Work At Height Permit { param } 创建成功",
+      "updated": "Work At Height Permit { param } 更新成功",
+      "deleted": "Work At Height Permit { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work At Height Permit { id } 吗？"
+      },
+      "detail": {
+        "title": "Work At Height Permit"
+      },
+      "id": "ID",
+      "workHeightMeters": "Work Height Meters",
+      "fallProtectionRequired": "Fall Protection Required",
+      "fallProtectionInspected": "Fall Protection Inspected",
+      "scaffoldUsed": "Scaffold Used",
+      "scaffoldInspectionValid": "Scaffold Inspection Valid",
+      "rescuePlan": "Rescue Plan",
+      "workPermit": "Work Permit"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "SolarStationStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "INACTIVE": "INACTIVE",
+      "MAINTENANCE": "MAINTENANCE"
+    }
+  }
+}

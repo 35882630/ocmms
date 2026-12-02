@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "maintenanceExecution": {
+      "home": {
+        "title": "Maintenance Executions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Maintenance Execution",
+        "createOrEditLabel": "Create or edit a Maintenance Execution",
+        "notFound": "No Maintenance Executions found"
+      },
+      "created": "A new Maintenance Execution is created with identifier { param }",
+      "updated": "A Maintenance Execution is updated with identifier { param }",
+      "deleted": "A Maintenance Execution is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Maintenance Execution { id }?"
+      },
+      "detail": {
+        "title": "Maintenance Execution"
+      },
+      "id": "ID",
+      "executionCode": "Execution Code",
+      "status": "Status",
+      "result": "Result",
+      "actualStart": "Actual Start",
+      "actualFinish": "Actual Finish",
+      "findings": "Findings",
+      "workPerformed": "Work Performed",
+      "downtimeMinutes": "Downtime Minutes",
+      "laborHours": "Labor Hours",
+      "totalCost": "Total Cost",
+      "followUpRequired": "Follow Up Required",
+      "followUpDescription": "Follow Up Description",
+      "signoffNotes": "Signoff Notes",
+      "plan": "Plan",
+      "executedBy": "Executed By"
+    }
+  }
+}

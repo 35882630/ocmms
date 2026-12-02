@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "IncidentCategory": {
+      "null": "",
+      "SAFETYOBSERVATION": "SAFETYOBSERVATION",
+      "INCIDENT": "INCIDENT"
+    }
+  }
+}

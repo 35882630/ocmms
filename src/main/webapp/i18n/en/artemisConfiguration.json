@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "artemisConfiguration": {
+      "home": {
+        "title": "Artemis Configurations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Artemis Configuration",
+        "createOrEditLabel": "Create or edit a Artemis Configuration",
+        "notFound": "No Artemis Configurations found"
+      },
+      "created": "A new Artemis Configuration is created with identifier { param }",
+      "updated": "A Artemis Configuration is updated with identifier { param }",
+      "deleted": "A Artemis Configuration is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Artemis Configuration { id }?"
+      },
+      "detail": {
+        "title": "Artemis Configuration"
+      },
+      "id": "ID",
+      "path": "Path",
+      "host": "Host",
+      "appKey": "App Key",
+      "appSecret": "App Secret",
+      "pageSize": "Page Size",
+      "enabled": "Enabled"
+    }
+  }
+}

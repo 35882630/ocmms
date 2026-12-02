@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "WorkShiftType": {
+      "null": "",
+      "DAY": "DAY",
+      "NIGHT": "NIGHT",
+      "ROTATING": "ROTATING",
+      "FLEXIBLE": "FLEXIBLE"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "annotations": {
+    "changelogDate": "20261201161530",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "tagUid",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "tid",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "tagType",
+      "fieldType": "RfidTagType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "UHF,HF,LF,NFC,OTHER"
+    },
+    {
+      "fieldName": "goodsType",
+      "fieldType": "RfidGoodsType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "MATERIAL,EQUIPMENT,FIXED_ASSET,OTHER"
+    },
+    {
+      "fieldName": "goodsCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "goodsName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "tagStatus",
+      "fieldType": "RfidTagStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVE,INACTIVE,LOST,RETIRED"
+    },
+    {
+      "fieldName": "trackingStatus",
+      "fieldType": "RfidTrackingStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "UNKNOWN,IN_STOCK,IN_TRANSIT,STORED,ISSUED,DISPATCHED"
+    },
+    {
+      "fieldName": "registeredAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastSeenAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "lastSignalStrength",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "lastEventType",
+      "fieldType": "RfidEventType",
+      "fieldValues": "INVENTORY,ENTER,EXIT,TAMPER,UNKNOWN"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RfidTag",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "materialInventory",
+      "relationshipName": "materialInventory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "assetCode",
+      "otherEntityName": "fixedAsset",
+      "relationshipName": "fixedAsset",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "lastKnownFunctionalLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "warehouse",
+      "relationshipName": "lastKnownWarehouse",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

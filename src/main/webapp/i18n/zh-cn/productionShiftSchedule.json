@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "productionShiftSchedule": {
+      "home": {
+        "title": "Production Shift Schedules",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Production Shift Schedule",
+        "createOrEditLabel": "创建或编辑 Production Shift Schedule",
+        "notFound": "No Production Shift Schedules found"
+      },
+      "created": "Production Shift Schedule { param } 创建成功",
+      "updated": "Production Shift Schedule { param } 更新成功",
+      "deleted": "Production Shift Schedule { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Production Shift Schedule { id } 吗？"
+      },
+      "detail": {
+        "title": "Production Shift Schedule"
+      },
+      "id": "ID",
+      "scheduleCode": "Schedule Code",
+      "workDate": "Work Date",
+      "plannedStart": "Planned Start",
+      "plannedEnd": "Planned End",
+      "plannedQuantity": "Planned Quantity",
+      "status": "Status",
+      "memo": "Memo",
+      "workShift": "Work Shift",
+      "plantSection": "Plant Section",
+      "processOrder": "Process Order"
+    }
+  }
+}

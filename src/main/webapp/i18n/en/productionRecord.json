@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "productionRecord": {
+      "home": {
+        "title": "Production Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Production Record",
+        "createOrEditLabel": "Create or edit a Production Record",
+        "notFound": "No Production Records found"
+      },
+      "created": "A new Production Record is created with identifier { param }",
+      "updated": "A Production Record is updated with identifier { param }",
+      "deleted": "A Production Record is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Production Record { id }?"
+      },
+      "detail": {
+        "title": "Production Record"
+      },
+      "id": "ID",
+      "recordCode": "Record Code",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "productionType": "Production Type",
+      "productCode": "Product Code",
+      "productName": "Product Name",
+      "producedQuantity": "Produced Quantity",
+      "goodQuantity": "Good Quantity",
+      "scrapQuantity": "Scrap Quantity",
+      "recordedAt": "Recorded At",
+      "memo": "Memo",
+      "productionShiftSchedule": "Production Shift Schedule",
+      "plantSection": "Plant Section",
+      "unit": "Unit",
+      "processOrder": "Process Order"
+    }
+  }
+}

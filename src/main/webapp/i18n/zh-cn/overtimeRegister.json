@@ -1,0 +1,42 @@
+{
+  "ocmmsApp": {
+    "overtimeRegister": {
+      "home": {
+        "title": "Overtime Registers",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Overtime Register",
+        "createOrEditLabel": "创建或编辑 Overtime Register",
+        "notFound": "No Overtime Registers found"
+      },
+      "created": "Overtime Register { param } 创建成功",
+      "updated": "Overtime Register { param } 更新成功",
+      "deleted": "Overtime Register { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Overtime Register { id } 吗？"
+      },
+      "detail": {
+        "title": "Overtime Register"
+      },
+      "id": "ID",
+      "requestCode": "Request Code",
+      "startDateTime": "Start Date Time",
+      "endDateTime": "End Date Time",
+      "description": "Description",
+      "overtimeHours": "Overtime Hours",
+      "approvedHours": "Approved Hours",
+      "confirmedHours": "Confirmed Hours",
+      "payroll": "Payroll",
+      "overtimeType": "Overtime Type",
+      "compensationType": "Compensation Type",
+      "status": "Status",
+      "submittedAt": "Submitted At",
+      "requestDate": "Request Date",
+      "requestApproveDate": "Request Approve Date",
+      "confirmApproveDate": "Confirm Approve Date",
+      "memo": "Memo",
+      "requester": "Requester",
+      "approvedBy": "Approved By",
+      "confirmedBy": "Confirmed By"
+    }
+  }
+}

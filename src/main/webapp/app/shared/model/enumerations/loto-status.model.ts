@@ -1,0 +1,11 @@
+export enum LotoStatus {
+  DRAFT = 'DRAFT',
+
+  REVIEWING = 'REVIEWING',
+
+  APPROVING = 'APPROVING',
+
+  COMPLETED = 'COMPLETED',
+
+  REJECTED = 'REJECTED',
+}

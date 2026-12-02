@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "hotWorkPermit": {
+      "home": {
+        "title": "Hot Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Hot Work Permit",
+        "createOrEditLabel": "创建或编辑 Hot Work Permit",
+        "notFound": "No Hot Work Permits found"
+      },
+      "created": "Hot Work Permit { param } 创建成功",
+      "updated": "Hot Work Permit { param } 更新成功",
+      "deleted": "Hot Work Permit { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Hot Work Permit { id } 吗？"
+      },
+      "detail": {
+        "title": "Hot Work Permit"
+      },
+      "id": "ID",
+      "activityType": "Activity Type",
+      "fireWatchRequired": "Fire Watch Required",
+      "fireWatchName": "Fire Watch Name",
+      "fireExtinguisherAvailable": "Fire Extinguisher Available",
+      "combustibleMaterialsCleared": "Combustible Materials Cleared",
+      "gasTestRequired": "Gas Test Required",
+      "gasTestResult": "Gas Test Result",
+      "fireBlanketUsed": "Fire Blanket Used",
+      "workPermit": "Work Permit"
+    }
+  }
+}

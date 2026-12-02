@@ -1,0 +1,47 @@
+{
+  "ocmmsApp": {
+    "projectTask": {
+      "home": {
+        "title": "Project Tasks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Project Task",
+        "createOrEditLabel": "创建或编辑 Project Task",
+        "notFound": "No Project Tasks found"
+      },
+      "created": "Project Task { param } 创建成功",
+      "updated": "Project Task { param } 更新成功",
+      "deleted": "Project Task { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Project Task { id } 吗？"
+      },
+      "detail": {
+        "title": "Project Task"
+      },
+      "id": "ID",
+      "taskCode": "Task Code",
+      "wbsCode": "Wbs Code",
+      "name": "Name",
+      "description": "Description",
+      "taskType": "Task Type",
+      "status": "Status",
+      "priority": "Priority",
+      "sortOrder": "Sort Order",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "baselineStart": "Baseline Start",
+      "baselineFinish": "Baseline Finish",
+      "actualStart": "Actual Start",
+      "actualFinish": "Actual Finish",
+      "progressPct": "Progress Pct",
+      "estimatedHours": "Estimated Hours",
+      "actualHours": "Actual Hours",
+      "plannedCost": "Planned Cost",
+      "actualCost": "Actual Cost",
+      "project": "Project",
+      "plan": "Plan",
+      "parent": "Parent",
+      "assignee": "Assignee",
+      "children": "Children"
+    }
+  }
+}

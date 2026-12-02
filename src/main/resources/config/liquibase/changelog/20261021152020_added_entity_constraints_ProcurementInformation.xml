@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ProcurementInformation.
+    -->
+    <changeSet id="20261021152020-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="requester_id"
+                                 baseTableName="procurement_information"
+                                 constraintName="fk_procurement_information__requester_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="procurement_information"
+                                 constraintName="fk_procurement_information__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="currency_id"
+                                 baseTableName="procurement_information"
+                                 constraintName="fk_procurement_information__currency_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="currency"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="purchase_request_priority_id"
+                                 baseTableName="procurement_information"
+                                 constraintName="fk_procurement_information__purchase_request_priority_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="purchase_request_priority"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="purchase_request_category_id"
+                                 baseTableName="procurement_information"
+                                 constraintName="fk_procurement_information__purchase_request_category_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="purchase_request_category"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="supplier_id"
+                                 baseTableName="procurement_information"
+                                 constraintName="fk_procurement_information__supplier_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "OvertimeType": {
+      "null": "",
+      "PLAN": "PLAN",
+      "UNPLAN": "UNPLAN"
+    }
+  }
+}

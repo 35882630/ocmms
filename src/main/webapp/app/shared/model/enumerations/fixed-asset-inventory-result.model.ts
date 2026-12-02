@@ -1,0 +1,13 @@
+export enum FixedAssetInventoryResult {
+  PENDING = 'PENDING',
+
+  MATCHED = 'MATCHED',
+
+  MISMATCH = 'MISMATCH',
+
+  MISSING = 'MISSING',
+
+  UNREGISTERED = 'UNREGISTERED',
+
+  EXCLUDED = 'EXCLUDED',
+}

@@ -1,0 +1,74 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162456",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "periodType",
+      "fieldType": "SolarGenerationPeriod",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "FIFTEEN_MINUTES,HOUR,DAY,MONTH"
+    },
+    {
+      "fieldName": "periodStart",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "periodEnd",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "energyKwh",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "maxPowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "averagePowerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "installedDcCapacityKwSnapshot",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "specificYieldKwhPerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "performanceRatioPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "availabilityPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "faultCount",
+      "fieldType": "Integer"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "SolarGenerationHistory",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "inverterCode",
+      "otherEntityName": "solarInverter",
+      "relationshipName": "inverter",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

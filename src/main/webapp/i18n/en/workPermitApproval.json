@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "workPermitApproval": {
+      "home": {
+        "title": "Work Permit Approvals",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Permit Approval",
+        "createOrEditLabel": "Create or edit a Work Permit Approval",
+        "notFound": "No Work Permit Approvals found"
+      },
+      "created": "A new Work Permit Approval is created with identifier { param }",
+      "updated": "A Work Permit Approval is updated with identifier { param }",
+      "deleted": "A Work Permit Approval is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work Permit Approval { id }?"
+      },
+      "detail": {
+        "title": "Work Permit Approval"
+      },
+      "id": "ID",
+      "stepNumber": "Step Number",
+      "stage": "Stage",
+      "status": "Status",
+      "comment": "Comment",
+      "assignedAt": "Assigned At",
+      "decidedAt": "Decided At",
+      "workPermit": "Work Permit",
+      "reviewer": "Reviewer",
+      "actionBy": "Action By"
+    }
+  }
+}

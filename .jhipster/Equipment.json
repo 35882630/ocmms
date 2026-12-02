@@ -1,0 +1,164 @@
+{
+  "annotations": {
+    "changelogDate": "20261022001048",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "tag",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "modelNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "serialNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "manufactureDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dimension",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "grossWeight",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "onServiceDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "ehssCritical",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "regulatory",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "warrantyStartDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "warrantyEndDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "disposedDate",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Equipment",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "organization",
+      "relationshipName": "manufacturer",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "plantSection",
+      "relationshipName": "plantSection",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "equipmentCategory",
+      "relationshipName": "equipmentCategory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "equipmentType",
+      "relationshipName": "equipmentType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "plantLocation",
+      "relationshipName": "plantLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "measurement",
+      "otherEntityName": "unitOfMeasure",
+      "relationshipName": "weightUom",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "purchaseOrder",
+      "otherEntityName": "procurementInformation",
+      "relationshipName": "procurementInformation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "ehssCriticalType",
+      "relationshipName": "ehssCriticalType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "regulatoryType",
+      "relationshipName": "regulatoryType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "equipmentStatus",
+      "relationshipName": "equipmentStatus",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "owner",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "assetCode",
+      "otherEntityName": "fixedAsset",
+      "relationshipName": "fixedAsset",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "materialInventory",
+      "relationshipName": "materialInventory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

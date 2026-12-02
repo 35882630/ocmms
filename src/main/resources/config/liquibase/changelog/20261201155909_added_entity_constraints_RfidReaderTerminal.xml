@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity RfidReaderTerminal.
+    -->
+    <changeSet id="20261201155909-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="warehouse_id"
+                                 baseTableName="rfid_reader_terminal"
+                                 constraintName="fk_rfid_reader_terminal__warehouse_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="warehouse"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="functional_location_id"
+                                 baseTableName="rfid_reader_terminal"
+                                 constraintName="fk_rfid_reader_terminal__functional_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+    </changeSet>
+</databaseChangeLog>

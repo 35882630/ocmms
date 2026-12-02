@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "customerVoice": {
+      "home": {
+        "title": "Customer Voices",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Customer Voice",
+        "createOrEditLabel": "Create or edit a Customer Voice",
+        "notFound": "No Customer Voices found"
+      },
+      "created": "A new Customer Voice is created with identifier { param }",
+      "updated": "A Customer Voice is updated with identifier { param }",
+      "deleted": "A Customer Voice is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Customer Voice { id }?"
+      },
+      "detail": {
+        "title": "Customer Voice"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

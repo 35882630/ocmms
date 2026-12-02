@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "lotoGeneralInformation": {
+      "home": {
+        "title": "Loto General Informations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Loto General Information",
+        "createOrEditLabel": "创建或编辑 Loto General Information",
+        "notFound": "No Loto General Informations found"
+      },
+      "created": "Loto General Information { param } 创建成功",
+      "updated": "Loto General Information { param } 更新成功",
+      "deleted": "Loto General Information { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Loto General Information { id } 吗？"
+      },
+      "detail": {
+        "title": "Loto General Information"
+      },
+      "id": "ID",
+      "logoUrl": "Logo Url",
+      "preparation": "Preparation",
+      "restorationEnergySource": "Restoration Energy Source",
+      "safetyReminder": "Safety Reminder",
+      "shutdown": "Shutdown",
+      "title": "Title",
+      "execution": "Execution",
+      "pointReminder": "Point Reminder"
+    }
+  }
+}

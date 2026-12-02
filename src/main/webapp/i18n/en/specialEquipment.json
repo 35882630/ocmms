@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "specialEquipment": {
+      "home": {
+        "title": "Special Equipments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Special Equipment",
+        "createOrEditLabel": "Create or edit a Special Equipment",
+        "notFound": "No Special Equipments found"
+      },
+      "created": "A new Special Equipment is created with identifier { param }",
+      "updated": "A Special Equipment is updated with identifier { param }",
+      "deleted": "A Special Equipment is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Special Equipment { id }?"
+      },
+      "detail": {
+        "title": "Special Equipment"
+      },
+      "id": "ID",
+      "buildDate": "Build Date",
+      "buildUnitName": "Build Unit Name",
+      "buildUnitUnitCode": "Build Unit Unit Code",
+      "unitName": "Unit Name",
+      "desUseDate": "Des Use Date"
+    }
+  }
+}

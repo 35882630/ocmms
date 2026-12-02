@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "materialType": {
+      "home": {
+        "title": "Material Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Type",
+        "createOrEditLabel": "创建或编辑 Material Type",
+        "notFound": "No Material Types found"
+      },
+      "created": "Material Type { param } 创建成功",
+      "updated": "Material Type { param } 更新成功",
+      "deleted": "Material Type { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Type { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

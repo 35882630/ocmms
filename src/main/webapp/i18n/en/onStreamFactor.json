@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "onStreamFactor": {
+      "home": {
+        "title": "On Stream Factors",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new On Stream Factor",
+        "createOrEditLabel": "Create or edit a On Stream Factor",
+        "notFound": "No On Stream Factors found"
+      },
+      "created": "A new On Stream Factor is created with identifier { param }",
+      "updated": "A On Stream Factor is updated with identifier { param }",
+      "deleted": "A On Stream Factor is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete On Stream Factor { id }?"
+      },
+      "detail": {
+        "title": "On Stream Factor"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "ProjectPlanType": {
+      "null": "",
+      "INITIAL": "INITIAL",
+      "BASELINE": "BASELINE",
+      "REVISION": "REVISION"
+    }
+  }
+}

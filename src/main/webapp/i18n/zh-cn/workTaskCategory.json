@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "workTaskCategory": {
+      "home": {
+        "title": "Work Task Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Task Category",
+        "createOrEditLabel": "创建或编辑 Work Task Category",
+        "notFound": "No Work Task Categories found"
+      },
+      "created": "Work Task Category { param } 创建成功",
+      "updated": "Work Task Category { param } 更新成功",
+      "deleted": "Work Task Category { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Task Category { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Task Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "workTask": "Work Task"
+    }
+  }
+}

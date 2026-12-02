@@ -1,0 +1,69 @@
+{
+  "annotations": {
+    "changelogDate": "20261201165726",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "executionDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "progressPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "workedHours",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "completedWork",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "issues",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "nextSteps",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ProjectExecutionStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ON_TRACK,AT_RISK,BLOCKED,COMPLETED"
+    },
+    {
+      "fieldName": "recordedAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ProjectExecutionRecord",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "taskCode",
+      "otherEntityName": "projectTask",
+      "relationshipName": "projectTask",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "recordedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

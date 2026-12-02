@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "hotWorkPermit": {
+      "home": {
+        "title": "Hot Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Hot Work Permit",
+        "createOrEditLabel": "Create or edit a Hot Work Permit",
+        "notFound": "No Hot Work Permits found"
+      },
+      "created": "A new Hot Work Permit is created with identifier { param }",
+      "updated": "A Hot Work Permit is updated with identifier { param }",
+      "deleted": "A Hot Work Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Hot Work Permit { id }?"
+      },
+      "detail": {
+        "title": "Hot Work Permit"
+      },
+      "id": "ID",
+      "activityType": "Activity Type",
+      "fireWatchRequired": "Fire Watch Required",
+      "fireWatchName": "Fire Watch Name",
+      "fireExtinguisherAvailable": "Fire Extinguisher Available",
+      "combustibleMaterialsCleared": "Combustible Materials Cleared",
+      "gasTestRequired": "Gas Test Required",
+      "gasTestResult": "Gas Test Result",
+      "fireBlanketUsed": "Fire Blanket Used",
+      "workPermit": "Work Permit"
+    }
+  }
+}

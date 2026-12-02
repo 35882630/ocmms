@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "unspscCode": {
+      "home": {
+        "title": "Unspsc Codes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Unspsc Code",
+        "createOrEditLabel": "创建或编辑 Unspsc Code",
+        "notFound": "No Unspsc Codes found"
+      },
+      "created": "Unspsc Code { param } 创建成功",
+      "updated": "Unspsc Code { param } 更新成功",
+      "deleted": "Unspsc Code { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Unspsc Code { id } 吗？"
+      },
+      "detail": {
+        "title": "Unspsc Code"
+      },
+      "id": "ID",
+      "code": "Code",
+      "chineseDescription": "Chinese Description",
+      "englishDescription": "English Description",
+      "memo": "Memo",
+      "root": "Root"
+    }
+  }
+}

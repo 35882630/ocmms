@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "accessMember": {
+      "home": {
+        "title": "Access Members",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Access Member",
+        "createOrEditLabel": "Create or edit a Access Member",
+        "notFound": "No Access Members found"
+      },
+      "created": "A new Access Member is created with identifier { param }",
+      "updated": "A Access Member is updated with identifier { param }",
+      "deleted": "A Access Member is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Access Member { id }?"
+      },
+      "detail": {
+        "title": "Access Member"
+      },
+      "id": "ID",
+      "orgIndexCode": "Org Index Code",
+      "orgName": "Org Name",
+      "personId": "Person Id",
+      "personName": "Person Name",
+      "inAndOutType": "In And Out Type",
+      "lastEventTime": "Last Event Time"
+    }
+  }
+}

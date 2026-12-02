@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "otDevice": {
+      "home": {
+        "title": "Ot Devices",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ot Device",
+        "createOrEditLabel": "Create or edit a Ot Device",
+        "notFound": "No Ot Devices found"
+      },
+      "created": "A new Ot Device is created with identifier { param }",
+      "updated": "A Ot Device is updated with identifier { param }",
+      "deleted": "A Ot Device is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Ot Device { id }?"
+      },
+      "detail": {
+        "title": "Ot Device"
+      },
+      "id": "ID",
+      "description": "Description",
+      "name": "Name",
+      "ipAddress": "Ip Address",
+      "memo": "Memo",
+      "model": "Model",
+      "location": "Location",
+      "subnetMask": "Subnet Mask",
+      "userName": "User Name",
+      "password": "Password"
+    }
+  }
+}

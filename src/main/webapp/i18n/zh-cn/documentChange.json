@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "documentChange": {
+      "home": {
+        "title": "Document Changes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Document Change",
+        "createOrEditLabel": "创建或编辑 Document Change",
+        "notFound": "No Document Changes found"
+      },
+      "created": "Document Change { param } 创建成功",
+      "updated": "Document Change { param } 更新成功",
+      "deleted": "Document Change { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Document Change { id } 吗？"
+      },
+      "detail": {
+        "title": "Document Change"
+      },
+      "id": "ID",
+      "changeType": "Change Type",
+      "changedAt": "Changed At",
+      "summary": "Summary",
+      "changedFields": "Changed Fields",
+      "previousTitle": "Previous Title",
+      "currentTitle": "Current Title",
+      "previousParentCode": "Previous Parent Code",
+      "currentParentCode": "Current Parent Code",
+      "previousVersionNumber": "Previous Version Number",
+      "currentVersionNumber": "Current Version Number",
+      "previousContentHash": "Previous Content Hash",
+      "currentContentHash": "Current Content Hash",
+      "beforeMetadata": "Before Metadata",
+      "afterMetadata": "After Metadata",
+      "document": "Document",
+      "documentVersion": "Document Version",
+      "changedBy": "Changed By"
+    }
+  }
+}

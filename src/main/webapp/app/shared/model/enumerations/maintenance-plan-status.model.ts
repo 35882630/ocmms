@@ -1,0 +1,15 @@
+export enum MaintenancePlanStatus {
+  DRAFT = 'DRAFT',
+
+  PLANNED = 'PLANNED',
+
+  APPROVED = 'APPROVED',
+
+  IN_PROGRESS = 'IN_PROGRESS',
+
+  COMPLETED = 'COMPLETED',
+
+  CANCELLED = 'CANCELLED',
+
+  OVERDUE = 'OVERDUE',
+}

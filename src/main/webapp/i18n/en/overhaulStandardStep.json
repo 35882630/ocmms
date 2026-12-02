@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "overhaulStandardStep": {
+      "home": {
+        "title": "Overhaul Standard Steps",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Overhaul Standard Step",
+        "createOrEditLabel": "Create or edit a Overhaul Standard Step",
+        "notFound": "No Overhaul Standard Steps found"
+      },
+      "created": "A new Overhaul Standard Step is created with identifier { param }",
+      "updated": "A Overhaul Standard Step is updated with identifier { param }",
+      "deleted": "A Overhaul Standard Step is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Overhaul Standard Step { id }?"
+      },
+      "detail": {
+        "title": "Overhaul Standard Step"
+      },
+      "id": "ID",
+      "stepCode": "Step Code",
+      "sequenceNumber": "Sequence Number",
+      "name": "Name",
+      "description": "Description",
+      "acceptanceCriteria": "Acceptance Criteria",
+      "mandatory": "Mandatory",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "standard": "Standard"
+    }
+  }
+}

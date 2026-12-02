@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "confinedSpacePermit": {
+      "home": {
+        "title": "Confined Space Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Confined Space Permit",
+        "createOrEditLabel": "Create or edit a Confined Space Permit",
+        "notFound": "No Confined Space Permits found"
+      },
+      "created": "A new Confined Space Permit is created with identifier { param }",
+      "updated": "A Confined Space Permit is updated with identifier { param }",
+      "deleted": "A Confined Space Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Confined Space Permit { id }?"
+      },
+      "detail": {
+        "title": "Confined Space Permit"
+      },
+      "id": "ID",
+      "spaceDescription": "Space Description",
+      "oxygenPercent": "Oxygen Percent",
+      "combustibleGasPercentLEL": "Combustible Gas Percent LEL",
+      "toxicGasPpm": "Toxic Gas Ppm",
+      "ventilationProvided": "Ventilation Provided",
+      "attendantName": "Attendant Name",
+      "rescuePlan": "Rescue Plan",
+      "isolationVerified": "Isolation Verified",
+      "workPermit": "Work Permit"
+    }
+  }
+}

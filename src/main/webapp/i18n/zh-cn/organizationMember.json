@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "organizationMember": {
+      "home": {
+        "title": "Organization Members",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Organization Member",
+        "createOrEditLabel": "创建或编辑 Organization Member",
+        "notFound": "No Organization Members found"
+      },
+      "created": "Organization Member { param } 创建成功",
+      "updated": "Organization Member { param } 更新成功",
+      "deleted": "Organization Member { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Organization Member { id } 吗？"
+      },
+      "detail": {
+        "title": "Organization Member"
+      },
+      "id": "ID",
+      "department": "Department",
+      "personnelId": "Personnel Id",
+      "fullName": "Full Name",
+      "phone": "Phone",
+      "enrollmentDate": "Enrollment Date",
+      "resignationDate": "Resignation Date",
+      "memo": "Memo",
+      "memberType": "Member Type",
+      "user": "User",
+      "organization": "Organization"
+    }
+  }
+}

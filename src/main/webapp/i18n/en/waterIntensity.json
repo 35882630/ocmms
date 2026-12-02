@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "waterIntensity": {
+      "home": {
+        "title": "Water Intensities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Water Intensity",
+        "createOrEditLabel": "Create or edit a Water Intensity",
+        "notFound": "No Water Intensities found"
+      },
+      "created": "A new Water Intensity is created with identifier { param }",
+      "updated": "A Water Intensity is updated with identifier { param }",
+      "deleted": "A Water Intensity is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Water Intensity { id }?"
+      },
+      "detail": {
+        "title": "Water Intensity"
+      },
+      "id": "ID",
+      "resultValue": "Result Value",
+      "dataRecordTime": "Data Record Time",
+      "memo": "Memo",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "consumptionM3": "Consumption M 3",
+      "productionQuantity": "Production Quantity",
+      "plantSection": "Plant Section",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

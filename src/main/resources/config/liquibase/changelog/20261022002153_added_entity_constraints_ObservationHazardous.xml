@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ObservationHazardous.
+    -->
+    <changeSet id="20261022002153-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="submitter_id"
+                                 baseTableName="observation_hazardous"
+                                 constraintName="fk_observation_hazardous__submitter_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="owner_id"
+                                 baseTableName="observation_hazardous"
+                                 constraintName="fk_observation_hazardous__owner_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="functional_location_id"
+                                 baseTableName="observation_hazardous"
+                                 constraintName="fk_observation_hazardous__functional_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="observation_hazardous"
+                                 constraintName="fk_observation_hazardous__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="abc_indicator_id"
+                                 baseTableName="observation_hazardous"
+                                 constraintName="fk_observation_hazardous__abc_indicator_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="abc_indicator"
+                                 />
+    </changeSet>
+</databaseChangeLog>

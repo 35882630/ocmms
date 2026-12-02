@@ -1,0 +1,29 @@
+{
+  "ocmmsApp": {
+    "ehssCriticalType": {
+      "home": {
+        "title": "Ehss Critical Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ehss Critical Type",
+        "createOrEditLabel": "Create or edit a Ehss Critical Type",
+        "notFound": "No Ehss Critical Types found"
+      },
+      "created": "A new Ehss Critical Type is created with identifier { param }",
+      "updated": "A Ehss Critical Type is updated with identifier { param }",
+      "deleted": "A Ehss Critical Type is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Ehss Critical Type { id }?"
+      },
+      "detail": {
+        "title": "Ehss Critical Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "root": "Root",
+      "description": "Description",
+      "riskMatrix": "Risk Matrix",
+      "memo": "Memo",
+      "parentCriticalType": "Parent Critical Type"
+    }
+  }
+}

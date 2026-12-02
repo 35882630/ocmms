@@ -1,0 +1,47 @@
+{
+  "ocmmsApp": {
+    "projectTask": {
+      "home": {
+        "title": "Project Tasks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project Task",
+        "createOrEditLabel": "Create or edit a Project Task",
+        "notFound": "No Project Tasks found"
+      },
+      "created": "A new Project Task is created with identifier { param }",
+      "updated": "A Project Task is updated with identifier { param }",
+      "deleted": "A Project Task is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project Task { id }?"
+      },
+      "detail": {
+        "title": "Project Task"
+      },
+      "id": "ID",
+      "taskCode": "Task Code",
+      "wbsCode": "Wbs Code",
+      "name": "Name",
+      "description": "Description",
+      "taskType": "Task Type",
+      "status": "Status",
+      "priority": "Priority",
+      "sortOrder": "Sort Order",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "baselineStart": "Baseline Start",
+      "baselineFinish": "Baseline Finish",
+      "actualStart": "Actual Start",
+      "actualFinish": "Actual Finish",
+      "progressPct": "Progress Pct",
+      "estimatedHours": "Estimated Hours",
+      "actualHours": "Actual Hours",
+      "plannedCost": "Planned Cost",
+      "actualCost": "Actual Cost",
+      "project": "Project",
+      "plan": "Plan",
+      "parent": "Parent",
+      "assignee": "Assignee",
+      "children": "Children"
+    }
+  }
+}

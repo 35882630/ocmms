@@ -1,0 +1,98 @@
+{
+  "annotations": {
+    "changelogDate": "20261112060828",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "barContent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lotoTag",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nextReviewDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "note",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "deviceDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "LotoStatus",
+      "fieldValues": "DRAFT,REVIEWING,APPROVING,COMPLETED,REJECTED"
+    },
+    {
+      "fieldName": "developedDate",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "reviewedDate",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "processComment",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "releasedDate",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "version",
+      "fieldType": "Long"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "LotoLabelInformation",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "developedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "reviewedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "releasedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "title",
+      "otherEntityName": "lotoGeneralInformation",
+      "relationshipName": "lotoGeneralInformation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

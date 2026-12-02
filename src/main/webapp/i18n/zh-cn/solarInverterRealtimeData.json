@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "solarInverterRealtimeData": {
+      "home": {
+        "title": "Solar Inverter Realtime Data",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Inverter Realtime Data",
+        "createOrEditLabel": "创建或编辑 Solar Inverter Realtime Data",
+        "notFound": "No Solar Inverter Realtime Data found"
+      },
+      "created": "Solar Inverter Realtime Data { param } 创建成功",
+      "updated": "Solar Inverter Realtime Data { param } 更新成功",
+      "deleted": "Solar Inverter Realtime Data { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Inverter Realtime Data { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Inverter Realtime Data"
+      },
+      "id": "ID",
+      "sampledAt": "Sampled At",
+      "receivedAt": "Received At",
+      "dcPowerKw": "Dc Power Kw",
+      "acPowerKw": "Ac Power Kw",
+      "dailyEnergyKwh": "Daily Energy Kwh",
+      "totalEnergyKwh": "Total Energy Kwh",
+      "irradianceWm2": "Irradiance Wm 2",
+      "moduleTemperatureC": "Module Temperature C",
+      "ambientTemperatureC": "Ambient Temperature C",
+      "gridVoltageV": "Grid Voltage V",
+      "gridFrequencyHz": "Grid Frequency Hz",
+      "powerFactor": "Power Factor",
+      "conversionEfficiencyPct": "Conversion Efficiency Pct",
+      "performanceRatioPct": "Performance Ratio Pct",
+      "installedDcCapacityKwSnapshot": "Installed Dc Capacity Kw Snapshot",
+      "operationState": "Operation State",
+      "communicationStatus": "Communication Status",
+      "faultCode": "Fault Code",
+      "dataQuality": "Data Quality",
+      "inverter": "Inverter"
+    }
+  }
+}

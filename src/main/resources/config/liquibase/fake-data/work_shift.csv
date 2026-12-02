@@ -1,0 +1,31 @@
+id;shift_code;name;shift_type;start_time;end_time;break_minutes;crosses_midnight;active
+1;across till;tenant skyline crocodile;NIGHT;2026-11-30T21:50:16;2026-12-01T00:04:35;13380;false;true
+2;newsprint angle seagull;wheel;DAY;2026-11-30T20:33:58;2026-12-01T12:54:19;14269;false;true
+3;lampoon whenever questioningly;pixellate;ROTATING;2026-11-30T17:14:22;2026-12-01T07:29:39;12732;true;true
+4;axe describe;who excitedly;NIGHT;2026-12-01T02:47:17;2026-12-01T06:27:24;32257;false;true
+5;sticky;gracefully elderly fortunately;DAY;2026-12-01T08:55:38;2026-12-01T01:23:25;24833;false;false
+6;austere accurate;delightfully exactly;FLEXIBLE;2026-12-01T04:38:42;2026-11-30T16:49:38;5345;false;true
+7;correctly;wherever alongside aw;FLEXIBLE;2026-12-01T04:07:01;2026-12-01T09:15:15;452;true;true
+8;institutionalize;amid emphasize geez;ROTATING;2026-12-01T00:08:43;2026-12-01T02:32:11;25897;true;true
+9;weary amongst subexpression;aha commonly;DAY;2026-12-01T08:34:31;2026-11-30T23:20:49;19640;false;false
+10;drat till amidst;bah ah phooey;ROTATING;2026-12-01T16:28:18;2026-12-01T12:02:24;1703;false;false
+11;shakily;than;NIGHT;2026-11-30T21:59:32;2026-12-01T12:29:31;23528;false;true
+12;around;catalyst;FLEXIBLE;2026-11-30T23:12:25;2026-12-01T05:26:34;30206;true;true
+13;upbeat;kindheartedly jovially amid;FLEXIBLE;2026-12-01T13:35:03;2026-11-30T20:53:51;2544;false;false
+14;baa yowza pfft;govern silent failing;ROTATING;2026-12-01T16:07:23;2026-12-01T09:20:35;2666;false;false
+15;into inasmuch even;although chasuble recent;FLEXIBLE;2026-12-01T14:22:26;2026-11-30T17:10:47;29812;true;false
+16;nearly restaurant;whose once;NIGHT;2026-12-01T00:26:34;2026-11-30T23:48:46;30916;true;false
+17;delight frizz;bony adviser;FLEXIBLE;2026-11-30T17:59:46;2026-11-30T17:03:15;32413;false;false
+18;urgently vice;whoa;DAY;2026-11-30T22:48:02;2026-12-01T00:42:17;26622;false;true
+19;unexpectedly parsnip;unruly wonderfully;NIGHT;2026-12-01T11:54:16;2026-11-30T22:36:06;2033;false;true
+20;rule;um sonar;NIGHT;2026-11-30T17:35:20;2026-11-30T19:00:09;31410;true;true
+21;frightened proud anti;whenever premium;ROTATING;2026-12-01T01:11:02;2026-12-01T04:57:40;6190;true;true
+22;requirement yearningly;bossy trust near;DAY;2026-12-01T02:32:04;2026-12-01T14:59:37;17361;false;false
+23;persecute impressionable;impartial till;NIGHT;2026-12-01T15:22:55;2026-11-30T21:22:26;27193;false;true
+24;frenetically astride seriously;hubris deliberately;DAY;2026-12-01T10:32:25;2026-12-01T06:19:45;31081;true;true
+25;monthly oof;sometimes ignorance;NIGHT;2026-12-01T12:56:10;2026-11-30T19:48:22;21528;true;false
+26;underneath;chip terribly;ROTATING;2026-11-30T18:52:24;2026-12-01T09:05:57;32320;false;true
+27;wriggler;madly;NIGHT;2026-12-01T13:59:56;2026-12-01T05:27:22;20665;false;true
+28;label;ack;ROTATING;2026-12-01T05:29:59;2026-12-01T01:46:38;32452;false;true
+29;or;unsightly medium adumbrate;FLEXIBLE;2026-12-01T02:35:51;2026-11-30T22:47:16;29724;true;false
+30;zealous aw;whistle vaguely sternly;DAY;2026-12-01T16:38:16;2026-12-01T07:00:50;6123;false;true

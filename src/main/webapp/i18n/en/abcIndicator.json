@@ -1,0 +1,27 @@
+{
+  "ocmmsApp": {
+    "abcIndicator": {
+      "home": {
+        "title": "Abc Indicators",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Abc Indicator",
+        "createOrEditLabel": "Create or edit a Abc Indicator",
+        "notFound": "No Abc Indicators found"
+      },
+      "created": "A new Abc Indicator is created with identifier { param }",
+      "updated": "A Abc Indicator is updated with identifier { param }",
+      "deleted": "A Abc Indicator is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Abc Indicator { id }?"
+      },
+      "detail": {
+        "title": "Abc Indicator"
+      },
+      "id": "ID",
+      "riskLevel": "Risk Level",
+      "description": "Description",
+      "status": "Status",
+      "indicator": "Indicator"
+    }
+  }
+}

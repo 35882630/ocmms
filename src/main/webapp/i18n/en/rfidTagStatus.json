@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "RfidTagStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "INACTIVE": "INACTIVE",
+      "LOST": "LOST",
+      "RETIRED": "RETIRED"
+    }
+  }
+}

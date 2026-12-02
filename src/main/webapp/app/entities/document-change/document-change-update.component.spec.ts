@@ -1,0 +1,168 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type RouteLocation } from 'vue-router';
+
+import { type MountingOptions, shallowMount } from '@vue/test-utils';
+import dayjs from 'dayjs';
+
+import AlertService from '@/shared/alert/alert.service';
+import { DATE_TIME_LONG_FORMAT } from '@/shared/composables/date-format';
+
+import DocumentChangeUpdate from './document-change-update.vue';
+
+type DocumentChangeUpdateComponentType = InstanceType<typeof DocumentChangeUpdate>;
+
+let route: Partial<RouteLocation>;
+const routerGoMock = vi.fn();
+
+vi.mock('vue-router', () => ({
+  useRoute: () => route,
+  useRouter: () => ({ go: routerGoMock }),
+}));
+
+const documentChangeSample = { id: 123 };
+
+describe('Component Tests', () => {
+  let mountOptions: MountingOptions<DocumentChangeUpdateComponentType>['global'];
+  let alertService: AlertService;
+
+  describe('DocumentChange Management Update Component', () => {
+    let comp: DocumentChangeUpdateComponentType;
+    let documentChangeServiceStub: any;
+
+    beforeEach(() => {
+      route = {};
+      documentChangeServiceStub = {
+        retrieve: vi.fn(),
+        find: vi.fn(),
+        update: vi.fn(),
+        create: vi.fn(),
+      };
+      documentChangeServiceStub.retrieve.mockResolvedValueOnce([]);
+
+      alertService = new AlertService({
+        i18n: { t: vi.fn() } as any,
+        toast: {
+          create: vi.fn(),
+        } as any,
+      });
+
+      mountOptions = {
+        stubs: {
+          'font-awesome-icon': true,
+          'b-input-group': true,
+          'b-input-group-prepend': true,
+          'b-form-datepicker': true,
+          'b-form-input': true,
+        },
+        provide: {
+          alertService,
+          documentChangeService: () => documentChangeServiceStub,
+          documentService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+          documentVersionService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+          organizationMemberService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+        },
+      };
+    });
+
+    afterEach(() => {
+      vi.resetAllMocks();
+    });
+
+    describe('load', () => {
+      beforeEach(() => {
+        const wrapper = shallowMount(DocumentChangeUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+      });
+      it('Should convert date from string', () => {
+        // GIVEN
+        const date = new Date('2019-10-15T11:42:02Z');
+
+        // WHEN
+        const convertedDate = comp.convertDateTimeFromServer(date);
+
+        // THEN
+        expect(convertedDate).toEqual(dayjs(date).format(DATE_TIME_LONG_FORMAT));
+      });
+
+      it('Should not convert date if date is not present', () => {
+        expect(comp.convertDateTimeFromServer(null)).toBeNull();
+      });
+    });
+
+    describe('save', () => {
+      it('Should call update service on save for existing entity', async () => {
+        // GIVEN
+        const wrapper = shallowMount(DocumentChangeUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.documentChange = documentChangeSample;
+        documentChangeServiceStub.update.mockResolvedValue(documentChangeSample);
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(documentChangeServiceStub.update).toHaveBeenCalledWith(documentChangeSample);
+        expect(comp.isSaving).toEqual(false);
+      });
+
+      it('Should call create service on save for new entity', async () => {
+        // GIVEN
+        const entity = {};
+        documentChangeServiceStub.create.mockResolvedValue(entity);
+        const wrapper = shallowMount(DocumentChangeUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        comp.documentChange = entity;
+
+        // WHEN
+        comp.save();
+        await comp.$nextTick();
+
+        // THEN
+        expect(documentChangeServiceStub.create).toHaveBeenCalledWith(entity);
+        expect(comp.isSaving).toEqual(false);
+      });
+    });
+
+    describe('Before route enter', () => {
+      it('Should retrieve data', async () => {
+        // GIVEN
+        documentChangeServiceStub.find.mockResolvedValue(documentChangeSample);
+        documentChangeServiceStub.retrieve.mockResolvedValue([documentChangeSample]);
+
+        // WHEN
+        route = {
+          params: {
+            documentChangeId: `${documentChangeSample.id}`,
+          },
+        };
+        const wrapper = shallowMount(DocumentChangeUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        // THEN
+        expect(comp.documentChange).toMatchObject(documentChangeSample);
+      });
+    });
+
+    describe('Previous state', () => {
+      it('Should go previous state', async () => {
+        documentChangeServiceStub.find.mockResolvedValue(documentChangeSample);
+        const wrapper = shallowMount(DocumentChangeUpdate, { global: mountOptions });
+        comp = wrapper.vm;
+        await comp.$nextTick();
+
+        comp.previousState();
+        await comp.$nextTick();
+
+        expect(routerGoMock).toHaveBeenCalledWith(-1);
+      });
+    });
+  });
+});

@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "rfidReadRecord": {
+      "home": {
+        "title": "Rfid Read Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Rfid Read Record",
+        "createOrEditLabel": "Create or edit a Rfid Read Record",
+        "notFound": "No Rfid Read Records found"
+      },
+      "created": "A new Rfid Read Record is created with identifier { param }",
+      "updated": "A Rfid Read Record is updated with identifier { param }",
+      "deleted": "A Rfid Read Record is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Rfid Read Record { id }?"
+      },
+      "detail": {
+        "title": "Rfid Read Record"
+      },
+      "id": "ID",
+      "sourceEventId": "Source Event Id",
+      "tagUid": "Tag Uid",
+      "eventType": "Event Type",
+      "readAt": "Read At",
+      "receivedAt": "Received At",
+      "antennaNumber": "Antenna Number",
+      "signalStrength": "Signal Strength",
+      "frequencyMhz": "Frequency Mhz",
+      "rawPayload": "Raw Payload",
+      "processingStatus": "Processing Status",
+      "processingMessage": "Processing Message",
+      "trackingStatusSnapshot": "Tracking Status Snapshot",
+      "locationNameAtRead": "Location Name At Read",
+      "rfidTag": "Rfid Tag",
+      "functionalLocationAtRead": "Functional Location At Read",
+      "warehouseAtRead": "Warehouse At Read",
+      "terminal": "Terminal",
+      "equipment": "Equipment",
+      "member": "Member",
+      "accessControlDoor": "Access Control Door"
+    }
+  }
+}

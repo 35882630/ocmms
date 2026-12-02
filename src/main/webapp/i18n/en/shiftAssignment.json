@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "shiftAssignment": {
+      "home": {
+        "title": "Shift Assignments",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Shift Assignment",
+        "createOrEditLabel": "Create or edit a Shift Assignment",
+        "notFound": "No Shift Assignments found"
+      },
+      "created": "A new Shift Assignment is created with identifier { param }",
+      "updated": "A Shift Assignment is updated with identifier { param }",
+      "deleted": "A Shift Assignment is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Shift Assignment { id }?"
+      },
+      "detail": {
+        "title": "Shift Assignment"
+      },
+      "id": "ID",
+      "assignmentCode": "Assignment Code",
+      "assignmentRole": "Assignment Role",
+      "status": "Status",
+      "assignedAt": "Assigned At",
+      "memo": "Memo",
+      "schedule": "Schedule",
+      "member": "Member"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090003",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "standardCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "version",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "strategy",
+      "fieldType": "MaintenanceStrategy",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PREVENTIVE,PREDICTIVE"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "MaintenanceStandardStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,ACTIVE,SUPERSEDED,RETIRED"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "intervalValue",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "intervalUnit",
+      "fieldType": "MaintenanceIntervalUnit",
+      "fieldValues": "HOURS,DAYS,WEEKS,MONTHS,YEARS"
+    },
+    {
+      "fieldName": "recommendedAction",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "validFrom",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "validTo",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "approvedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "MaintenanceStandard",
+  "relationships": [],
+  "searchEngine": "no"
+}

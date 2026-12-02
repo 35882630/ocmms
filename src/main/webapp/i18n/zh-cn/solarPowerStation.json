@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "solarPowerStation": {
+      "home": {
+        "title": "Solar Power Stations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Power Station",
+        "createOrEditLabel": "创建或编辑 Solar Power Station",
+        "notFound": "No Solar Power Stations found"
+      },
+      "created": "Solar Power Station { param } 创建成功",
+      "updated": "Solar Power Station { param } 更新成功",
+      "deleted": "Solar Power Station { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Power Station { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Power Station"
+      },
+      "id": "ID",
+      "stationCode": "Station Code",
+      "name": "Name",
+      "location": "Location",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "ratedAcCapacityKw": "Rated Ac Capacity Kw",
+      "installedDcCapacityKw": "Installed Dc Capacity Kw",
+      "commissionedAt": "Commissioned At",
+      "timezone": "Timezone",
+      "status": "Status"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "equipmentStatus": {
+      "home": {
+        "title": "Equipment Statuses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Equipment Status",
+        "createOrEditLabel": "Create or edit a Equipment Status",
+        "notFound": "No Equipment Statuses found"
+      },
+      "created": "A new Equipment Status is created with identifier { param }",
+      "updated": "A Equipment Status is updated with identifier { param }",
+      "deleted": "A Equipment Status is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Equipment Status { id }?"
+      },
+      "detail": {
+        "title": "Equipment Status"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "memo": "Memo"
+    }
+  }
+}

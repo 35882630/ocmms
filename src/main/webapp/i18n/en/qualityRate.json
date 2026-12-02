@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "qualityRate": {
+      "home": {
+        "title": "Quality Rates",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Quality Rate",
+        "createOrEditLabel": "Create or edit a Quality Rate",
+        "notFound": "No Quality Rates found"
+      },
+      "created": "A new Quality Rate is created with identifier { param }",
+      "updated": "A Quality Rate is updated with identifier { param }",
+      "deleted": "A Quality Rate is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Quality Rate { id }?"
+      },
+      "detail": {
+        "title": "Quality Rate"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

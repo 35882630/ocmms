@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "DocumentVersionChangeType": {
+      "null": "",
+      "INITIAL": "INITIAL",
+      "CONTENT_UPDATE": "CONTENT_UPDATE",
+      "RESTORE": "RESTORE"
+    }
+  }
+}

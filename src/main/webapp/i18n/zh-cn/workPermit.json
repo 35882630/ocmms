@@ -1,0 +1,47 @@
+{
+  "ocmmsApp": {
+    "workPermit": {
+      "home": {
+        "title": "Work Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Permit",
+        "createOrEditLabel": "创建或编辑 Work Permit",
+        "notFound": "No Work Permits found"
+      },
+      "created": "Work Permit { param } 创建成功",
+      "updated": "Work Permit { param } 更新成功",
+      "deleted": "Work Permit { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Permit { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Permit"
+      },
+      "id": "ID",
+      "permitNumber": "Permit Number",
+      "title": "Title",
+      "workDescription": "Work Description",
+      "worksite": "Worksite",
+      "permitType": "Permit Type",
+      "status": "Status",
+      "plannedStart": "Planned Start",
+      "plannedEnd": "Planned End",
+      "submittedAt": "Submitted At",
+      "approvedAt": "Approved At",
+      "closedAt": "Closed At",
+      "emergency": "Emergency",
+      "requester": "Requester",
+      "functionalLocation": "Functional Location",
+      "equipment": "Equipment",
+      "supportingDocuments": "Supporting Documents",
+      "hotWorkPermit": "Hot Work Permit",
+      "confinedSpacePermit": "Confined Space Permit",
+      "workAtHeightPermit": "Work At Height Permit",
+      "electricalWorkPermit": "Electrical Work Permit",
+      "excavationPermit": "Excavation Permit",
+      "lowTemperatureWorkPermit": "Low Temperature Work Permit",
+      "radiationWorkPermit": "Radiation Work Permit",
+      "liftingWorkPermit": "Lifting Work Permit"
+    }
+  }
+}

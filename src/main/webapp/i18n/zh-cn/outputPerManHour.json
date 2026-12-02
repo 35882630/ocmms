@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "outputPerManHour": {
+      "home": {
+        "title": "Output Per Man Hours",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Output Per Man Hour",
+        "createOrEditLabel": "创建或编辑 Output Per Man Hour",
+        "notFound": "No Output Per Man Hours found"
+      },
+      "created": "Output Per Man Hour { param } 创建成功",
+      "updated": "Output Per Man Hour { param } 更新成功",
+      "deleted": "Output Per Man Hour { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Output Per Man Hour { id } 吗？"
+      },
+      "detail": {
+        "title": "Output Per Man Hour"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

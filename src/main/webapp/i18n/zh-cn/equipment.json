@@ -1,0 +1,50 @@
+{
+  "ocmmsApp": {
+    "equipment": {
+      "home": {
+        "title": "Equipment",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Equipment",
+        "createOrEditLabel": "创建或编辑 Equipment",
+        "notFound": "No Equipment found"
+      },
+      "created": "Equipment { param } 创建成功",
+      "updated": "Equipment { param } 更新成功",
+      "deleted": "Equipment { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Equipment { id } 吗？"
+      },
+      "detail": {
+        "title": "Equipment"
+      },
+      "id": "ID",
+      "tag": "Tag",
+      "description": "Description",
+      "modelNumber": "Model Number",
+      "serialNumber": "Serial Number",
+      "memo": "Memo",
+      "manufactureDate": "Manufacture Date",
+      "dimension": "Dimension",
+      "grossWeight": "Gross Weight",
+      "onServiceDate": "On Service Date",
+      "ehssCritical": "Ehss Critical",
+      "regulatory": "Regulatory",
+      "warrantyStartDate": "Warranty Start Date",
+      "warrantyEndDate": "Warranty End Date",
+      "disposedDate": "Disposed Date",
+      "manufacturer": "Manufacturer",
+      "plantSection": "Plant Section",
+      "equipmentCategory": "Equipment Category",
+      "equipmentType": "Equipment Type",
+      "plantLocation": "Plant Location",
+      "weightUom": "Weight Uom",
+      "procurementInformation": "Procurement Information",
+      "ehssCriticalType": "Ehss Critical Type",
+      "regulatoryType": "Regulatory Type",
+      "equipmentStatus": "Equipment Status",
+      "owner": "Owner",
+      "fixedAsset": "Fixed Asset",
+      "materialInventory": "Material Inventory"
+    }
+  }
+}

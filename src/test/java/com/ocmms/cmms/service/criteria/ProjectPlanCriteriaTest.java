@@ -1,0 +1,134 @@
+package com.ocmms.cmms.service.criteria;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.Objects;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import org.assertj.core.api.Condition;
+import org.junit.jupiter.api.Test;
+
+class ProjectPlanCriteriaTest {
+
+    @Test
+    void newProjectPlanCriteriaHasAllFiltersNullTest() {
+        var projectPlanCriteria = new ProjectPlanCriteria();
+        assertThat(projectPlanCriteria).is(criteriaFiltersAre(Objects::isNull));
+    }
+
+    @Test
+    void projectPlanCriteriaFluentMethodsCreatesFiltersTest() {
+        var projectPlanCriteria = new ProjectPlanCriteria();
+
+        setAllFilters(projectPlanCriteria);
+
+        assertThat(projectPlanCriteria).is(criteriaFiltersAre(Objects::nonNull));
+    }
+
+    @Test
+    void projectPlanCriteriaCopyCreatesNullFilterTest() {
+        var projectPlanCriteria = new ProjectPlanCriteria();
+        var copy = projectPlanCriteria.copy();
+
+        assertThat(projectPlanCriteria).satisfies(
+            criteria ->
+                assertThat(criteria).is(copyFiltersAre(copy, (a, b) -> a == null || a instanceof Boolean ? a == b : a != b && a.equals(b))),
+            criteria -> assertThat(criteria).isEqualTo(copy),
+            criteria -> assertThat(criteria).hasSameHashCodeAs(copy)
+        );
+
+        assertThat(copy).satisfies(
+            criteria -> assertThat(criteria).is(criteriaFiltersAre(Objects::isNull)),
+            criteria -> assertThat(criteria).isEqualTo(projectPlanCriteria)
+        );
+    }
+
+    @Test
+    void projectPlanCriteriaCopyDuplicatesEveryExistingFilterTest() {
+        var projectPlanCriteria = new ProjectPlanCriteria();
+        setAllFilters(projectPlanCriteria);
+
+        var copy = projectPlanCriteria.copy();
+
+        assertThat(projectPlanCriteria).satisfies(
+            criteria ->
+                assertThat(criteria).is(copyFiltersAre(copy, (a, b) -> a == null || a instanceof Boolean ? a == b : a != b && a.equals(b))),
+            criteria -> assertThat(criteria).isEqualTo(copy),
+            criteria -> assertThat(criteria).hasSameHashCodeAs(copy)
+        );
+
+        assertThat(copy).satisfies(
+            criteria -> assertThat(criteria).is(criteriaFiltersAre(Objects::nonNull)),
+            criteria -> assertThat(criteria).isEqualTo(projectPlanCriteria)
+        );
+    }
+
+    @Test
+    void toStringVerifier() {
+        var projectPlanCriteria = new ProjectPlanCriteria();
+
+        assertThat(projectPlanCriteria).hasToString("ProjectPlanCriteria{}");
+    }
+
+    private static void setAllFilters(ProjectPlanCriteria projectPlanCriteria) {
+        projectPlanCriteria.id();
+        projectPlanCriteria.planCode();
+        projectPlanCriteria.versionNumber();
+        projectPlanCriteria.planType();
+        projectPlanCriteria.status();
+        projectPlanCriteria.plannedStart();
+        projectPlanCriteria.plannedFinish();
+        projectPlanCriteria.baselineStart();
+        projectPlanCriteria.baselineFinish();
+        projectPlanCriteria.budgetBaseline();
+        projectPlanCriteria.approvedAt();
+        projectPlanCriteria.changeSummary();
+        projectPlanCriteria.projectId();
+        projectPlanCriteria.approvedById();
+        projectPlanCriteria.distinct();
+    }
+
+    private static Condition<ProjectPlanCriteria> criteriaFiltersAre(Function<Object, Boolean> condition) {
+        return new Condition<>(
+            criteria ->
+                condition.apply(criteria.getId()) &&
+                condition.apply(criteria.getPlanCode()) &&
+                condition.apply(criteria.getVersionNumber()) &&
+                condition.apply(criteria.getPlanType()) &&
+                condition.apply(criteria.getStatus()) &&
+                condition.apply(criteria.getPlannedStart()) &&
+                condition.apply(criteria.getPlannedFinish()) &&
+                condition.apply(criteria.getBaselineStart()) &&
+                condition.apply(criteria.getBaselineFinish()) &&
+                condition.apply(criteria.getBudgetBaseline()) &&
+                condition.apply(criteria.getApprovedAt()) &&
+                condition.apply(criteria.getChangeSummary()) &&
+                condition.apply(criteria.getProjectId()) &&
+                condition.apply(criteria.getApprovedById()) &&
+                condition.apply(criteria.getDistinct()),
+            "every filter matches"
+        );
+    }
+
+    private static Condition<ProjectPlanCriteria> copyFiltersAre(ProjectPlanCriteria copy, BiFunction<Object, Object, Boolean> condition) {
+        return new Condition<>(
+            criteria ->
+                condition.apply(criteria.getId(), copy.getId()) &&
+                condition.apply(criteria.getPlanCode(), copy.getPlanCode()) &&
+                condition.apply(criteria.getVersionNumber(), copy.getVersionNumber()) &&
+                condition.apply(criteria.getPlanType(), copy.getPlanType()) &&
+                condition.apply(criteria.getStatus(), copy.getStatus()) &&
+                condition.apply(criteria.getPlannedStart(), copy.getPlannedStart()) &&
+                condition.apply(criteria.getPlannedFinish(), copy.getPlannedFinish()) &&
+                condition.apply(criteria.getBaselineStart(), copy.getBaselineStart()) &&
+                condition.apply(criteria.getBaselineFinish(), copy.getBaselineFinish()) &&
+                condition.apply(criteria.getBudgetBaseline(), copy.getBudgetBaseline()) &&
+                condition.apply(criteria.getApprovedAt(), copy.getApprovedAt()) &&
+                condition.apply(criteria.getChangeSummary(), copy.getChangeSummary()) &&
+                condition.apply(criteria.getProjectId(), copy.getProjectId()) &&
+                condition.apply(criteria.getApprovedById(), copy.getApprovedById()) &&
+                condition.apply(criteria.getDistinct(), copy.getDistinct()),
+            "every filter matches"
+        );
+    }
+}

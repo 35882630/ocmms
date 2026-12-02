@@ -1,0 +1,49 @@
+{
+  "annotations": {
+    "changelogDate": "20261202090004",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "fields": [
+    {
+      "fieldName": "itemCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "sequenceNumber",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "action",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "acceptanceCriteria",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "mandatory",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estimatedDurationHours",
+      "fieldType": "BigDecimal"
+    }
+  ],
+  "name": "MaintenanceStandardItem",
+  "relationships": [
+    {
+      "otherEntityField": "standardCode",
+      "otherEntityName": "maintenanceStandard",
+      "relationshipName": "standard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no"
+}

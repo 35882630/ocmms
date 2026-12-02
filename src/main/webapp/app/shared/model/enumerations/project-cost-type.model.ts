@@ -1,0 +1,15 @@
+export enum ProjectCostType {
+  LABOR = 'LABOR',
+
+  MATERIAL = 'MATERIAL',
+
+  EQUIPMENT = 'EQUIPMENT',
+
+  CONTRACTOR = 'CONTRACTOR',
+
+  TRAVEL = 'TRAVEL',
+
+  SERVICE = 'SERVICE',
+
+  OTHER = 'OTHER',
+}

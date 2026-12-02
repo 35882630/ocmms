@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity FixedAssetInventoryItem.
+    -->
+    <changeSet id="20261202090012-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="inventory_id"
+                                 baseTableName="fixed_asset_inventory_item"
+                                 constraintName="fk_fixed_asset_inventory_item__inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="fixed_asset_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="fixed_asset_id"
+                                 baseTableName="fixed_asset_inventory_item"
+                                 constraintName="fk_fixed_asset_inventory_item__fixed_asset_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="fixed_asset"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="counted_by_id"
+                                 baseTableName="fixed_asset_inventory_item"
+                                 constraintName="fk_fixed_asset_inventory_item__counted_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="rfid_tag_id"
+                                 baseTableName="fixed_asset_inventory_item"
+                                 constraintName="fk_fixed_asset_inventory_item__rfid_tag_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="rfid_tag"
+                                 />
+    </changeSet>
+</databaseChangeLog>

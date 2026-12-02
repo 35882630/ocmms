@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "utilityCostRecord": {
+      "home": {
+        "title": "Utility Cost Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Utility Cost Record",
+        "createOrEditLabel": "创建或编辑 Utility Cost Record",
+        "notFound": "No Utility Cost Records found"
+      },
+      "created": "Utility Cost Record { param } 创建成功",
+      "updated": "Utility Cost Record { param } 更新成功",
+      "deleted": "Utility Cost Record { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Utility Cost Record { id } 吗？"
+      },
+      "detail": {
+        "title": "Utility Cost Record"
+      },
+      "id": "ID",
+      "costRecordCode": "Cost Record Code",
+      "utilityType": "Utility Type",
+      "costType": "Cost Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "usageQuantity": "Usage Quantity",
+      "unitPrice": "Unit Price",
+      "fixedCharge": "Fixed Charge",
+      "taxAmount": "Tax Amount",
+      "totalAmount": "Total Amount",
+      "invoiceNumber": "Invoice Number",
+      "recordedAt": "Recorded At",
+      "memo": "Memo",
+      "meter": "Meter",
+      "currency": "Currency"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+<template>
+  <div>
+    <h2 id="page-heading" data-cy="CustomerVoiceHeading">
+      <span id="customer-voice">{{ t$('ocmmsApp.customerVoice.home.title') }}</span>
+      <div class="d-flex justify-content-end">
+        <button class="btn btn-info me-2" @click="handleSyncList" :disabled="isFetching">
+          <font-awesome-icon icon="sync" :spin="isFetching"></font-awesome-icon>
+          <span>{{ t$('ocmmsApp.customerVoice.home.refreshListLabel') }}</span>
+        </button>
+        <router-link :to="{ name: 'CustomerVoiceCreate' }" custom v-slot="{ navigate }">
+          <button
+            @click="navigate"
+            id="jh-create-entity"
+            data-cy="entityCreateButton"
+            class="btn btn-primary jh-create-entity create-customer-voice"
+          >
+            <font-awesome-icon icon="plus"></font-awesome-icon>
+            <span>{{ t$('ocmmsApp.customerVoice.home.createLabel') }}</span>
+          </button>
+        </router-link>
+      </div>
+    </h2>
+    <br />
+    <div class="alert alert-warning" v-if="!isFetching && customerVoices?.length === 0">
+      <span>{{ t$('ocmmsApp.customerVoice.home.notFound') }}</span>
+    </div>
+    <div class="table-responsive" v-if="customerVoices?.length > 0">
+      <table class="table table-striped" aria-describedby="customerVoices">
+        <thead>
+          <tr>
+            <th scope="col" @click="changeOrder('id')">
+              <span>{{ t$('global.field.id') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="id"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('dataRecordTime')">
+              <span>{{ t$('ocmmsApp.customerVoice.dataRecordTime') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="dataRecordTime"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('resultValue')">
+              <span>{{ t$('ocmmsApp.customerVoice.resultValue') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="resultValue"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('memo')">
+              <span>{{ t$('ocmmsApp.customerVoice.memo') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('uom.measurement')">
+              <span>{{ t$('ocmmsApp.customerVoice.uom') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="uom.measurement"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('dashboardSubTopic.subTopic')">
+              <span>{{ t$('ocmmsApp.customerVoice.dashboardSubTopic') }}</span>
+              <jhi-sort-indicator
+                :current-order="propOrder"
+                :reverse="reverse"
+                field-name="dashboardSubTopic.subTopic"
+              ></jhi-sort-indicator>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="customerVoice in customerVoices" :key="customerVoice.id" data-cy="entityTable">
+            <td>
+              <router-link :to="{ name: 'CustomerVoiceView', params: { customerVoiceId: customerVoice.id } }">{{
+                customerVoice.id
+              }}</router-link>
+            </td>
+            <td>{{ formatDateShort(customerVoice.dataRecordTime) || '' }}</td>
+            <td>{{ customerVoice.resultValue }}</td>
+            <td>{{ customerVoice.memo }}</td>
+            <td>
+              <div v-if="customerVoice.uom">
+                <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: customerVoice.uom.id } }">{{
+                  customerVoice.uom.measurement
+                }}</router-link>
+              </div>
+            </td>
+            <td>
+              <div v-if="customerVoice.dashboardSubTopic">
+                <router-link :to="{ name: 'DashboardSubTopicView', params: { dashboardSubTopicId: customerVoice.dashboardSubTopic.id } }">{{
+                  customerVoice.dashboardSubTopic.subTopic
+                }}</router-link>
+              </div>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <router-link
+                  :to="{ name: 'CustomerVoiceView', params: { customerVoiceId: customerVoice.id } }"
+                  custom
+                  v-slot="{ navigate }"
+                >
+                  <button @click="navigate" class="btn btn-info btn-sm details" data-cy="entityDetailsButton">
+                    <font-awesome-icon icon="eye"></font-awesome-icon>
+                    <span class="d-none d-md-inline">{{ t$('entity.action.view') }}</span>
+                  </button>
+                </router-link>
+                <router-link
+                  :to="{ name: 'CustomerVoiceEdit', params: { customerVoiceId: customerVoice.id } }"
+                  custom
+                  v-slot="{ navigate }"
+                >
+                  <button @click="navigate" class="btn btn-primary btn-sm edit" data-cy="entityEditButton">
+                    <font-awesome-icon icon="pencil-alt"></font-awesome-icon>
+                    <span class="d-none d-md-inline">{{ t$('entity.action.edit') }}</span>
+                  </button>
+                </router-link>
+                <b-button @click="prepareRemove(customerVoice)" variant="danger" class="btn btn-sm" data-cy="entityDeleteButton">
+                  <font-awesome-icon icon="times"></font-awesome-icon>
+                  <span class="d-none d-md-inline">{{ t$('entity.action.delete') }}</span>
+                </b-button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <b-modal ref="removeEntity" id="removeEntity">
+      <template #title>
+        <span id="ocmmsApp.customerVoice.delete.question" data-cy="customerVoiceDeleteDialogHeading">{{ t$('entity.delete.title') }}</span>
+      </template>
+      <div class="modal-body">
+        <p id="jhi-delete-customerVoice-heading">{{ t$('ocmmsApp.customerVoice.delete.question', { id: removeId }) }}</p>
+      </div>
+      <template #footer>
+        <div>
+          <button type="button" class="btn btn-secondary" @click="closeDialog()">{{ t$('entity.action.cancel') }}</button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="jhi-confirm-delete-customerVoice"
+            data-cy="entityConfirmDeleteButton"
+            @click="removeCustomerVoice"
+          >
+            {{ t$('entity.action.delete') }}
+          </button>
+        </div>
+      </template>
+    </b-modal>
+    <div v-show="customerVoices?.length > 0">
+      <div class="d-flex justify-content-center">
+        <jhi-item-count :page="page" :total="queryCount" :items-per-page="itemsPerPage"></jhi-item-count>
+      </div>
+      <div class="d-flex justify-content-center">
+        <b-pagination size="md" :total-rows="totalItems" v-model="page" :per-page="itemsPerPage"></b-pagination>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" src="./customer-voice.component.ts"></script>

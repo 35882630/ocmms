@@ -1,0 +1,127 @@
+{
+  "annotations": {
+    "changelogDate": "20261201161531",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "sourceEventId",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "tagUid",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "eventType",
+      "fieldType": "RfidEventType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "INVENTORY,ENTER,EXIT,TAMPER,UNKNOWN"
+    },
+    {
+      "fieldName": "readAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "receivedAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "antennaNumber",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "signalStrength",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "frequencyMhz",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "rawPayload",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "processingStatus",
+      "fieldType": "RfidProcessingStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "RECEIVED,PROCESSED,DUPLICATE,FAILED"
+    },
+    {
+      "fieldName": "processingMessage",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "trackingStatusSnapshot",
+      "fieldType": "RfidTrackingStatus",
+      "fieldValues": "UNKNOWN,IN_STOCK,IN_TRANSIT,STORED,ISSUED,DISPATCHED"
+    },
+    {
+      "fieldName": "locationNameAtRead",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RfidReadRecord",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "tagUid",
+      "otherEntityName": "rfidTag",
+      "relationshipName": "rfidTag",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "functionalLocationAtRead",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "warehouse",
+      "relationshipName": "warehouseAtRead",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "terminalCode",
+      "otherEntityName": "rfidReaderTerminal",
+      "relationshipName": "terminal",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "member",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "doorName",
+      "otherEntityName": "accessControlDoor",
+      "relationshipName": "accessControlDoor",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,40 @@
+{
+  "ocmmsApp": {
+    "attendanceRecord": {
+      "home": {
+        "title": "Attendance Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Attendance Record",
+        "createOrEditLabel": "Create or edit a Attendance Record",
+        "notFound": "No Attendance Records found"
+      },
+      "created": "A new Attendance Record is created with identifier { param }",
+      "updated": "A Attendance Record is updated with identifier { param }",
+      "deleted": "A Attendance Record is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Attendance Record { id }?"
+      },
+      "detail": {
+        "title": "Attendance Record"
+      },
+      "id": "ID",
+      "recordCode": "Record Code",
+      "workDate": "Work Date",
+      "checkInAt": "Check In At",
+      "checkOutAt": "Check Out At",
+      "breakMinutes": "Break Minutes",
+      "workedMinutes": "Worked Minutes",
+      "overtimeMinutes": "Overtime Minutes",
+      "lateMinutes": "Late Minutes",
+      "earlyLeaveMinutes": "Early Leave Minutes",
+      "status": "Status",
+      "source": "Source",
+      "correctionReason": "Correction Reason",
+      "member": "Member",
+      "shiftAssignment": "Shift Assignment",
+      "leaveRequest": "Leave Request",
+      "checkInRead": "Check In Read",
+      "checkOutRead": "Check Out Read"
+    }
+  }
+}

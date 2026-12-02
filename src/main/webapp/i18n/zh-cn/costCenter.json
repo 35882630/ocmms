@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "costCenter": {
+      "home": {
+        "title": "Cost Centers",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Cost Center",
+        "createOrEditLabel": "创建或编辑 Cost Center",
+        "notFound": "No Cost Centers found"
+      },
+      "created": "Cost Center { param } 创建成功",
+      "updated": "Cost Center { param } 更新成功",
+      "deleted": "Cost Center { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Cost Center { id } 吗？"
+      },
+      "detail": {
+        "title": "Cost Center"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "organization": "Organization"
+    }
+  }
+}

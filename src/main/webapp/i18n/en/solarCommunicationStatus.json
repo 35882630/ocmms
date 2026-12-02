@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "SolarCommunicationStatus": {
+      "null": "",
+      "ONLINE": "ONLINE",
+      "DELAYED": "DELAYED",
+      "OFFLINE": "OFFLINE",
+      "UNKNOWN": "UNKNOWN"
+    }
+  }
+}

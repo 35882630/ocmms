@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaintenanceExecution.
+    -->
+    <changeSet id="20261202090009-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="plan_id"
+                                 baseTableName="maintenance_execution"
+                                 constraintName="fk_maintenance_execution__plan_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment_maintenance_plan"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="executed_by_id"
+                                 baseTableName="maintenance_execution"
+                                 constraintName="fk_maintenance_execution__executed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

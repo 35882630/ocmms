@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "MessageType": {
+      "null": "",
+      "ALARM": "ALARM",
+      "NOTICE": "NOTICE"
+    }
+  }
+}

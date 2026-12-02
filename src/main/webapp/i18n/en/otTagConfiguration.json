@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "otTagConfiguration": {
+      "home": {
+        "title": "Ot Tag Configurations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ot Tag Configuration",
+        "createOrEditLabel": "Create or edit a Ot Tag Configuration",
+        "notFound": "No Ot Tag Configurations found"
+      },
+      "created": "A new Ot Tag Configuration is created with identifier { param }",
+      "updated": "A Ot Tag Configuration is updated with identifier { param }",
+      "deleted": "A Ot Tag Configuration is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Ot Tag Configuration { id }?"
+      },
+      "detail": {
+        "title": "Ot Tag Configuration"
+      },
+      "id": "ID",
+      "tagName": "Tag Name",
+      "tagAddress": "Tag Address",
+      "tagType": "Tag Type",
+      "unit": "Unit",
+      "gain": "Gain",
+      "quantity": "Quantity",
+      "valueRange": "Value Range",
+      "description": "Description",
+      "singleValue": "Single Value",
+      "capacity": "Capacity",
+      "dataType": "Data Type",
+      "dataSource": "Data Source"
+    }
+  }
+}

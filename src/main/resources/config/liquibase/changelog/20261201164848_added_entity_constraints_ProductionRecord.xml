@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ProductionRecord.
+    -->
+    <changeSet id="20261201164848-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="production_shift_schedule_id"
+                                 baseTableName="production_record"
+                                 constraintName="fk_production_record__production_shift_schedule_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="production_shift_schedule"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="plant_section_id"
+                                 baseTableName="production_record"
+                                 constraintName="fk_production_record__plant_section_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="plant_section"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="unit_id"
+                                 baseTableName="production_record"
+                                 constraintName="fk_production_record__unit_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="unit_of_measure"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="process_order_id"
+                                 baseTableName="production_record"
+                                 constraintName="fk_production_record__process_order_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="process_order"
+                                 />
+    </changeSet>
+</databaseChangeLog>

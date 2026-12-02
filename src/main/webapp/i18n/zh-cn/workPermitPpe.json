@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "workPermitPpe": {
+      "home": {
+        "title": "Work Permit Ppes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Work Permit Ppe",
+        "createOrEditLabel": "创建或编辑 Work Permit Ppe",
+        "notFound": "No Work Permit Ppes found"
+      },
+      "created": "Work Permit Ppe { param } 创建成功",
+      "updated": "Work Permit Ppe { param } 更新成功",
+      "deleted": "Work Permit Ppe { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Work Permit Ppe { id } 吗？"
+      },
+      "detail": {
+        "title": "Work Permit Ppe"
+      },
+      "id": "ID",
+      "quantityRequired": "Quantity Required",
+      "verified": "Verified",
+      "verificationNote": "Verification Note",
+      "verifiedAt": "Verified At",
+      "workPermit": "Work Permit",
+      "ppeType": "Ppe Type",
+      "verifiedBy": "Verified By"
+    }
+  }
+}

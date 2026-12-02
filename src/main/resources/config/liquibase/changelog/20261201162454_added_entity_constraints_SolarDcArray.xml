@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity SolarDcArray.
+    -->
+    <changeSet id="20261201162454-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="inverter_id"
+                                 baseTableName="solar_dc_array"
+                                 constraintName="fk_solar_dc_array__inverter_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="solar_inverter"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="panel_model_id"
+                                 baseTableName="solar_dc_array"
+                                 constraintName="fk_solar_dc_array__panel_model_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="solar_panel_model"
+                                 />
+    </changeSet>
+</databaseChangeLog>

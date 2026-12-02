@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "processOrder": {
+      "home": {
+        "title": "Process Orders",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Process Order",
+        "createOrEditLabel": "创建或编辑 Process Order",
+        "notFound": "No Process Orders found"
+      },
+      "created": "Process Order { param } 创建成功",
+      "updated": "Process Order { param } 更新成功",
+      "deleted": "Process Order { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Process Order { id } 吗？"
+      },
+      "detail": {
+        "title": "Process Order"
+      },
+      "id": "ID",
+      "processOrder": "Process Order",
+      "recipeGroup": "Recipe Group",
+      "recipeGroupDesc": "Recipe Group Desc",
+      "productMaterial": "Product Material",
+      "productMaterialDesc": "Product Material Desc",
+      "productBatch": "Product Batch",
+      "grade": "Grade",
+      "color": "Color",
+      "mrpController": "Mrp Controller",
+      "quantity": "Quantity",
+      "trademark": "Trademark",
+      "memo": "Memo",
+      "unitOfMeasure": "Unit Of Measure",
+      "customer": "Customer",
+      "productLabelTemplate": "Product Label Template"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ocmmsApp": {
+    "organizationMember": {
+      "home": {
+        "title": "Organization Members",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Organization Member",
+        "createOrEditLabel": "Create or edit a Organization Member",
+        "notFound": "No Organization Members found"
+      },
+      "created": "A new Organization Member is created with identifier { param }",
+      "updated": "A Organization Member is updated with identifier { param }",
+      "deleted": "A Organization Member is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Organization Member { id }?"
+      },
+      "detail": {
+        "title": "Organization Member"
+      },
+      "id": "ID",
+      "department": "Department",
+      "personnelId": "Personnel Id",
+      "fullName": "Full Name",
+      "phone": "Phone",
+      "enrollmentDate": "Enrollment Date",
+      "resignationDate": "Resignation Date",
+      "memo": "Memo",
+      "memberType": "Member Type",
+      "user": "User",
+      "organization": "Organization"
+    }
+  }
+}

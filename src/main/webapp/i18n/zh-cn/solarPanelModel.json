@@ -1,0 +1,34 @@
+{
+  "ocmmsApp": {
+    "solarPanelModel": {
+      "home": {
+        "title": "Solar Panel Models",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Panel Model",
+        "createOrEditLabel": "创建或编辑 Solar Panel Model",
+        "notFound": "No Solar Panel Models found"
+      },
+      "created": "Solar Panel Model { param } 创建成功",
+      "updated": "Solar Panel Model { param } 更新成功",
+      "deleted": "Solar Panel Model { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Panel Model { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Panel Model"
+      },
+      "id": "ID",
+      "modelCode": "Model Code",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "ratedPowerW": "Rated Power W",
+      "moduleEfficiencyPct": "Module Efficiency Pct",
+      "openCircuitVoltageV": "Open Circuit Voltage V",
+      "shortCircuitCurrentA": "Short Circuit Current A",
+      "maxPowerVoltageV": "Max Power Voltage V",
+      "maxPowerCurrentA": "Max Power Current A",
+      "powerTemperatureCoefficientPctPerC": "Power Temperature Coefficient Pct Per C",
+      "warrantyYears": "Warranty Years"
+    }
+  }
+}

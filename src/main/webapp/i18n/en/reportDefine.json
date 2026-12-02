@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "reportDefine": {
+      "home": {
+        "title": "Report Defines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Report Define",
+        "createOrEditLabel": "Create or edit a Report Define",
+        "notFound": "No Report Defines found"
+      },
+      "created": "A new Report Define is created with identifier { param }",
+      "updated": "A Report Define is updated with identifier { param }",
+      "deleted": "A Report Define is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Report Define { id }?"
+      },
+      "detail": {
+        "title": "Report Define"
+      },
+      "id": "ID",
+      "name": "Name",
+      "parameters": "Parameters",
+      "title": "Title",
+      "entityName": "Entity Name",
+      "reportTemplate": "Report Template"
+    }
+  }
+}

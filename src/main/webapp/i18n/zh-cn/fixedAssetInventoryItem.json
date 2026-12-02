@@ -1,0 +1,49 @@
+{
+  "ocmmsApp": {
+    "fixedAssetInventoryItem": {
+      "home": {
+        "title": "Fixed Asset Inventory Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Fixed Asset Inventory Item",
+        "createOrEditLabel": "创建或编辑 Fixed Asset Inventory Item",
+        "notFound": "No Fixed Asset Inventory Items found"
+      },
+      "created": "Fixed Asset Inventory Item { param } 创建成功",
+      "updated": "Fixed Asset Inventory Item { param } 更新成功",
+      "deleted": "Fixed Asset Inventory Item { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Fixed Asset Inventory Item { id } 吗？"
+      },
+      "detail": {
+        "title": "Fixed Asset Inventory Item"
+      },
+      "id": "ID",
+      "lineNumber": "Line Number",
+      "resultStatus": "Result Status",
+      "inventoryMethod": "Inventory Method",
+      "expectedDepartment": "Expected Department",
+      "actualDepartment": "Actual Department",
+      "expectedLocation": "Expected Location",
+      "actualLocation": "Actual Location",
+      "expectedRoom": "Expected Room",
+      "actualRoom": "Actual Room",
+      "expectedCustodian": "Expected Custodian",
+      "actualCustodian": "Actual Custodian",
+      "expectedAssetStatus": "Expected Asset Status",
+      "observedAssetCode": "Observed Asset Code",
+      "observedDescription": "Observed Description",
+      "observedSerialNumber": "Observed Serial Number",
+      "observedCondition": "Observed Condition",
+      "locationMatches": "Location Matches",
+      "custodianMatches": "Custodian Matches",
+      "conditionMatches": "Condition Matches",
+      "tagVerified": "Tag Verified",
+      "countedAt": "Counted At",
+      "notes": "Notes",
+      "inventory": "Inventory",
+      "fixedAsset": "Fixed Asset",
+      "countedBy": "Counted By",
+      "rfidTag": "Rfid Tag"
+    }
+  }
+}

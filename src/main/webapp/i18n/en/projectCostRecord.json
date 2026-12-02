@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "projectCostRecord": {
+      "home": {
+        "title": "Project Cost Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Project Cost Record",
+        "createOrEditLabel": "Create or edit a Project Cost Record",
+        "notFound": "No Project Cost Records found"
+      },
+      "created": "A new Project Cost Record is created with identifier { param }",
+      "updated": "A Project Cost Record is updated with identifier { param }",
+      "deleted": "A Project Cost Record is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Project Cost Record { id }?"
+      },
+      "detail": {
+        "title": "Project Cost Record"
+      },
+      "id": "ID",
+      "costCode": "Cost Code",
+      "costType": "Cost Type",
+      "incurredAt": "Incurred At",
+      "amount": "Amount",
+      "taxAmount": "Tax Amount",
+      "invoiceNumber": "Invoice Number",
+      "vendorName": "Vendor Name",
+      "description": "Description",
+      "status": "Status",
+      "recordedAt": "Recorded At",
+      "project": "Project",
+      "projectTask": "Project Task",
+      "resourceAllocation": "Resource Allocation",
+      "currency": "Currency",
+      "approvedBy": "Approved By"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ocmmsApp": {
+    "ShiftScheduleStatus": {
+      "null": "",
+      "PLANNED": "PLANNED",
+      "PUBLISHED": "PUBLISHED",
+      "IN_PROGRESS": "IN_PROGRESS",
+      "COMPLETED": "COMPLETED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

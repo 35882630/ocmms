@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "solarInverter": {
+      "home": {
+        "title": "Solar Inverters",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Inverter",
+        "createOrEditLabel": "创建或编辑 Solar Inverter",
+        "notFound": "No Solar Inverters found"
+      },
+      "created": "Solar Inverter { param } 创建成功",
+      "updated": "Solar Inverter { param } 更新成功",
+      "deleted": "Solar Inverter { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Inverter { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Inverter"
+      },
+      "id": "ID",
+      "inverterCode": "Inverter Code",
+      "serialNumber": "Serial Number",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "ratedAcPowerKw": "Rated Ac Power Kw",
+      "maxDcInputPowerKw": "Max Dc Input Power Kw",
+      "ratedEfficiencyPct": "Rated Efficiency Pct",
+      "mpptCount": "Mppt Count",
+      "commissionedAt": "Commissioned At",
+      "status": "Status",
+      "lastCommunicationAt": "Last Communication At",
+      "station": "Station"
+    }
+  }
+}

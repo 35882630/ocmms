@@ -1,0 +1,9 @@
+{
+  "ocmmsApp": {
+    "ProductionRecordType": {
+      "null": "",
+      "ACTUAL": "ACTUAL",
+      "PLANNED": "PLANNED"
+    }
+  }
+}

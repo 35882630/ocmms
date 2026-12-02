@@ -1,0 +1,27 @@
+{
+  "ocmmsApp": {
+    "abcIndicator": {
+      "home": {
+        "title": "Abc Indicators",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Abc Indicator",
+        "createOrEditLabel": "创建或编辑 Abc Indicator",
+        "notFound": "No Abc Indicators found"
+      },
+      "created": "Abc Indicator { param } 创建成功",
+      "updated": "Abc Indicator { param } 更新成功",
+      "deleted": "Abc Indicator { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Abc Indicator { id } 吗？"
+      },
+      "detail": {
+        "title": "Abc Indicator"
+      },
+      "id": "ID",
+      "riskLevel": "Risk Level",
+      "description": "Description",
+      "status": "Status",
+      "indicator": "Indicator"
+    }
+  }
+}

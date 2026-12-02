@@ -1,0 +1,43 @@
+{
+  "ocmmsApp": {
+    "doorAccessEvent": {
+      "home": {
+        "title": "Door Access Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Door Access Event",
+        "createOrEditLabel": "Create or edit a Door Access Event",
+        "notFound": "No Door Access Events found"
+      },
+      "created": "A new Door Access Event is created with identifier { param }",
+      "updated": "A Door Access Event is updated with identifier { param }",
+      "deleted": "A Door Access Event is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Door Access Event { id }?"
+      },
+      "detail": {
+        "title": "Door Access Event"
+      },
+      "id": "ID",
+      "eventId": "Event Id",
+      "eventName": "Event Name",
+      "eventTime": "Event Time",
+      "personId": "Person Id",
+      "cardNo": "Card No",
+      "personName": "Person Name",
+      "orgIndexCode": "Org Index Code",
+      "orgName": "Org Name",
+      "doorName": "Door Name",
+      "doorIndexCode": "Door Index Code",
+      "doorRegionIndexCode": "Door Region Index Code",
+      "eventType": "Event Type",
+      "readerDevIndexCode": "Reader Dev Index Code",
+      "readerDevName": "Reader Dev Name",
+      "devIndexCode": "Dev Index Code",
+      "jobNo": "Job No",
+      "alarm": "Alarm",
+      "receiveTime": "Receive Time",
+      "eventAlarm": "Event Alarm",
+      "inAndOutType": "In And Out Type"
+    }
+  }
+}

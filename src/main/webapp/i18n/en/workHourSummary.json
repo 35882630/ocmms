@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "workHourSummary": {
+      "home": {
+        "title": "Work Hour Summaries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Hour Summary",
+        "createOrEditLabel": "Create or edit a Work Hour Summary",
+        "notFound": "No Work Hour Summaries found"
+      },
+      "created": "A new Work Hour Summary is created with identifier { param }",
+      "updated": "A Work Hour Summary is updated with identifier { param }",
+      "deleted": "A Work Hour Summary is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Work Hour Summary { id }?"
+      },
+      "detail": {
+        "title": "Work Hour Summary"
+      },
+      "id": "ID",
+      "periodType": "Period Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "scheduledHours": "Scheduled Hours",
+      "actualHours": "Actual Hours",
+      "regularHours": "Regular Hours",
+      "overtimeHours": "Overtime Hours",
+      "approvedOvertimeHours": "Approved Overtime Hours",
+      "leaveHours": "Leave Hours",
+      "absenceHours": "Absence Hours",
+      "lateCount": "Late Count",
+      "calculatedAt": "Calculated At",
+      "member": "Member",
+      "plantSection": "Plant Section"
+    }
+  }
+}

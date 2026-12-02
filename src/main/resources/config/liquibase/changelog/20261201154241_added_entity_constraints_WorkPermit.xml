@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity WorkPermit.
+    -->
+    <changeSet id="20261201154241-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="requester_id"
+                                 baseTableName="work_permit"
+                                 constraintName="fk_work_permit__requester_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="functional_location_id"
+                                 baseTableName="work_permit"
+                                 constraintName="fk_work_permit__functional_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="work_permit"
+                                 constraintName="fk_work_permit__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_permit_id"
+                                 baseTableName="rel_work_permit__supporting_documents"
+                                 constraintName="fk_rel_work_permit__supporting_documents__work_permit_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_permit"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="supporting_documents_id"
+                                 baseTableName="rel_work_permit__supporting_documents"
+                                 constraintName="fk_rel_work_permit__supporting___supporting_documents_c2_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="document"
+                                 />
+    </changeSet>
+</databaseChangeLog>

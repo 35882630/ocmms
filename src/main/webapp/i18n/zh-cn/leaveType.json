@@ -1,0 +1,11 @@
+{
+  "ocmmsApp": {
+    "LeaveType": {
+      "null": "",
+      "ANNUALLEAVE": "ANNUALLEAVE",
+      "LEAVEINLIEU": "LEAVEINLIEU",
+      "SICKLEAVE": "SICKLEAVE",
+      "CHILDCARELEAVE": "CHILDCARELEAVE"
+    }
+  }
+}

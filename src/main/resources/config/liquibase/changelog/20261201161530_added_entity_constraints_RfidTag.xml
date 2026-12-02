@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity RfidTag.
+    -->
+    <changeSet id="20261201161530-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="rfid_tag"
+                                 constraintName="fk_rfid_tag__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="rfid_tag"
+                                 constraintName="fk_rfid_tag__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="fixed_asset_id"
+                                 baseTableName="rfid_tag"
+                                 constraintName="fk_rfid_tag__fixed_asset_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="fixed_asset"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="last_known_functional_location_id"
+                                 baseTableName="rfid_tag"
+                                 constraintName="fk_rfid_tag__last_known_functional_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="last_known_warehouse_id"
+                                 baseTableName="rfid_tag"
+                                 constraintName="fk_rfid_tag__last_known_warehouse_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="warehouse"
+                                 />
+    </changeSet>
+</databaseChangeLog>

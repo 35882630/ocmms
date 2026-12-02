@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "maintenanceStandardItem": {
+      "home": {
+        "title": "Maintenance Standard Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Maintenance Standard Item",
+        "createOrEditLabel": "Create or edit a Maintenance Standard Item",
+        "notFound": "No Maintenance Standard Items found"
+      },
+      "created": "A new Maintenance Standard Item is created with identifier { param }",
+      "updated": "A Maintenance Standard Item is updated with identifier { param }",
+      "deleted": "A Maintenance Standard Item is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Maintenance Standard Item { id }?"
+      },
+      "detail": {
+        "title": "Maintenance Standard Item"
+      },
+      "id": "ID",
+      "itemCode": "Item Code",
+      "sequenceNumber": "Sequence Number",
+      "action": "Action",
+      "acceptanceCriteria": "Acceptance Criteria",
+      "mandatory": "Mandatory",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "standard": "Standard"
+    }
+  }
+}

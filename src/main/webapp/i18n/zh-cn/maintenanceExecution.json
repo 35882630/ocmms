@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "maintenanceExecution": {
+      "home": {
+        "title": "Maintenance Executions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Maintenance Execution",
+        "createOrEditLabel": "创建或编辑 Maintenance Execution",
+        "notFound": "No Maintenance Executions found"
+      },
+      "created": "Maintenance Execution { param } 创建成功",
+      "updated": "Maintenance Execution { param } 更新成功",
+      "deleted": "Maintenance Execution { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Maintenance Execution { id } 吗？"
+      },
+      "detail": {
+        "title": "Maintenance Execution"
+      },
+      "id": "ID",
+      "executionCode": "Execution Code",
+      "status": "Status",
+      "result": "Result",
+      "actualStart": "Actual Start",
+      "actualFinish": "Actual Finish",
+      "findings": "Findings",
+      "workPerformed": "Work Performed",
+      "downtimeMinutes": "Downtime Minutes",
+      "laborHours": "Labor Hours",
+      "totalCost": "Total Cost",
+      "followUpRequired": "Follow Up Required",
+      "followUpDescription": "Follow Up Description",
+      "signoffNotes": "Signoff Notes",
+      "plan": "Plan",
+      "executedBy": "Executed By"
+    }
+  }
+}

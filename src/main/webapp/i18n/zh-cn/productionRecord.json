@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "productionRecord": {
+      "home": {
+        "title": "Production Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Production Record",
+        "createOrEditLabel": "创建或编辑 Production Record",
+        "notFound": "No Production Records found"
+      },
+      "created": "Production Record { param } 创建成功",
+      "updated": "Production Record { param } 更新成功",
+      "deleted": "Production Record { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Production Record { id } 吗？"
+      },
+      "detail": {
+        "title": "Production Record"
+      },
+      "id": "ID",
+      "recordCode": "Record Code",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "productionType": "Production Type",
+      "productCode": "Product Code",
+      "productName": "Product Name",
+      "producedQuantity": "Produced Quantity",
+      "goodQuantity": "Good Quantity",
+      "scrapQuantity": "Scrap Quantity",
+      "recordedAt": "Recorded At",
+      "memo": "Memo",
+      "productionShiftSchedule": "Production Shift Schedule",
+      "plantSection": "Plant Section",
+      "unit": "Unit",
+      "processOrder": "Process Order"
+    }
+  }
+}

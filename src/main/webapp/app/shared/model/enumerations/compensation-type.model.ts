@@ -1,0 +1,5 @@
+export enum CompensationType {
+  COMPENSATORYLEAVE = 'COMPENSATORYLEAVE',
+
+  OVERTIMEPAY = 'OVERTIMEPAY',
+}

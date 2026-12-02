@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20261021140756",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "orgIndexCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "orgGroupName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "orgName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "orgGroupIndexCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "orgCount",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "OnSiteHeadCount",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

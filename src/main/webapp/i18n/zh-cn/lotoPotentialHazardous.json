@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "lotoPotentialHazardous": {
+      "home": {
+        "title": "Loto Potential Hazardous",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Loto Potential Hazardous",
+        "createOrEditLabel": "创建或编辑 Loto Potential Hazardous",
+        "notFound": "No Loto Potential Hazardous found"
+      },
+      "created": "Loto Potential Hazardous { param } 创建成功",
+      "updated": "Loto Potential Hazardous { param } 更新成功",
+      "deleted": "Loto Potential Hazardous { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Loto Potential Hazardous { id } 吗？"
+      },
+      "detail": {
+        "title": "Loto Potential Hazardous"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

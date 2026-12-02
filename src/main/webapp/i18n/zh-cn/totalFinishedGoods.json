@@ -1,0 +1,28 @@
+{
+  "ocmmsApp": {
+    "totalFinishedGoods": {
+      "home": {
+        "title": "Total Finished Goods",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Total Finished Goods",
+        "createOrEditLabel": "创建或编辑 Total Finished Goods",
+        "notFound": "No Total Finished Goods found"
+      },
+      "created": "Total Finished Goods { param } 创建成功",
+      "updated": "Total Finished Goods { param } 更新成功",
+      "deleted": "Total Finished Goods { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Total Finished Goods { id } 吗？"
+      },
+      "detail": {
+        "title": "Total Finished Goods"
+      },
+      "id": "ID",
+      "dataRecordTime": "Data Record Time",
+      "resultValue": "Result Value",
+      "memo": "Memo",
+      "uom": "Uom",
+      "dashboardSubTopic": "Dashboard Sub Topic"
+    }
+  }
+}

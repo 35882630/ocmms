@@ -1,0 +1,44 @@
+{
+  "ocmmsApp": {
+    "equipmentMaintenancePlan": {
+      "home": {
+        "title": "Equipment Maintenance Plans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Equipment Maintenance Plan",
+        "createOrEditLabel": "Create or edit a Equipment Maintenance Plan",
+        "notFound": "No Equipment Maintenance Plans found"
+      },
+      "created": "A new Equipment Maintenance Plan is created with identifier { param }",
+      "updated": "A Equipment Maintenance Plan is updated with identifier { param }",
+      "deleted": "A Equipment Maintenance Plan is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Equipment Maintenance Plan { id }?"
+      },
+      "detail": {
+        "title": "Equipment Maintenance Plan"
+      },
+      "id": "ID",
+      "planCode": "Plan Code",
+      "title": "Title",
+      "planType": "Plan Type",
+      "status": "Status",
+      "triggerSource": "Trigger Source",
+      "priority": "Priority",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "triggeredAt": "Triggered At",
+      "triggerDescription": "Trigger Description",
+      "triggerValue": "Trigger Value",
+      "estimatedDurationHours": "Estimated Duration Hours",
+      "recurrenceValue": "Recurrence Value",
+      "recurrenceUnit": "Recurrence Unit",
+      "memo": "Memo",
+      "equipment": "Equipment",
+      "inspectionStandard": "Inspection Standard",
+      "maintenanceStandard": "Maintenance Standard",
+      "conditionRule": "Condition Rule",
+      "overhaulStandard": "Overhaul Standard",
+      "assignedTo": "Assigned To"
+    }
+  }
+}

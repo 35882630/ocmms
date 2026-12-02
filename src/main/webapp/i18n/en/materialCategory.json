@@ -1,0 +1,26 @@
+{
+  "ocmmsApp": {
+    "materialCategory": {
+      "home": {
+        "title": "Material Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Category",
+        "createOrEditLabel": "Create or edit a Material Category",
+        "notFound": "No Material Categories found"
+      },
+      "created": "A new Material Category is created with identifier { param }",
+      "updated": "A Material Category is updated with identifier { param }",
+      "deleted": "A Material Category is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Category { id }?"
+      },
+      "detail": {
+        "title": "Material Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "memo": "Memo"
+    }
+  }
+}

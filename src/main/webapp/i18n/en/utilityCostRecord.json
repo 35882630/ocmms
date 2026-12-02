@@ -1,0 +1,38 @@
+{
+  "ocmmsApp": {
+    "utilityCostRecord": {
+      "home": {
+        "title": "Utility Cost Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Utility Cost Record",
+        "createOrEditLabel": "Create or edit a Utility Cost Record",
+        "notFound": "No Utility Cost Records found"
+      },
+      "created": "A new Utility Cost Record is created with identifier { param }",
+      "updated": "A Utility Cost Record is updated with identifier { param }",
+      "deleted": "A Utility Cost Record is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Utility Cost Record { id }?"
+      },
+      "detail": {
+        "title": "Utility Cost Record"
+      },
+      "id": "ID",
+      "costRecordCode": "Cost Record Code",
+      "utilityType": "Utility Type",
+      "costType": "Cost Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "usageQuantity": "Usage Quantity",
+      "unitPrice": "Unit Price",
+      "fixedCharge": "Fixed Charge",
+      "taxAmount": "Tax Amount",
+      "totalAmount": "Total Amount",
+      "invoiceNumber": "Invoice Number",
+      "recordedAt": "Recorded At",
+      "memo": "Memo",
+      "meter": "Meter",
+      "currency": "Currency"
+    }
+  }
+}

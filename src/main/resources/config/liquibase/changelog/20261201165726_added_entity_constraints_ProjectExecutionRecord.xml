@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ProjectExecutionRecord.
+    -->
+    <changeSet id="20261201165726-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="project_task_id"
+                                 baseTableName="project_execution_record"
+                                 constraintName="fk_project_execution_record__project_task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="project_task"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="recorded_by_id"
+                                 baseTableName="project_execution_record"
+                                 constraintName="fk_project_execution_record__recorded_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

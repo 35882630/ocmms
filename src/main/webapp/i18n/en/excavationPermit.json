@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "excavationPermit": {
+      "home": {
+        "title": "Excavation Permits",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Excavation Permit",
+        "createOrEditLabel": "Create or edit a Excavation Permit",
+        "notFound": "No Excavation Permits found"
+      },
+      "created": "A new Excavation Permit is created with identifier { param }",
+      "updated": "A Excavation Permit is updated with identifier { param }",
+      "deleted": "A Excavation Permit is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Excavation Permit { id }?"
+      },
+      "detail": {
+        "title": "Excavation Permit"
+      },
+      "id": "ID",
+      "depthMeters": "Depth Meters",
+      "soilType": "Soil Type",
+      "undergroundUtilitiesLocated": "Underground Utilities Located",
+      "shoringRequired": "Shoring Required",
+      "shoringInstalled": "Shoring Installed",
+      "barricadesInstalled": "Barricades Installed",
+      "permitToDigObtained": "Permit To Dig Obtained",
+      "workPermit": "Work Permit"
+    }
+  }
+}

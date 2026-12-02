@@ -1,0 +1,49 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162457",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "sampledAt",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "voltageV",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "currentA",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "powerKw",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "normalizedOutputPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "alarmCode",
+      "fieldType": "String"
+    }
+  ],
+  "name": "SolarDcArrayRealtimeData",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "arrayCode",
+      "otherEntityName": "solarDcArray",
+      "relationshipName": "dcArray",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

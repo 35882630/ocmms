@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "solarGenerationHistory": {
+      "home": {
+        "title": "Solar Generation Histories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Solar Generation History",
+        "createOrEditLabel": "创建或编辑 Solar Generation History",
+        "notFound": "No Solar Generation Histories found"
+      },
+      "created": "Solar Generation History { param } 创建成功",
+      "updated": "Solar Generation History { param } 更新成功",
+      "deleted": "Solar Generation History { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Solar Generation History { id } 吗？"
+      },
+      "detail": {
+        "title": "Solar Generation History"
+      },
+      "id": "ID",
+      "periodType": "Period Type",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "energyKwh": "Energy Kwh",
+      "maxPowerKw": "Max Power Kw",
+      "averagePowerKw": "Average Power Kw",
+      "installedDcCapacityKwSnapshot": "Installed Dc Capacity Kw Snapshot",
+      "specificYieldKwhPerKw": "Specific Yield Kwh Per Kw",
+      "performanceRatioPct": "Performance Ratio Pct",
+      "availabilityPct": "Availability Pct",
+      "faultCount": "Fault Count",
+      "inverter": "Inverter"
+    }
+  }
+}

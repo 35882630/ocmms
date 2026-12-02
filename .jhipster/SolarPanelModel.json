@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "changelogDate": "20261201162453",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "modelCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "manufacturer",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "model",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "ratedPowerW",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "moduleEfficiencyPct",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "openCircuitVoltageV",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "shortCircuitCurrentA",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "maxPowerVoltageV",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "maxPowerCurrentA",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "powerTemperatureCoefficientPctPerC",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "warrantyYears",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "SolarPanelModel",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,25 @@
+{
+  "ocmmsApp": {
+    "assetStatus": {
+      "home": {
+        "title": "Asset Statuses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Asset Status",
+        "createOrEditLabel": "创建或编辑 Asset Status",
+        "notFound": "No Asset Statuses found"
+      },
+      "created": "Asset Status { param } 创建成功",
+      "updated": "Asset Status { param } 更新成功",
+      "deleted": "Asset Status { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Asset Status { id } 吗？"
+      },
+      "detail": {
+        "title": "Asset Status"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description"
+    }
+  }
+}

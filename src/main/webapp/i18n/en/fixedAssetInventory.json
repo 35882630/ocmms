@@ -1,0 +1,39 @@
+{
+  "ocmmsApp": {
+    "fixedAssetInventory": {
+      "home": {
+        "title": "Fixed Asset Inventories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Fixed Asset Inventory",
+        "createOrEditLabel": "Create or edit a Fixed Asset Inventory",
+        "notFound": "No Fixed Asset Inventories found"
+      },
+      "created": "A new Fixed Asset Inventory is created with identifier { param }",
+      "updated": "A Fixed Asset Inventory is updated with identifier { param }",
+      "deleted": "A Fixed Asset Inventory is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Fixed Asset Inventory { id }?"
+      },
+      "detail": {
+        "title": "Fixed Asset Inventory"
+      },
+      "id": "ID",
+      "inventoryCode": "Inventory Code",
+      "name": "Name",
+      "inventoryType": "Inventory Type",
+      "status": "Status",
+      "scopeDescription": "Scope Description",
+      "inventoryDate": "Inventory Date",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "startedAt": "Started At",
+      "submittedAt": "Submitted At",
+      "approvedAt": "Approved At",
+      "closedAt": "Closed At",
+      "includeDisposedAssets": "Include Disposed Assets",
+      "memo": "Memo",
+      "coordinator": "Coordinator",
+      "approvedBy": "Approved By"
+    }
+  }
+}

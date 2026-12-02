@@ -1,0 +1,41 @@
+{
+  "ocmmsApp": {
+    "lotoLabelInformation": {
+      "home": {
+        "title": "Loto Label Informations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Loto Label Information",
+        "createOrEditLabel": "创建或编辑 Loto Label Information",
+        "notFound": "No Loto Label Informations found"
+      },
+      "created": "Loto Label Information { param } 创建成功",
+      "updated": "Loto Label Information { param } 更新成功",
+      "deleted": "Loto Label Information { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Loto Label Information { id } 吗？"
+      },
+      "detail": {
+        "title": "Loto Label Information"
+      },
+      "id": "ID",
+      "barContent": "Bar Content",
+      "lotoTag": "Loto Tag",
+      "nextReviewDate": "Next Review Date",
+      "note": "Note",
+      "deviceDescription": "Device Description",
+      "location": "Location",
+      "memo": "Memo",
+      "status": "Status",
+      "developedDate": "Developed Date",
+      "reviewedDate": "Reviewed Date",
+      "processComment": "Process Comment",
+      "releasedDate": "Released Date",
+      "version": "Version",
+      "developedBy": "Developed By",
+      "reviewedBy": "Reviewed By",
+      "releasedBy": "Released By",
+      "lotoGeneralInformation": "Loto General Information",
+      "lotoHazardousPoint": "Loto Hazardous Point"
+    }
+  }
+}

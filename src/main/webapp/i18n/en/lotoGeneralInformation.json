@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "lotoGeneralInformation": {
+      "home": {
+        "title": "Loto General Informations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Loto General Information",
+        "createOrEditLabel": "Create or edit a Loto General Information",
+        "notFound": "No Loto General Informations found"
+      },
+      "created": "A new Loto General Information is created with identifier { param }",
+      "updated": "A Loto General Information is updated with identifier { param }",
+      "deleted": "A Loto General Information is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Loto General Information { id }?"
+      },
+      "detail": {
+        "title": "Loto General Information"
+      },
+      "id": "ID",
+      "logoUrl": "Logo Url",
+      "preparation": "Preparation",
+      "restorationEnergySource": "Restoration Energy Source",
+      "safetyReminder": "Safety Reminder",
+      "shutdown": "Shutdown",
+      "title": "Title",
+      "execution": "Execution",
+      "pointReminder": "Point Reminder"
+    }
+  }
+}

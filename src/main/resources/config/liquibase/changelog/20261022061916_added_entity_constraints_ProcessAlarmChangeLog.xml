@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ProcessAlarmChangeLog.
+    -->
+    <changeSet id="20261022061916-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="released_by_id"
+                                 baseTableName="process_alarm_change_log"
+                                 constraintName="fk_process_alarm_change_log__released_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="reviewed_by_id"
+                                 baseTableName="process_alarm_change_log"
+                                 constraintName="fk_process_alarm_change_log__reviewed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="developed_by_id"
+                                 baseTableName="process_alarm_change_log"
+                                 constraintName="fk_process_alarm_change_log__developed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="process_alarm_definition_id"
+                                 baseTableName="process_alarm_change_log"
+                                 constraintName="fk_process_alarm_change_log__process_alarm_definition_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="process_alarm_definition"
+                                 />
+    </changeSet>
+</databaseChangeLog>

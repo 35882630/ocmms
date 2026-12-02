@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "lotoHazardousPoint": {
+      "home": {
+        "title": "Loto Hazardous Points",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Loto Hazardous Point",
+        "createOrEditLabel": "创建或编辑 Loto Hazardous Point",
+        "notFound": "No Loto Hazardous Points found"
+      },
+      "created": "Loto Hazardous Point { param } 创建成功",
+      "updated": "Loto Hazardous Point { param } 更新成功",
+      "deleted": "Loto Hazardous Point { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Loto Hazardous Point { id } 吗？"
+      },
+      "detail": {
+        "title": "Loto Hazardous Point"
+      },
+      "id": "ID",
+      "location": "Location",
+      "method": "Method",
+      "note": "Note",
+      "pointTag": "Point Tag",
+      "verification": "Verification",
+      "energyDimension": "Energy Dimension",
+      "energyRelease": "Energy Release",
+      "status": "Status",
+      "version": "Version",
+      "lotoPotentialHazardous": "Loto Potential Hazardous",
+      "developedBy": "Developed By",
+      "reviewedBy": "Reviewed By",
+      "releasedBy": "Released By",
+      "lotoLabelInformation": "Loto Label Information"
+    }
+  }
+}
