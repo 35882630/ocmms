@@ -170,13 +170,15 @@
       "MaterialInstock",
       "MaterialOutstock",
       "MaterialInventoryCount",
-      "MaterialInventoryCountItem"
+      "MaterialInventoryCountItem",
+      "VisitorRegistration"
     ],
     "feignClient": null,
     "jhiPrefix": "jhi",
-    "jhipsterVersion": "9.4.0",
+    "jhipsterVersion": "9.5.0",
     "jwtSecretKey": "MDFiNjlkNzEwMjFjMWI4ZDMyZjU4YzVmOTFlZjc5OTI3MDA5NDljZmI3MzZmYThjODc0M2U5Zjg2ZWMyNDkyZjk1NWRjZTAxZTc2Mjg4MmNiZmJiM2M2MmJjOTNmZTI4ZDQxMzQ1ZDFlNzRjNjZhMzFjYzE2NmU1NzZhYzE2N2M=",
     "languages": ["en", "zh-cn"],
+    "lastLiquibaseTimestamp": 1797771533000,
     "microfrontend": null,
     "nativeLanguage": "en",
     "nodePackageManager": "npm",

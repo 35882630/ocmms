@@ -7,6 +7,7 @@ const HomeDisplay = () => import('@/pages/home-display/home-display.vue');
 const EhssDashboard = () => import('@/pages/ehss-dashboard/ehss-dashboard.vue');
 const AttendanceEvents = () => import('@/pages/attendance-events/attendance-events.vue');
 const DashboardCarousel = () => import('@/pages/dashboard-carousel/carousel.vue');
+const VisitorRegistration = () => import('@/pages/visitor-registration/visitor-registration.vue');
 import account from '@/router/account';
 import admin from '@/router/admin';
 import entities from '@/router/entities';
@@ -56,6 +57,11 @@ export const createRouter = () =>
         name: 'AttendanceEvents',
         component: AttendanceEvents,
         meta: { fullscreen: true },
+      },
+      {
+        path: '/visitor-registration',
+        name: 'VisitorRegistration',
+        component: VisitorRegistration,
       },
       {
         path: '/forbidden',

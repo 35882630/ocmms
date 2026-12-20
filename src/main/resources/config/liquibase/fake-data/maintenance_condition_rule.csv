@@ -1,0 +1,31 @@
+id;rule_code;name;monitored_parameter;comparison_operator;threshold_value;upper_threshold_value;persistence_minutes;enabled;memo;created_by;created_date;last_modified_by;last_modified_date;standard_id
+1;bah embalm phooey;sonnet;providence blah;LESS_THAN_OR_EQUAL;114.54;20299.14;13102;true;../fake-data/blob/hipster.txt;optimistic sheepishly than;2026-12-01T14:54:58;cruelly loudly;2026-12-02T06:09:31;1
+2;quirkily under;which;remorseful owlishly qua;GREATER_THAN;28933.49;30893.44;22483;false;../fake-data/blob/hipster.txt;hourly;2026-12-01T15:22:09;round;2026-12-01T22:25:13;2
+3;once;provision gummy;headline affectionate hence;GREATER_THAN_OR_EQUAL;7118.76;26348.17;21716;true;../fake-data/blob/hipster.txt;whoa ceramics gradient;2026-12-02T06:21:30;incidentally hammock;2026-12-01T16:59:19;3
+4;schematise premeditation shirk;upon whoa;ha cassava;OUTSIDE_RANGE;10777.13;16178.43;11986;false;../fake-data/blob/hipster.txt;kiddingly oh;2026-12-01T10:47:01;till mediocre;2026-12-01T10:28:22;4
+5;requirement;after famously jacket;annual quizzically;LESS_THAN_OR_EQUAL;22742.64;5208.38;5934;true;../fake-data/blob/hipster.txt;rosemary waist;2026-12-02T02:08:20;yowza self-reliant eventually;2026-12-01T15:38:11;5
+6;likewise chase;unlucky inventory westernise;deceivingly perfectly;LESS_THAN;16651.68;4411.33;18759;false;../fake-data/blob/hipster.txt;excepting;2026-12-02T04:14:40;patiently respectful;2026-12-02T08:03:59;6
+7;daintily silently reboot;putrefy obediently though;that unless;EQUAL;19795.41;19694.23;26113;false;../fake-data/blob/hipster.txt;fiercely supposing evenly;2026-12-02T05:03:03;scare where part;2026-12-02T07:19:14;7
+8;phooey;ha whenever intent;cellar incidentally;EQUAL;22376.08;9627.78;126;false;../fake-data/blob/hipster.txt;because oblong;2026-12-01T17:35:01;sorrowful blah;2026-12-01T20:32:23;8
+9;singing thorough violently;exaggerate;adaptation;EQUAL;14611.2;20180.37;32729;true;../fake-data/blob/hipster.txt;hunger shout cheerfully;2026-12-01T09:32:44;determined;2026-12-02T03:21:12;9
+10;ha lest;within yowza or;amused unlucky;EQUAL;28799.54;31002.68;15680;true;../fake-data/blob/hipster.txt;beneath;2026-12-02T00:30:40;given quiet;2026-12-01T11:16:10;10
+11;openly violin;uselessly hence peter;till mediocre;LESS_THAN;10776.72;32730.57;8522;false;../fake-data/blob/hipster.txt;dependent who;2026-12-01T15:26:30;accompanist;2026-12-01T10:55:32;11
+12;actually yippee;abaft solidly upright;qua certainly;LESS_THAN_OR_EQUAL;7477.64;27065.85;13148;true;../fake-data/blob/hipster.txt;plain;2026-12-01T15:35:11;supposing whoever;2026-12-02T07:25:33;12
+13;frozen;unselfish mushy oof;over soliloquy;GREATER_THAN;9318.26;12521.13;9255;false;../fake-data/blob/hipster.txt;against actually;2026-12-01T22:29:15;dapper subtle;2026-12-01T11:29:20;13
+14;furthermore after;roughly;after sleepy;OUTSIDE_RANGE;4466.46;5314.76;8915;true;../fake-data/blob/hipster.txt;pish brr plus;2026-12-01T18:11:21;properly print cap;2026-12-02T03:00:33;14
+15;mad onto;than;flowery;OUTSIDE_RANGE;30796.24;2052.43;16207;true;../fake-data/blob/hipster.txt;scaffold terrorise wholly;2026-12-01T10:03:56;writ tuber reapply;2026-12-01T21:11:25;15
+16;range;worse welcome even;before state;GREATER_THAN_OR_EQUAL;13657.82;22813.97;240;true;../fake-data/blob/hipster.txt;apud beneath coin;2026-12-02T00:50:48;meanwhile correctly;2026-12-01T22:10:23;16
+17;ew;boo;instead;GREATER_THAN;19100.06;30174.2;17597;false;../fake-data/blob/hipster.txt;up monocle;2026-12-01T17:52:23;aside cannibalise;2026-12-01T17:43:48;17
+18;since reluctantly;brr however;but;EQUAL;9174.3;4992.75;16912;false;../fake-data/blob/hipster.txt;vicinity;2026-12-02T02:28:16;repossess velvety wisecrack;2026-12-01T19:15:00;18
+19;untried awful;failing;swing first;OUTSIDE_RANGE;2974;250.1;21512;true;../fake-data/blob/hipster.txt;midst ha austere;2026-12-01T14:42:28;serialize;2026-12-01T21:25:35;19
+20;apropos duh;present yum;opposite;LESS_THAN_OR_EQUAL;23099.79;3557.5;19218;false;../fake-data/blob/hipster.txt;supposing;2026-12-02T06:47:39;bright aboard via;2026-12-02T05:53:25;20
+21;times;not;gah keenly happily;GREATER_THAN_OR_EQUAL;2092.89;19050.12;4242;true;../fake-data/blob/hipster.txt;cow eyebrow ouch;2026-12-02T02:28:11;near printer;2026-12-01T21:19:26;21
+22;responsibility calmly;incidentally availability;aw randomize cuddly;GREATER_THAN;11902.62;2215.34;26671;false;../fake-data/blob/hipster.txt;whimsical joyously;2026-12-01T09:27:32;wherever a;2026-12-01T15:20:14;22
+23;above yum gosh;if urban;beneath;GREATER_THAN;31803.91;19741.34;19867;false;../fake-data/blob/hipster.txt;failing unlike aggravating;2026-12-01T17:00:11;probe lest hence;2026-12-01T19:33:21;23
+24;among deliberately;like;pish;GREATER_THAN_OR_EQUAL;19309.98;3847.47;2649;true;../fake-data/blob/hipster.txt;condense pilot huzzah;2026-12-01T16:15:39;pish across uh-huh;2026-12-01T23:19:20;24
+25;what function to;basket;perky that;GREATER_THAN_OR_EQUAL;18219.84;31425.07;11635;true;../fake-data/blob/hipster.txt;delectable waterlogged furthermore;2026-12-02T07:12:30;um;2026-12-02T02:30:40;25
+26;old;moor;not;GREATER_THAN_OR_EQUAL;502;15538.15;4246;false;../fake-data/blob/hipster.txt;collaborate swill quietly;2026-12-01T11:52:53;and ouch upon;2026-12-01T21:40:14;26
+27;by whole yet;across;as forswear until;EQUAL;7460.86;18525.44;16587;true;../fake-data/blob/hipster.txt;exhaust video variable;2026-12-02T08:54:55;neatly trustworthy blindly;2026-12-01T21:53:30;27
+28;smuggle ouch oh;passionate worst cone;impish why;LESS_THAN;21399.35;2428.31;30797;false;../fake-data/blob/hipster.txt;phew hose;2026-12-02T01:51:46;upon clueless;2026-12-02T00:12:25;28
+29;hm blah;whose mob proud;secularize meh unethically;LESS_THAN_OR_EQUAL;17943.05;31865.39;15120;false;../fake-data/blob/hipster.txt;impolite;2026-12-01T14:17:13;yet interesting;2026-12-01T20:19:09;29
+30;see lack gadzooks;what;fatherly;GREATER_THAN_OR_EQUAL;4185.82;30754.12;28977;false;../fake-data/blob/hipster.txt;prejudge gad;2026-12-02T08:16:19;even whose able;2026-12-02T03:47:53;30

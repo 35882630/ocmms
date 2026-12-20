@@ -147,6 +147,20 @@
     <include file="config/liquibase/changelog/20261202090010_added_entity_MaintenanceExecutionItem.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261202090011_added_entity_FixedAssetInventory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261202090012_added_entity_FixedAssetInventoryItem.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091032_added_entity_MaterialStockBalance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091132_added_entity_MaterialStockDocument.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091232_added_entity_MaterialStockLine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091332_added_entity_MaterialStockReconciliation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091432_added_entity_StockLocation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217141437_added_entity_DashboardCarousel.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217142046_added_entity_MenuItem.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217142934_added_entity_TableColumn.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217143144_added_entity_LanguageTranslation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217144812_added_entity_MaterialInstock.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217145543_added_entity_MaterialOutstock.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261218053056_added_entity_MaterialInventoryCount.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261218054015_added_entity_MaterialInventoryCountItem.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261220125853_added_entity_VisitorRegistration.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20261021113113_added_entity_constraints_OrganizationMember.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261021113759_added_entity_constraints_CostCenter.xml" relativeToChangelogFile="false"/>
@@ -253,6 +267,17 @@
     <include file="config/liquibase/changelog/20261212120000_material_stock.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261212140000_material_stock_reconciliation.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261212141000_material_stock_menu.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261021112102_added_entity_constraints_Organization.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091032_added_entity_constraints_MaterialStockBalance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091132_added_entity_constraints_MaterialStockDocument.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091232_added_entity_constraints_MaterialStockLine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202091432_added_entity_constraints_StockLocation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217142046_added_entity_constraints_MenuItem.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217144812_added_entity_constraints_MaterialInstock.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217145543_added_entity_constraints_MaterialOutstock.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261218053056_added_entity_constraints_MaterialInventoryCount.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261218054015_added_entity_constraints_MaterialInventoryCountItem.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261220125853_added_entity_constraints_VisitorRegistration.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

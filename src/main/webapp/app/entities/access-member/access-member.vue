@@ -72,6 +72,10 @@
               <span>{{ t$('ocmmsApp.accessMember.lastModifiedDate') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('isHost')">
+              <span>{{ t$('ocmmsApp.accessMember.isHost') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="isHost"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -92,6 +96,7 @@
             <td>{{ formatDateShort(accessMember.createdDate) || '' }}</td>
             <td>{{ accessMember.lastModifiedBy }}</td>
             <td>{{ formatDateShort(accessMember.lastModifiedDate) || '' }}</td>
+            <td>{{ accessMember.isHost }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'AccessMemberView', params: { accessMemberId: accessMember.id } }" custom v-slot="{ navigate }">
@@ -107,7 +112,7 @@
                   </button>
                 </router-link>
                 <b-button @click="prepareRemove(accessMember)" variant="danger" class="btn btn-sm" data-cy="entityDeleteButton">
-                  <font-awesome-icon icon="times"></font-awesome-icon>
+                  <font-awesome-icon icon="trash"></font-awesome-icon>
                   <span class="d-none d-md-inline">{{ t$('entity.action.delete') }}</span>
                 </b-button>
               </div>

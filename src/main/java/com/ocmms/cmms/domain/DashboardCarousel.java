@@ -43,9 +43,6 @@ public class DashboardCarousel extends AbstractAuditingEntity<Long> implements S
     // Inherited createdDate definition
     // Inherited lastModifiedBy definition
     // Inherited lastModifiedDate definition
-    @Column(name = "enable")
-    private Boolean enable;
-
     @org.springframework.data.annotation.Transient
     @Transient
     private boolean isPersisted;
@@ -141,19 +138,6 @@ public class DashboardCarousel extends AbstractAuditingEntity<Long> implements S
         return this;
     }
 
-    public Boolean getEnable() {
-        return this.enable;
-    }
-
-    public DashboardCarousel enable(Boolean enable) {
-        this.setEnable(enable);
-        return this;
-    }
-
-    public void setEnable(Boolean enable) {
-        this.enable = enable;
-    }
-
     @PostLoad
     @PostPersist
     public void updateEntityState() {
@@ -204,7 +188,6 @@ public class DashboardCarousel extends AbstractAuditingEntity<Long> implements S
             ", createdDate='" + getCreatedDate() + "'" +
             ", lastModifiedBy='" + getLastModifiedBy() + "'" +
             ", lastModifiedDate='" + getLastModifiedDate() + "'" +
-            ", enable='" + getEnable() + "'" +
             "}";
     }
 }

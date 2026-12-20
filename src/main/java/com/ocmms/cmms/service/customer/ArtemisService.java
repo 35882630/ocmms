@@ -99,13 +99,16 @@ public class ArtemisService {
         }
     }
 
-    public String updatePerson(Long configId, String personId, String personName, String phoneNo) throws Exception {
+    public String updatePerson(Long configId, String orgIndexCode, String personId, String personName, String phoneNo, String hostName)
+        throws Exception {
         ArtemisConfigurationDTO artemisConfiguration = getArtemisConfiguration(configId);
         if (artemisConfiguration != null) {
             Map<String, Object> paramMap = new HashMap<String, Object>();
             paramMap.put("personId", personId);
             paramMap.put("personName", personName);
             paramMap.put("phoneNo", phoneNo);
+            paramMap.put("orgIndexCode", orgIndexCode);
+            paramMap.put("jobNo", hostName);
             String body = JSON.toJSON(paramMap).toString();
             Map<String, String> pathMap = new HashMap<>(2);
             pathMap.put("https://", artemisConfiguration.getPath());

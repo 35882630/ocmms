@@ -83,27 +83,19 @@ public class OnSiteHeadCountCustomerService implements SubTopicDataService {
     @Override
     public SubTopicData getSubTopicData(DashboardSubTopicDTO dashboardSubTopic) {
         SubTopicData subTopicData = new SubTopicData();
-        OnSiteHeadCountCriteria onSiteHeadCountCriteria = new OnSiteHeadCountCriteria();
 
-        Sort sort = Sort.by(Direction.DESC, "orgGroupName");
-
-        Pageable page = PageRequest.of(0, 1000, sort);
-        List<OnSiteHeadCountDTO> onSiteHeadCountDTOS = onSiteHeadCountQueryService
-            .findByCriteria(onSiteHeadCountCriteria, page)
-            .getContent();
-
-        Map<String, Integer> sumByOrgGroupName = onSiteHeadCountDTOS
-            .stream()
-            .collect(
-                Collectors.groupingBy(
-                    OnSiteHeadCountDTO::getOrgGroupName,
-                    Collectors.reducing(0, OnSiteHeadCountDTO::getOrgCount, Integer::sum)
-                )
-            );
-        for (String orgGroupName : sumByOrgGroupName.keySet()) {
-            subTopicData.getCategory().add(orgGroupName);
-            subTopicData.getValues().add(BigDecimal.valueOf(sumByOrgGroupName.get(orgGroupName)));
+        OnSiteHeadcountVo onSiteHeadcountVo = getOnSiteHeadcountVo();
+        List<OnSiteHeadcountVo> children = onSiteHeadcountVo.getChildren();
+        for (OnSiteHeadcountVo child : children) {
+            subTopicData.getCategory().add(child.getGroupName().replace("_", " "));
+            subTopicData.getValues().add(BigDecimal.valueOf(child.getFte()));
         }
+        subTopicData.getCategory().add("CONTRACTOR");
+        subTopicData.getValues().add(onSiteHeadcountVo.getContractor());
+
+        subTopicData.getCategory().add("VISITOR");
+        subTopicData.getValues().add(onSiteHeadcountVo.getVisitor());
+
         return subTopicData;
     }
 

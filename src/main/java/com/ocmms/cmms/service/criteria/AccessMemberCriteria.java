@@ -46,6 +46,10 @@ public class AccessMemberCriteria implements Serializable, Criteria {
 
     private InstantFilter lastModifiedDate;
 
+    private BooleanFilter isHost;
+
+    private LongFilter visitorRegistrationId;
+
     private Boolean distinct;
 
     public AccessMemberCriteria() {}
@@ -62,6 +66,8 @@ public class AccessMemberCriteria implements Serializable, Criteria {
         this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
         this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
         this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
+        this.isHost = other.optionalIsHost().map(BooleanFilter::copy).orElse(null);
+        this.visitorRegistrationId = other.optionalVisitorRegistrationId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -279,6 +285,44 @@ public class AccessMemberCriteria implements Serializable, Criteria {
         this.lastModifiedDate = lastModifiedDate;
     }
 
+    public BooleanFilter getIsHost() {
+        return isHost;
+    }
+
+    public Optional<BooleanFilter> optionalIsHost() {
+        return Optional.ofNullable(isHost);
+    }
+
+    public BooleanFilter isHost() {
+        if (isHost == null) {
+            setIsHost(new BooleanFilter());
+        }
+        return isHost;
+    }
+
+    public void setIsHost(BooleanFilter isHost) {
+        this.isHost = isHost;
+    }
+
+    public LongFilter getVisitorRegistrationId() {
+        return visitorRegistrationId;
+    }
+
+    public Optional<LongFilter> optionalVisitorRegistrationId() {
+        return Optional.ofNullable(visitorRegistrationId);
+    }
+
+    public LongFilter visitorRegistrationId() {
+        if (visitorRegistrationId == null) {
+            setVisitorRegistrationId(new LongFilter());
+        }
+        return visitorRegistrationId;
+    }
+
+    public void setVisitorRegistrationId(LongFilter visitorRegistrationId) {
+        this.visitorRegistrationId = visitorRegistrationId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -319,6 +363,8 @@ public class AccessMemberCriteria implements Serializable, Criteria {
             Objects.equals(createdDate, that.createdDate) &&
             Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
             Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
+            Objects.equals(isHost, that.isHost) &&
+            Objects.equals(visitorRegistrationId, that.visitorRegistrationId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -337,6 +383,8 @@ public class AccessMemberCriteria implements Serializable, Criteria {
             createdDate,
             lastModifiedBy,
             lastModifiedDate,
+            isHost,
+            visitorRegistrationId,
             distinct
         );
     }
@@ -356,6 +404,8 @@ public class AccessMemberCriteria implements Serializable, Criteria {
             optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
             optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
             optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
+            optionalIsHost().map(f -> "isHost=" + f + ", ").orElse("") +
+            optionalVisitorRegistrationId().map(f -> "visitorRegistrationId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

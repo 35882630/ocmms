@@ -82,6 +82,8 @@ class AccessMemberCriteriaTest {
         accessMemberCriteria.createdDate();
         accessMemberCriteria.lastModifiedBy();
         accessMemberCriteria.lastModifiedDate();
+        accessMemberCriteria.isHost();
+        accessMemberCriteria.visitorRegistrationId();
         accessMemberCriteria.distinct();
     }
 
@@ -99,6 +101,8 @@ class AccessMemberCriteriaTest {
                 condition.apply(criteria.getCreatedDate()) &&
                 condition.apply(criteria.getLastModifiedBy()) &&
                 condition.apply(criteria.getLastModifiedDate()) &&
+                condition.apply(criteria.getIsHost()) &&
+                condition.apply(criteria.getVisitorRegistrationId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -121,6 +125,8 @@ class AccessMemberCriteriaTest {
                 condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
                 condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
                 condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
+                condition.apply(criteria.getIsHost(), copy.getIsHost()) &&
+                condition.apply(criteria.getVisitorRegistrationId(), copy.getVisitorRegistrationId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

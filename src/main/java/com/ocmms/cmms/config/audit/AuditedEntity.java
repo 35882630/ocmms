@@ -148,7 +148,8 @@ public enum AuditedEntity {
     MATERIALINSTOCK(com.ocmms.cmms.domain.MaterialInstock.class, "domain.MaterialInstock"),
     MATERIALOUTSTOCK(com.ocmms.cmms.domain.MaterialOutstock.class, "domain.MaterialOutstock"),
     MATERIALINVENTORYCOUNT(com.ocmms.cmms.domain.MaterialInventoryCount.class, "domain.MaterialInventoryCount"),
-    MATERIALINVENTORYCOUNTITEM(com.ocmms.cmms.domain.MaterialInventoryCountItem.class, "domain.MaterialInventoryCountItem");
+    MATERIALINVENTORYCOUNTITEM(com.ocmms.cmms.domain.MaterialInventoryCountItem.class, "domain.MaterialInventoryCountItem"),
+    VISITORREGISTRATION(com.ocmms.cmms.domain.VisitorRegistration.class, "domain.VisitorRegistration");
 
     // jhipster-needle-add-audited-entities - JHipster will add entities to this enum
 

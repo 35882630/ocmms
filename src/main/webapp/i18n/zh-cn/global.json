@@ -333,7 +333,8 @@
         "materialInstock": "Material Instock",
         "materialOutstock": "Material Outstock",
         "materialInventoryCount": "Material Inventory Count",
-        "materialInventoryCountItem": "Material Inventory Count Item"
+        "materialInventoryCountItem": "Material Inventory Count Item",
+        "visitorRegistration": "Visitor Registration"
       },
       "account": {
         "main": "账号",

@@ -16,19 +16,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 @JaversSpringDataAuditable
 public interface ShortMessageRepository extends JpaRepository<ShortMessage, Long>, JpaSpecificationExecutor<ShortMessage> {
-    @Query(
-        "select shortMessage from ShortMessage shortMessage " +
-            "where shortMessage.enabled = true " +
-            "and shortMessage.messageType in :messageTypes " +
-            "and (shortMessage.startDay is null or shortMessage.startDay <= :now) " +
-            "and (shortMessage.endDate is null or shortMessage.endDate >= :now)"
-    )
-    Page<ShortMessage> findActivePublicMessages(
-        @Param("messageTypes") List<com.ocmms.cmms.domain.enumeration.MessageType> messageTypes,
-        @Param("now") java.time.ZonedDateTime now,
-        Pageable pageable
-    );
-
     default Optional<ShortMessage> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

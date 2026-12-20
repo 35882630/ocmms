@@ -595,6 +595,10 @@ const MaterialInventoryCountItemUpdate = () => import('@/entities/material-inven
 const MaterialInventoryCountItemDetails = () =>
   import('@/entities/material-inventory-count-item/material-inventory-count-item-details.vue');
 
+const VisitorRegistration = () => import('@/entities/visitor-registration/visitor-registration.vue');
+const VisitorRegistrationUpdate = () => import('@/entities/visitor-registration/visitor-registration-update.vue');
+const VisitorRegistrationDetails = () => import('@/entities/visitor-registration/visitor-registration-details.vue');
+
 // jhipster-needle-add-entity-to-router-import - JHipster will import entities to the router here
 
 export default {
@@ -4151,6 +4155,30 @@ export default {
       path: 'material-inventory-count-item/:materialInventoryCountItemId/view',
       name: 'MaterialInventoryCountItemView',
       component: MaterialInventoryCountItemDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'visitor-registration',
+      name: 'VisitorRegistration',
+      component: VisitorRegistration,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'visitor-registration/new',
+      name: 'VisitorRegistrationCreate',
+      component: VisitorRegistrationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'visitor-registration/:visitorRegistrationId/edit',
+      name: 'VisitorRegistrationEdit',
+      component: VisitorRegistrationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'visitor-registration/:visitorRegistrationId/view',
+      name: 'VisitorRegistrationView',
+      component: VisitorRegistrationDetails,
       meta: { authorities: [Authority.USER] },
     },
     // jhipster-needle-add-entity-to-router - JHipster will add entities to the router here

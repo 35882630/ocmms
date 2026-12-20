@@ -46,6 +46,7 @@ describe('Service Tests', () => {
         currentDate,
         'AAAAAAA',
         currentDate,
+        false,
       );
     });
 
@@ -113,6 +114,7 @@ describe('Service Tests', () => {
           createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           lastModifiedBy: 'BBBBBB',
           lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          isHost: true,
           ...elemDefault,
         };
 
@@ -175,6 +177,7 @@ describe('Service Tests', () => {
           createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           lastModifiedBy: 'BBBBBB',
           lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          isHost: true,
           ...elemDefault,
         };
         const expected = { lastEventTime: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };

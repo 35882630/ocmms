@@ -72,6 +72,9 @@ class AccessMemberResourceIT {
     private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
+    private static final Boolean DEFAULT_IS_HOST = false;
+    private static final Boolean UPDATED_IS_HOST = true;
+
     private static final String ENTITY_API_URL = "/api/access-members";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -114,7 +117,8 @@ class AccessMemberResourceIT {
             .createdBy(DEFAULT_CREATED_BY)
             .createdDate(DEFAULT_CREATED_DATE)
             .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
-            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE)
+            .isHost(DEFAULT_IS_HOST);
     }
 
     /**
@@ -134,7 +138,8 @@ class AccessMemberResourceIT {
             .createdBy(UPDATED_CREATED_BY)
             .createdDate(UPDATED_CREATED_DATE)
             .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
-            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE)
+            .isHost(UPDATED_IS_HOST);
     }
 
     @BeforeEach
@@ -213,7 +218,8 @@ class AccessMemberResourceIT {
             .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
             .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
-            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].isHost").value(hasItem(DEFAULT_IS_HOST)));
     }
 
     @Test
@@ -237,7 +243,8 @@ class AccessMemberResourceIT {
             .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
             .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
             .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
-            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()))
+            .andExpect(jsonPath("$.isHost").value(DEFAULT_IS_HOST));
     }
 
     @Test
@@ -792,6 +799,36 @@ class AccessMemberResourceIT {
         defaultAccessMemberFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
     }
 
+    @Test
+    @Transactional
+    void getAllAccessMembersByIsHostIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where isHost equals to
+        defaultAccessMemberFiltering("isHost.equals=" + DEFAULT_IS_HOST, "isHost.equals=" + UPDATED_IS_HOST);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByIsHostIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where isHost in
+        defaultAccessMemberFiltering("isHost.in=" + DEFAULT_IS_HOST + "," + UPDATED_IS_HOST, "isHost.in=" + UPDATED_IS_HOST);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByIsHostIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where isHost is not null
+        defaultAccessMemberFiltering("isHost.specified=true", "isHost.specified=false");
+    }
+
     private void defaultAccessMemberFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultAccessMemberShouldBeFound(shouldBeFound);
         defaultAccessMemberShouldNotBeFound(shouldNotBeFound);
@@ -815,7 +852,8 @@ class AccessMemberResourceIT {
             .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
             .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
             .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
-            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].isHost").value(hasItem(DEFAULT_IS_HOST)));
 
         // Check, that the count call also returns 1
         restAccessMemberMockMvc
@@ -873,7 +911,8 @@ class AccessMemberResourceIT {
             .createdBy(UPDATED_CREATED_BY)
             .createdDate(UPDATED_CREATED_DATE)
             .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
-            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE)
+            .isHost(UPDATED_IS_HOST);
         AccessMemberDTO accessMemberDTO = accessMemberMapper.toDto(updatedAccessMember);
 
         restAccessMemberMockMvc
@@ -1009,7 +1048,8 @@ class AccessMemberResourceIT {
             .createdBy(UPDATED_CREATED_BY)
             .createdDate(UPDATED_CREATED_DATE)
             .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
-            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE)
+            .isHost(UPDATED_IS_HOST);
 
         restAccessMemberMockMvc
             .perform(

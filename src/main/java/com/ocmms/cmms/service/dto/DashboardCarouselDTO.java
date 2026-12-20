@@ -28,8 +28,6 @@ public class DashboardCarouselDTO implements Serializable {
 
     private Instant lastModifiedDate;
 
-    private Boolean enable;
-
     public Long getId() {
         return id;
     }
@@ -102,14 +100,6 @@ public class DashboardCarouselDTO implements Serializable {
         this.lastModifiedDate = lastModifiedDate;
     }
 
-    public Boolean getEnable() {
-        return enable;
-    }
-
-    public void setEnable(Boolean enable) {
-        this.enable = enable;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -144,7 +134,6 @@ public class DashboardCarouselDTO implements Serializable {
             ", createdDate='" + getCreatedDate() + "'" +
             ", lastModifiedBy='" + getLastModifiedBy() + "'" +
             ", lastModifiedDate='" + getLastModifiedDate() + "'" +
-            ", enable='" + getEnable() + "'" +
             "}";
     }
 }

@@ -16,9 +16,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 @JaversSpringDataAuditable
 public interface OrganizationRepository extends JpaRepository<Organization, Long>, JpaSpecificationExecutor<Organization> {
-    @Query("select organization from Organization organization left join fetch organization.parentOrganization where organization.id = :id")
-    Optional<Organization> findForHierarchyUpdate(@Param("id") Long id);
-
     default Optional<Organization> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

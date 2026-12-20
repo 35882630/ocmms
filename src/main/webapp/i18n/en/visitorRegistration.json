@@ -1,0 +1,32 @@
+{
+  "ocmmsApp": {
+    "visitorRegistration": {
+      "home": {
+        "title": "Visitor Registrations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Visitor Registration",
+        "createOrEditLabel": "Create or edit a Visitor Registration",
+        "notFound": "No Visitor Registrations found"
+      },
+      "created": "A new Visitor Registration is created with identifier { param }",
+      "updated": "A Visitor Registration is updated with identifier { param }",
+      "deleted": "A Visitor Registration is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Visitor Registration { id }?"
+      },
+      "detail": {
+        "title": "Visitor Registration"
+      },
+      "id": "ID",
+      "visitorPhone": "Visitor Phone",
+      "visitorName": "Visitor Name",
+      "purpose": "Purpose",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "baggeNumber": "Bagge Number",
+      "host": "Host"
+    }
+  }
+}

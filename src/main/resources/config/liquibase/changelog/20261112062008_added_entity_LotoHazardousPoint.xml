@@ -41,17 +41,17 @@
             <column name="version" type="bigint">
                 <constraints nullable="true" />
             </column>
-            <column name="created_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="created_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="created_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
-            <column name="last_modified_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="last_modified_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="last_modified_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <column name="loto_potential_hazardous_id" type="bigint">
                 <constraints nullable="true" />

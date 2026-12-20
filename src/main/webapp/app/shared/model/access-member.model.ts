@@ -10,6 +10,7 @@ export interface IAccessMember {
   createdDate?: Date | null;
   lastModifiedBy?: string | null;
   lastModifiedDate?: Date | null;
+  isHost?: boolean | null;
 }
 
 export class AccessMember implements IAccessMember {
@@ -25,5 +26,8 @@ export class AccessMember implements IAccessMember {
     public createdDate?: Date | null,
     public lastModifiedBy?: string | null,
     public lastModifiedDate?: Date | null,
-  ) {}
+    public isHost?: boolean | null,
+  ) {
+    this.isHost = this.isHost ?? false;
+  }
 }

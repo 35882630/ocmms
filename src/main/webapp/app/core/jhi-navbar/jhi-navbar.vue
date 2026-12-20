@@ -20,6 +20,9 @@
           <font-awesome-icon icon="th-list" />
           <span>{{ t$('global.dashboardCarousel.label') }}</span>
         </b-nav-item>
+        <b-nav-item v-if="authenticated" to="/visitor-registration" exact active-class="active">
+          <span>访客登记</span>
+        </b-nav-item>
         <b-nav-item
           v-if="authenticated && visibleEntityMenuEntries.length > 0"
           href="#"

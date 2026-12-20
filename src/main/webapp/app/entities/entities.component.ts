@@ -150,6 +150,7 @@ import MaterialInstockService from './material-instock/material-instock.service'
 import MaterialOutstockService from './material-outstock/material-outstock.service';
 import MaterialInventoryCountService from './material-inventory-count/material-inventory-count.service';
 import MaterialInventoryCountItemService from './material-inventory-count-item/material-inventory-count-item.service';
+import VisitorRegistrationService from './visitor-registration/visitor-registration.service';
 // jhipster-needle-add-entity-service-to-entities-component-import - JHipster will import entities services here
 
 export default defineComponent({
@@ -304,6 +305,7 @@ export default defineComponent({
     provide('materialOutstockService', () => new MaterialOutstockService());
     provide('materialInventoryCountService', () => new MaterialInventoryCountService());
     provide('materialInventoryCountItemService', () => new MaterialInventoryCountItemService());
+    provide('visitorRegistrationService', () => new VisitorRegistrationService());
     // jhipster-needle-add-entity-service-to-entities-component - JHipster will import entities services here
   },
 });

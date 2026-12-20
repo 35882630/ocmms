@@ -2,7 +2,6 @@ package com.ocmms.cmms.web.rest;
 
 import com.ocmms.cmms.domain.FixedAssetInventoryItem;
 import com.ocmms.cmms.repository.FixedAssetInventoryItemRepository;
-import com.ocmms.cmms.service.FixedAssetInventoryItemQueryService;
 import com.ocmms.cmms.service.criteria.FixedAssetInventoryItemCriteria;
 import com.ocmms.cmms.service.dto.FixedAssetInventoryItemDTO;
 import com.ocmms.cmms.service.mapper.FixedAssetInventoryItemMapper;

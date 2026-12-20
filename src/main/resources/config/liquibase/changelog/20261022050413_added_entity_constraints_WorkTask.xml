@@ -17,20 +17,6 @@
                                  referencedTableName="observation_hazardous"
                                  />
 
-        <addForeignKeyConstraint baseColumnNames="functional_location_id"
-                                 baseTableName="work_task"
-                                 constraintName="fk_work_task__functional_location_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="functional_location"
-                                 />
-
-        <addForeignKeyConstraint baseColumnNames="equipment_id"
-                                 baseTableName="work_task"
-                                 constraintName="fk_work_task__equipment_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="equipment"
-                                 />
-
         <addForeignKeyConstraint baseColumnNames="work_task_priority_id"
                                  baseTableName="work_task"
                                  constraintName="fk_work_task__work_task_priority_id"
@@ -57,6 +43,34 @@
                                  constraintName="fk_work_task__approver_id"
                                  referencedColumnNames="id"
                                  referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_task_id"
+                                 baseTableName="rel_work_task__functional_location"
+                                 constraintName="fk_rel_work_task__functional_location__work_task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_task"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="functional_location_id"
+                                 baseTableName="rel_work_task__functional_location"
+                                 constraintName="fk_rel_work_task__functional_location__functional_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="functional_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_task_id"
+                                 baseTableName="rel_work_task__equipment"
+                                 constraintName="fk_rel_work_task__equipment__work_task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_task"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="equipment_id"
+                                 baseTableName="rel_work_task__equipment"
+                                 constraintName="fk_rel_work_task__equipment__equipment_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="equipment"
                                  />
 
         <addForeignKeyConstraint baseColumnNames="work_task_id"

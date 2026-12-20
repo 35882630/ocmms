@@ -29,25 +29,19 @@
             <column name="actual_completion_date" type="${datetimeType}">
                 <constraints nullable="true" />
             </column>
-            <column name="created_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="created_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="created_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
-            <column name="last_modified_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="last_modified_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="last_modified_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <column name="observation_hazardous_id" type="bigint">
-                <constraints nullable="true" />
-            </column>
-            <column name="functional_location_id" type="bigint">
-                <constraints nullable="true" />
-            </column>
-            <column name="equipment_id" type="bigint">
                 <constraints nullable="true" />
             </column>
             <column name="work_task_priority_id" type="bigint">
@@ -71,6 +65,28 @@
     </changeSet>
 
     <changeSet id="20261022050413-1-relations" author="jhipster">
+
+        <createTable tableName="rel_work_task__functional_location">
+            <column name="functional_location_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="work_task_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="work_task_id, functional_location_id" tableName="rel_work_task__functional_location"/>
+
+        <createTable tableName="rel_work_task__equipment">
+            <column name="equipment_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="work_task_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="work_task_id, equipment_id" tableName="rel_work_task__equipment"/>
 
         <createTable tableName="rel_work_task__work_task_categories">
             <column name="work_task_categories_id" type="bigint">

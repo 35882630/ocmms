@@ -61,6 +61,8 @@ public class AccessMemberCustomerService {
         if (!accessMemberDTOS.isEmpty()) {
             AccessMemberDTO accessMemberDTO = accessMemberDTOS.getFirst();
             accessMemberDTO.setInAndOutType(doorAccessEvent.getInAndOutType());
+            accessMemberDTO.setOrgName(doorAccessEvent.getOrgName());
+            accessMemberDTO.setOrgIndexCode(doorAccessEvent.getOrgIndexCode());
             return accessMemberService.update(accessMemberDTO);
         } else {
             AccessMemberDTO accessMemberDTO = new AccessMemberDTO();

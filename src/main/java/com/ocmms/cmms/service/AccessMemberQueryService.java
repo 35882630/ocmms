@@ -6,6 +6,7 @@ import com.ocmms.cmms.repository.AccessMemberRepository;
 import com.ocmms.cmms.service.criteria.AccessMemberCriteria;
 import com.ocmms.cmms.service.dto.AccessMemberDTO;
 import com.ocmms.cmms.service.mapper.AccessMemberMapper;
+import jakarta.persistence.criteria.JoinType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -83,7 +84,11 @@ public class AccessMemberQueryService extends QueryService<AccessMember> {
                     buildStringSpecification(criteria.getCreatedBy(), AccessMember_.createdBy),
                     buildRangeSpecification(criteria.getCreatedDate(), AccessMember_.createdDate),
                     buildStringSpecification(criteria.getLastModifiedBy(), AccessMember_.lastModifiedBy),
-                    buildRangeSpecification(criteria.getLastModifiedDate(), AccessMember_.lastModifiedDate)
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AccessMember_.lastModifiedDate),
+                    buildSpecification(criteria.getIsHost(), AccessMember_.isHost),
+                    buildSpecification(criteria.getVisitorRegistrationId(), root ->
+                        root.join(AccessMember_.visitorRegistrations, JoinType.LEFT).get(VisitorRegistration_.id)
+                    )
                 )
             );
         }

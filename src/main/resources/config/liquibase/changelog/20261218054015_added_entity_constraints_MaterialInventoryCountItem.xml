@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaterialInventoryCountItem.
+    -->
+    <changeSet id="20261218054015-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_count_id"
+                                 baseTableName="material_inventory_count_item"
+                                 constraintName="fk_material_inventory_count_item__material_inventory_count_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory_count"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="material_inventory_count_item"
+                                 constraintName="fk_material_inventory_count_item__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="counted_by_id"
+                                 baseTableName="material_inventory_count_item"
+                                 constraintName="fk_material_inventory_count_item__counted_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="confirmed_by_id"
+                                 baseTableName="material_inventory_count_item"
+                                 constraintName="fk_material_inventory_count_item__confirmed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+    </changeSet>
+</databaseChangeLog>

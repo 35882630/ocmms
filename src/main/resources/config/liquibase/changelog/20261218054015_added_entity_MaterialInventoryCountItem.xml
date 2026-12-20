@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity MaterialInventoryCountItem.
+    -->
+    <changeSet id="20261218054015-1" author="jhipster">
+        <createTable tableName="material_inventory_count_item">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1500">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="line_number" type="integer">
+                <constraints nullable="false" />
+            </column>
+            <column name="result_status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="inventory_method" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="expected_department" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="actual_department" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="expected_location" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="actual_location" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="expected_room" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="actual_room" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="expected_custodian" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="actual_custodian" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="expected_material_status" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="observed_material_code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="observed_description" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="observed_serial_number" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="observed_condition" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="location_matches" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="custodian_matches" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="condition_matches" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="tag_verified" type="boolean">
+                <constraints nullable="true" />
+            </column>
+            <column name="counted_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="notes" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="material_inventory_count_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="material_inventory_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="counted_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="confirmed_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="material_inventory_count_item" columnName="counted_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="material_inventory_count_item" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="material_inventory_count_item" columnName="last_modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261218054015-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/material_inventory_count_item.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="material_inventory_count_item"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="line_number" type="numeric"/>
+            <column name="result_status" type="string"/>
+            <column name="inventory_method" type="string"/>
+            <column name="expected_department" type="string"/>
+            <column name="actual_department" type="string"/>
+            <column name="expected_location" type="string"/>
+            <column name="actual_location" type="string"/>
+            <column name="expected_room" type="string"/>
+            <column name="actual_room" type="string"/>
+            <column name="expected_custodian" type="string"/>
+            <column name="actual_custodian" type="string"/>
+            <column name="expected_material_status" type="string"/>
+            <column name="observed_material_code" type="string"/>
+            <column name="observed_description" type="string"/>
+            <column name="observed_serial_number" type="string"/>
+            <column name="observed_condition" type="string"/>
+            <column name="location_matches" type="boolean"/>
+            <column name="custodian_matches" type="boolean"/>
+            <column name="condition_matches" type="boolean"/>
+            <column name="tag_verified" type="boolean"/>
+            <column name="counted_at" type="date"/>
+            <column name="notes" type="string"/>
+            <column name="created_by" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="last_modified_date" type="date"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

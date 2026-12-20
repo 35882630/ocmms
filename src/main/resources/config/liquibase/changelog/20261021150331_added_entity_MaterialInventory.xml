@@ -14,19 +14,7 @@
             <column name="id" type="bigint" autoIncrement="true" startWith="1500">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="total_instocked" type="decimal(21,2)">
-                <constraints nullable="true" />
-            </column>
-            <column name="current_stock" type="decimal(21,2)">
-                <constraints nullable="true" />
-            </column>
             <column name="available_stock" type="decimal(21,2)">
-                <constraints nullable="true" />
-            </column>
-            <column name="min_stock" type="decimal(21,2)">
-                <constraints nullable="true" />
-            </column>
-            <column name="max_stock" type="decimal(21,2)">
                 <constraints nullable="true" />
             </column>
             <column name="reorder_stock" type="decimal(21,2)">
@@ -59,32 +47,23 @@
             <column name="instock_requirement" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
-            <column name="total_outstocked" type="decimal(21,2)">
-                <constraints nullable="true" />
-            </column>
-            <column name="avg_unit_price" type="decimal(21,2)">
-                <constraints nullable="true" />
-            </column>
             <column name="safety_stock" type="decimal(21,2)">
                 <constraints nullable="true" />
             </column>
-            <column name="on_order_quantity" type="decimal(21,2)">
+            <column name="material_status" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
-            <column name="to_order_quantity" type="decimal(21,2)">
+            <column name="created_by" type="varchar(255)">
                 <constraints nullable="true" />
-            </column>
-            <column name="created_by" type="varchar(50)">
-                <constraints nullable="false" />
             </column>
             <column name="created_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
-            <column name="last_modified_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="last_modified_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="last_modified_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <column name="owner_id" type="bigint">
                 <constraints nullable="true" />
@@ -134,11 +113,7 @@
                   tableName="material_inventory"
                   usePreparedStatements="true">
             <column name="id" type="numeric"/>
-            <column name="total_instocked" type="numeric"/>
-            <column name="current_stock" type="numeric"/>
             <column name="available_stock" type="numeric"/>
-            <column name="min_stock" type="numeric"/>
-            <column name="max_stock" type="numeric"/>
             <column name="reorder_stock" type="numeric"/>
             <column name="shelf_life_day" type="numeric"/>
             <column name="use_life" type="boolean"/>
@@ -149,11 +124,8 @@
             <column name="long_description" type="string"/>
             <column name="hazardous_material" type="boolean"/>
             <column name="instock_requirement" type="string"/>
-            <column name="total_outstocked" type="numeric"/>
-            <column name="avg_unit_price" type="numeric"/>
             <column name="safety_stock" type="numeric"/>
-            <column name="on_order_quantity" type="numeric"/>
-            <column name="to_order_quantity" type="numeric"/>
+            <column name="material_status" type="string"/>
             <column name="created_by" type="string"/>
             <column name="created_date" type="date"/>
             <column name="last_modified_by" type="string"/>

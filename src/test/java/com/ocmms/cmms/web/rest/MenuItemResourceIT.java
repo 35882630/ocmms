@@ -607,8 +607,8 @@ class MenuItemResourceIT {
     void getAllMenuItemsByMenuItemIsEqualToSomething() throws Exception {
         MenuItem menuItem;
         if (TestUtil.findAll(em, MenuItem.class).isEmpty()) {
-            menuItem = MenuItemResourceIT.createEntity();
             menuItemRepository.saveAndFlush(menuItem);
+            menuItem = MenuItemResourceIT.createEntity();
         } else {
             menuItem = TestUtil.findAll(em, MenuItem.class).getFirst();
         }

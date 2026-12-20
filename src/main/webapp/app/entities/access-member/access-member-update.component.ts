@@ -41,6 +41,10 @@ export default defineComponent({
       retrieveAccessMember(route.params.accessMemberId);
     }
 
+    const initRelationships = () => {};
+
+    initRelationships();
+
     const { t: t$ } = useI18n();
     const validations = useValidation();
     const validationRules = {
@@ -54,6 +58,8 @@ export default defineComponent({
       createdDate: {},
       lastModifiedBy: {},
       lastModifiedDate: {},
+      isHost: {},
+      visitorRegistrations: {},
     };
     const v$ = useVuelidate(validationRules, accessMember as any);
     v$.value.$validate();

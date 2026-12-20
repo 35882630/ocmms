@@ -32,17 +32,17 @@
             <column name="enabled" type="boolean">
                 <constraints nullable="true" />
             </column>
-            <column name="created_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="created_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="created_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
-            <column name="last_modified_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="last_modified_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="last_modified_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>

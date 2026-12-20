@@ -33,6 +33,8 @@ public class AccessMemberDTO implements Serializable {
 
     private Instant lastModifiedDate;
 
+    private Boolean isHost;
+
     public Long getId() {
         return id;
     }
@@ -121,6 +123,14 @@ public class AccessMemberDTO implements Serializable {
         this.lastModifiedDate = lastModifiedDate;
     }
 
+    public Boolean getIsHost() {
+        return isHost;
+    }
+
+    public void setIsHost(Boolean isHost) {
+        this.isHost = isHost;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -157,6 +167,7 @@ public class AccessMemberDTO implements Serializable {
             ", createdDate='" + getCreatedDate() + "'" +
             ", lastModifiedBy='" + getLastModifiedBy() + "'" +
             ", lastModifiedDate='" + getLastModifiedDate() + "'" +
+            ", isHost='" + getIsHost() + "'" +
             "}";
     }
 }

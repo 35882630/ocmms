@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaterialInstock.
+    -->
+    <changeSet id="20261217144812-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="receiver_id"
+                                 baseTableName="material_instock"
+                                 constraintName="fk_material_instock__receiver_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="procurement_information_id"
+                                 baseTableName="material_instock"
+                                 constraintName="fk_material_instock__procurement_information_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="procurement_information"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="material_instock"
+                                 constraintName="fk_material_instock__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="stock_location_id"
+                                 baseTableName="material_instock"
+                                 constraintName="fk_material_instock__stock_location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="stock_location"
+                                 />
+    </changeSet>
+</databaseChangeLog>

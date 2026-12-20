@@ -60,7 +60,9 @@ public class AccessMemberAsserts {
                     .isEqualTo(expected.getLastEventTime())
             )
             .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
-            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()))
+
+            .satisfies(a -> assertThat(a.getIsHost()).as("check isHost").isEqualTo(expected.getIsHost()));
     }
 
     /**

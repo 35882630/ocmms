@@ -1,0 +1,31 @@
+id;cost_code;cost_type;incurred_at;amount;tax_amount;invoice_number;vendor_name;description;status;recorded_at;created_by;created_date;last_modified_by;last_modified_date;project_id;currency_id
+1;into promise freely;SERVICE;2026-11-30;15154.98;25194.72;yellowish;whoever;to igloo;APPROVED;2026-12-01T16:51:09;than;2026-12-01T04:40:19;likewise;2026-12-01T09:44:45;1;1
+2;hefty belabor;MATERIAL;2026-11-30;23537.48;29031.65;blind;grown bleakly because;indeed;REJECTED;2026-12-01T01:11:51;if adviser;2026-12-01T02:34:35;hyphenation if procurement;2026-11-30T20:18:26;2;2
+3;colorize;MATERIAL;2026-12-01;9592.51;4711.54;ugh;kielbasa upward;yippee chap;PENDING_APPROVAL;2026-11-30T18:56:31;rebound lawmaker madly;2026-11-30T19:18:05;deployment;2026-12-01T03:25:46;3;3
+4;the lampoon;LABOR;2026-12-01;21552.1;30822.81;yahoo;boohoo who since;replicate opposite boohoo;PAID;2026-11-30T21:30:32;conservation backburn;2026-12-01T11:52:51;but even;2026-11-30T17:18:03;4;4
+5;scary evil;OTHER;2026-11-30;25084.4;31426.75;braid see;direct schnitzel;though after;PAID;2026-12-01T12:35:32;for er;2026-12-01T03:32:35;finally frenetically;2026-12-01T13:10:51;5;5
+6;lest excepting and;LABOR;2026-11-30;17728.2;4229.31;huzzah;astride gadzooks beyond;across ordinary rigidly;APPROVED;2026-12-01T04:46:27;carboxyl eek;2026-12-01T03:48:42;however;2026-11-30T19:48:16;6;6
+7;since;MATERIAL;2026-12-01;4679.28;6666.09;personalise descent;knowledgeably meander tenement;upward throbbing seldom;REJECTED;2026-11-30T22:04:00;why;2026-12-01T04:24:23;inside worst;2026-12-01T13:54:27;7;7
+8;pointed;SERVICE;2026-12-01;6683.81;10314.43;great although;abaft lest;apropos since;REJECTED;2026-11-30T18:40:04;fussy musty;2026-11-30T23:49:06;kooky;2026-12-01T10:46:26;8;8
+9;than except republican;SERVICE;2026-12-01;3906.69;24383.18;only abacus torn;ack;absentmindedly mmm underneath;APPROVED;2026-12-01T10:32:50;fun quiet maul;2026-12-01T11:11:06;outlaw eek switchboard;2026-12-01T14:44:43;9;9
+10;cop nor;OTHER;2026-12-01;12645.12;17576.76;valley;lady;ouch;PENDING_APPROVAL;2026-12-01T06:10:34;spear cool tame;2026-12-01T16:36:07;er um;2026-12-01T00:41:47;10;10
+11;out aw diversity;SERVICE;2026-12-01;15790.12;5416.83;oof ew;when;fireplace language;PENDING_APPROVAL;2026-11-30T22:45:23;as pfft eek;2026-12-01T11:53:01;swing because dual;2026-12-01T09:54:01;11;11
+12;even highlight dock;SERVICE;2026-12-01;9033.33;9481.57;multicolored sizzling;ack upright weakly;generally even;PAID;2026-11-30T23:45:30;bah around;2026-12-01T04:06:04;nectarine form and;2026-11-30T17:37:23;12;12
+13;dishearten;TRAVEL;2026-12-01;19866.83;23396.11;about via;fondly;politely where;APPROVED;2026-11-30T21:25:03;suffocate internalise divert;2026-12-01T03:23:53;tankful warped swanling;2026-12-01T07:21:36;13;13
+14;perfumed humble;CONTRACTOR;2026-11-30;22388.83;25797.92;serenade generously;overreact;mmm interestingly plus;REJECTED;2026-12-01T10:22:28;oh;2026-12-01T07:55:35;that sleepy;2026-12-01T05:30:24;14;14
+15;evince tedious coolly;OTHER;2026-12-01;18766.75;14627.19;at ouch carefree;very distinction boldly;reflate;APPROVED;2026-12-01T12:16:45;ack;2026-11-30T20:38:49;zowie angle adolescent;2026-12-01T16:05:18;15;15
+16;confute since owlishly;EQUIPMENT;2026-12-01;30845.04;4600.57;when refine;simplistic mmm;absent reassuringly;REJECTED;2026-12-01T08:12:56;per as mentor;2026-11-30T20:37:47;honestly;2026-11-30T21:38:27;16;16
+17;toaster lest bah;OTHER;2026-12-01;20262.44;15184.9;peaceful into;male fragrant;modulo since;APPROVED;2026-12-01T04:39:55;woot ugh fragrant;2026-11-30T23:50:16;congregate reclassify enthusiastically;2026-11-30T17:44:38;17;17
+18;till;EQUIPMENT;2026-12-01;27259.18;23190.91;apropos;happily upsell;indolent;REJECTED;2026-11-30T23:53:22;attribute whose;2026-12-01T09:34:42;barracks forceful despite;2026-12-01T08:07:36;18;18
+19;poorly;CONTRACTOR;2026-11-30;1482.22;6751.46;gah;ring phooey;knowingly ew;PENDING_APPROVAL;2026-11-30T17:33:32;delicious convoke boo;2026-11-30T23:07:51;difficult;2026-12-01T05:55:32;19;19
+20;provided yippee;EQUIPMENT;2026-12-01;2309.42;29087.73;regarding which out;utterly;up out notwithstanding;PENDING_APPROVAL;2026-12-01T11:50:00;victoriously;2026-12-01T15:25:36;astride;2026-12-01T03:11:08;20;20
+21;gadzooks powerfully;SERVICE;2026-11-30;21660.09;12087.55;distant if than;unbearably wherever coolly;brr;PAID;2026-11-30T20:11:55;mmm times like;2026-12-01T01:13:16;beep diver sheepishly;2026-12-01T11:47:04;21;21
+22;now;OTHER;2026-12-01;28530.51;7676.3;better possible yet;lid ick;lawful pale at;APPROVED;2026-11-30T21:26:43;slowly haul;2026-12-01T03:52:00;judgementally guide;2026-12-01T14:56:35;22;22
+23;rundown pleased;TRAVEL;2026-12-01;21067.19;2379.96;happily;overproduce upon;superb;PENDING_APPROVAL;2026-11-30T17:47:50;after good-natured impractical;2026-12-01T15:36:52;monthly slink upon;2026-12-01T13:38:37;23;23
+24;toe ick;MATERIAL;2026-12-01;10968.18;11567.98;who;duh;ugh wedge even;APPROVED;2026-12-01T10:43:44;vastly save;2026-12-01T07:53:32;testing linear;2026-12-01T15:00:21;24;24
+25;speedy snowplow;LABOR;2026-12-01;9161.55;22536.51;indeed exaggerate oof;why;oof quaver;PAID;2026-12-01T16:19:04;as hourly plus;2026-11-30T19:59:52;pitiful break pace;2026-11-30T17:56:00;25;25
+26;yippee worse redound;MATERIAL;2026-12-01;15621.02;29458.08;before shimmering with;who;until;REJECTED;2026-11-30T23:54:53;blossom beneath bewail;2026-11-30T19:01:03;quietly neaten;2026-12-01T07:18:31;26;26
+27;absent;MATERIAL;2026-12-01;5439.09;18746.59;ouch shyly;ha following little;frizzy fooey;PENDING_APPROVAL;2026-12-01T15:57:37;duh;2026-12-01T04:58:24;after throughout fooey;2026-12-01T09:18:49;27;27
+28;shell ribbon;EQUIPMENT;2026-11-30;27418.99;25949.53;however an;considering till;lox wherever supposing;REJECTED;2026-11-30T22:12:57;gah in yearly;2026-12-01T05:14:52;information uh-huh;2026-12-01T07:02:58;28;28
+29;deflate sushi bidet;LABOR;2026-12-01;2626.44;29145.28;drat voluminous as;though yuck;neglected;APPROVED;2026-12-01T01:31:28;healthily excepting carnival;2026-11-30T23:24:31;meanwhile snoop;2026-12-01T02:51:02;29;29
+30;modulo beyond on;EQUIPMENT;2026-12-01;22565.77;25488.15;patiently;ouch blah;loudly evenly;PAID;2026-12-01T13:19:38;huzzah supposing brightly;2026-12-01T01:58:19;chilly guidance;2026-11-30T23:51:21;30;30

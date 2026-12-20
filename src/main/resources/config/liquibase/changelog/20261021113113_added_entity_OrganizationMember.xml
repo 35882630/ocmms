@@ -14,10 +14,10 @@
             <column name="id" type="bigint" autoIncrement="true" startWith="1500">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="department" type="varchar(255)">
+            <column name="person_id" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
-            <column name="personnel_id" type="varchar(255)">
+            <column name="department" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
             <column name="full_name" type="varchar(255)">
@@ -38,17 +38,17 @@
             <column name="member_type" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
-            <column name="created_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="created_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="created_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
-            <column name="last_modified_by" type="varchar(50)">
-                <constraints nullable="false" />
+            <column name="last_modified_by" type="varchar(255)">
+                <constraints nullable="true" />
             </column>
             <column name="last_modified_date" type="${datetimeType}">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <column name="user_id" type="bigint">
                 <constraints nullable="true" unique="true" uniqueConstraintName="ux_organization_member__user_id" />
@@ -82,8 +82,8 @@
                   tableName="organization_member"
                   usePreparedStatements="true">
             <column name="id" type="numeric"/>
+            <column name="person_id" type="string"/>
             <column name="department" type="string"/>
-            <column name="personnel_id" type="string"/>
             <column name="full_name" type="string"/>
             <column name="phone" type="string"/>
             <column name="enrollment_date" type="date"/>

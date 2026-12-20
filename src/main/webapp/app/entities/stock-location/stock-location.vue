@@ -98,7 +98,7 @@
                   </button>
                 </router-link>
                 <b-button @click="prepareRemove(stockLocation)" variant="danger" class="btn btn-sm" data-cy="entityDeleteButton">
-                  <font-awesome-icon icon="times"></font-awesome-icon>
+                  <font-awesome-icon icon="trash"></font-awesome-icon>
                   <span class="d-none d-md-inline">{{ t$('entity.action.delete') }}</span>
                 </b-button>
               </div>

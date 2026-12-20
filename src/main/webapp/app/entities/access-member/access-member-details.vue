@@ -66,6 +66,12 @@
           <dd>
             <span v-if="accessMember.lastModifiedDate">{{ formatDateLong(accessMember.lastModifiedDate) }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.accessMember.isHost') }}</span>
+          </dt>
+          <dd>
+            <span>{{ accessMember.isHost }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

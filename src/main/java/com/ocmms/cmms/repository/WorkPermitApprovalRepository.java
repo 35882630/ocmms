@@ -16,12 +16,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 @JaversSpringDataAuditable
 public interface WorkPermitApprovalRepository extends JpaRepository<WorkPermitApproval, Long> {
-    Page<WorkPermitApproval> findAllByReviewer_User_LoginAndStatus(
-        @Param("login") String login,
-        @Param("status") com.ocmms.cmms.domain.enumeration.PermitApprovalStatus status,
-        Pageable pageable
-    );
-
     default Optional<WorkPermitApproval> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

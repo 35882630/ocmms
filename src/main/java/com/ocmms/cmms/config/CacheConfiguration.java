@@ -212,6 +212,8 @@ public class CacheConfiguration {
             createCache(cm, com.ocmms.cmms.domain.MaterialOutstock.class.getName());
             createCache(cm, com.ocmms.cmms.domain.MaterialInventoryCount.class.getName());
             createCache(cm, com.ocmms.cmms.domain.MaterialInventoryCountItem.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.AccessMember.class.getName() + ".visitorRegistrations");
+            createCache(cm, com.ocmms.cmms.domain.VisitorRegistration.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

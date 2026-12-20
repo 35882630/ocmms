@@ -21,8 +21,6 @@ import org.springframework.stereotype.Repository;
 public interface WorkTaskRepository
     extends WorkTaskRepositoryWithBagRelationships, JpaRepository<WorkTask, Long>, JpaSpecificationExecutor<WorkTask>
 {
-    Page<WorkTask> findAllByOwner_User_LoginAndActualCompletionDateIsNullOrderByIdDesc(@Param("login") String login, Pageable pageable);
-
     default Optional<WorkTask> findOneWithEagerRelationships(Long id) {
         return this.fetchBagRelationships(this.findOneWithToOneRelationships(id));
     }

@@ -45,6 +45,10 @@
     {
       "fieldName": "lastModifiedDate",
       "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isHost",
+      "fieldType": "Boolean"
     }
   ],
   "jpaMetamodelFiltering": true,

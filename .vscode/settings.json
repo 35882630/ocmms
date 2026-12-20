@@ -1,0 +1,8 @@
+{
+    "i18n-ally.localesPaths": [
+        "src/main/resources/i18n",
+        "src/main/webapp/i18n",
+        "src/main/webapp/app/locale"
+    ],
+    "java.compile.nullAnalysis.mode": "automatic"
+}

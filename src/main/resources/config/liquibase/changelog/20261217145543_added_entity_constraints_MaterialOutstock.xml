@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaterialOutstock.
+    -->
+    <changeSet id="20261217145543-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="receiver_id"
+                                 baseTableName="material_outstock"
+                                 constraintName="fk_material_outstock__receiver_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="keeper_id"
+                                 baseTableName="material_outstock"
+                                 constraintName="fk_material_outstock__keeper_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="organization_member"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="work_task_id"
+                                 baseTableName="material_outstock"
+                                 constraintName="fk_material_outstock__work_task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="work_task"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_instock_id"
+                                 baseTableName="material_outstock"
+                                 constraintName="fk_material_outstock__material_instock_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_instock"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_inventory_id"
+                                 baseTableName="material_outstock"
+                                 constraintName="fk_material_outstock__material_inventory_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="procurement_information_id"
+                                 baseTableName="material_outstock"
+                                 constraintName="fk_material_outstock__procurement_information_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="procurement_information"
+                                 />
+    </changeSet>
+</databaseChangeLog>

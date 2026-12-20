@@ -6,6 +6,8 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
 import java.time.ZonedDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.springframework.data.domain.Persistable;
@@ -58,9 +60,17 @@ public class AccessMember extends AbstractAuditingEntity<Long> implements Serial
     @Column(name = "last_modified_date")
     private Instant lastModifiedDate;
 
+    @Column(name = "is_host")
+    private Boolean isHost;
+
     @org.springframework.data.annotation.Transient
     @Transient
     private boolean isPersisted;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "baggeNumber")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "baggeNumber", "host" }, allowSetters = true)
+    private Set<VisitorRegistration> visitorRegistrations = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -207,6 +217,19 @@ public class AccessMember extends AbstractAuditingEntity<Long> implements Serial
         this.lastModifiedDate = lastModifiedDate;
     }
 
+    public Boolean getIsHost() {
+        return this.isHost;
+    }
+
+    public AccessMember isHost(Boolean isHost) {
+        this.setIsHost(isHost);
+        return this;
+    }
+
+    public void setIsHost(Boolean isHost) {
+        this.isHost = isHost;
+    }
+
     @PostLoad
     @PostPersist
     public void updateEntityState() {
@@ -222,6 +245,37 @@ public class AccessMember extends AbstractAuditingEntity<Long> implements Serial
 
     public AccessMember setIsPersisted() {
         this.isPersisted = true;
+        return this;
+    }
+
+    public Set<VisitorRegistration> getVisitorRegistrations() {
+        return this.visitorRegistrations;
+    }
+
+    public void setVisitorRegistrations(Set<VisitorRegistration> visitorRegistrations) {
+        if (this.visitorRegistrations != null) {
+            this.visitorRegistrations.forEach(i -> i.setBaggeNumber(null));
+        }
+        if (visitorRegistrations != null) {
+            visitorRegistrations.forEach(i -> i.setBaggeNumber(this));
+        }
+        this.visitorRegistrations = visitorRegistrations;
+    }
+
+    public AccessMember visitorRegistrations(Set<VisitorRegistration> visitorRegistrations) {
+        this.setVisitorRegistrations(visitorRegistrations);
+        return this;
+    }
+
+    public AccessMember addVisitorRegistration(VisitorRegistration visitorRegistration) {
+        this.visitorRegistrations.add(visitorRegistration);
+        visitorRegistration.setBaggeNumber(this);
+        return this;
+    }
+
+    public AccessMember removeVisitorRegistration(VisitorRegistration visitorRegistration) {
+        this.visitorRegistrations.remove(visitorRegistration);
+        visitorRegistration.setBaggeNumber(null);
         return this;
     }
 
@@ -259,6 +313,7 @@ public class AccessMember extends AbstractAuditingEntity<Long> implements Serial
             ", createdDate='" + getCreatedDate() + "'" +
             ", lastModifiedBy='" + getLastModifiedBy() + "'" +
             ", lastModifiedDate='" + getLastModifiedDate() + "'" +
+            ", isHost='" + getIsHost() + "'" +
             "}";
     }
 }

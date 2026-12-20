@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity MaterialStockLine.
+    -->
+    <changeSet id="20261202091232-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="document_id"
+                                 baseTableName="material_stock_line"
+                                 constraintName="fk_material_stock_line__document_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_stock_document"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="material_id"
+                                 baseTableName="material_stock_line"
+                                 constraintName="fk_material_stock_line__material_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="material_inventory"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="location_id"
+                                 baseTableName="material_stock_line"
+                                 constraintName="fk_material_stock_line__location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="stock_location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="procurement_id"
+                                 baseTableName="material_stock_line"
+                                 constraintName="fk_material_stock_line__procurement_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="procurement_information"
+                                 />
+    </changeSet>
+</databaseChangeLog>
