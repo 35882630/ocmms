@@ -38,6 +38,6 @@ public class AcsController {
 
     @GetMapping("/count")
     public ResponseEntity<?> getGroupPerson() {
-        return ResponseEntity.ok(onSiteHeadCountCustomerService.getGroupOrgPersonTypeCount());
+        return ResponseEntity.ok(onSiteHeadCountCustomerService.getOnSiteHeadcountVo());
     }
 }

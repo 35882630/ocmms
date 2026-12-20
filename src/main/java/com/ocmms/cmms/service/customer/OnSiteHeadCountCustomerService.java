@@ -8,6 +8,7 @@ import com.ocmms.cmms.service.dto.DashboardSubTopicDTO;
 import com.ocmms.cmms.service.dto.OnSiteHeadCountDTO;
 import com.ocmms.cmms.web.rest.customer.SubTopicData;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,6 +16,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -110,12 +112,18 @@ public class OnSiteHeadCountCustomerService implements SubTopicDataService {
 
         Sort sort = Sort.by(Direction.DESC, "orgGroupName", "orgName", "personType");
 
-        Pageable page = PageRequest.of(0, 1000, sort);
-        List<OnSiteHeadCountDTO> list = onSiteHeadCountQueryService.findByCriteria(onSiteHeadCountCriteria, page).getContent();
-        if (list == null || list.isEmpty()) {
+        Pageable pageable = PageRequest.of(0, 1000, sort);
+        List<OnSiteHeadCountDTO> list = new ArrayList<>();
+        Page<OnSiteHeadCountDTO> result;
+        do {
+            result = onSiteHeadCountQueryService.findByCriteria(onSiteHeadCountCriteria, pageable);
+            list.addAll(result.getContent());
+            pageable = result.nextPageable();
+        } while (result.hasNext());
+
+        if (list.isEmpty()) {
             return Collections.emptyMap();
         }
-
         return list
             .stream()
             .collect(
@@ -137,5 +145,47 @@ public class OnSiteHeadCountCustomerService implements SubTopicDataService {
 
     private String safe(String s) {
         return s == null ? "" : s;
+    }
+
+    public OnSiteHeadcountVo getOnSiteHeadcountVo() {
+        Map<String, Map<String, Map<String, Integer>>> groupOrgPersonTypeCount = getGroupOrgPersonTypeCount();
+        OnSiteHeadcountVo root = new OnSiteHeadcountVo();
+        root.setGroupName("Root");
+        root.setTotal(0);
+        root.setFte(0);
+        root.setContractor(0);
+        root.setVisitor(0);
+
+        for (Map.Entry<String, Map<String, Map<String, Integer>>> groupEntry : groupOrgPersonTypeCount.entrySet()) {
+            OnSiteHeadcountVo groupVo = new OnSiteHeadcountVo();
+            groupVo.setGroupName(groupEntry.getKey());
+            groupVo.setTotal(0);
+            groupVo.setFte(0);
+            groupVo.setContractor(0);
+            groupVo.setVisitor(0);
+
+            for (Map.Entry<String, Map<String, Integer>> orgEntry : groupEntry.getValue().entrySet()) {
+                Map<String, Integer> personTypeCounts = orgEntry.getValue();
+                OnSiteHeadcountVo orgVo = new OnSiteHeadcountVo();
+                orgVo.setGroupName(orgEntry.getKey());
+                orgVo.setFte(personTypeCounts.getOrDefault("FTE", 0));
+                orgVo.setContractor(personTypeCounts.getOrDefault("CONTRACTOR", 0));
+                orgVo.setVisitor(personTypeCounts.getOrDefault("VISITOR", 0));
+                orgVo.setTotal(personTypeCounts.values().stream().mapToInt(Integer::intValue).sum());
+                groupVo.getChildren().add(orgVo);
+
+                groupVo.setTotal(groupVo.getTotal() + orgVo.getTotal());
+                groupVo.setFte(groupVo.getFte() + orgVo.getFte());
+                groupVo.setContractor(groupVo.getContractor() + orgVo.getContractor());
+                groupVo.setVisitor(groupVo.getVisitor() + orgVo.getVisitor());
+            }
+
+            root.getChildren().add(groupVo);
+            root.setTotal(root.getTotal() + groupVo.getTotal());
+            root.setFte(root.getFte() + groupVo.getFte());
+            root.setContractor(root.getContractor() + groupVo.getContractor());
+            root.setVisitor(root.getVisitor() + groupVo.getVisitor());
+        }
+        return root;
     }
 }
