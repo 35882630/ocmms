@@ -77,9 +77,13 @@ public class OnSiteHeadCountQueryService extends QueryService<OnSiteHeadCount> {
                     buildStringSpecification(criteria.getOrgIndexCode(), OnSiteHeadCount_.orgIndexCode),
                     buildStringSpecification(criteria.getOrgGroupName(), OnSiteHeadCount_.orgGroupName),
                     buildStringSpecification(criteria.getOrgName(), OnSiteHeadCount_.orgName),
-                    buildStringSpecification(criteria.getOrgGroupIndexCode(), OnSiteHeadCount_.orgGroupIndexCode),
+                    buildSpecification(criteria.getPersonType(), OnSiteHeadCount_.personType),
                     buildRangeSpecification(criteria.getOrgCount(), OnSiteHeadCount_.orgCount),
-                    buildStringSpecification(criteria.getMemo(), OnSiteHeadCount_.memo)
+                    buildStringSpecification(criteria.getMemo(), OnSiteHeadCount_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), OnSiteHeadCount_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OnSiteHeadCount_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OnSiteHeadCount_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OnSiteHeadCount_.lastModifiedDate)
                 )
             );
         }

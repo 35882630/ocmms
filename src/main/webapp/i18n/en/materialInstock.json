@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "materialInstock": {
+      "home": {
+        "title": "Material Instocks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Instock",
+        "createOrEditLabel": "Create or edit a Material Instock",
+        "notFound": "No Material Instocks found"
+      },
+      "created": "A new Material Instock is created with identifier { param }",
+      "updated": "A Material Instock is updated with identifier { param }",
+      "deleted": "A Material Instock is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Instock { id }?"
+      },
+      "detail": {
+        "title": "Material Instock"
+      },
+      "id": "ID",
+      "expirationDate": "Expiration Date",
+      "instockDate": "Instock Date",
+      "quantity": "Quantity",
+      "unitPrice": "Unit Price",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "receiver": "Receiver",
+      "procurementInformation": "Procurement Information",
+      "materialInventory": "Material Inventory",
+      "stockLocation": "Stock Location"
+    }
+  }
+}

@@ -89,6 +89,7 @@ public class MaintenanceExecutionItemResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        maintenanceExecutionItem.setIsPersisted();
         maintenanceExecutionItem = maintenanceExecutionItemRepository.save(maintenanceExecutionItem);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, maintenanceExecutionItem.getId().toString()))
@@ -134,6 +135,10 @@ public class MaintenanceExecutionItemResource {
                 updateIfPresent(existingMaintenanceExecutionItem::setActualResult, maintenanceExecutionItem.getActualResult());
                 updateIfPresent(existingMaintenanceExecutionItem::setResultStatus, maintenanceExecutionItem.getResultStatus());
                 updateIfPresent(existingMaintenanceExecutionItem::setNotes, maintenanceExecutionItem.getNotes());
+                updateIfPresent(existingMaintenanceExecutionItem::setCreatedBy, maintenanceExecutionItem.getCreatedBy());
+                updateIfPresent(existingMaintenanceExecutionItem::setCreatedDate, maintenanceExecutionItem.getCreatedDate());
+                updateIfPresent(existingMaintenanceExecutionItem::setLastModifiedBy, maintenanceExecutionItem.getLastModifiedBy());
+                updateIfPresent(existingMaintenanceExecutionItem::setLastModifiedDate, maintenanceExecutionItem.getLastModifiedDate());
 
                 return existingMaintenanceExecutionItem;
             })

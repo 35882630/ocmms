@@ -14,6 +14,10 @@ export interface ISolarInverter {
   commissionedAt?: Date | null;
   status?: keyof typeof SolarInverterStatus;
   lastCommunicationAt?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   station?: ISolarPowerStation;
 }
 
@@ -31,6 +35,10 @@ export class SolarInverter implements ISolarInverter {
     public commissionedAt?: Date | null,
     public status?: keyof typeof SolarInverterStatus,
     public lastCommunicationAt?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public station?: ISolarPowerStation,
   ) {}
 }

@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IMaintenanceExecutionItem } from '@/shared/model/maintenance-execution-item.model';
 
@@ -11,6 +12,7 @@ export default defineComponent({
   name: 'MaintenanceExecutionItem',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const dataUtils = useDataUtils();
     const maintenanceExecutionItemService = inject('maintenanceExecutionItemService', () => new MaintenanceExecutionItemService());
     const alertService = inject('alertService', () => useAlertService(), true);
@@ -69,6 +71,7 @@ export default defineComponent({
       isFetching,
       retrieveMaintenanceExecutionItems,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

@@ -7,8 +7,10 @@ import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A RadiationWorkPermit.
@@ -16,8 +18,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "radiation_work_permit")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class RadiationWorkPermit implements Serializable {
+public class RadiationWorkPermit extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -63,6 +66,22 @@ public class RadiationWorkPermit implements Serializable {
     @NotNull
     @Column(name = "emergency_plan", nullable = false)
     private String emergencyPlan;
+
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
 
     @JsonIgnoreProperties(
         value = {
@@ -218,6 +237,76 @@ public class RadiationWorkPermit implements Serializable {
         this.emergencyPlan = emergencyPlan;
     }
 
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public RadiationWorkPermit createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public RadiationWorkPermit createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public RadiationWorkPermit lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public RadiationWorkPermit lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public RadiationWorkPermit setIsPersisted() {
+        this.isPersisted = true;
+        return this;
+    }
+
     public WorkPermit getWorkPermit() {
         return this.workPermit;
     }
@@ -264,6 +353,10 @@ public class RadiationWorkPermit implements Serializable {
             ", controlledAreaEstablished='" + getControlledAreaEstablished() + "'" +
             ", radiationSafetyOfficer='" + getRadiationSafetyOfficer() + "'" +
             ", emergencyPlan='" + getEmergencyPlan() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

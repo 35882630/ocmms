@@ -59,6 +59,22 @@
       "fieldName": "chartType",
       "fieldType": "ChartType",
       "fieldValues": "LINE,BAR,PIE,GAUGE,TEXT,TABLE,FUNNEL"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,

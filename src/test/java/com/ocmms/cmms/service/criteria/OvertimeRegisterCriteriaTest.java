@@ -88,6 +88,10 @@ class OvertimeRegisterCriteriaTest {
         overtimeRegisterCriteria.requestApproveDate();
         overtimeRegisterCriteria.confirmApproveDate();
         overtimeRegisterCriteria.memo();
+        overtimeRegisterCriteria.createdBy();
+        overtimeRegisterCriteria.createdDate();
+        overtimeRegisterCriteria.lastModifiedBy();
+        overtimeRegisterCriteria.lastModifiedDate();
         overtimeRegisterCriteria.requesterId();
         overtimeRegisterCriteria.approvedById();
         overtimeRegisterCriteria.confirmedById();
@@ -114,6 +118,10 @@ class OvertimeRegisterCriteriaTest {
                 condition.apply(criteria.getRequestApproveDate()) &&
                 condition.apply(criteria.getConfirmApproveDate()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getRequesterId()) &&
                 condition.apply(criteria.getApprovedById()) &&
                 condition.apply(criteria.getConfirmedById()) &&
@@ -145,6 +153,10 @@ class OvertimeRegisterCriteriaTest {
                 condition.apply(criteria.getRequestApproveDate(), copy.getRequestApproveDate()) &&
                 condition.apply(criteria.getConfirmApproveDate(), copy.getConfirmApproveDate()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getRequesterId(), copy.getRequesterId()) &&
                 condition.apply(criteria.getApprovedById(), copy.getApprovedById()) &&
                 condition.apply(criteria.getConfirmedById(), copy.getConfirmedById()) &&

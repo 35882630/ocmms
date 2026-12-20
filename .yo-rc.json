@@ -5,7 +5,8 @@
     "baseName": "OCMMS",
     "blueprints": [
       {
-        "name": "generator-jhipster-entity-audit"
+        "name": "generator-jhipster-entity-audit",
+        "version": "6.3.0"
       }
     ],
     "buildTool": "maven",
@@ -156,7 +157,20 @@
       "MaintenanceExecution",
       "MaintenanceExecutionItem",
       "FixedAssetInventory",
-      "FixedAssetInventoryItem"
+      "FixedAssetInventoryItem",
+      "MaterialStockBalance",
+      "MaterialStockDocument",
+      "MaterialStockLine",
+      "MaterialStockReconciliation",
+      "StockLocation",
+      "DashboardCarousel",
+      "MenuItem",
+      "TableColumn",
+      "LanguageTranslation",
+      "MaterialInstock",
+      "MaterialOutstock",
+      "MaterialInventoryCount",
+      "MaterialInventoryCountItem"
     ],
     "feignClient": null,
     "jhiPrefix": "jhi",
@@ -179,5 +193,10 @@
     "testFrameworks": [],
     "websocket": "spring-websocket",
     "withAdminUi": true
+  },
+  "generator-jhipster-entity-audit": {
+    "auditFramework": "javers",
+    "auditPage": true,
+    "blueprintVersion": "6.3.0"
   }
 }

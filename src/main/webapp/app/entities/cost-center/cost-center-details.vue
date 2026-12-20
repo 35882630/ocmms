@@ -19,12 +19,36 @@
             <span>{{ costCenter.description }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.costCenter.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ costCenter.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.costCenter.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="costCenter.createdDate">{{ formatDateLong(costCenter.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.costCenter.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ costCenter.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.costCenter.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="costCenter.lastModifiedDate">{{ formatDateLong(costCenter.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.costCenter.organization') }}</span>
           </dt>
           <dd>
             <div v-if="costCenter.organization">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: costCenter.organization.id } }">{{
-                costCenter.organization.description
+                costCenter.organization.orgName
               }}</router-link>
             </div>
           </dd>

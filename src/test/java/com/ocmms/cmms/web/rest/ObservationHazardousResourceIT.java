@@ -114,6 +114,18 @@ class ObservationHazardousResourceIT {
     private static final ObservationStatus DEFAULT_STATUS = ObservationStatus.NEW;
     private static final ObservationStatus UPDATED_STATUS = ObservationStatus.PENDING;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/observation-hazardous";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -166,7 +178,11 @@ class ObservationHazardousResourceIT {
             .severity(DEFAULT_SEVERITY)
             .category(DEFAULT_CATEGORY)
             .type(DEFAULT_TYPE)
-            .status(DEFAULT_STATUS);
+            .status(DEFAULT_STATUS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -190,7 +206,11 @@ class ObservationHazardousResourceIT {
             .severity(UPDATED_SEVERITY)
             .category(UPDATED_CATEGORY)
             .type(UPDATED_TYPE)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -278,7 +298,11 @@ class ObservationHazardousResourceIT {
             .andExpect(jsonPath("$.[*].severity").value(hasItem(DEFAULT_SEVERITY.toString())))
             .andExpect(jsonPath("$.[*].category").value(hasItem(DEFAULT_CATEGORY.toString())))
             .andExpect(jsonPath("$.[*].type").value(hasItem(DEFAULT_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -323,7 +347,11 @@ class ObservationHazardousResourceIT {
             .andExpect(jsonPath("$.severity").value(DEFAULT_SEVERITY.toString()))
             .andExpect(jsonPath("$.category").value(DEFAULT_CATEGORY.toString()))
             .andExpect(jsonPath("$.type").value(DEFAULT_TYPE.toString()))
-            .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()));
+            .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1116,6 +1144,193 @@ class ObservationHazardousResourceIT {
 
     @Test
     @Transactional
+    void getAllObservationHazardousesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdBy equals to
+        defaultObservationHazardousFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdBy in
+        defaultObservationHazardousFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdBy is not null
+        defaultObservationHazardousFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdBy contains
+        defaultObservationHazardousFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdBy does not contain
+        defaultObservationHazardousFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdDate equals to
+        defaultObservationHazardousFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdDate in
+        defaultObservationHazardousFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where createdDate is not null
+        defaultObservationHazardousFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedBy equals to
+        defaultObservationHazardousFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedBy in
+        defaultObservationHazardousFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedBy is not null
+        defaultObservationHazardousFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedBy contains
+        defaultObservationHazardousFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedBy does not contain
+        defaultObservationHazardousFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedDate equals to
+        defaultObservationHazardousFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedDate in
+        defaultObservationHazardousFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationHazardousesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationHazardous = observationHazardousRepository.saveAndFlush(observationHazardous);
+
+        // Get all the observationHazardousList where lastModifiedDate is not null
+        defaultObservationHazardousFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllObservationHazardousesBySubmitterIsEqualToSomething() throws Exception {
         OrganizationMember submitter;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -1251,7 +1466,11 @@ class ObservationHazardousResourceIT {
             .andExpect(jsonPath("$.[*].severity").value(hasItem(DEFAULT_SEVERITY.toString())))
             .andExpect(jsonPath("$.[*].category").value(hasItem(DEFAULT_CATEGORY.toString())))
             .andExpect(jsonPath("$.[*].type").value(hasItem(DEFAULT_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restObservationHazardousMockMvc
@@ -1315,7 +1534,11 @@ class ObservationHazardousResourceIT {
             .severity(UPDATED_SEVERITY)
             .category(UPDATED_CATEGORY)
             .type(UPDATED_TYPE)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ObservationHazardousDTO observationHazardousDTO = observationHazardousMapper.toDto(updatedObservationHazardous);
 
         restObservationHazardousMockMvc
@@ -1450,7 +1673,11 @@ class ObservationHazardousResourceIT {
             .severity(UPDATED_SEVERITY)
             .category(UPDATED_CATEGORY)
             .type(UPDATED_TYPE)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restObservationHazardousMockMvc
             .perform(

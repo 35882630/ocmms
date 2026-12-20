@@ -73,6 +73,30 @@
             <span>{{ otTagConfiguration.dataType }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.otTagConfiguration.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ otTagConfiguration.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otTagConfiguration.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="otTagConfiguration.createdDate">{{ formatDateLong(otTagConfiguration.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otTagConfiguration.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ otTagConfiguration.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otTagConfiguration.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="otTagConfiguration.lastModifiedDate">{{ formatDateLong(otTagConfiguration.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.otTagConfiguration.dataSource') }}</span>
           </dt>
           <dd>

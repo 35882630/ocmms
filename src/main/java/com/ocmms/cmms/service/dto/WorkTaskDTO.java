@@ -1,6 +1,7 @@
 package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Objects;
@@ -24,11 +25,15 @@ public class WorkTaskDTO implements Serializable {
 
     private ZonedDateTime actualCompletionDate;
 
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
+
     private ObservationHazardousDTO observationHazardous;
-
-    private FunctionalLocationDTO functionalLocation;
-
-    private EquipmentDTO equipment;
 
     private WorkTaskPriorityDTO workTaskPriority;
 
@@ -37,6 +42,10 @@ public class WorkTaskDTO implements Serializable {
     private ObservationStatusDTO observationStatus;
 
     private OrganizationMemberDTO approver;
+
+    private Set<FunctionalLocationDTO> functionalLocations = new HashSet<>();
+
+    private Set<EquipmentDTO> equipments = new HashSet<>();
 
     private Set<WorkTaskCategoryDTO> workTaskCategorieses = new HashSet<>();
 
@@ -88,28 +97,44 @@ public class WorkTaskDTO implements Serializable {
         this.actualCompletionDate = actualCompletionDate;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public ObservationHazardousDTO getObservationHazardous() {
         return observationHazardous;
     }
 
     public void setObservationHazardous(ObservationHazardousDTO observationHazardous) {
         this.observationHazardous = observationHazardous;
-    }
-
-    public FunctionalLocationDTO getFunctionalLocation() {
-        return functionalLocation;
-    }
-
-    public void setFunctionalLocation(FunctionalLocationDTO functionalLocation) {
-        this.functionalLocation = functionalLocation;
-    }
-
-    public EquipmentDTO getEquipment() {
-        return equipment;
-    }
-
-    public void setEquipment(EquipmentDTO equipment) {
-        this.equipment = equipment;
     }
 
     public WorkTaskPriorityDTO getWorkTaskPriority() {
@@ -142,6 +167,22 @@ public class WorkTaskDTO implements Serializable {
 
     public void setApprover(OrganizationMemberDTO approver) {
         this.approver = approver;
+    }
+
+    public Set<FunctionalLocationDTO> getFunctionalLocations() {
+        return functionalLocations;
+    }
+
+    public void setFunctionalLocations(Set<FunctionalLocationDTO> functionalLocations) {
+        this.functionalLocations = functionalLocations;
+    }
+
+    public Set<EquipmentDTO> getEquipments() {
+        return equipments;
+    }
+
+    public void setEquipments(Set<EquipmentDTO> equipments) {
+        this.equipments = equipments;
     }
 
     public Set<WorkTaskCategoryDTO> getWorkTaskCategorieses() {
@@ -183,13 +224,17 @@ public class WorkTaskDTO implements Serializable {
             ", memo='" + getMemo() + "'" +
             ", plannedCompletionDate='" + getPlannedCompletionDate() + "'" +
             ", actualCompletionDate='" + getActualCompletionDate() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", observationHazardous=" + getObservationHazardous() +
-            ", functionalLocation=" + getFunctionalLocation() +
-            ", equipment=" + getEquipment() +
             ", workTaskPriority=" + getWorkTaskPriority() +
             ", owner=" + getOwner() +
             ", observationStatus=" + getObservationStatus() +
             ", approver=" + getApprover() +
+            ", functionalLocations=" + getFunctionalLocations() +
+            ", equipments=" + getEquipments() +
             ", workTaskCategorieses=" + getWorkTaskCategorieses() +
             "}";
     }

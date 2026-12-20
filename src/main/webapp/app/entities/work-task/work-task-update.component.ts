@@ -36,14 +36,6 @@ export default defineComponent({
 
     const observationHazardouses: Ref<IObservationHazardous[]> = ref([]);
 
-    const functionalLocationService = inject('functionalLocationService', () => new FunctionalLocationService());
-
-    const functionalLocations: Ref<IFunctionalLocation[]> = ref([]);
-
-    const equipmentService = inject('equipmentService', () => new EquipmentService());
-
-    const equipments: Ref<IEquipment[]> = ref([]);
-
     const workTaskPriorityService = inject('workTaskPriorityService', () => new WorkTaskPriorityService());
 
     const workTaskPriorities: Ref<IWorkTaskPriority[]> = ref([]);
@@ -55,6 +47,14 @@ export default defineComponent({
     const observationStatusService = inject('observationStatusService', () => new ObservationStatusService());
 
     const observationStatuses: Ref<IObservationStatus[]> = ref([]);
+
+    const functionalLocationService = inject('functionalLocationService', () => new FunctionalLocationService());
+
+    const functionalLocations: Ref<IFunctionalLocation[]> = ref([]);
+
+    const equipmentService = inject('equipmentService', () => new EquipmentService());
+
+    const equipments: Ref<IEquipment[]> = ref([]);
 
     const workTaskCategoryService = inject('workTaskCategoryService', () => new WorkTaskCategoryService());
 
@@ -72,6 +72,8 @@ export default defineComponent({
         const res = await workTaskService().find(workTaskId);
         res.plannedCompletionDate = new Date(res.plannedCompletionDate);
         res.actualCompletionDate = new Date(res.actualCompletionDate);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workTask.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -88,16 +90,6 @@ export default defineComponent({
         .then(res => {
           observationHazardouses.value = res.data;
         });
-      functionalLocationService()
-        .retrieve()
-        .then(res => {
-          functionalLocations.value = res.data;
-        });
-      equipmentService()
-        .retrieve()
-        .then(res => {
-          equipments.value = res.data;
-        });
       workTaskPriorityService()
         .retrieve()
         .then(res => {
@@ -112,6 +104,16 @@ export default defineComponent({
         .retrieve()
         .then(res => {
           observationStatuses.value = res.data;
+        });
+      functionalLocationService()
+        .retrieve()
+        .then(res => {
+          functionalLocations.value = res.data;
+        });
+      equipmentService()
+        .retrieve()
+        .then(res => {
+          equipments.value = res.data;
         });
       workTaskCategoryService()
         .retrieve()
@@ -130,13 +132,17 @@ export default defineComponent({
       memo: {},
       plannedCompletionDate: {},
       actualCompletionDate: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       observationHazardous: {},
-      functionalLocation: {},
-      equipment: {},
       workTaskPriority: {},
       owner: {},
       observationStatus: {},
       approver: {},
+      functionalLocations: {},
+      equipments: {},
       workTaskCategorieses: {},
     };
     const v$ = useVuelidate(validationRules, workTask as any);
@@ -150,11 +156,11 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       observationHazardouses,
-      functionalLocations,
-      equipments,
       workTaskPriorities,
       organizationMembers,
       observationStatuses,
+      functionalLocations,
+      equipments,
       workTaskCategories,
       v$,
       ...useDateFormat({ entityRef: workTask }),
@@ -162,6 +168,8 @@ export default defineComponent({
     };
   },
   created(): void {
+    this.workTask.functionalLocations = [];
+    this.workTask.equipments = [];
     this.workTask.workTaskCategorieses = [];
   },
   methods: {

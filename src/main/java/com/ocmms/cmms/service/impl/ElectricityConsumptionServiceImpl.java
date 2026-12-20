@@ -46,6 +46,7 @@ public class ElectricityConsumptionServiceImpl implements ElectricityConsumption
     public ElectricityConsumptionDTO update(ElectricityConsumptionDTO electricityConsumptionDTO) {
         LOG.debug("Request to update ElectricityConsumption : {}", electricityConsumptionDTO);
         ElectricityConsumption electricityConsumption = electricityConsumptionMapper.toEntity(electricityConsumptionDTO);
+        electricityConsumption.setIsPersisted();
         electricityConsumption = electricityConsumptionRepository.save(electricityConsumption);
         return electricityConsumptionMapper.toDto(electricityConsumption);
     }

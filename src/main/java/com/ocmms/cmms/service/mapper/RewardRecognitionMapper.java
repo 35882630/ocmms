@@ -14,7 +14,7 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface RewardRecognitionMapper extends EntityMapper<RewardRecognitionDTO, RewardRecognition> {
     @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberFullName")
-    @Mapping(target = "release", source = "release", qualifiedByName = "organizationDescription")
+    @Mapping(target = "release", source = "release", qualifiedByName = "organizationOrgName")
     RewardRecognitionDTO toDto(RewardRecognition s);
 
     @Named("organizationMemberFullName")
@@ -23,9 +23,9 @@ public interface RewardRecognitionMapper extends EntityMapper<RewardRecognitionD
     @Mapping(target = "fullName", source = "fullName")
     OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 }

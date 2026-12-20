@@ -84,6 +84,10 @@ class DocumentChangeCriteriaTest {
         documentChangeCriteria.currentVersionNumber();
         documentChangeCriteria.previousContentHash();
         documentChangeCriteria.currentContentHash();
+        documentChangeCriteria.createdBy();
+        documentChangeCriteria.createdDate();
+        documentChangeCriteria.lastModifiedBy();
+        documentChangeCriteria.lastModifiedDate();
         documentChangeCriteria.documentId();
         documentChangeCriteria.documentVersionId();
         documentChangeCriteria.changedById();
@@ -106,6 +110,10 @@ class DocumentChangeCriteriaTest {
                 condition.apply(criteria.getCurrentVersionNumber()) &&
                 condition.apply(criteria.getPreviousContentHash()) &&
                 condition.apply(criteria.getCurrentContentHash()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDocumentId()) &&
                 condition.apply(criteria.getDocumentVersionId()) &&
                 condition.apply(criteria.getChangedById()) &&
@@ -133,6 +141,10 @@ class DocumentChangeCriteriaTest {
                 condition.apply(criteria.getCurrentVersionNumber(), copy.getCurrentVersionNumber()) &&
                 condition.apply(criteria.getPreviousContentHash(), copy.getPreviousContentHash()) &&
                 condition.apply(criteria.getCurrentContentHash(), copy.getCurrentContentHash()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDocumentId(), copy.getDocumentId()) &&
                 condition.apply(criteria.getDocumentVersionId(), copy.getDocumentVersionId()) &&
                 condition.apply(criteria.getChangedById(), copy.getChangedById()) &&

@@ -13,6 +13,10 @@ export interface IMaintenanceConditionRule {
   persistenceMinutes?: number | null;
   enabled?: boolean;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   standard?: IMaintenanceStandard;
   otTagConfiguration?: IOtTagConfiguration | null;
 }
@@ -29,6 +33,10 @@ export class MaintenanceConditionRule implements IMaintenanceConditionRule {
     public persistenceMinutes?: number | null,
     public enabled?: boolean,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public standard?: IMaintenanceStandard,
     public otTagConfiguration?: IOtTagConfiguration | null,
   ) {

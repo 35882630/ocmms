@@ -17,7 +17,9 @@ public class MailTemplateTestSamples {
             .template("template1")
             .name("name1")
             .recepientAddress("recepientAddress1")
-            .copyAddress("copyAddress1");
+            .copyAddress("copyAddress1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static MailTemplate getMailTemplateSample2() {
@@ -28,7 +30,9 @@ public class MailTemplateTestSamples {
             .template("template2")
             .name("name2")
             .recepientAddress("recepientAddress2")
-            .copyAddress("copyAddress2");
+            .copyAddress("copyAddress2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static MailTemplate getMailTemplateRandomSampleGenerator() {
@@ -39,6 +43,8 @@ public class MailTemplateTestSamples {
             .template(UUID.randomUUID().toString())
             .name(UUID.randomUUID().toString())
             .recepientAddress(UUID.randomUUID().toString())
-            .copyAddress(UUID.randomUUID().toString());
+            .copyAddress(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

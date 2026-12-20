@@ -7,6 +7,7 @@ import jakarta.persistence.Lob;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -49,6 +50,14 @@ public class RfidReadRecordDTO implements Serializable {
     private RfidTrackingStatus trackingStatusSnapshot;
 
     private String locationNameAtRead;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private RfidTagDTO rfidTag;
 
@@ -177,6 +186,38 @@ public class RfidReadRecordDTO implements Serializable {
         this.locationNameAtRead = locationNameAtRead;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public RfidTagDTO getRfidTag() {
         return rfidTag;
     }
@@ -272,6 +313,10 @@ public class RfidReadRecordDTO implements Serializable {
             ", processingMessage='" + getProcessingMessage() + "'" +
             ", trackingStatusSnapshot='" + getTrackingStatusSnapshot() + "'" +
             ", locationNameAtRead='" + getLocationNameAtRead() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", rfidTag=" + getRfidTag() +
             ", functionalLocationAtRead=" + getFunctionalLocationAtRead() +
             ", warehouseAtRead=" + getWarehouseAtRead() +

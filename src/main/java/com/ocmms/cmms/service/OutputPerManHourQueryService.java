@@ -88,6 +88,10 @@ public class OutputPerManHourQueryService extends QueryService<OutputPerManHour>
                     buildRangeSpecification(criteria.getDataRecordTime(), OutputPerManHour_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), OutputPerManHour_.resultValue),
                     buildStringSpecification(criteria.getMemo(), OutputPerManHour_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), OutputPerManHour_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OutputPerManHour_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OutputPerManHour_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OutputPerManHour_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(OutputPerManHour_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(OutputPerManHour_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

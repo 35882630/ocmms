@@ -7,34 +7,10 @@
         </h2>
         <dl class="row-md jh-entity-details">
           <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.totalInstocked') }}</span>
-          </dt>
-          <dd>
-            <span>{{ materialInventory.totalInstocked }}</span>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.currentStock') }}</span>
-          </dt>
-          <dd>
-            <span>{{ materialInventory.currentStock }}</span>
-          </dd>
-          <dt>
             <span>{{ t$('ocmmsApp.materialInventory.availableStock') }}</span>
           </dt>
           <dd>
             <span>{{ materialInventory.availableStock }}</span>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.minStock') }}</span>
-          </dt>
-          <dd>
-            <span>{{ materialInventory.minStock }}</span>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.maxStock') }}</span>
-          </dt>
-          <dd>
-            <span>{{ materialInventory.maxStock }}</span>
           </dd>
           <dt>
             <span>{{ t$('ocmmsApp.materialInventory.reorderStock') }}</span>
@@ -97,34 +73,40 @@
             <span>{{ materialInventory.instockRequirement }}</span>
           </dd>
           <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.totalOutstocked') }}</span>
-          </dt>
-          <dd>
-            <span>{{ materialInventory.totalOutstocked }}</span>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.avgUnitPrice') }}</span>
-          </dt>
-          <dd>
-            <span>{{ materialInventory.avgUnitPrice }}</span>
-          </dd>
-          <dt>
             <span>{{ t$('ocmmsApp.materialInventory.safetyStock') }}</span>
           </dt>
           <dd>
             <span>{{ materialInventory.safetyStock }}</span>
           </dd>
           <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.onOrderQuantity') }}</span>
+            <span>{{ t$('ocmmsApp.materialInventory.materialStatus') }}</span>
           </dt>
           <dd>
-            <span>{{ materialInventory.onOrderQuantity }}</span>
+            <span>{{ t$('ocmmsApp.MaterialStatus.' + materialInventory.materialStatus) }}</span>
           </dd>
           <dt>
-            <span>{{ t$('ocmmsApp.materialInventory.toOrderQuantity') }}</span>
+            <span>{{ t$('ocmmsApp.materialInventory.createdBy') }}</span>
           </dt>
           <dd>
-            <span>{{ materialInventory.toOrderQuantity }}</span>
+            <span>{{ materialInventory.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialInventory.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="materialInventory.createdDate">{{ formatDateLong(materialInventory.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialInventory.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ materialInventory.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialInventory.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="materialInventory.lastModifiedDate">{{ formatDateLong(materialInventory.lastModifiedDate) }}</span>
           </dd>
           <dt>
             <span>{{ t$('ocmmsApp.materialInventory.owner') }}</span>
@@ -162,7 +144,7 @@
           <dd>
             <div v-if="materialInventory.materialType">
               <router-link :to="{ name: 'MaterialTypeView', params: { materialTypeId: materialInventory.materialType.id } }">{{
-                materialInventory.materialType.code
+                materialInventory.materialType.description
               }}</router-link>
             </div>
           </dd>
@@ -173,7 +155,7 @@
             <div v-if="materialInventory.materialDiscipline">
               <router-link
                 :to="{ name: 'MaterialDisciplineView', params: { materialDisciplineId: materialInventory.materialDiscipline.id } }"
-                >{{ materialInventory.materialDiscipline.code }}</router-link
+                >{{ materialInventory.materialDiscipline.description }}</router-link
               >
             </div>
           </dd>
@@ -183,7 +165,7 @@
           <dd>
             <div v-if="materialInventory.materialCategory">
               <router-link :to="{ name: 'MaterialCategoryView', params: { materialCategoryId: materialInventory.materialCategory.id } }">{{
-                materialInventory.materialCategory.code
+                materialInventory.materialCategory.description
               }}</router-link>
             </div>
           </dd>
@@ -193,7 +175,7 @@
           <dd>
             <div v-if="materialInventory.instockType">
               <router-link :to="{ name: 'InstockTypeView', params: { instockTypeId: materialInventory.instockType.id } }">{{
-                materialInventory.instockType.code
+                materialInventory.instockType.description
               }}</router-link>
             </div>
           </dd>

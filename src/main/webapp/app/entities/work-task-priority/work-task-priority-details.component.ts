@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IWorkTaskPriority } from '@/shared/model/work-task-priority.model';
 
 import WorkTaskPriorityService from './work-task-priority.service';
@@ -10,6 +11,7 @@ import WorkTaskPriorityService from './work-task-priority.service';
 export default defineComponent({
   name: 'WorkTaskPriorityDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const workTaskPriorityService = inject('workTaskPriorityService', () => new WorkTaskPriorityService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       workTaskPriority,
 
       previousState,

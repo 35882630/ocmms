@@ -6,6 +6,7 @@ import com.ocmms.cmms.domain.enumeration.IncidentType;
 import com.ocmms.cmms.domain.enumeration.ObservationStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.Objects;
@@ -45,6 +46,14 @@ public class ObservationHazardousDTO implements Serializable {
     private IncidentType type;
 
     private ObservationStatus status;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private OrganizationMemberDTO submitter;
 
@@ -176,6 +185,38 @@ public class ObservationHazardousDTO implements Serializable {
         this.status = status;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public OrganizationMemberDTO getSubmitter() {
         return submitter;
     }
@@ -256,6 +297,10 @@ public class ObservationHazardousDTO implements Serializable {
             ", category='" + getCategory() + "'" +
             ", type='" + getType() + "'" +
             ", status='" + getStatus() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", submitter=" + getSubmitter() +
             ", owner=" + getOwner() +
             ", functionalLocation=" + getFunctionalLocation() +

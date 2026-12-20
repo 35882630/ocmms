@@ -1,6 +1,7 @@
 package com.ocmms.cmms.domain;
 
 import static com.ocmms.cmms.domain.CurrencyTestSamples.*;
+import static com.ocmms.cmms.domain.MaterialInstockTestSamples.*;
 import static com.ocmms.cmms.domain.MaterialInventoryTestSamples.*;
 import static com.ocmms.cmms.domain.OrganizationMemberTestSamples.*;
 import static com.ocmms.cmms.domain.OrganizationTestSamples.*;
@@ -10,6 +11,8 @@ import static com.ocmms.cmms.domain.PurchaseRequestPriorityTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ocmms.cmms.web.rest.TestUtil;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class ProcurementInformationTest {
@@ -98,5 +101,27 @@ class ProcurementInformationTest {
 
         procurementInformation.supplier(null);
         assertThat(procurementInformation.getSupplier()).isNull();
+    }
+
+    @Test
+    void materialInstockTest() {
+        ProcurementInformation procurementInformation = getProcurementInformationRandomSampleGenerator();
+        MaterialInstock materialInstockBack = getMaterialInstockRandomSampleGenerator();
+
+        procurementInformation.addMaterialInstock(materialInstockBack);
+        assertThat(procurementInformation.getMaterialInstocks()).containsOnly(materialInstockBack);
+        assertThat(materialInstockBack.getProcurementInformation()).isEqualTo(procurementInformation);
+
+        procurementInformation.removeMaterialInstock(materialInstockBack);
+        assertThat(procurementInformation.getMaterialInstocks()).doesNotContain(materialInstockBack);
+        assertThat(materialInstockBack.getProcurementInformation()).isNull();
+
+        procurementInformation.materialInstocks(new HashSet<>(Set.of(materialInstockBack)));
+        assertThat(procurementInformation.getMaterialInstocks()).containsOnly(materialInstockBack);
+        assertThat(materialInstockBack.getProcurementInformation()).isEqualTo(procurementInformation);
+
+        procurementInformation.setMaterialInstocks(new HashSet<>());
+        assertThat(procurementInformation.getMaterialInstocks()).doesNotContain(materialInstockBack);
+        assertThat(materialInstockBack.getProcurementInformation()).isNull();
     }
 }

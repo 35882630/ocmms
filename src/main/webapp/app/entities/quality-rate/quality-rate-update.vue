@@ -50,6 +50,60 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="quality-rate-createdBy">{{ t$('ocmmsApp.qualityRate.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="quality-rate-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="quality-rate-createdDate">{{ t$('ocmmsApp.qualityRate.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="quality-rate-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="quality-rate-lastModifiedBy">{{ t$('ocmmsApp.qualityRate.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="quality-rate-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="quality-rate-lastModifiedDate">{{ t$('ocmmsApp.qualityRate.lastModifiedDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="quality-rate-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="quality-rate">{{ t$('ocmmsApp.qualityRate.uom') }}</label>
             <select class="form-select" id="quality-rate-uom" data-cy="uom" name="uom" v-model="qualityRate.uom">
               <option :value="null"></option>

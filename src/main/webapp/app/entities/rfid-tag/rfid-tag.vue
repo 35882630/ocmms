@@ -80,6 +80,22 @@
               <span>{{ t$('ocmmsApp.rfidTag.lastEventType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastEventType"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.rfidTag.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.rfidTag.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.rfidTag.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.rfidTag.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('equipment.tag')">
               <span>{{ t$('ocmmsApp.rfidTag.equipment') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="equipment.tag"></jhi-sort-indicator>
@@ -124,6 +140,10 @@
             <td>{{ formatDateShort(rfidTag.lastSeenAt) || '' }}</td>
             <td>{{ rfidTag.lastSignalStrength }}</td>
             <td>{{ t$('ocmmsApp.RfidEventType.' + rfidTag.lastEventType) }}</td>
+            <td>{{ rfidTag.createdBy }}</td>
+            <td>{{ formatDateShort(rfidTag.createdDate) || '' }}</td>
+            <td>{{ rfidTag.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(rfidTag.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="rfidTag.equipment">
                 <router-link :to="{ name: 'EquipmentView', params: { equipmentId: rfidTag.equipment.id } }">{{

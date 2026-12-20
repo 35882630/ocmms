@@ -85,6 +85,10 @@ public class ProductItemQueryService extends QueryService<ProductItem> {
                     buildRangeSpecification(criteria.getDataRecordTime(), ProductItem_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), ProductItem_.resultValue),
                     buildStringSpecification(criteria.getMemo(), ProductItem_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProductItem_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProductItem_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProductItem_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProductItem_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(ProductItem_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(ProductItem_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

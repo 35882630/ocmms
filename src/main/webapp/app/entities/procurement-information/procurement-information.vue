@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.procurementInformation.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.procurementInformation.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.procurementInformation.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.procurementInformation.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.procurementInformation.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('requester.fullName')">
               <span>{{ t$('ocmmsApp.procurementInformation.requester') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="requester.fullName"></jhi-sort-indicator>
@@ -92,9 +108,9 @@
                 field-name="purchaseRequestCategory.code"
               ></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('supplier.description')">
+            <th scope="col" @click="changeOrder('supplier.orgName')">
               <span>{{ t$('ocmmsApp.procurementInformation.supplier') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="supplier.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="supplier.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -114,6 +130,10 @@
             <td>{{ procurementInformation.instocked }}</td>
             <td>{{ procurementInformation.unitPrice }}</td>
             <td>{{ procurementInformation.memo }}</td>
+            <td>{{ procurementInformation.createdBy }}</td>
+            <td>{{ formatDateShort(procurementInformation.createdDate) || '' }}</td>
+            <td>{{ procurementInformation.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(procurementInformation.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="procurementInformation.requester">
                 <router-link
@@ -162,7 +182,7 @@
             <td>
               <div v-if="procurementInformation.supplier">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: procurementInformation.supplier.id } }">{{
-                  procurementInformation.supplier.description
+                  procurementInformation.supplier.orgName
                 }}</router-link>
               </div>
             </td>

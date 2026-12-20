@@ -112,6 +112,22 @@
               <span>{{ t$('ocmmsApp.doorAccessEvent.inAndOutType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inAndOutType"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.doorAccessEvent.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.doorAccessEvent.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.doorAccessEvent.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.doorAccessEvent.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -142,6 +158,10 @@
             <td>{{ formatDateShort(doorAccessEvent.receiveTime) || '' }}</td>
             <td>{{ doorAccessEvent.eventAlarm }}</td>
             <td>{{ doorAccessEvent.inAndOutType }}</td>
+            <td>{{ doorAccessEvent.createdBy }}</td>
+            <td>{{ formatDateShort(doorAccessEvent.createdDate) || '' }}</td>
+            <td>{{ doorAccessEvent.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(doorAccessEvent.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

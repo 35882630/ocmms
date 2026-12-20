@@ -31,6 +31,10 @@
       "serviceClass": "Service Class",
       "periodType": "Period Type",
       "chartType": "Chart Type",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "dashboardTopic": "Dashboard Topic",
       "owner": "Owner",
       "otTagName": "Ot Tag Name"

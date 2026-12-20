@@ -85,6 +85,10 @@ public class OnStreamFactorQueryService extends QueryService<OnStreamFactor> {
                     buildRangeSpecification(criteria.getDataRecordTime(), OnStreamFactor_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), OnStreamFactor_.resultValue),
                     buildStringSpecification(criteria.getMemo(), OnStreamFactor_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), OnStreamFactor_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OnStreamFactor_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OnStreamFactor_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OnStreamFactor_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(OnStreamFactor_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(OnStreamFactor_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

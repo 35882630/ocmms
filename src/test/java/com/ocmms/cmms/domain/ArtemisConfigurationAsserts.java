@@ -52,7 +52,9 @@ public class ArtemisConfigurationAsserts {
             .satisfies(a -> assertThat(a.getAppKey()).as("check appKey").isEqualTo(expected.getAppKey()))
             .satisfies(a -> assertThat(a.getAppSecret()).as("check appSecret").isEqualTo(expected.getAppSecret()))
             .satisfies(a -> assertThat(a.getPageSize()).as("check pageSize").isEqualTo(expected.getPageSize()))
-            .satisfies(a -> assertThat(a.getEnabled()).as("check enabled").isEqualTo(expected.getEnabled()));
+            .satisfies(a -> assertThat(a.getEnabled()).as("check enabled").isEqualTo(expected.getEnabled()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

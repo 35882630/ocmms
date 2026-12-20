@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IReportTemplate } from '@/shared/model/report-template.model';
 
 import ReportTemplateService from './report-template.service';
@@ -10,6 +11,7 @@ import ReportTemplateService from './report-template.service';
 export default defineComponent({
   name: 'ReportTemplateDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const reportTemplateService = inject('reportTemplateService', () => new ReportTemplateService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       reportTemplate,
 
       previousState,

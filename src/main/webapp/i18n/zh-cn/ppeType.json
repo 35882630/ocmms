@@ -23,7 +23,11 @@
       "category": "Category",
       "description": "Description",
       "standard": "Standard",
-      "active": "Active"
+      "active": "Active",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

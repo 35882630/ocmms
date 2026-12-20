@@ -6,6 +6,10 @@ export interface IArtemisConfiguration {
   appSecret?: string | null;
   pageSize?: string | null;
   enabled?: boolean | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class ArtemisConfiguration implements IArtemisConfiguration {
@@ -17,6 +21,10 @@ export class ArtemisConfiguration implements IArtemisConfiguration {
     public appSecret?: string | null,
     public pageSize?: string | null,
     public enabled?: boolean | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {
     this.enabled = this.enabled ?? false;
   }

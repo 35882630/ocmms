@@ -58,7 +58,9 @@ public class ProcessAlarmChangeLogAsserts {
             .satisfies(a -> assertThat(a.getNewValue()).as("check newValue").isEqualTo(expected.getNewValue()))
             .satisfies(a -> assertThat(a.getChangeReason()).as("check changeReason").isEqualTo(expected.getChangeReason()))
             .satisfies(a -> assertThat(a.getChangeDate()).as("check changeDate").isEqualTo(expected.getChangeDate()))
-            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()));
+            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

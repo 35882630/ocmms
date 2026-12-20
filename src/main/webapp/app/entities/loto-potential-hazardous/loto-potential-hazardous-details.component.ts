@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ILotoPotentialHazardous } from '@/shared/model/loto-potential-hazardous.model';
 
 import LotoPotentialHazardousService from './loto-potential-hazardous.service';
@@ -10,6 +11,7 @@ import LotoPotentialHazardousService from './loto-potential-hazardous.service';
 export default defineComponent({
   name: 'LotoPotentialHazardousDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const lotoPotentialHazardousService = inject('lotoPotentialHazardousService', () => new LotoPotentialHazardousService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       lotoPotentialHazardous,
 
       previousState,

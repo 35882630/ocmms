@@ -95,6 +95,10 @@ public class ProjectQueryService extends QueryService<Project> {
                     buildRangeSpecification(criteria.getApprovedBudget(), Project_.approvedBudget),
                     buildRangeSpecification(criteria.getForecastCost(), Project_.forecastCost),
                     buildRangeSpecification(criteria.getActualCost(), Project_.actualCost),
+                    buildStringSpecification(criteria.getCreatedBy(), Project_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), Project_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), Project_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), Project_.lastModifiedDate),
                     buildSpecification(criteria.getManagerId(), root ->
                         root.join(Project_.manager, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

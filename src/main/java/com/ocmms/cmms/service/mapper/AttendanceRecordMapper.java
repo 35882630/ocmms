@@ -17,18 +17,18 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface AttendanceRecordMapper extends EntityMapper<AttendanceRecordDTO, AttendanceRecord> {
-    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberPersonnelId")
+    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "shiftAssignment", source = "shiftAssignment", qualifiedByName = "shiftAssignmentAssignmentCode")
     @Mapping(target = "leaveRequest", source = "leaveRequest", qualifiedByName = "leaveRequestRequestCode")
     @Mapping(target = "checkInRead", source = "checkInRead", qualifiedByName = "rfidReadRecordReadAt")
     @Mapping(target = "checkOutRead", source = "checkOutRead", qualifiedByName = "rfidReadRecordReadAt")
     AttendanceRecordDTO toDto(AttendanceRecord s);
 
-    @Named("organizationMemberPersonnelId")
+    @Named("organizationMemberFullName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "personnelId", source = "personnelId")
-    OrganizationMemberDTO toDtoOrganizationMemberPersonnelId(OrganizationMember organizationMember);
+    @Mapping(target = "fullName", source = "fullName")
+    OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 
     @Named("shiftAssignmentAssignmentCode")
     @BeanMapping(ignoreByDefault = true)

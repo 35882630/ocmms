@@ -6,6 +6,8 @@ import com.ocmms.cmms.service.OnSiteHeadCountService;
 import com.ocmms.cmms.service.criteria.OnSiteHeadCountCriteria;
 import com.ocmms.cmms.service.dto.OnSiteHeadCountDTO;
 import com.ocmms.cmms.web.rest.errors.BadRequestAlertException;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -62,7 +64,7 @@ public class OnSiteHeadCountResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
-    public ResponseEntity<OnSiteHeadCountDTO> createOnSiteHeadCount(@RequestBody OnSiteHeadCountDTO onSiteHeadCountDTO)
+    public ResponseEntity<OnSiteHeadCountDTO> createOnSiteHeadCount(@Valid @RequestBody OnSiteHeadCountDTO onSiteHeadCountDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save OnSiteHeadCount : {}", onSiteHeadCountDTO);
         if (onSiteHeadCountDTO.getId() != null) {
@@ -87,7 +89,7 @@ public class OnSiteHeadCountResource {
     @PutMapping("/{id}")
     public ResponseEntity<OnSiteHeadCountDTO> updateOnSiteHeadCount(
         @PathVariable(value = "id", required = false) final Long id,
-        @RequestBody OnSiteHeadCountDTO onSiteHeadCountDTO
+        @Valid @RequestBody OnSiteHeadCountDTO onSiteHeadCountDTO
     ) throws URISyntaxException {
         LOG.debug("REST request to update OnSiteHeadCount : {}, {}", id, onSiteHeadCountDTO);
         if (onSiteHeadCountDTO.getId() == null) {
@@ -121,7 +123,7 @@ public class OnSiteHeadCountResource {
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     public ResponseEntity<OnSiteHeadCountDTO> partialUpdateOnSiteHeadCount(
         @PathVariable(value = "id", required = false) final Long id,
-        @RequestBody OnSiteHeadCountDTO onSiteHeadCountDTO
+        @NotNull @RequestBody OnSiteHeadCountDTO onSiteHeadCountDTO
     ) throws URISyntaxException {
         LOG.debug("REST request to partially update OnSiteHeadCount : {}, {}", id, onSiteHeadCountDTO);
         if (onSiteHeadCountDTO.getId() == null) {

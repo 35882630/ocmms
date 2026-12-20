@@ -18,7 +18,9 @@ public class ProcessAlarmDefinitionTestSamples {
             .interlockAction("interlockAction1")
             .recommendAction("recommendAction1")
             .memo("memo1")
-            .alarmAction("alarmAction1");
+            .alarmAction("alarmAction1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProcessAlarmDefinition getProcessAlarmDefinitionSample2() {
@@ -30,7 +32,9 @@ public class ProcessAlarmDefinitionTestSamples {
             .interlockAction("interlockAction2")
             .recommendAction("recommendAction2")
             .memo("memo2")
-            .alarmAction("alarmAction2");
+            .alarmAction("alarmAction2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProcessAlarmDefinition getProcessAlarmDefinitionRandomSampleGenerator() {
@@ -42,6 +46,8 @@ public class ProcessAlarmDefinitionTestSamples {
             .interlockAction(UUID.randomUUID().toString())
             .recommendAction(UUID.randomUUID().toString())
             .memo(UUID.randomUUID().toString())
-            .alarmAction(UUID.randomUUID().toString());
+            .alarmAction(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

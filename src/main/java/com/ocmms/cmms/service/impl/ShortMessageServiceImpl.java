@@ -43,6 +43,7 @@ public class ShortMessageServiceImpl implements ShortMessageService {
     public ShortMessageDTO update(ShortMessageDTO shortMessageDTO) {
         LOG.debug("Request to update ShortMessage : {}", shortMessageDTO);
         ShortMessage shortMessage = shortMessageMapper.toEntity(shortMessageDTO);
+        shortMessage.setIsPersisted();
         shortMessage = shortMessageRepository.save(shortMessage);
         return shortMessageMapper.toDto(shortMessage);
     }

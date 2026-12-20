@@ -3,6 +3,7 @@ package com.ocmms.cmms.service.dto;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Objects;
 
 /**
@@ -33,6 +34,14 @@ public class LowTemperatureWorkPermitDTO implements Serializable {
 
     @NotNull
     private Boolean buddyAssigned;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private WorkPermitDTO workPermit;
@@ -101,6 +110,38 @@ public class LowTemperatureWorkPermitDTO implements Serializable {
         this.buddyAssigned = buddyAssigned;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public WorkPermitDTO getWorkPermit() {
         return workPermit;
     }
@@ -142,6 +183,10 @@ public class LowTemperatureWorkPermitDTO implements Serializable {
             ", emergencyWarmingPlan='" + getEmergencyWarmingPlan() + "'" +
             ", buddySystemRequired='" + getBuddySystemRequired() + "'" +
             ", buddyAssigned='" + getBuddyAssigned() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", workPermit=" + getWorkPermit() +
             "}";
     }

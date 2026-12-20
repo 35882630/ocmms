@@ -24,6 +24,10 @@
       "scaffoldUsed": "Scaffold Used",
       "scaffoldInspectionValid": "Scaffold Inspection Valid",
       "rescuePlan": "Rescue Plan",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

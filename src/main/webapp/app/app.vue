@@ -1,12 +1,14 @@
 <template>
   <BApp>
-    <div id="app">
-      <ribbon></ribbon>
-      <div id="app-header">
+    <div id="app" class="app-shell">
+      <div v-if="!route.meta.fullscreen" id="app-header">
         <jhi-navbar></jhi-navbar>
       </div>
-      <div class="container-fluid">
-        <div class="card jh-card">
+      <div :class="{ 'container-fluid': !route.meta.fullscreen }">
+        <div v-if="route.meta.fullscreen">
+          <router-view></router-view>
+        </div>
+        <div v-else class="card jh-card">
           <router-view></router-view>
         </div>
         <b-modal id="login-page" focus="username" v-model="loginModalOpen" :no-footer="true" lazy>
@@ -15,7 +17,7 @@
           </template>
           <login-form v-if="loginModalOpen"></login-form>
         </b-modal>
-        <jhi-footer></jhi-footer>
+        <jhi-footer v-if="!route.meta.fullscreen"></jhi-footer>
       </div>
     </div>
   </BApp>

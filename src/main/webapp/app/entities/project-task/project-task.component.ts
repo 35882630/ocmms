@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IProjectTask } from '@/shared/model/project-task.model';
 
@@ -11,6 +12,7 @@ export default defineComponent({
   name: 'ProjectTask',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const dataUtils = useDataUtils();
     const projectTaskService = inject('projectTaskService', () => new ProjectTaskService());
     const alertService = inject('alertService', () => useAlertService(), true);
@@ -118,6 +120,7 @@ export default defineComponent({
       isFetching,
       retrieveProjectTasks,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

@@ -66,6 +66,30 @@
           <dd>
             <span>{{ t$('ocmmsApp.SolarStationStatus.' + solarPowerStation.status) }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPowerStation.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarPowerStation.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPowerStation.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarPowerStation.createdDate">{{ formatDateLong(solarPowerStation.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPowerStation.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarPowerStation.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPowerStation.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarPowerStation.lastModifiedDate">{{ formatDateLong(solarPowerStation.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

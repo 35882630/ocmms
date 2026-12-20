@@ -101,6 +101,18 @@ class RfidReaderTerminalResourceIT {
     );
     private static final ZonedDateTime SMALLER_LAST_HEARTBEAT_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/rfid-reader-terminals";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -154,7 +166,11 @@ class RfidReaderTerminalResourceIT {
             .antennaCount(DEFAULT_ANTENNA_COUNT)
             .firmwareVersion(DEFAULT_FIRMWARE_VERSION)
             .enabled(DEFAULT_ENABLED)
-            .lastHeartbeatAt(DEFAULT_LAST_HEARTBEAT_AT);
+            .lastHeartbeatAt(DEFAULT_LAST_HEARTBEAT_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -179,7 +195,11 @@ class RfidReaderTerminalResourceIT {
             .antennaCount(UPDATED_ANTENNA_COUNT)
             .firmwareVersion(UPDATED_FIRMWARE_VERSION)
             .enabled(UPDATED_ENABLED)
-            .lastHeartbeatAt(UPDATED_LAST_HEARTBEAT_AT);
+            .lastHeartbeatAt(UPDATED_LAST_HEARTBEAT_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -351,7 +371,11 @@ class RfidReaderTerminalResourceIT {
             .andExpect(jsonPath("$.[*].antennaCount").value(hasItem(DEFAULT_ANTENNA_COUNT)))
             .andExpect(jsonPath("$.[*].firmwareVersion").value(hasItem(DEFAULT_FIRMWARE_VERSION)))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].lastHeartbeatAt").value(hasItem(sameInstant(DEFAULT_LAST_HEARTBEAT_AT))));
+            .andExpect(jsonPath("$.[*].lastHeartbeatAt").value(hasItem(sameInstant(DEFAULT_LAST_HEARTBEAT_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -397,7 +421,11 @@ class RfidReaderTerminalResourceIT {
             .andExpect(jsonPath("$.antennaCount").value(DEFAULT_ANTENNA_COUNT))
             .andExpect(jsonPath("$.firmwareVersion").value(DEFAULT_FIRMWARE_VERSION))
             .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
-            .andExpect(jsonPath("$.lastHeartbeatAt").value(sameInstant(DEFAULT_LAST_HEARTBEAT_AT)));
+            .andExpect(jsonPath("$.lastHeartbeatAt").value(sameInstant(DEFAULT_LAST_HEARTBEAT_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1258,6 +1286,193 @@ class RfidReaderTerminalResourceIT {
 
     @Test
     @Transactional
+    void getAllRfidReaderTerminalsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdBy equals to
+        defaultRfidReaderTerminalFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdBy in
+        defaultRfidReaderTerminalFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdBy is not null
+        defaultRfidReaderTerminalFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdBy contains
+        defaultRfidReaderTerminalFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdBy does not contain
+        defaultRfidReaderTerminalFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdDate equals to
+        defaultRfidReaderTerminalFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdDate in
+        defaultRfidReaderTerminalFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where createdDate is not null
+        defaultRfidReaderTerminalFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedBy equals to
+        defaultRfidReaderTerminalFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedBy in
+        defaultRfidReaderTerminalFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedBy is not null
+        defaultRfidReaderTerminalFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedBy contains
+        defaultRfidReaderTerminalFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedBy does not contain
+        defaultRfidReaderTerminalFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedDate equals to
+        defaultRfidReaderTerminalFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedDate in
+        defaultRfidReaderTerminalFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReaderTerminalsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReaderTerminal = rfidReaderTerminalRepository.saveAndFlush(rfidReaderTerminal);
+
+        // Get all the rfidReaderTerminalList where lastModifiedDate is not null
+        defaultRfidReaderTerminalFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllRfidReaderTerminalsByWarehouseIsEqualToSomething() throws Exception {
         Warehouse warehouse;
         if (TestUtil.findAll(em, Warehouse.class).isEmpty()) {
@@ -1328,7 +1543,11 @@ class RfidReaderTerminalResourceIT {
             .andExpect(jsonPath("$.[*].antennaCount").value(hasItem(DEFAULT_ANTENNA_COUNT)))
             .andExpect(jsonPath("$.[*].firmwareVersion").value(hasItem(DEFAULT_FIRMWARE_VERSION)))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].lastHeartbeatAt").value(hasItem(sameInstant(DEFAULT_LAST_HEARTBEAT_AT))));
+            .andExpect(jsonPath("$.[*].lastHeartbeatAt").value(hasItem(sameInstant(DEFAULT_LAST_HEARTBEAT_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restRfidReaderTerminalMockMvc
@@ -1391,7 +1610,11 @@ class RfidReaderTerminalResourceIT {
             .antennaCount(UPDATED_ANTENNA_COUNT)
             .firmwareVersion(UPDATED_FIRMWARE_VERSION)
             .enabled(UPDATED_ENABLED)
-            .lastHeartbeatAt(UPDATED_LAST_HEARTBEAT_AT);
+            .lastHeartbeatAt(UPDATED_LAST_HEARTBEAT_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         RfidReaderTerminalDTO rfidReaderTerminalDTO = rfidReaderTerminalMapper.toDto(updatedRfidReaderTerminal);
 
         restRfidReaderTerminalMockMvc
@@ -1488,7 +1711,8 @@ class RfidReaderTerminalResourceIT {
             .endpointUrl(UPDATED_ENDPOINT_URL)
             .configuration(UPDATED_CONFIGURATION)
             .antennaCount(UPDATED_ANTENNA_COUNT)
-            .enabled(UPDATED_ENABLED);
+            .enabled(UPDATED_ENABLED)
+            .createdBy(UPDATED_CREATED_BY);
 
         restRfidReaderTerminalMockMvc
             .perform(
@@ -1534,7 +1758,11 @@ class RfidReaderTerminalResourceIT {
             .antennaCount(UPDATED_ANTENNA_COUNT)
             .firmwareVersion(UPDATED_FIRMWARE_VERSION)
             .enabled(UPDATED_ENABLED)
-            .lastHeartbeatAt(UPDATED_LAST_HEARTBEAT_AT);
+            .lastHeartbeatAt(UPDATED_LAST_HEARTBEAT_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRfidReaderTerminalMockMvc
             .perform(

@@ -91,7 +91,9 @@ public class ProjectTaskAsserts {
                     .as("check actualCost")
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getActualCost())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

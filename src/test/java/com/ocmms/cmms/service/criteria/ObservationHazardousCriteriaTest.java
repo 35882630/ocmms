@@ -86,6 +86,10 @@ class ObservationHazardousCriteriaTest {
         observationHazardousCriteria.category();
         observationHazardousCriteria.type();
         observationHazardousCriteria.status();
+        observationHazardousCriteria.createdBy();
+        observationHazardousCriteria.createdDate();
+        observationHazardousCriteria.lastModifiedBy();
+        observationHazardousCriteria.lastModifiedDate();
         observationHazardousCriteria.submitterId();
         observationHazardousCriteria.ownerId();
         observationHazardousCriteria.functionalLocationId();
@@ -112,6 +116,10 @@ class ObservationHazardousCriteriaTest {
                 condition.apply(criteria.getCategory()) &&
                 condition.apply(criteria.getType()) &&
                 condition.apply(criteria.getStatus()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getSubmitterId()) &&
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getFunctionalLocationId()) &&
@@ -143,6 +151,10 @@ class ObservationHazardousCriteriaTest {
                 condition.apply(criteria.getCategory(), copy.getCategory()) &&
                 condition.apply(criteria.getType(), copy.getType()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getSubmitterId(), copy.getSubmitterId()) &&
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getFunctionalLocationId(), copy.getFunctionalLocationId()) &&

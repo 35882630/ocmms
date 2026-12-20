@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IRegulatoryType } from '@/shared/model/regulatory-type.model';
 
 import RegulatoryTypeService from './regulatory-type.service';
@@ -10,6 +11,7 @@ import RegulatoryTypeService from './regulatory-type.service';
 export default defineComponent({
   name: 'RegulatoryTypeDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const regulatoryTypeService = inject('regulatoryTypeService', () => new RegulatoryTypeService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       regulatoryType,
 
       previousState,

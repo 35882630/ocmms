@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.MaterialDisciplineRepository;
 import com.ocmms.cmms.service.dto.MaterialDisciplineDTO;
 import com.ocmms.cmms.service.mapper.MaterialDisciplineMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class MaterialDisciplineResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/material-disciplines";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class MaterialDisciplineResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static MaterialDiscipline createEntity() {
-        return new MaterialDiscipline().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new MaterialDiscipline()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class MaterialDisciplineResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static MaterialDiscipline createUpdatedEntity() {
-        return new MaterialDiscipline().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new MaterialDiscipline()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -156,7 +181,11 @@ class MaterialDisciplineResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialDiscipline.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -172,7 +201,11 @@ class MaterialDisciplineResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(materialDiscipline.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -296,6 +329,193 @@ class MaterialDisciplineResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdBy equals to
+        defaultMaterialDisciplineFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdBy in
+        defaultMaterialDisciplineFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdBy is not null
+        defaultMaterialDisciplineFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdBy contains
+        defaultMaterialDisciplineFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdBy does not contain
+        defaultMaterialDisciplineFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdDate equals to
+        defaultMaterialDisciplineFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdDate in
+        defaultMaterialDisciplineFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where createdDate is not null
+        defaultMaterialDisciplineFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedBy equals to
+        defaultMaterialDisciplineFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedBy in
+        defaultMaterialDisciplineFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedBy is not null
+        defaultMaterialDisciplineFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedBy contains
+        defaultMaterialDisciplineFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedBy does not contain
+        defaultMaterialDisciplineFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedDate equals to
+        defaultMaterialDisciplineFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedDate in
+        defaultMaterialDisciplineFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialDisciplinesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialDiscipline = materialDisciplineRepository.saveAndFlush(materialDiscipline);
+
+        // Get all the materialDisciplineList where lastModifiedDate is not null
+        defaultMaterialDisciplineFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultMaterialDisciplineFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultMaterialDisciplineShouldBeFound(shouldBeFound);
         defaultMaterialDisciplineShouldNotBeFound(shouldNotBeFound);
@@ -311,7 +531,11 @@ class MaterialDisciplineResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialDiscipline.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restMaterialDisciplineMockMvc
@@ -359,7 +583,13 @@ class MaterialDisciplineResourceIT {
         MaterialDiscipline updatedMaterialDiscipline = materialDisciplineRepository.findById(materialDiscipline.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedMaterialDiscipline are not directly saved in db
         em.detach(updatedMaterialDiscipline);
-        updatedMaterialDiscipline.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedMaterialDiscipline
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         MaterialDisciplineDTO materialDisciplineDTO = materialDisciplineMapper.toDto(updatedMaterialDiscipline);
 
         restMaterialDisciplineMockMvc
@@ -449,7 +679,7 @@ class MaterialDisciplineResourceIT {
         MaterialDiscipline partialUpdatedMaterialDiscipline = new MaterialDiscipline();
         partialUpdatedMaterialDiscipline.setId(materialDiscipline.getId());
 
-        partialUpdatedMaterialDiscipline.code(UPDATED_CODE);
+        partialUpdatedMaterialDiscipline.code(UPDATED_CODE).lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restMaterialDisciplineMockMvc
             .perform(
@@ -480,7 +710,13 @@ class MaterialDisciplineResourceIT {
         MaterialDiscipline partialUpdatedMaterialDiscipline = new MaterialDiscipline();
         partialUpdatedMaterialDiscipline.setId(materialDiscipline.getId());
 
-        partialUpdatedMaterialDiscipline.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedMaterialDiscipline
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaterialDisciplineMockMvc
             .perform(

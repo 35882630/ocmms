@@ -221,6 +221,68 @@
             ></textarea>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="maintenance-execution-createdBy">{{
+              t$('ocmmsApp.maintenanceExecution.createdBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="maintenance-execution-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="maintenance-execution-createdDate">{{
+              t$('ocmmsApp.maintenanceExecution.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="maintenance-execution-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="maintenance-execution-lastModifiedBy">{{
+              t$('ocmmsApp.maintenanceExecution.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="maintenance-execution-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="maintenance-execution-lastModifiedDate">{{
+              t$('ocmmsApp.maintenanceExecution.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="maintenance-execution-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="maintenance-execution">{{ t$('ocmmsApp.maintenanceExecution.plan') }}</label>
             <select
               class="form-select"

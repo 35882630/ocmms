@@ -41,6 +41,7 @@ public class AlarmPriorityServiceImpl implements AlarmPriorityService {
     public AlarmPriorityDTO update(AlarmPriorityDTO alarmPriorityDTO) {
         LOG.debug("Request to update AlarmPriority : {}", alarmPriorityDTO);
         AlarmPriority alarmPriority = alarmPriorityMapper.toEntity(alarmPriorityDTO);
+        alarmPriority.setIsPersisted();
         alarmPriority = alarmPriorityRepository.save(alarmPriority);
         return alarmPriorityMapper.toDto(alarmPriority);
     }

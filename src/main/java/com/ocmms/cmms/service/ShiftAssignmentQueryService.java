@@ -87,6 +87,10 @@ public class ShiftAssignmentQueryService extends QueryService<ShiftAssignment> {
                     buildSpecification(criteria.getStatus(), ShiftAssignment_.status),
                     buildRangeSpecification(criteria.getAssignedAt(), ShiftAssignment_.assignedAt),
                     buildStringSpecification(criteria.getMemo(), ShiftAssignment_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ShiftAssignment_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ShiftAssignment_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ShiftAssignment_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ShiftAssignment_.lastModifiedDate),
                     buildSpecification(criteria.getScheduleId(), root ->
                         root.join(ShiftAssignment_.schedule, JoinType.LEFT).get(ProductionShiftSchedule_.id)
                     ),

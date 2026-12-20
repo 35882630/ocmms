@@ -17,6 +17,10 @@ export interface IProjectCostRecord {
   description?: string | null;
   status?: keyof typeof ProjectCostStatus;
   recordedAt?: Date;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   project?: IProject;
   projectTask?: IProjectTask | null;
   resourceAllocation?: IProjectResourceAllocation | null;
@@ -37,6 +41,10 @@ export class ProjectCostRecord implements IProjectCostRecord {
     public description?: string | null,
     public status?: keyof typeof ProjectCostStatus,
     public recordedAt?: Date,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public project?: IProject,
     public projectTask?: IProjectTask | null,
     public resourceAllocation?: IProjectResourceAllocation | null,

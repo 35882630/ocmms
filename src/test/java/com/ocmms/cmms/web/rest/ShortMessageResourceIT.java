@@ -69,6 +69,18 @@ class ShortMessageResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/short-messages";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -113,7 +125,11 @@ class ShortMessageResourceIT {
             .enabled(DEFAULT_ENABLED)
             .startDay(DEFAULT_START_DAY)
             .endDate(DEFAULT_END_DATE)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -129,7 +145,11 @@ class ShortMessageResourceIT {
             .enabled(UPDATED_ENABLED)
             .startDay(UPDATED_START_DAY)
             .endDate(UPDATED_END_DATE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -204,7 +224,11 @@ class ShortMessageResourceIT {
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
             .andExpect(jsonPath("$.[*].startDay").value(hasItem(sameInstant(DEFAULT_START_DAY))))
             .andExpect(jsonPath("$.[*].endDate").value(hasItem(sameInstant(DEFAULT_END_DATE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -241,7 +265,11 @@ class ShortMessageResourceIT {
             .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
             .andExpect(jsonPath("$.startDay").value(sameInstant(DEFAULT_START_DAY)))
             .andExpect(jsonPath("$.endDate").value(sameInstant(DEFAULT_END_DATE)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -567,6 +595,187 @@ class ShortMessageResourceIT {
 
     @Test
     @Transactional
+    void getAllShortMessagesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdBy equals to
+        defaultShortMessageFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdBy in
+        defaultShortMessageFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdBy is not null
+        defaultShortMessageFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdBy contains
+        defaultShortMessageFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdBy does not contain
+        defaultShortMessageFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdDate equals to
+        defaultShortMessageFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdDate in
+        defaultShortMessageFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where createdDate is not null
+        defaultShortMessageFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedBy equals to
+        defaultShortMessageFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedBy in
+        defaultShortMessageFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedBy is not null
+        defaultShortMessageFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedBy contains
+        defaultShortMessageFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedBy does not contain
+        defaultShortMessageFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedDate equals to
+        defaultShortMessageFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedDate in
+        defaultShortMessageFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShortMessagesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShortMessage = shortMessageRepository.saveAndFlush(shortMessage);
+
+        // Get all the shortMessageList where lastModifiedDate is not null
+        defaultShortMessageFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllShortMessagesBySubmitterIsEqualToSomething() throws Exception {
         OrganizationMember submitter;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -628,7 +837,11 @@ class ShortMessageResourceIT {
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
             .andExpect(jsonPath("$.[*].startDay").value(hasItem(sameInstant(DEFAULT_START_DAY))))
             .andExpect(jsonPath("$.[*].endDate").value(hasItem(sameInstant(DEFAULT_END_DATE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restShortMessageMockMvc
@@ -682,7 +895,11 @@ class ShortMessageResourceIT {
             .enabled(UPDATED_ENABLED)
             .startDay(UPDATED_START_DAY)
             .endDate(UPDATED_END_DATE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ShortMessageDTO shortMessageDTO = shortMessageMapper.toDto(updatedShortMessage);
 
         restShortMessageMockMvc
@@ -772,7 +989,7 @@ class ShortMessageResourceIT {
         ShortMessage partialUpdatedShortMessage = new ShortMessage();
         partialUpdatedShortMessage.setId(shortMessage.getId());
 
-        partialUpdatedShortMessage.startDay(UPDATED_START_DAY);
+        partialUpdatedShortMessage.startDay(UPDATED_START_DAY).lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restShortMessageMockMvc
             .perform(
@@ -809,7 +1026,11 @@ class ShortMessageResourceIT {
             .enabled(UPDATED_ENABLED)
             .startDay(UPDATED_START_DAY)
             .endDate(UPDATED_END_DATE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restShortMessageMockMvc
             .perform(

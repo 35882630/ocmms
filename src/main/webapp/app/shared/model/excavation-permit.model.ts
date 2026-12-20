@@ -9,6 +9,10 @@ export interface IExcavationPermit {
   shoringInstalled?: boolean;
   barricadesInstalled?: boolean;
   permitToDigObtained?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -22,6 +26,10 @@ export class ExcavationPermit implements IExcavationPermit {
     public shoringInstalled?: boolean,
     public barricadesInstalled?: boolean,
     public permitToDigObtained?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.undergroundUtilitiesLocated = this.undergroundUtilitiesLocated ?? false;

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProcurementInformation } from '@/shared/model/procurement-information.model';
 
 import ProcurementInformationService from './procurement-information.service';
@@ -10,6 +11,7 @@ import ProcurementInformationService from './procurement-information.service';
 export default defineComponent({
   name: 'ProcurementInformationDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const procurementInformationService = inject('procurementInformationService', () => new ProcurementInformationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       procurementInformation,
 
       previousState,

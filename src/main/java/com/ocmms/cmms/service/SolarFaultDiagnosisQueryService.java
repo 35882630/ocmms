@@ -99,6 +99,10 @@ public class SolarFaultDiagnosisQueryService extends QueryService<SolarFaultDiag
                     buildRangeSpecification(criteria.getConfidencePct(), SolarFaultDiagnosis_.confidencePct),
                     buildStringSpecification(criteria.getSummary(), SolarFaultDiagnosis_.summary),
                     buildStringSpecification(criteria.getRecommendation(), SolarFaultDiagnosis_.recommendation),
+                    buildStringSpecification(criteria.getCreatedBy(), SolarFaultDiagnosis_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), SolarFaultDiagnosis_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), SolarFaultDiagnosis_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), SolarFaultDiagnosis_.lastModifiedDate),
                     buildSpecification(criteria.getInverterId(), root ->
                         root.join(SolarFaultDiagnosis_.inverter, JoinType.LEFT).get(SolarInverter_.id)
                     ),

@@ -40,6 +40,22 @@
               <span>{{ t$('ocmmsApp.equipmentCategory.code') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="code"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.equipmentCategory.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.equipmentCategory.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.equipmentCategory.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.equipmentCategory.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -52,6 +68,10 @@
             </td>
             <td>{{ equipmentCategory.description }}</td>
             <td>{{ equipmentCategory.code }}</td>
+            <td>{{ equipmentCategory.createdBy }}</td>
+            <td>{{ formatDateShort(equipmentCategory.createdDate) || '' }}</td>
+            <td>{{ equipmentCategory.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(equipmentCategory.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

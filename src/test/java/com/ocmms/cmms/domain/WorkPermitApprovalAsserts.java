@@ -63,7 +63,9 @@ public class WorkPermitApprovalAsserts {
                     .as("check decidedAt")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getDecidedAt())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

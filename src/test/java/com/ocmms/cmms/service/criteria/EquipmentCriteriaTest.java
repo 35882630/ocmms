@@ -86,6 +86,10 @@ class EquipmentCriteriaTest {
         equipmentCriteria.warrantyStartDate();
         equipmentCriteria.warrantyEndDate();
         equipmentCriteria.disposedDate();
+        equipmentCriteria.createdBy();
+        equipmentCriteria.createdDate();
+        equipmentCriteria.lastModifiedBy();
+        equipmentCriteria.lastModifiedDate();
         equipmentCriteria.manufacturerId();
         equipmentCriteria.plantSectionId();
         equipmentCriteria.equipmentCategoryId();
@@ -99,6 +103,7 @@ class EquipmentCriteriaTest {
         equipmentCriteria.ownerId();
         equipmentCriteria.fixedAssetId();
         equipmentCriteria.materialInventoryId();
+        equipmentCriteria.workTaskId();
         equipmentCriteria.distinct();
     }
 
@@ -120,6 +125,10 @@ class EquipmentCriteriaTest {
                 condition.apply(criteria.getWarrantyStartDate()) &&
                 condition.apply(criteria.getWarrantyEndDate()) &&
                 condition.apply(criteria.getDisposedDate()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getManufacturerId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getEquipmentCategoryId()) &&
@@ -133,6 +142,7 @@ class EquipmentCriteriaTest {
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getFixedAssetId()) &&
                 condition.apply(criteria.getMaterialInventoryId()) &&
+                condition.apply(criteria.getWorkTaskId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -156,6 +166,10 @@ class EquipmentCriteriaTest {
                 condition.apply(criteria.getWarrantyStartDate(), copy.getWarrantyStartDate()) &&
                 condition.apply(criteria.getWarrantyEndDate(), copy.getWarrantyEndDate()) &&
                 condition.apply(criteria.getDisposedDate(), copy.getDisposedDate()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getManufacturerId(), copy.getManufacturerId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getEquipmentCategoryId(), copy.getEquipmentCategoryId()) &&
@@ -169,6 +183,7 @@ class EquipmentCriteriaTest {
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getFixedAssetId(), copy.getFixedAssetId()) &&
                 condition.apply(criteria.getMaterialInventoryId(), copy.getMaterialInventoryId()) &&
+                condition.apply(criteria.getWorkTaskId(), copy.getWorkTaskId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

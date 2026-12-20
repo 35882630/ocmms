@@ -7,6 +7,10 @@ export interface IPpeType {
   description?: string | null;
   standard?: string | null;
   active?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class PpeType implements IPpeType {
@@ -18,6 +22,10 @@ export class PpeType implements IPpeType {
     public description?: string | null,
     public standard?: string | null,
     public active?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {
     this.active = this.active ?? false;
   }

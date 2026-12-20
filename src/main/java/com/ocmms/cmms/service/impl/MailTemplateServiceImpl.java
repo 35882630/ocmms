@@ -41,6 +41,7 @@ public class MailTemplateServiceImpl implements MailTemplateService {
     public MailTemplateDTO update(MailTemplateDTO mailTemplateDTO) {
         LOG.debug("Request to update MailTemplate : {}", mailTemplateDTO);
         MailTemplate mailTemplate = mailTemplateMapper.toEntity(mailTemplateDTO);
+        mailTemplate.setIsPersisted();
         mailTemplate = mailTemplateRepository.save(mailTemplate);
         return mailTemplateMapper.toDto(mailTemplate);
     }

@@ -38,6 +38,8 @@ export default defineComponent({
         const res = await shortMessageService().find(shortMessageId);
         res.startDay = new Date(res.startDay);
         res.endDate = new Date(res.endDate);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         shortMessage.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -67,6 +69,10 @@ export default defineComponent({
       startDay: {},
       endDate: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       submitter: {},
       approver: {},
     };

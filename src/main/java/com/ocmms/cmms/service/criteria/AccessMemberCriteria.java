@@ -38,6 +38,14 @@ public class AccessMemberCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter lastEventTime;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private Boolean distinct;
 
     public AccessMemberCriteria() {}
@@ -50,6 +58,10 @@ public class AccessMemberCriteria implements Serializable, Criteria {
         this.personName = other.optionalPersonName().map(StringFilter::copy).orElse(null);
         this.inAndOutType = other.optionalInAndOutType().map(StringFilter::copy).orElse(null);
         this.lastEventTime = other.optionalLastEventTime().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -191,6 +203,82 @@ public class AccessMemberCriteria implements Serializable, Criteria {
         this.lastEventTime = lastEventTime;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -227,13 +315,30 @@ public class AccessMemberCriteria implements Serializable, Criteria {
             Objects.equals(personName, that.personName) &&
             Objects.equals(inAndOutType, that.inAndOutType) &&
             Objects.equals(lastEventTime, that.lastEventTime) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(distinct, that.distinct)
         );
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, orgIndexCode, orgName, personId, personName, inAndOutType, lastEventTime, distinct);
+        return Objects.hash(
+            id,
+            orgIndexCode,
+            orgName,
+            personId,
+            personName,
+            inAndOutType,
+            lastEventTime,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -247,6 +352,10 @@ public class AccessMemberCriteria implements Serializable, Criteria {
             optionalPersonName().map(f -> "personName=" + f + ", ").orElse("") +
             optionalInAndOutType().map(f -> "inAndOutType=" + f + ", ").orElse("") +
             optionalLastEventTime().map(f -> "lastEventTime=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

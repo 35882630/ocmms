@@ -11,12 +11,12 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface PlantLocationMapper extends EntityMapper<PlantLocationDTO, PlantLocation> {
-    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationDescription")
+    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationOrgName")
     PlantLocationDTO toDto(PlantLocation s);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 }

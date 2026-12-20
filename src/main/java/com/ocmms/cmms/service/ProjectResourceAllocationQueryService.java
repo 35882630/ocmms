@@ -101,6 +101,10 @@ public class ProjectResourceAllocationQueryService extends QueryService<ProjectR
                     buildRangeSpecification(criteria.getAssignedFrom(), ProjectResourceAllocation_.assignedFrom),
                     buildRangeSpecification(criteria.getAssignedTo(), ProjectResourceAllocation_.assignedTo),
                     buildSpecification(criteria.getStatus(), ProjectResourceAllocation_.status),
+                    buildStringSpecification(criteria.getCreatedBy(), ProjectResourceAllocation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProjectResourceAllocation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProjectResourceAllocation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProjectResourceAllocation_.lastModifiedDate),
                     buildSpecification(criteria.getProjectId(), root ->
                         root.join(ProjectResourceAllocation_.project, JoinType.LEFT).get(Project_.id)
                     ),

@@ -44,6 +44,7 @@ public class IncidentSeverityServiceImpl implements IncidentSeverityService {
     public IncidentSeverityDTO update(IncidentSeverityDTO incidentSeverityDTO) {
         LOG.debug("Request to update IncidentSeverity : {}", incidentSeverityDTO);
         IncidentSeverity incidentSeverity = incidentSeverityMapper.toEntity(incidentSeverityDTO);
+        incidentSeverity.setIsPersisted();
         incidentSeverity = incidentSeverityRepository.save(incidentSeverity);
         return incidentSeverityMapper.toDto(incidentSeverity);
     }

@@ -37,6 +37,30 @@
             <span>{{ shiftAssignment.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.shiftAssignment.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ shiftAssignment.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.shiftAssignment.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="shiftAssignment.createdDate">{{ formatDateLong(shiftAssignment.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.shiftAssignment.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ shiftAssignment.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.shiftAssignment.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="shiftAssignment.lastModifiedDate">{{ formatDateLong(shiftAssignment.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.shiftAssignment.schedule') }}</span>
           </dt>
           <dd>
@@ -53,7 +77,7 @@
           <dd>
             <div v-if="shiftAssignment.member">
               <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: shiftAssignment.member.id } }">{{
-                shiftAssignment.member.personnelId
+                shiftAssignment.member.fullName
               }}</router-link>
             </div>
           </dd>

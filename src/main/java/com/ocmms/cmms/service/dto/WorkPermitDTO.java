@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.WorkPermitStatus;
 import com.ocmms.cmms.domain.enumeration.WorkPermitType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Objects;
@@ -49,6 +50,14 @@ public class WorkPermitDTO implements Serializable {
 
     @NotNull
     private Boolean emergency;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private OrganizationMemberDTO requester;
@@ -163,6 +172,38 @@ public class WorkPermitDTO implements Serializable {
         this.emergency = emergency;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public OrganizationMemberDTO getRequester() {
         return requester;
     }
@@ -233,6 +274,10 @@ public class WorkPermitDTO implements Serializable {
             ", approvedAt='" + getApprovedAt() + "'" +
             ", closedAt='" + getClosedAt() + "'" +
             ", emergency='" + getEmergency() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", requester=" + getRequester() +
             ", functionalLocation=" + getFunctionalLocation() +
             ", equipment=" + getEquipment() +

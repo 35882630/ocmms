@@ -30,6 +30,10 @@ export interface IFixedAssetInventoryItem {
   tagVerified?: boolean | null;
   countedAt?: Date | null;
   notes?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   inventory?: IFixedAssetInventory;
   fixedAsset?: IFixedAsset | null;
   countedBy?: IOrganizationMember | null;
@@ -61,6 +65,10 @@ export class FixedAssetInventoryItem implements IFixedAssetInventoryItem {
     public tagVerified?: boolean | null,
     public countedAt?: Date | null,
     public notes?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public inventory?: IFixedAssetInventory,
     public fixedAsset?: IFixedAsset | null,
     public countedBy?: IOrganizationMember | null,

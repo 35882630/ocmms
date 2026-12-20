@@ -49,6 +49,30 @@
             <span>{{ productionShiftSchedule.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.productionShiftSchedule.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productionShiftSchedule.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productionShiftSchedule.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productionShiftSchedule.createdDate">{{ formatDateLong(productionShiftSchedule.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productionShiftSchedule.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productionShiftSchedule.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productionShiftSchedule.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productionShiftSchedule.lastModifiedDate">{{ formatDateLong(productionShiftSchedule.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.productionShiftSchedule.workShift') }}</span>
           </dt>
           <dd>

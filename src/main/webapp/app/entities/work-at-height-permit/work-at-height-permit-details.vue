@@ -43,6 +43,30 @@
             <span>{{ workAtHeightPermit.rescuePlan }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workAtHeightPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workAtHeightPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workAtHeightPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workAtHeightPermit.createdDate">{{ formatDateLong(workAtHeightPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workAtHeightPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workAtHeightPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workAtHeightPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workAtHeightPermit.lastModifiedDate">{{ formatDateLong(workAtHeightPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workAtHeightPermit.workPermit') }}</span>
           </dt>
           <dd>

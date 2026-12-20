@@ -46,6 +46,7 @@ public class ConfinedSpacePermitServiceImpl implements ConfinedSpacePermitServic
     public ConfinedSpacePermitDTO update(ConfinedSpacePermitDTO confinedSpacePermitDTO) {
         LOG.debug("Request to update ConfinedSpacePermit : {}", confinedSpacePermitDTO);
         ConfinedSpacePermit confinedSpacePermit = confinedSpacePermitMapper.toEntity(confinedSpacePermitDTO);
+        confinedSpacePermit.setIsPersisted();
         confinedSpacePermit = confinedSpacePermitRepository.save(confinedSpacePermit);
         return confinedSpacePermitMapper.toDto(confinedSpacePermit);
     }

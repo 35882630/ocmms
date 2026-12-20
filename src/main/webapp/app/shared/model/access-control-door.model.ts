@@ -7,6 +7,10 @@ export interface IAccessControlDoor {
   description?: string | null;
   functionType?: keyof typeof DoorFunctionType | null;
   inAndOutType?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class AccessControlDoor implements IAccessControlDoor {
@@ -18,5 +22,9 @@ export class AccessControlDoor implements IAccessControlDoor {
     public description?: string | null,
     public functionType?: keyof typeof DoorFunctionType | null,
     public inAndOutType?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

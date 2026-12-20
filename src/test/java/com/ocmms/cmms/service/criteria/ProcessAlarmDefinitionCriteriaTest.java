@@ -87,6 +87,10 @@ class ProcessAlarmDefinitionCriteriaTest {
         processAlarmDefinitionCriteria.recommendAction();
         processAlarmDefinitionCriteria.memo();
         processAlarmDefinitionCriteria.alarmAction();
+        processAlarmDefinitionCriteria.createdBy();
+        processAlarmDefinitionCriteria.createdDate();
+        processAlarmDefinitionCriteria.lastModifiedBy();
+        processAlarmDefinitionCriteria.lastModifiedDate();
         processAlarmDefinitionCriteria.otDeviceId();
         processAlarmDefinitionCriteria.equipmentId();
         processAlarmDefinitionCriteria.distinct();
@@ -111,6 +115,10 @@ class ProcessAlarmDefinitionCriteriaTest {
                 condition.apply(criteria.getRecommendAction()) &&
                 condition.apply(criteria.getMemo()) &&
                 condition.apply(criteria.getAlarmAction()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getOtDeviceId()) &&
                 condition.apply(criteria.getEquipmentId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -140,6 +148,10 @@ class ProcessAlarmDefinitionCriteriaTest {
                 condition.apply(criteria.getRecommendAction(), copy.getRecommendAction()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
                 condition.apply(criteria.getAlarmAction(), copy.getAlarmAction()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getOtDeviceId(), copy.getOtDeviceId()) &&
                 condition.apply(criteria.getEquipmentId(), copy.getEquipmentId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

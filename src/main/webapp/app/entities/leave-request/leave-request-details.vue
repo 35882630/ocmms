@@ -79,6 +79,30 @@
             <span>{{ leaveRequest.decisionComment }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.leaveRequest.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ leaveRequest.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.leaveRequest.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="leaveRequest.createdDate">{{ formatDateLong(leaveRequest.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.leaveRequest.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ leaveRequest.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.leaveRequest.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="leaveRequest.lastModifiedDate">{{ formatDateLong(leaveRequest.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.leaveRequest.requestor') }}</span>
           </dt>
           <dd>

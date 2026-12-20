@@ -10,6 +10,10 @@ export interface IHotWorkPermit {
   gasTestRequired?: boolean;
   gasTestResult?: number | null;
   fireBlanketUsed?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -24,6 +28,10 @@ export class HotWorkPermit implements IHotWorkPermit {
     public gasTestRequired?: boolean,
     public gasTestResult?: number | null,
     public fireBlanketUsed?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.fireWatchRequired = this.fireWatchRequired ?? false;

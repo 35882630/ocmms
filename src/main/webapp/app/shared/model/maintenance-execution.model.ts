@@ -18,6 +18,10 @@ export interface IMaintenanceExecution {
   followUpRequired?: boolean;
   followUpDescription?: string | null;
   signoffNotes?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   plan?: IEquipmentMaintenancePlan;
   executedBy?: IOrganizationMember | null;
 }
@@ -38,6 +42,10 @@ export class MaintenanceExecution implements IMaintenanceExecution {
     public followUpRequired?: boolean,
     public followUpDescription?: string | null,
     public signoffNotes?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public plan?: IEquipmentMaintenancePlan,
     public executedBy?: IOrganizationMember | null,
   ) {

@@ -58,12 +58,21 @@ describe('Service Tests', () => {
         false,
         currentDate,
         'AAAAAAA',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { countedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        const returnedFromService = {
+          countedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -82,8 +91,14 @@ describe('Service Tests', () => {
       });
 
       it('should create a FixedAssetInventoryItem', async () => {
-        const returnedFromService = { id: 123, countedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
-        const expected = { countedAt: currentDate, ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          countedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { countedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -126,10 +141,14 @@ describe('Service Tests', () => {
           tagVerified: true,
           countedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           notes: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { countedAt: currentDate, ...returnedFromService };
+        const expected = { countedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -159,11 +178,13 @@ describe('Service Tests', () => {
           observedSerialNumber: 'BBBBBB',
           observedCondition: 'BBBBBB',
           custodianMatches: true,
+          createdBy: 'BBBBBB',
+          lastModifiedBy: 'BBBBBB',
           ...new FixedAssetInventoryItem(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { countedAt: currentDate, ...returnedFromService };
+        const expected = { countedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -206,11 +227,15 @@ describe('Service Tests', () => {
           tagVerified: true,
           countedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           notes: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { countedAt: currentDate, ...returnedFromService };
+        const expected = { countedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
-        return service.retrieve().then(res => {
+        return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);
         });
       });

@@ -68,6 +68,18 @@ class SolarDcArrayRealtimeDataResourceIT {
     private static final String DEFAULT_ALARM_CODE = "AAAAAAAAAA";
     private static final String UPDATED_ALARM_CODE = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-dc-array-realtime-data";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -112,7 +124,11 @@ class SolarDcArrayRealtimeDataResourceIT {
             .currentA(DEFAULT_CURRENT_A)
             .powerKw(DEFAULT_POWER_KW)
             .normalizedOutputPct(DEFAULT_NORMALIZED_OUTPUT_PCT)
-            .alarmCode(DEFAULT_ALARM_CODE);
+            .alarmCode(DEFAULT_ALARM_CODE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         SolarDcArray solarDcArray;
         if (TestUtil.findAll(em, SolarDcArray.class).isEmpty()) {
@@ -139,7 +155,11 @@ class SolarDcArrayRealtimeDataResourceIT {
             .currentA(UPDATED_CURRENT_A)
             .powerKw(UPDATED_POWER_KW)
             .normalizedOutputPct(UPDATED_NORMALIZED_OUTPUT_PCT)
-            .alarmCode(UPDATED_ALARM_CODE);
+            .alarmCode(UPDATED_ALARM_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         SolarDcArray solarDcArray;
         if (TestUtil.findAll(em, SolarDcArray.class).isEmpty()) {
@@ -251,7 +271,11 @@ class SolarDcArrayRealtimeDataResourceIT {
             .andExpect(jsonPath("$.[*].currentA").value(hasItem(sameNumber(DEFAULT_CURRENT_A))))
             .andExpect(jsonPath("$.[*].powerKw").value(hasItem(sameNumber(DEFAULT_POWER_KW))))
             .andExpect(jsonPath("$.[*].normalizedOutputPct").value(hasItem(sameNumber(DEFAULT_NORMALIZED_OUTPUT_PCT))))
-            .andExpect(jsonPath("$.[*].alarmCode").value(hasItem(DEFAULT_ALARM_CODE)));
+            .andExpect(jsonPath("$.[*].alarmCode").value(hasItem(DEFAULT_ALARM_CODE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -288,7 +312,11 @@ class SolarDcArrayRealtimeDataResourceIT {
             .andExpect(jsonPath("$.currentA").value(sameNumber(DEFAULT_CURRENT_A)))
             .andExpect(jsonPath("$.powerKw").value(sameNumber(DEFAULT_POWER_KW)))
             .andExpect(jsonPath("$.normalizedOutputPct").value(sameNumber(DEFAULT_NORMALIZED_OUTPUT_PCT)))
-            .andExpect(jsonPath("$.alarmCode").value(DEFAULT_ALARM_CODE));
+            .andExpect(jsonPath("$.alarmCode").value(DEFAULT_ALARM_CODE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -318,7 +346,11 @@ class SolarDcArrayRealtimeDataResourceIT {
             .currentA(UPDATED_CURRENT_A)
             .powerKw(UPDATED_POWER_KW)
             .normalizedOutputPct(UPDATED_NORMALIZED_OUTPUT_PCT)
-            .alarmCode(UPDATED_ALARM_CODE);
+            .alarmCode(UPDATED_ALARM_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarDcArrayRealtimeDataDTO solarDcArrayRealtimeDataDTO = solarDcArrayRealtimeDataMapper.toDto(updatedSolarDcArrayRealtimeData);
 
         restSolarDcArrayRealtimeDataMockMvc
@@ -413,7 +445,9 @@ class SolarDcArrayRealtimeDataResourceIT {
             .voltageV(UPDATED_VOLTAGE_V)
             .currentA(UPDATED_CURRENT_A)
             .normalizedOutputPct(UPDATED_NORMALIZED_OUTPUT_PCT)
-            .alarmCode(UPDATED_ALARM_CODE);
+            .alarmCode(UPDATED_ALARM_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarDcArrayRealtimeDataMockMvc
             .perform(
@@ -450,7 +484,11 @@ class SolarDcArrayRealtimeDataResourceIT {
             .currentA(UPDATED_CURRENT_A)
             .powerKw(UPDATED_POWER_KW)
             .normalizedOutputPct(UPDATED_NORMALIZED_OUTPUT_PCT)
-            .alarmCode(UPDATED_ALARM_CODE);
+            .alarmCode(UPDATED_ALARM_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarDcArrayRealtimeDataMockMvc
             .perform(

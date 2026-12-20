@@ -86,7 +86,11 @@ public class SolarPowerStationQueryService extends QueryService<SolarPowerStatio
                     buildRangeSpecification(criteria.getInstalledDcCapacityKw(), SolarPowerStation_.installedDcCapacityKw),
                     buildRangeSpecification(criteria.getCommissionedAt(), SolarPowerStation_.commissionedAt),
                     buildStringSpecification(criteria.getTimezone(), SolarPowerStation_.timezone),
-                    buildSpecification(criteria.getStatus(), SolarPowerStation_.status)
+                    buildSpecification(criteria.getStatus(), SolarPowerStation_.status),
+                    buildStringSpecification(criteria.getCreatedBy(), SolarPowerStation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), SolarPowerStation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), SolarPowerStation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), SolarPowerStation_.lastModifiedDate)
                 )
             );
         }

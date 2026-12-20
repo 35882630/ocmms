@@ -47,6 +47,8 @@ export default defineComponent({
         const res = await maintenanceExecutionService().find(maintenanceExecutionId);
         res.actualStart = new Date(res.actualStart);
         res.actualFinish = new Date(res.actualFinish);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         maintenanceExecution.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -96,6 +98,10 @@ export default defineComponent({
       },
       followUpDescription: {},
       signoffNotes: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       plan: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

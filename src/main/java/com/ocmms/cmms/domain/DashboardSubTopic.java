@@ -6,8 +6,10 @@ import com.ocmms.cmms.domain.enumeration.PeriodType;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A DashboardSubTopic.
@@ -15,8 +17,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "dashboard_sub_topic")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class DashboardSubTopic implements Serializable {
+public class DashboardSubTopic extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -66,6 +69,22 @@ public class DashboardSubTopic implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "chart_type")
     private ChartType chartType;
+
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private DashboardTopic dashboardTopic;
@@ -262,6 +281,76 @@ public class DashboardSubTopic implements Serializable {
         this.chartType = chartType;
     }
 
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public DashboardSubTopic createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public DashboardSubTopic createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public DashboardSubTopic lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public DashboardSubTopic lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public DashboardSubTopic setIsPersisted() {
+        this.isPersisted = true;
+        return this;
+    }
+
     public DashboardTopic getDashboardTopic() {
         return this.dashboardTopic;
     }
@@ -338,6 +427,10 @@ public class DashboardSubTopic implements Serializable {
             ", serviceClass='" + getServiceClass() + "'" +
             ", periodType='" + getPeriodType() + "'" +
             ", chartType='" + getChartType() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

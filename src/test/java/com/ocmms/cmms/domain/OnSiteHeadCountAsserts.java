@@ -50,9 +50,11 @@ public class OnSiteHeadCountAsserts {
             .satisfies(a -> assertThat(a.getOrgIndexCode()).as("check orgIndexCode").isEqualTo(expected.getOrgIndexCode()))
             .satisfies(a -> assertThat(a.getOrgGroupName()).as("check orgGroupName").isEqualTo(expected.getOrgGroupName()))
             .satisfies(a -> assertThat(a.getOrgName()).as("check orgName").isEqualTo(expected.getOrgName()))
-            .satisfies(a -> assertThat(a.getOrgGroupIndexCode()).as("check orgGroupIndexCode").isEqualTo(expected.getOrgGroupIndexCode()))
+            .satisfies(a -> assertThat(a.getPersonType()).as("check personType").isEqualTo(expected.getPersonType()))
             .satisfies(a -> assertThat(a.getOrgCount()).as("check orgCount").isEqualTo(expected.getOrgCount()))
-            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()));
+            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

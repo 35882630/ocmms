@@ -44,6 +44,7 @@ public class DashboardChartTypeServiceImpl implements DashboardChartTypeService 
     public DashboardChartTypeDTO update(DashboardChartTypeDTO dashboardChartTypeDTO) {
         LOG.debug("Request to update DashboardChartType : {}", dashboardChartTypeDTO);
         DashboardChartType dashboardChartType = dashboardChartTypeMapper.toEntity(dashboardChartTypeDTO);
+        dashboardChartType.setIsPersisted();
         dashboardChartType = dashboardChartTypeRepository.save(dashboardChartType);
         return dashboardChartTypeMapper.toDto(dashboardChartType);
     }

@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IOverhaulStandardStep } from '@/shared/model/overhaul-standard-step.model';
 
@@ -11,6 +12,7 @@ export default defineComponent({
   name: 'OverhaulStandardStep',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const dataUtils = useDataUtils();
     const overhaulStandardStepService = inject('overhaulStandardStepService', () => new OverhaulStandardStepService());
     const alertService = inject('alertService', () => useAlertService(), true);
@@ -69,6 +71,7 @@ export default defineComponent({
       isFetching,
       retrieveOverhaulStandardSteps,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

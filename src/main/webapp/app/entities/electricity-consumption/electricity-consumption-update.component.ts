@@ -59,6 +59,8 @@ export default defineComponent({
         res.dataRecordTime = new Date(res.dataRecordTime);
         res.periodStart = new Date(res.periodStart);
         res.periodEnd = new Date(res.periodEnd);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         electricityConsumption.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -107,6 +109,10 @@ export default defineComponent({
       currentReading: {},
       consumptionKwh: {},
       recordQuality: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       meter: {},
       plantSection: {},
       uom: {},

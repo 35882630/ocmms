@@ -48,6 +48,10 @@ describe('Service Tests', () => {
         currentDate,
         currentDate,
         false,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -59,6 +63,8 @@ describe('Service Tests', () => {
           submittedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           approvedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           closedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -86,6 +92,8 @@ describe('Service Tests', () => {
           submittedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           approvedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           closedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -94,6 +102,8 @@ describe('Service Tests', () => {
           submittedAt: currentDate,
           approvedAt: currentDate,
           closedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
 
@@ -128,6 +138,10 @@ describe('Service Tests', () => {
           approvedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           closedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           emergency: true,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
@@ -137,6 +151,8 @@ describe('Service Tests', () => {
           submittedAt: currentDate,
           approvedAt: currentDate,
           closedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
@@ -163,6 +179,9 @@ describe('Service Tests', () => {
           plannedStart: dayjs(currentDate).format(DATE_TIME_FORMAT),
           submittedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           closedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
           ...new WorkPermit(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
@@ -173,6 +192,8 @@ describe('Service Tests', () => {
           submittedAt: currentDate,
           approvedAt: currentDate,
           closedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
@@ -207,6 +228,10 @@ describe('Service Tests', () => {
           approvedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           closedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           emergency: true,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -215,6 +240,8 @@ describe('Service Tests', () => {
           submittedAt: currentDate,
           approvedAt: currentDate,
           closedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.get.mockResolvedValue([returnedFromService]);

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOtDataSource } from '@/shared/model/ot-data-source.model';
 
 import OtDataSourceService from './ot-data-source.service';
@@ -10,6 +11,7 @@ import OtDataSourceService from './ot-data-source.service';
 export default defineComponent({
   name: 'OtDataSourceDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const otDataSourceService = inject('otDataSourceService', () => new OtDataSourceService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       otDataSource,
 
       previousState,

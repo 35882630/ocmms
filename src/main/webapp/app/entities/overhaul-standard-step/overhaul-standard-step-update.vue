@@ -127,6 +127,68 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="overhaul-standard-step-createdBy">{{
+              t$('ocmmsApp.overhaulStandardStep.createdBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="overhaul-standard-step-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="overhaul-standard-step-createdDate">{{
+              t$('ocmmsApp.overhaulStandardStep.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="overhaul-standard-step-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="overhaul-standard-step-lastModifiedBy">{{
+              t$('ocmmsApp.overhaulStandardStep.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="overhaul-standard-step-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="overhaul-standard-step-lastModifiedDate">{{
+              t$('ocmmsApp.overhaulStandardStep.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="overhaul-standard-step-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="overhaul-standard-step">{{ t$('ocmmsApp.overhaulStandardStep.standard') }}</label>
             <select
               class="form-select"

@@ -23,7 +23,11 @@
       "appKey": "App Key",
       "appSecret": "App Secret",
       "pageSize": "Page Size",
-      "enabled": "Enabled"
+      "enabled": "Enabled",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

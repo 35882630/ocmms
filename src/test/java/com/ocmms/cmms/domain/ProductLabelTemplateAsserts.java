@@ -56,7 +56,9 @@ public class ProductLabelTemplateAsserts {
             .satisfies(a -> assertThat(a.getLabelBarcodeText()).as("check labelBarcodeText").isEqualTo(expected.getLabelBarcodeText()))
             .satisfies(a -> assertThat(a.getLabelDesc()).as("check labelDesc").isEqualTo(expected.getLabelDesc()))
             .satisfies(a -> assertThat(a.getCode()).as("check code").isEqualTo(expected.getCode()))
-            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()));
+            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

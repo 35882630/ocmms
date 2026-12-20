@@ -74,6 +74,10 @@ class PlantLocationCriteriaTest {
         plantLocationCriteria.id();
         plantLocationCriteria.code();
         plantLocationCriteria.description();
+        plantLocationCriteria.createdBy();
+        plantLocationCriteria.createdDate();
+        plantLocationCriteria.lastModifiedBy();
+        plantLocationCriteria.lastModifiedDate();
         plantLocationCriteria.organizationId();
         plantLocationCriteria.distinct();
     }
@@ -84,6 +88,10 @@ class PlantLocationCriteriaTest {
                 condition.apply(criteria.getId()) &&
                 condition.apply(criteria.getCode()) &&
                 condition.apply(criteria.getDescription()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getOrganizationId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -99,6 +107,10 @@ class PlantLocationCriteriaTest {
                 condition.apply(criteria.getId(), copy.getId()) &&
                 condition.apply(criteria.getCode(), copy.getCode()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getOrganizationId(), copy.getOrganizationId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

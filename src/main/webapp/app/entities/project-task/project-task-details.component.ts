@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IProjectTask } from '@/shared/model/project-task.model';
 
@@ -11,6 +12,7 @@ import ProjectTaskService from './project-task.service';
 export default defineComponent({
   name: 'ProjectTaskDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const projectTaskService = inject('projectTaskService', () => new ProjectTaskService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -36,6 +38,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       projectTask,
 
       ...dataUtils,

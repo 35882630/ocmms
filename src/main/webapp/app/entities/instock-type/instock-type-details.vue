@@ -18,6 +18,30 @@
           <dd>
             <span>{{ instockType.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.instockType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ instockType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.instockType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="instockType.createdDate">{{ formatDateLong(instockType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.instockType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ instockType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.instockType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="instockType.lastModifiedDate">{{ formatDateLong(instockType.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

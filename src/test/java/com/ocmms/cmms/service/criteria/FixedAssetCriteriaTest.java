@@ -86,6 +86,10 @@ class FixedAssetCriteriaTest {
         fixedAssetCriteria.room();
         fixedAssetCriteria.memo();
         fixedAssetCriteria.disposedDate();
+        fixedAssetCriteria.createdBy();
+        fixedAssetCriteria.createdDate();
+        fixedAssetCriteria.lastModifiedBy();
+        fixedAssetCriteria.lastModifiedDate();
         fixedAssetCriteria.assetStatusId();
         fixedAssetCriteria.assetTypeId();
         fixedAssetCriteria.organizationId();
@@ -113,6 +117,10 @@ class FixedAssetCriteriaTest {
                 condition.apply(criteria.getRoom()) &&
                 condition.apply(criteria.getMemo()) &&
                 condition.apply(criteria.getDisposedDate()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getAssetStatusId()) &&
                 condition.apply(criteria.getAssetTypeId()) &&
                 condition.apply(criteria.getOrganizationId()) &&
@@ -142,6 +150,10 @@ class FixedAssetCriteriaTest {
                 condition.apply(criteria.getRoom(), copy.getRoom()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
                 condition.apply(criteria.getDisposedDate(), copy.getDisposedDate()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getAssetStatusId(), copy.getAssetStatusId()) &&
                 condition.apply(criteria.getAssetTypeId(), copy.getAssetTypeId()) &&
                 condition.apply(criteria.getOrganizationId(), copy.getOrganizationId()) &&

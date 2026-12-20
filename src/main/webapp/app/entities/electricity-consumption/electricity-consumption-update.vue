@@ -174,6 +174,68 @@
             </select>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="electricity-consumption-createdBy">{{
+              t$('ocmmsApp.electricityConsumption.createdBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="electricity-consumption-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="electricity-consumption-createdDate">{{
+              t$('ocmmsApp.electricityConsumption.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="electricity-consumption-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="electricity-consumption-lastModifiedBy">{{
+              t$('ocmmsApp.electricityConsumption.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="electricity-consumption-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="electricity-consumption-lastModifiedDate">{{
+              t$('ocmmsApp.electricityConsumption.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="electricity-consumption-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="electricity-consumption">{{ t$('ocmmsApp.electricityConsumption.meter') }}</label>
             <select
               class="form-select"

@@ -78,6 +78,30 @@
           <dd>
             <span>{{ overhaulStandard.notes }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandard.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ overhaulStandard.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandard.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="overhaulStandard.createdDate">{{ formatDateLong(overhaulStandard.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandard.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ overhaulStandard.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandard.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="overhaulStandard.lastModifiedDate">{{ formatDateLong(overhaulStandard.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

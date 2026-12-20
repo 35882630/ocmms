@@ -6,6 +6,10 @@ export interface ITotalFinishedGoods {
   dataRecordTime?: Date | null;
   resultValue?: number | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   uom?: IUnitOfMeasure | null;
   dashboardSubTopic?: IDashboardSubTopic | null;
 }
@@ -16,6 +20,10 @@ export class TotalFinishedGoods implements ITotalFinishedGoods {
     public dataRecordTime?: Date | null,
     public resultValue?: number | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public uom?: IUnitOfMeasure | null,
     public dashboardSubTopic?: IDashboardSubTopic | null,
   ) {}

@@ -46,6 +46,7 @@ public class ProjectCostRecordServiceImpl implements ProjectCostRecordService {
     public ProjectCostRecordDTO update(ProjectCostRecordDTO projectCostRecordDTO) {
         LOG.debug("Request to update ProjectCostRecord : {}", projectCostRecordDTO);
         ProjectCostRecord projectCostRecord = projectCostRecordMapper.toEntity(projectCostRecordDTO);
+        projectCostRecord.setIsPersisted();
         projectCostRecord = projectCostRecordRepository.save(projectCostRecord);
         return projectCostRecordMapper.toDto(projectCostRecord);
     }

@@ -97,6 +97,30 @@
             <span v-if="rfidReaderTerminal.lastHeartbeatAt">{{ formatDateLong(rfidReaderTerminal.lastHeartbeatAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.rfidReaderTerminal.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rfidReaderTerminal.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidReaderTerminal.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rfidReaderTerminal.createdDate">{{ formatDateLong(rfidReaderTerminal.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidReaderTerminal.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rfidReaderTerminal.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidReaderTerminal.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rfidReaderTerminal.lastModifiedDate">{{ formatDateLong(rfidReaderTerminal.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.rfidReaderTerminal.warehouse') }}</span>
           </dt>
           <dd>

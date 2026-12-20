@@ -20,6 +20,10 @@
       "id": "ID",
       "permission": "Permission",
       "grantedAt": "Granted At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "document": "Document",
       "member": "Member",
       "grantedBy": "Granted By"

@@ -46,6 +46,7 @@ public class UtilityCostRecordServiceImpl implements UtilityCostRecordService {
     public UtilityCostRecordDTO update(UtilityCostRecordDTO utilityCostRecordDTO) {
         LOG.debug("Request to update UtilityCostRecord : {}", utilityCostRecordDTO);
         UtilityCostRecord utilityCostRecord = utilityCostRecordMapper.toEntity(utilityCostRecordDTO);
+        utilityCostRecord.setIsPersisted();
         utilityCostRecord = utilityCostRecordRepository.save(utilityCostRecord);
         return utilityCostRecordMapper.toDto(utilityCostRecord);
     }

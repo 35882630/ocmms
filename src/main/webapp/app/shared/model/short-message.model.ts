@@ -9,6 +9,10 @@ export interface IShortMessage {
   startDay?: Date | null;
   endDate?: Date | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   submitter?: IOrganizationMember | null;
   approver?: IOrganizationMember | null;
 }
@@ -22,6 +26,10 @@ export class ShortMessage implements IShortMessage {
     public startDay?: Date | null,
     public endDate?: Date | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public submitter?: IOrganizationMember | null,
     public approver?: IOrganizationMember | null,
   ) {

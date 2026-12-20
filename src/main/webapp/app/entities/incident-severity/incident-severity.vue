@@ -40,6 +40,22 @@
               <span>{{ t$('ocmmsApp.incidentSeverity.description') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="description"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.incidentSeverity.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.incidentSeverity.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.incidentSeverity.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.incidentSeverity.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -52,6 +68,10 @@
             </td>
             <td>{{ incidentSeverity.code }}</td>
             <td>{{ incidentSeverity.description }}</td>
+            <td>{{ incidentSeverity.createdBy }}</td>
+            <td>{{ formatDateShort(incidentSeverity.createdDate) || '' }}</td>
+            <td>{{ incidentSeverity.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(incidentSeverity.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

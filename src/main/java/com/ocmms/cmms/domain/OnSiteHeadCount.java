@@ -1,10 +1,15 @@
 package com.ocmms.cmms.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.ocmms.cmms.domain.enumeration.PersonType;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A OnSiteHeadCount.
@@ -12,8 +17,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "on_site_head_count")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class OnSiteHeadCount implements Serializable {
+public class OnSiteHeadCount extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -32,14 +38,32 @@ public class OnSiteHeadCount implements Serializable {
     @Column(name = "org_name")
     private String orgName;
 
-    @Column(name = "org_group_index_code")
-    private String orgGroupIndexCode;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "person_type", nullable = false)
+    private PersonType personType;
 
     @Column(name = "org_count")
     private Integer orgCount;
 
     @Column(name = "memo")
     private String memo;
+
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -95,17 +119,17 @@ public class OnSiteHeadCount implements Serializable {
         this.orgName = orgName;
     }
 
-    public String getOrgGroupIndexCode() {
-        return this.orgGroupIndexCode;
+    public PersonType getPersonType() {
+        return this.personType;
     }
 
-    public OnSiteHeadCount orgGroupIndexCode(String orgGroupIndexCode) {
-        this.setOrgGroupIndexCode(orgGroupIndexCode);
+    public OnSiteHeadCount personType(PersonType personType) {
+        this.setPersonType(personType);
         return this;
     }
 
-    public void setOrgGroupIndexCode(String orgGroupIndexCode) {
-        this.orgGroupIndexCode = orgGroupIndexCode;
+    public void setPersonType(PersonType personType) {
+        this.personType = personType;
     }
 
     public Integer getOrgCount() {
@@ -132,6 +156,76 @@ public class OnSiteHeadCount implements Serializable {
 
     public void setMemo(String memo) {
         this.memo = memo;
+    }
+
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public OnSiteHeadCount createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public OnSiteHeadCount createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public OnSiteHeadCount lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public OnSiteHeadCount lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public OnSiteHeadCount setIsPersisted() {
+        this.isPersisted = true;
+        return this;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
@@ -161,9 +255,13 @@ public class OnSiteHeadCount implements Serializable {
             ", orgIndexCode='" + getOrgIndexCode() + "'" +
             ", orgGroupName='" + getOrgGroupName() + "'" +
             ", orgName='" + getOrgName() + "'" +
-            ", orgGroupIndexCode='" + getOrgGroupIndexCode() + "'" +
+            ", personType='" + getPersonType() + "'" +
             ", orgCount=" + getOrgCount() +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

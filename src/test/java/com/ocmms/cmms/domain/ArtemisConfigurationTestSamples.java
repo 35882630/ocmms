@@ -16,7 +16,9 @@ public class ArtemisConfigurationTestSamples {
             .host("host1")
             .appKey("appKey1")
             .appSecret("appSecret1")
-            .pageSize("pageSize1");
+            .pageSize("pageSize1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ArtemisConfiguration getArtemisConfigurationSample2() {
@@ -26,7 +28,9 @@ public class ArtemisConfigurationTestSamples {
             .host("host2")
             .appKey("appKey2")
             .appSecret("appSecret2")
-            .pageSize("pageSize2");
+            .pageSize("pageSize2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ArtemisConfiguration getArtemisConfigurationRandomSampleGenerator() {
@@ -36,6 +40,8 @@ public class ArtemisConfigurationTestSamples {
             .host(UUID.randomUUID().toString())
             .appKey(UUID.randomUUID().toString())
             .appSecret(UUID.randomUUID().toString())
-            .pageSize(UUID.randomUUID().toString());
+            .pageSize(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

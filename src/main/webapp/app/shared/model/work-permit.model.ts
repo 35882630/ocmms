@@ -18,6 +18,10 @@ export interface IWorkPermit {
   approvedAt?: Date | null;
   closedAt?: Date | null;
   emergency?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   requester?: IOrganizationMember;
   functionalLocation?: IFunctionalLocation | null;
   equipment?: IEquipment | null;
@@ -39,6 +43,10 @@ export class WorkPermit implements IWorkPermit {
     public approvedAt?: Date | null,
     public closedAt?: Date | null,
     public emergency?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public requester?: IOrganizationMember,
     public functionalLocation?: IFunctionalLocation | null,
     public equipment?: IEquipment | null,

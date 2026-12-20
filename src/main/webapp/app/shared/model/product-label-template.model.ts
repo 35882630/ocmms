@@ -9,6 +9,10 @@ export interface IProductLabelTemplate {
   labelDesc?: string | null;
   code?: string | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   developedBy?: IOrganizationMember | null;
   approvedBy?: IOrganizationMember | null;
   organization?: IOrganization | null;
@@ -23,6 +27,10 @@ export class ProductLabelTemplate implements IProductLabelTemplate {
     public labelDesc?: string | null,
     public code?: string | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public developedBy?: IOrganizationMember | null,
     public approvedBy?: IOrganizationMember | null,
     public organization?: IOrganization | null,

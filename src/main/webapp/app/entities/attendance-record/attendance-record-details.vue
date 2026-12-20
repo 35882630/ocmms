@@ -79,12 +79,36 @@
             <span>{{ attendanceRecord.correctionReason }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.attendanceRecord.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ attendanceRecord.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.attendanceRecord.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="attendanceRecord.createdDate">{{ formatDateLong(attendanceRecord.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.attendanceRecord.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ attendanceRecord.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.attendanceRecord.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="attendanceRecord.lastModifiedDate">{{ formatDateLong(attendanceRecord.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.attendanceRecord.member') }}</span>
           </dt>
           <dd>
             <div v-if="attendanceRecord.member">
               <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: attendanceRecord.member.id } }">{{
-                attendanceRecord.member.personnelId
+                attendanceRecord.member.fullName
               }}</router-link>
             </div>
           </dd>

@@ -8,7 +8,7 @@ import OrganizationService from '@/entities/organization/organization.service';
 import ProductLabelTemplateService from '@/entities/product-label-template/product-label-template.service';
 import UnitOfMeasureService from '@/entities/unit-of-measure/unit-of-measure.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IProcessOrder, ProcessOrder } from '@/shared/model/process-order.model';
 import { type IProductLabelTemplate } from '@/shared/model/product-label-template.model';
@@ -46,6 +46,8 @@ export default defineComponent({
     const retrieveProcessOrder = async processOrderId => {
       try {
         const res = await processOrderService().find(processOrderId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         processOrder.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -91,6 +93,10 @@ export default defineComponent({
       quantity: {},
       trademark: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       unitOfMeasure: {},
       customer: {},
       productLabelTemplate: {},
@@ -109,6 +115,7 @@ export default defineComponent({
       organizations,
       productLabelTemplates,
       v$,
+      ...useDateFormat({ entityRef: processOrder }),
       t$,
     };
   },

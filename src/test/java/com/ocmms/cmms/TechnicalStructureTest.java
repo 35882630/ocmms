@@ -33,6 +33,7 @@ class TechnicalStructureTest {
         .ignoreDependency(belongToAnyOf(OcmmsApp.class), alwaysTrue())
         .ignoreDependency(alwaysTrue(), belongToAnyOf(
             com.ocmms.cmms.config.Constants.class,
+            com.ocmms.cmms.config.audit.AuditedEntity.class,
             com.ocmms.cmms.config.ApplicationProperties.class
         ));
 }

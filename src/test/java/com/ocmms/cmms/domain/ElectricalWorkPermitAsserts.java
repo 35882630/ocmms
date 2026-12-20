@@ -64,7 +64,9 @@ public class ElectricalWorkPermitAsserts {
             .satisfies(a -> assertThat(a.getGroundingApplied()).as("check groundingApplied").isEqualTo(expected.getGroundingApplied()))
             .satisfies(a ->
                 assertThat(a.getArcFlashPpeAvailable()).as("check arcFlashPpeAvailable").isEqualTo(expected.getArcFlashPpeAvailable())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

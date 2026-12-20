@@ -77,7 +77,11 @@ public class AbcIndicatorQueryService extends QueryService<AbcIndicator> {
                     buildStringSpecification(criteria.getRiskLevel(), AbcIndicator_.riskLevel),
                     buildStringSpecification(criteria.getDescription(), AbcIndicator_.description),
                     buildStringSpecification(criteria.getStatus(), AbcIndicator_.status),
-                    buildStringSpecification(criteria.getIndicator(), AbcIndicator_.indicator)
+                    buildStringSpecification(criteria.getIndicator(), AbcIndicator_.indicator),
+                    buildStringSpecification(criteria.getCreatedBy(), AbcIndicator_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), AbcIndicator_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), AbcIndicator_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AbcIndicator_.lastModifiedDate)
                 )
             );
         }

@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.lotoGeneralInformation.pointReminder') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="pointReminder"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.lotoGeneralInformation.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.lotoGeneralInformation.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.lotoGeneralInformation.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.lotoGeneralInformation.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -82,6 +98,10 @@
             <td>{{ lotoGeneralInformation.title }}</td>
             <td>{{ lotoGeneralInformation.execution }}</td>
             <td>{{ lotoGeneralInformation.pointReminder }}</td>
+            <td>{{ lotoGeneralInformation.createdBy }}</td>
+            <td>{{ formatDateShort(lotoGeneralInformation.createdDate) || '' }}</td>
+            <td>{{ lotoGeneralInformation.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(lotoGeneralInformation.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

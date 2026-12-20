@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.WorkTaskPriorityRepository;
 import com.ocmms.cmms.service.dto.WorkTaskPriorityDTO;
 import com.ocmms.cmms.service.mapper.WorkTaskPriorityMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -45,6 +46,18 @@ class WorkTaskPriorityResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/work-task-priorities";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -82,7 +95,11 @@ class WorkTaskPriorityResourceIT {
             .priority(DEFAULT_PRIORITY)
             .schedule(DEFAULT_SCHEDULE)
             .complete(DEFAULT_COMPLETE)
-            .description(DEFAULT_DESCRIPTION);
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -96,7 +113,11 @@ class WorkTaskPriorityResourceIT {
             .priority(UPDATED_PRIORITY)
             .schedule(UPDATED_SCHEDULE)
             .complete(UPDATED_COMPLETE)
-            .description(UPDATED_DESCRIPTION);
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -169,7 +190,11 @@ class WorkTaskPriorityResourceIT {
             .andExpect(jsonPath("$.[*].priority").value(hasItem(DEFAULT_PRIORITY)))
             .andExpect(jsonPath("$.[*].schedule").value(hasItem(DEFAULT_SCHEDULE)))
             .andExpect(jsonPath("$.[*].complete").value(hasItem(DEFAULT_COMPLETE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -187,7 +212,11 @@ class WorkTaskPriorityResourceIT {
             .andExpect(jsonPath("$.priority").value(DEFAULT_PRIORITY))
             .andExpect(jsonPath("$.schedule").value(DEFAULT_SCHEDULE))
             .andExpect(jsonPath("$.complete").value(DEFAULT_COMPLETE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -411,6 +440,193 @@ class WorkTaskPriorityResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdBy equals to
+        defaultWorkTaskPriorityFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdBy in
+        defaultWorkTaskPriorityFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdBy is not null
+        defaultWorkTaskPriorityFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdBy contains
+        defaultWorkTaskPriorityFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdBy does not contain
+        defaultWorkTaskPriorityFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdDate equals to
+        defaultWorkTaskPriorityFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdDate in
+        defaultWorkTaskPriorityFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where createdDate is not null
+        defaultWorkTaskPriorityFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedBy equals to
+        defaultWorkTaskPriorityFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedBy in
+        defaultWorkTaskPriorityFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedBy is not null
+        defaultWorkTaskPriorityFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedBy contains
+        defaultWorkTaskPriorityFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedBy does not contain
+        defaultWorkTaskPriorityFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedDate equals to
+        defaultWorkTaskPriorityFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedDate in
+        defaultWorkTaskPriorityFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskPrioritiesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskPriority = workTaskPriorityRepository.saveAndFlush(workTaskPriority);
+
+        // Get all the workTaskPriorityList where lastModifiedDate is not null
+        defaultWorkTaskPriorityFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultWorkTaskPriorityFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultWorkTaskPriorityShouldBeFound(shouldBeFound);
         defaultWorkTaskPriorityShouldNotBeFound(shouldNotBeFound);
@@ -428,7 +644,11 @@ class WorkTaskPriorityResourceIT {
             .andExpect(jsonPath("$.[*].priority").value(hasItem(DEFAULT_PRIORITY)))
             .andExpect(jsonPath("$.[*].schedule").value(hasItem(DEFAULT_SCHEDULE)))
             .andExpect(jsonPath("$.[*].complete").value(hasItem(DEFAULT_COMPLETE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkTaskPriorityMockMvc
@@ -480,7 +700,11 @@ class WorkTaskPriorityResourceIT {
             .priority(UPDATED_PRIORITY)
             .schedule(UPDATED_SCHEDULE)
             .complete(UPDATED_COMPLETE)
-            .description(UPDATED_DESCRIPTION);
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkTaskPriorityDTO workTaskPriorityDTO = workTaskPriorityMapper.toDto(updatedWorkTaskPriority);
 
         restWorkTaskPriorityMockMvc
@@ -570,7 +794,12 @@ class WorkTaskPriorityResourceIT {
         WorkTaskPriority partialUpdatedWorkTaskPriority = new WorkTaskPriority();
         partialUpdatedWorkTaskPriority.setId(workTaskPriority.getId());
 
-        partialUpdatedWorkTaskPriority.priority(UPDATED_PRIORITY).complete(UPDATED_COMPLETE).description(UPDATED_DESCRIPTION);
+        partialUpdatedWorkTaskPriority
+            .priority(UPDATED_PRIORITY)
+            .complete(UPDATED_COMPLETE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restWorkTaskPriorityMockMvc
             .perform(
@@ -605,7 +834,11 @@ class WorkTaskPriorityResourceIT {
             .priority(UPDATED_PRIORITY)
             .schedule(UPDATED_SCHEDULE)
             .complete(UPDATED_COMPLETE)
-            .description(UPDATED_DESCRIPTION);
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkTaskPriorityMockMvc
             .perform(

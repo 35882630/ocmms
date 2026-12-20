@@ -78,7 +78,11 @@ public class UnspscCodeQueryService extends QueryService<UnspscCode> {
                     buildStringSpecification(criteria.getChineseDescription(), UnspscCode_.chineseDescription),
                     buildStringSpecification(criteria.getEnglishDescription(), UnspscCode_.englishDescription),
                     buildStringSpecification(criteria.getMemo(), UnspscCode_.memo),
-                    buildSpecification(criteria.getRoot(), UnspscCode_.root)
+                    buildSpecification(criteria.getRoot(), UnspscCode_.root),
+                    buildStringSpecification(criteria.getCreatedBy(), UnspscCode_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), UnspscCode_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), UnspscCode_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), UnspscCode_.lastModifiedDate)
                 )
             );
         }

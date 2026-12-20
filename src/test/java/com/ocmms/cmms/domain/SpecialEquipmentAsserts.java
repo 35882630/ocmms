@@ -51,7 +51,9 @@ public class SpecialEquipmentAsserts {
             .satisfies(a -> assertThat(a.getBuildUnitName()).as("check buildUnitName").isEqualTo(expected.getBuildUnitName()))
             .satisfies(a -> assertThat(a.getBuildUnitUnitCode()).as("check buildUnitUnitCode").isEqualTo(expected.getBuildUnitUnitCode()))
             .satisfies(a -> assertThat(a.getUnitName()).as("check unitName").isEqualTo(expected.getUnitName()))
-            .satisfies(a -> assertThat(a.getDesUseDate()).as("check desUseDate").isEqualTo(expected.getDesUseDate()));
+            .satisfies(a -> assertThat(a.getDesUseDate()).as("check desUseDate").isEqualTo(expected.getDesUseDate()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

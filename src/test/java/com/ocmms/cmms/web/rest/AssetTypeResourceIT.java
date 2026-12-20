@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.AssetTypeRepository;
 import com.ocmms.cmms.service.dto.AssetTypeDTO;
 import com.ocmms.cmms.service.mapper.AssetTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class AssetTypeResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/asset-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class AssetTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static AssetType createEntity() {
-        return new AssetType().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new AssetType()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class AssetTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static AssetType createUpdatedEntity() {
-        return new AssetType().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new AssetType()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -170,7 +195,11 @@ class AssetTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(assetType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -186,7 +215,11 @@ class AssetTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(assetType.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -307,6 +340,184 @@ class AssetTypeResourceIT {
         defaultAssetTypeFiltering("description.doesNotContain=" + UPDATED_DESCRIPTION, "description.doesNotContain=" + DEFAULT_DESCRIPTION);
     }
 
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdBy equals to
+        defaultAssetTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdBy in
+        defaultAssetTypeFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdBy is not null
+        defaultAssetTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdBy contains
+        defaultAssetTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdBy does not contain
+        defaultAssetTypeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdDate equals to
+        defaultAssetTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdDate in
+        defaultAssetTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where createdDate is not null
+        defaultAssetTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedBy equals to
+        defaultAssetTypeFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedBy in
+        defaultAssetTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedBy is not null
+        defaultAssetTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedBy contains
+        defaultAssetTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedBy does not contain
+        defaultAssetTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedDate equals to
+        defaultAssetTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedDate in
+        defaultAssetTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAssetTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAssetType = assetTypeRepository.saveAndFlush(assetType);
+
+        // Get all the assetTypeList where lastModifiedDate is not null
+        defaultAssetTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultAssetTypeFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultAssetTypeShouldBeFound(shouldBeFound);
         defaultAssetTypeShouldNotBeFound(shouldNotBeFound);
@@ -322,7 +533,11 @@ class AssetTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(assetType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restAssetTypeMockMvc
@@ -370,7 +585,13 @@ class AssetTypeResourceIT {
         AssetType updatedAssetType = assetTypeRepository.findById(assetType.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedAssetType are not directly saved in db
         em.detach(updatedAssetType);
-        updatedAssetType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedAssetType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         AssetTypeDTO assetTypeDTO = assetTypeMapper.toDto(updatedAssetType);
 
         restAssetTypeMockMvc
@@ -460,6 +681,8 @@ class AssetTypeResourceIT {
         AssetType partialUpdatedAssetType = new AssetType();
         partialUpdatedAssetType.setId(assetType.getId());
 
+        partialUpdatedAssetType.createdBy(UPDATED_CREATED_BY).createdDate(UPDATED_CREATED_DATE).lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
+
         restAssetTypeMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedAssetType.getId())
@@ -489,7 +712,13 @@ class AssetTypeResourceIT {
         AssetType partialUpdatedAssetType = new AssetType();
         partialUpdatedAssetType.setId(assetType.getId());
 
-        partialUpdatedAssetType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedAssetType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAssetTypeMockMvc
             .perform(

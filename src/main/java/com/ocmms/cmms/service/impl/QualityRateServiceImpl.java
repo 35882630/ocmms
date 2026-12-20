@@ -43,6 +43,7 @@ public class QualityRateServiceImpl implements QualityRateService {
     public QualityRateDTO update(QualityRateDTO qualityRateDTO) {
         LOG.debug("Request to update QualityRate : {}", qualityRateDTO);
         QualityRate qualityRate = qualityRateMapper.toEntity(qualityRateDTO);
+        qualityRate.setIsPersisted();
         qualityRate = qualityRateRepository.save(qualityRate);
         return qualityRateMapper.toDto(qualityRate);
     }

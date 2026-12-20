@@ -50,6 +50,60 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="product-item-createdBy">{{ t$('ocmmsApp.productItem.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="product-item-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="product-item-createdDate">{{ t$('ocmmsApp.productItem.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="product-item-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="product-item-lastModifiedBy">{{ t$('ocmmsApp.productItem.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="product-item-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="product-item-lastModifiedDate">{{ t$('ocmmsApp.productItem.lastModifiedDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="product-item-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="product-item">{{ t$('ocmmsApp.productItem.uom') }}</label>
             <select class="form-select" id="product-item-uom" data-cy="uom" name="uom" v-model="productItem.uom">
               <option :value="null"></option>

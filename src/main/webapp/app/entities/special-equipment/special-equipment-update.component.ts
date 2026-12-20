@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type ISpecialEquipment, SpecialEquipment } from '@/shared/model/special-equipment.model';
 
 import SpecialEquipmentService from './special-equipment.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveSpecialEquipment = async specialEquipmentId => {
       try {
         const res = await specialEquipmentService().find(specialEquipmentId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         specialEquipment.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -46,6 +48,10 @@ export default defineComponent({
       buildUnitUnitCode: {},
       unitName: {},
       desUseDate: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, specialEquipment as any);
     v$.value.$validate();
@@ -58,6 +64,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: specialEquipment }),
       t$,
     };
   },

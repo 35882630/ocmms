@@ -3,6 +3,7 @@ package com.ocmms.cmms.repository;
 import com.ocmms.cmms.domain.CostCenter;
 import java.util.List;
 import java.util.Optional;
+import org.javers.spring.annotation.JaversSpringDataAuditable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Repository;
  * Spring Data JPA repository for the CostCenter entity.
  */
 @Repository
+@JaversSpringDataAuditable
 public interface CostCenterRepository extends JpaRepository<CostCenter, Long>, JpaSpecificationExecutor<CostCenter> {
     default Optional<CostCenter> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);

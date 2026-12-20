@@ -46,6 +46,8 @@ export default defineComponent({
       try {
         const res = await projectSummaryService().find(projectSummaryId);
         res.reportedAt = new Date(res.reportedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         projectSummary.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -98,6 +100,10 @@ export default defineComponent({
       reportedAt: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       project: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

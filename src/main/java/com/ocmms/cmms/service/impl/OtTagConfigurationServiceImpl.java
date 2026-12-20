@@ -46,6 +46,7 @@ public class OtTagConfigurationServiceImpl implements OtTagConfigurationService 
     public OtTagConfigurationDTO update(OtTagConfigurationDTO otTagConfigurationDTO) {
         LOG.debug("Request to update OtTagConfiguration : {}", otTagConfigurationDTO);
         OtTagConfiguration otTagConfiguration = otTagConfigurationMapper.toEntity(otTagConfigurationDTO);
+        otTagConfiguration.setIsPersisted();
         otTagConfiguration = otTagConfigurationRepository.save(otTagConfiguration);
         return otTagConfigurationMapper.toDto(otTagConfiguration);
     }

@@ -6,6 +6,10 @@ export interface IAccessMember {
   personName?: string | null;
   inAndOutType?: string | null;
   lastEventTime?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class AccessMember implements IAccessMember {
@@ -17,5 +21,9 @@ export class AccessMember implements IAccessMember {
     public personName?: string | null,
     public inAndOutType?: string | null,
     public lastEventTime?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

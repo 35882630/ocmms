@@ -80,6 +80,10 @@ class ReportTemplateCriteriaTest {
         reportTemplateCriteria.title();
         reportTemplateCriteria.subReport();
         reportTemplateCriteria.subReportEntityName();
+        reportTemplateCriteria.createdBy();
+        reportTemplateCriteria.createdDate();
+        reportTemplateCriteria.lastModifiedBy();
+        reportTemplateCriteria.lastModifiedDate();
         reportTemplateCriteria.mailTemplateId();
         reportTemplateCriteria.reportDefineId();
         reportTemplateCriteria.distinct();
@@ -97,6 +101,10 @@ class ReportTemplateCriteriaTest {
                 condition.apply(criteria.getTitle()) &&
                 condition.apply(criteria.getSubReport()) &&
                 condition.apply(criteria.getSubReportEntityName()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMailTemplateId()) &&
                 condition.apply(criteria.getReportDefineId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -119,6 +127,10 @@ class ReportTemplateCriteriaTest {
                 condition.apply(criteria.getTitle(), copy.getTitle()) &&
                 condition.apply(criteria.getSubReport(), copy.getSubReport()) &&
                 condition.apply(criteria.getSubReportEntityName(), copy.getSubReportEntityName()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMailTemplateId(), copy.getMailTemplateId()) &&
                 condition.apply(criteria.getReportDefineId(), copy.getReportDefineId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

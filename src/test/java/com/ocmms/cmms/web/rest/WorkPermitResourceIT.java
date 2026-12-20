@@ -89,6 +89,18 @@ class WorkPermitResourceIT {
     private static final Boolean DEFAULT_EMERGENCY = false;
     private static final Boolean UPDATED_EMERGENCY = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -139,7 +151,11 @@ class WorkPermitResourceIT {
             .submittedAt(DEFAULT_SUBMITTED_AT)
             .approvedAt(DEFAULT_APPROVED_AT)
             .closedAt(DEFAULT_CLOSED_AT)
-            .emergency(DEFAULT_EMERGENCY);
+            .emergency(DEFAULT_EMERGENCY)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -172,7 +188,11 @@ class WorkPermitResourceIT {
             .submittedAt(UPDATED_SUBMITTED_AT)
             .approvedAt(UPDATED_APPROVED_AT)
             .closedAt(UPDATED_CLOSED_AT)
-            .emergency(UPDATED_EMERGENCY);
+            .emergency(UPDATED_EMERGENCY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -417,7 +437,11 @@ class WorkPermitResourceIT {
             .andExpect(jsonPath("$.[*].submittedAt").value(hasItem(sameInstant(DEFAULT_SUBMITTED_AT))))
             .andExpect(jsonPath("$.[*].approvedAt").value(hasItem(sameInstant(DEFAULT_APPROVED_AT))))
             .andExpect(jsonPath("$.[*].closedAt").value(hasItem(sameInstant(DEFAULT_CLOSED_AT))))
-            .andExpect(jsonPath("$.[*].emergency").value(hasItem(DEFAULT_EMERGENCY)));
+            .andExpect(jsonPath("$.[*].emergency").value(hasItem(DEFAULT_EMERGENCY)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -460,7 +484,11 @@ class WorkPermitResourceIT {
             .andExpect(jsonPath("$.submittedAt").value(sameInstant(DEFAULT_SUBMITTED_AT)))
             .andExpect(jsonPath("$.approvedAt").value(sameInstant(DEFAULT_APPROVED_AT)))
             .andExpect(jsonPath("$.closedAt").value(sameInstant(DEFAULT_CLOSED_AT)))
-            .andExpect(jsonPath("$.emergency").value(DEFAULT_EMERGENCY));
+            .andExpect(jsonPath("$.emergency").value(DEFAULT_EMERGENCY))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -494,7 +522,11 @@ class WorkPermitResourceIT {
             .submittedAt(UPDATED_SUBMITTED_AT)
             .approvedAt(UPDATED_APPROVED_AT)
             .closedAt(UPDATED_CLOSED_AT)
-            .emergency(UPDATED_EMERGENCY);
+            .emergency(UPDATED_EMERGENCY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkPermitDTO workPermitDTO = workPermitMapper.toDto(updatedWorkPermit);
 
         restWorkPermitMockMvc
@@ -591,7 +623,9 @@ class WorkPermitResourceIT {
             .submittedAt(UPDATED_SUBMITTED_AT)
             .approvedAt(UPDATED_APPROVED_AT)
             .closedAt(UPDATED_CLOSED_AT)
-            .emergency(UPDATED_EMERGENCY);
+            .emergency(UPDATED_EMERGENCY)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restWorkPermitMockMvc
             .perform(
@@ -634,7 +668,11 @@ class WorkPermitResourceIT {
             .submittedAt(UPDATED_SUBMITTED_AT)
             .approvedAt(UPDATED_APPROVED_AT)
             .closedAt(UPDATED_CLOSED_AT)
-            .emergency(UPDATED_EMERGENCY);
+            .emergency(UPDATED_EMERGENCY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkPermitMockMvc
             .perform(

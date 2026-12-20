@@ -79,6 +79,10 @@ class ElectricityIntensityCriteriaTest {
         electricityIntensityCriteria.periodEnd();
         electricityIntensityCriteria.consumptionKwh();
         electricityIntensityCriteria.productionQuantity();
+        electricityIntensityCriteria.createdBy();
+        electricityIntensityCriteria.createdDate();
+        electricityIntensityCriteria.lastModifiedBy();
+        electricityIntensityCriteria.lastModifiedDate();
         electricityIntensityCriteria.plantSectionId();
         electricityIntensityCriteria.uomId();
         electricityIntensityCriteria.dashboardSubTopicId();
@@ -96,6 +100,10 @@ class ElectricityIntensityCriteriaTest {
                 condition.apply(criteria.getPeriodEnd()) &&
                 condition.apply(criteria.getConsumptionKwh()) &&
                 condition.apply(criteria.getProductionQuantity()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getUomId()) &&
                 condition.apply(criteria.getDashboardSubTopicId()) &&
@@ -118,6 +126,10 @@ class ElectricityIntensityCriteriaTest {
                 condition.apply(criteria.getPeriodEnd(), copy.getPeriodEnd()) &&
                 condition.apply(criteria.getConsumptionKwh(), copy.getConsumptionKwh()) &&
                 condition.apply(criteria.getProductionQuantity(), copy.getProductionQuantity()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getUomId(), copy.getUomId()) &&
                 condition.apply(criteria.getDashboardSubTopicId(), copy.getDashboardSubTopicId()) &&

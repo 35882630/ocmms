@@ -85,6 +85,30 @@
             <span>{{ utilityCostRecord.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.utilityCostRecord.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ utilityCostRecord.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.utilityCostRecord.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="utilityCostRecord.createdDate">{{ formatDateLong(utilityCostRecord.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.utilityCostRecord.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ utilityCostRecord.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.utilityCostRecord.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="utilityCostRecord.lastModifiedDate">{{ formatDateLong(utilityCostRecord.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.utilityCostRecord.meter') }}</span>
           </dt>
           <dd>

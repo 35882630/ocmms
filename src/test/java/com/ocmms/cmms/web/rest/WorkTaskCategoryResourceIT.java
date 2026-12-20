@@ -14,6 +14,7 @@ import com.ocmms.cmms.repository.WorkTaskCategoryRepository;
 import com.ocmms.cmms.service.dto.WorkTaskCategoryDTO;
 import com.ocmms.cmms.service.mapper.WorkTaskCategoryMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -40,6 +41,21 @@ class WorkTaskCategoryResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final Boolean DEFAULT_SHOW_IN_DROPDOWN = false;
+    private static final Boolean UPDATED_SHOW_IN_DROPDOWN = true;
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/work-task-categories";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -73,7 +89,14 @@ class WorkTaskCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static WorkTaskCategory createEntity() {
-        return new WorkTaskCategory().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new WorkTaskCategory()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .showInDropdown(DEFAULT_SHOW_IN_DROPDOWN)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -83,7 +106,14 @@ class WorkTaskCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static WorkTaskCategory createUpdatedEntity() {
-        return new WorkTaskCategory().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new WorkTaskCategory()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .showInDropdown(UPDATED_SHOW_IN_DROPDOWN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -154,7 +184,12 @@ class WorkTaskCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(workTaskCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].showInDropdown").value(hasItem(DEFAULT_SHOW_IN_DROPDOWN)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -170,7 +205,12 @@ class WorkTaskCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(workTaskCategory.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.showInDropdown").value(DEFAULT_SHOW_IN_DROPDOWN))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -296,6 +336,229 @@ class WorkTaskCategoryResourceIT {
 
     @Test
     @Transactional
+    void getAllWorkTaskCategoriesByShowInDropdownIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where showInDropdown equals to
+        defaultWorkTaskCategoryFiltering(
+            "showInDropdown.equals=" + DEFAULT_SHOW_IN_DROPDOWN,
+            "showInDropdown.equals=" + UPDATED_SHOW_IN_DROPDOWN
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByShowInDropdownIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where showInDropdown in
+        defaultWorkTaskCategoryFiltering(
+            "showInDropdown.in=" + DEFAULT_SHOW_IN_DROPDOWN + "," + UPDATED_SHOW_IN_DROPDOWN,
+            "showInDropdown.in=" + UPDATED_SHOW_IN_DROPDOWN
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByShowInDropdownIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where showInDropdown is not null
+        defaultWorkTaskCategoryFiltering("showInDropdown.specified=true", "showInDropdown.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdBy equals to
+        defaultWorkTaskCategoryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdBy in
+        defaultWorkTaskCategoryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdBy is not null
+        defaultWorkTaskCategoryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdBy contains
+        defaultWorkTaskCategoryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdBy does not contain
+        defaultWorkTaskCategoryFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdDate equals to
+        defaultWorkTaskCategoryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdDate in
+        defaultWorkTaskCategoryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where createdDate is not null
+        defaultWorkTaskCategoryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedBy equals to
+        defaultWorkTaskCategoryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedBy in
+        defaultWorkTaskCategoryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedBy is not null
+        defaultWorkTaskCategoryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedBy contains
+        defaultWorkTaskCategoryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedBy does not contain
+        defaultWorkTaskCategoryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedDate equals to
+        defaultWorkTaskCategoryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedDate in
+        defaultWorkTaskCategoryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTaskCategoriesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTaskCategory = workTaskCategoryRepository.saveAndFlush(workTaskCategory);
+
+        // Get all the workTaskCategoryList where lastModifiedDate is not null
+        defaultWorkTaskCategoryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWorkTaskCategoriesByWorkTaskIsEqualToSomething() throws Exception {
         WorkTask workTask;
         if (TestUtil.findAll(em, WorkTask.class).isEmpty()) {
@@ -331,7 +594,12 @@ class WorkTaskCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(workTaskCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].showInDropdown").value(hasItem(DEFAULT_SHOW_IN_DROPDOWN)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkTaskCategoryMockMvc
@@ -379,7 +647,14 @@ class WorkTaskCategoryResourceIT {
         WorkTaskCategory updatedWorkTaskCategory = workTaskCategoryRepository.findById(workTaskCategory.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedWorkTaskCategory are not directly saved in db
         em.detach(updatedWorkTaskCategory);
-        updatedWorkTaskCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedWorkTaskCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .showInDropdown(UPDATED_SHOW_IN_DROPDOWN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkTaskCategoryDTO workTaskCategoryDTO = workTaskCategoryMapper.toDto(updatedWorkTaskCategory);
 
         restWorkTaskCategoryMockMvc
@@ -469,7 +744,11 @@ class WorkTaskCategoryResourceIT {
         WorkTaskCategory partialUpdatedWorkTaskCategory = new WorkTaskCategory();
         partialUpdatedWorkTaskCategory.setId(workTaskCategory.getId());
 
-        partialUpdatedWorkTaskCategory.code(UPDATED_CODE);
+        partialUpdatedWorkTaskCategory
+            .code(UPDATED_CODE)
+            .showInDropdown(UPDATED_SHOW_IN_DROPDOWN)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkTaskCategoryMockMvc
             .perform(
@@ -500,7 +779,14 @@ class WorkTaskCategoryResourceIT {
         WorkTaskCategory partialUpdatedWorkTaskCategory = new WorkTaskCategory();
         partialUpdatedWorkTaskCategory.setId(workTaskCategory.getId());
 
-        partialUpdatedWorkTaskCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedWorkTaskCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .showInDropdown(UPDATED_SHOW_IN_DROPDOWN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkTaskCategoryMockMvc
             .perform(

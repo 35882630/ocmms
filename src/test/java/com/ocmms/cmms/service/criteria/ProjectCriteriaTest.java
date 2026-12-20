@@ -84,6 +84,10 @@ class ProjectCriteriaTest {
         projectCriteria.approvedBudget();
         projectCriteria.forecastCost();
         projectCriteria.actualCost();
+        projectCriteria.createdBy();
+        projectCriteria.createdDate();
+        projectCriteria.lastModifiedBy();
+        projectCriteria.lastModifiedDate();
         projectCriteria.managerId();
         projectCriteria.sponsorId();
         projectCriteria.customerId();
@@ -106,6 +110,10 @@ class ProjectCriteriaTest {
                 condition.apply(criteria.getApprovedBudget()) &&
                 condition.apply(criteria.getForecastCost()) &&
                 condition.apply(criteria.getActualCost()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getManagerId()) &&
                 condition.apply(criteria.getSponsorId()) &&
                 condition.apply(criteria.getCustomerId()) &&
@@ -130,6 +138,10 @@ class ProjectCriteriaTest {
                 condition.apply(criteria.getApprovedBudget(), copy.getApprovedBudget()) &&
                 condition.apply(criteria.getForecastCost(), copy.getForecastCost()) &&
                 condition.apply(criteria.getActualCost(), copy.getActualCost()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getManagerId(), copy.getManagerId()) &&
                 condition.apply(criteria.getSponsorId(), copy.getSponsorId()) &&
                 condition.apply(criteria.getCustomerId(), copy.getCustomerId()) &&

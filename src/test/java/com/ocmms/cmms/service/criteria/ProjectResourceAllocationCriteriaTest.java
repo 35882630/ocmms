@@ -85,6 +85,10 @@ class ProjectResourceAllocationCriteriaTest {
         projectResourceAllocationCriteria.assignedFrom();
         projectResourceAllocationCriteria.assignedTo();
         projectResourceAllocationCriteria.status();
+        projectResourceAllocationCriteria.createdBy();
+        projectResourceAllocationCriteria.createdDate();
+        projectResourceAllocationCriteria.lastModifiedBy();
+        projectResourceAllocationCriteria.lastModifiedDate();
         projectResourceAllocationCriteria.projectId();
         projectResourceAllocationCriteria.projectTaskId();
         projectResourceAllocationCriteria.memberId();
@@ -110,6 +114,10 @@ class ProjectResourceAllocationCriteriaTest {
                 condition.apply(criteria.getAssignedFrom()) &&
                 condition.apply(criteria.getAssignedTo()) &&
                 condition.apply(criteria.getStatus()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectId()) &&
                 condition.apply(criteria.getProjectTaskId()) &&
                 condition.apply(criteria.getMemberId()) &&
@@ -140,6 +148,10 @@ class ProjectResourceAllocationCriteriaTest {
                 condition.apply(criteria.getAssignedFrom(), copy.getAssignedFrom()) &&
                 condition.apply(criteria.getAssignedTo(), copy.getAssignedTo()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectId(), copy.getProjectId()) &&
                 condition.apply(criteria.getProjectTaskId(), copy.getProjectTaskId()) &&
                 condition.apply(criteria.getMemberId(), copy.getMemberId()) &&

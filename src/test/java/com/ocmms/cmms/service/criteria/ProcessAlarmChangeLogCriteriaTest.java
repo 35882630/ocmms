@@ -78,6 +78,10 @@ class ProcessAlarmChangeLogCriteriaTest {
         processAlarmChangeLogCriteria.changeReason();
         processAlarmChangeLogCriteria.changeDate();
         processAlarmChangeLogCriteria.memo();
+        processAlarmChangeLogCriteria.createdBy();
+        processAlarmChangeLogCriteria.createdDate();
+        processAlarmChangeLogCriteria.lastModifiedBy();
+        processAlarmChangeLogCriteria.lastModifiedDate();
         processAlarmChangeLogCriteria.releasedById();
         processAlarmChangeLogCriteria.reviewedById();
         processAlarmChangeLogCriteria.developedById();
@@ -95,6 +99,10 @@ class ProcessAlarmChangeLogCriteriaTest {
                 condition.apply(criteria.getChangeReason()) &&
                 condition.apply(criteria.getChangeDate()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getReleasedById()) &&
                 condition.apply(criteria.getReviewedById()) &&
                 condition.apply(criteria.getDevelopedById()) &&
@@ -117,6 +125,10 @@ class ProcessAlarmChangeLogCriteriaTest {
                 condition.apply(criteria.getChangeReason(), copy.getChangeReason()) &&
                 condition.apply(criteria.getChangeDate(), copy.getChangeDate()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getReleasedById(), copy.getReleasedById()) &&
                 condition.apply(criteria.getReviewedById(), copy.getReviewedById()) &&
                 condition.apply(criteria.getDevelopedById(), copy.getDevelopedById()) &&

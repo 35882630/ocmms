@@ -1,8 +1,11 @@
 package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A DTO for the {@link com.ocmms.cmms.domain.Equipment} entity.
@@ -40,6 +43,14 @@ public class EquipmentDTO implements Serializable {
 
     private LocalDate disposedDate;
 
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
+
     private OrganizationDTO manufacturer;
 
     private PlantSectionDTO plantSection;
@@ -65,6 +76,8 @@ public class EquipmentDTO implements Serializable {
     private FixedAssetDTO fixedAsset;
 
     private MaterialInventoryDTO materialInventory;
+
+    private Set<WorkTaskDTO> workTasks = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -186,6 +199,38 @@ public class EquipmentDTO implements Serializable {
         this.disposedDate = disposedDate;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public OrganizationDTO getManufacturer() {
         return manufacturer;
     }
@@ -290,6 +335,14 @@ public class EquipmentDTO implements Serializable {
         this.materialInventory = materialInventory;
     }
 
+    public Set<WorkTaskDTO> getWorkTasks() {
+        return workTasks;
+    }
+
+    public void setWorkTasks(Set<WorkTaskDTO> workTasks) {
+        this.workTasks = workTasks;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -330,6 +383,10 @@ public class EquipmentDTO implements Serializable {
             ", warrantyStartDate='" + getWarrantyStartDate() + "'" +
             ", warrantyEndDate='" + getWarrantyEndDate() + "'" +
             ", disposedDate='" + getDisposedDate() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", manufacturer=" + getManufacturer() +
             ", plantSection=" + getPlantSection() +
             ", equipmentCategory=" + getEquipmentCategory() +
@@ -343,6 +400,7 @@ public class EquipmentDTO implements Serializable {
             ", owner=" + getOwner() +
             ", fixedAsset=" + getFixedAsset() +
             ", materialInventory=" + getMaterialInventory() +
+            ", workTasks=" + getWorkTasks() +
             "}";
     }
 }

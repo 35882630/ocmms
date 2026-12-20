@@ -84,6 +84,14 @@ public class ProjectPlanCriteria implements Serializable, Criteria {
 
     private StringFilter changeSummary;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter projectId;
 
     private LongFilter approvedById;
@@ -105,6 +113,10 @@ public class ProjectPlanCriteria implements Serializable, Criteria {
         this.budgetBaseline = other.optionalBudgetBaseline().map(BigDecimalFilter::copy).orElse(null);
         this.approvedAt = other.optionalApprovedAt().map(ZonedDateTimeFilter::copy).orElse(null);
         this.changeSummary = other.optionalChangeSummary().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.projectId = other.optionalProjectId().map(LongFilter::copy).orElse(null);
         this.approvedById = other.optionalApprovedById().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -343,6 +355,82 @@ public class ProjectPlanCriteria implements Serializable, Criteria {
         this.changeSummary = changeSummary;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getProjectId() {
         return projectId;
     }
@@ -422,6 +510,10 @@ public class ProjectPlanCriteria implements Serializable, Criteria {
             Objects.equals(budgetBaseline, that.budgetBaseline) &&
             Objects.equals(approvedAt, that.approvedAt) &&
             Objects.equals(changeSummary, that.changeSummary) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(projectId, that.projectId) &&
             Objects.equals(approvedById, that.approvedById) &&
             Objects.equals(distinct, that.distinct)
@@ -443,6 +535,10 @@ public class ProjectPlanCriteria implements Serializable, Criteria {
             budgetBaseline,
             approvedAt,
             changeSummary,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             projectId,
             approvedById,
             distinct
@@ -465,6 +561,10 @@ public class ProjectPlanCriteria implements Serializable, Criteria {
             optionalBudgetBaseline().map(f -> "budgetBaseline=" + f + ", ").orElse("") +
             optionalApprovedAt().map(f -> "approvedAt=" + f + ", ").orElse("") +
             optionalChangeSummary().map(f -> "changeSummary=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalProjectId().map(f -> "projectId=" + f + ", ").orElse("") +
             optionalApprovedById().map(f -> "approvedById=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

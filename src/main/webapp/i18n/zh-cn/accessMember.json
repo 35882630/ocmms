@@ -23,7 +23,11 @@
       "personId": "Person Id",
       "personName": "Person Name",
       "inAndOutType": "In And Out Type",
-      "lastEventTime": "Last Event Time"
+      "lastEventTime": "Last Event Time",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

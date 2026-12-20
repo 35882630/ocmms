@@ -19,11 +19,21 @@
       },
       "id": "ID",
       "code": "Code",
-      "description": "Description",
+      "orgName": "Org Name",
       "address": "Address",
       "phone": "Phone",
       "mail": "Mail",
-      "disabled": "Disabled"
+      "isSubOrg": "Is Sub Org",
+      "disabled": "Disabled",
+      "organizationLevel": "Organization Level",
+      "organizationType": "Organization Type",
+      "root": "Root",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "parentOrganization": "Parent Organization",
+      "childOrganizations": "Child Organizations"
     }
   }
 }

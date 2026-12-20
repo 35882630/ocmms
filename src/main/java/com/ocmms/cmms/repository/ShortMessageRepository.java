@@ -3,6 +3,7 @@ package com.ocmms.cmms.repository;
 import com.ocmms.cmms.domain.ShortMessage;
 import java.util.List;
 import java.util.Optional;
+import org.javers.spring.annotation.JaversSpringDataAuditable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -13,7 +14,21 @@ import org.springframework.stereotype.Repository;
  * Spring Data JPA repository for the ShortMessage entity.
  */
 @Repository
+@JaversSpringDataAuditable
 public interface ShortMessageRepository extends JpaRepository<ShortMessage, Long>, JpaSpecificationExecutor<ShortMessage> {
+    @Query(
+        "select shortMessage from ShortMessage shortMessage " +
+            "where shortMessage.enabled = true " +
+            "and shortMessage.messageType in :messageTypes " +
+            "and (shortMessage.startDay is null or shortMessage.startDay <= :now) " +
+            "and (shortMessage.endDate is null or shortMessage.endDate >= :now)"
+    )
+    Page<ShortMessage> findActivePublicMessages(
+        @Param("messageTypes") List<com.ocmms.cmms.domain.enumeration.MessageType> messageTypes,
+        @Param("now") java.time.ZonedDateTime now,
+        Pageable pageable
+    );
+
     default Optional<ShortMessage> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

@@ -75,7 +75,11 @@ public class InstockTypeQueryService extends QueryService<InstockType> {
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), InstockType_.id),
                     buildStringSpecification(criteria.getCode(), InstockType_.code),
-                    buildStringSpecification(criteria.getDescription(), InstockType_.description)
+                    buildStringSpecification(criteria.getDescription(), InstockType_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), InstockType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), InstockType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), InstockType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), InstockType_.lastModifiedDate)
                 )
             );
         }

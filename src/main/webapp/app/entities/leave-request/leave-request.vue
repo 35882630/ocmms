@@ -80,6 +80,22 @@
               <span>{{ t$('ocmmsApp.leaveRequest.decisionComment') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="decisionComment"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.leaveRequest.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.leaveRequest.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.leaveRequest.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.leaveRequest.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('requestor.fullName')">
               <span>{{ t$('ocmmsApp.leaveRequest.requestor') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="requestor.fullName"></jhi-sort-indicator>
@@ -110,6 +126,10 @@
             <td>{{ t$('ocmmsApp.LeaveRequestStatus.' + leaveRequest.status) }}</td>
             <td>{{ formatDateShort(leaveRequest.submittedAt) || '' }}</td>
             <td>{{ leaveRequest.decisionComment }}</td>
+            <td>{{ leaveRequest.createdBy }}</td>
+            <td>{{ formatDateShort(leaveRequest.createdDate) || '' }}</td>
+            <td>{{ leaveRequest.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(leaveRequest.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="leaveRequest.requestor">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: leaveRequest.requestor.id } }">{{

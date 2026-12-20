@@ -104,6 +104,18 @@ class LeaveRequestResourceIT {
     private static final String DEFAULT_DECISION_COMMENT = "AAAAAAAAAA";
     private static final String UPDATED_DECISION_COMMENT = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/leave-requests";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -154,7 +166,11 @@ class LeaveRequestResourceIT {
             .attachments(DEFAULT_ATTACHMENTS)
             .status(DEFAULT_STATUS)
             .submittedAt(DEFAULT_SUBMITTED_AT)
-            .decisionComment(DEFAULT_DECISION_COMMENT);
+            .decisionComment(DEFAULT_DECISION_COMMENT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -176,7 +192,11 @@ class LeaveRequestResourceIT {
             .attachments(UPDATED_ATTACHMENTS)
             .status(UPDATED_STATUS)
             .submittedAt(UPDATED_SUBMITTED_AT)
-            .decisionComment(UPDATED_DECISION_COMMENT);
+            .decisionComment(UPDATED_DECISION_COMMENT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -291,7 +311,11 @@ class LeaveRequestResourceIT {
             .andExpect(jsonPath("$.[*].attachments").value(hasItem(DEFAULT_ATTACHMENTS)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].submittedAt").value(hasItem(sameInstant(DEFAULT_SUBMITTED_AT))))
-            .andExpect(jsonPath("$.[*].decisionComment").value(hasItem(DEFAULT_DECISION_COMMENT)));
+            .andExpect(jsonPath("$.[*].decisionComment").value(hasItem(DEFAULT_DECISION_COMMENT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -334,7 +358,11 @@ class LeaveRequestResourceIT {
             .andExpect(jsonPath("$.attachments").value(DEFAULT_ATTACHMENTS))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
             .andExpect(jsonPath("$.submittedAt").value(sameInstant(DEFAULT_SUBMITTED_AT)))
-            .andExpect(jsonPath("$.decisionComment").value(DEFAULT_DECISION_COMMENT));
+            .andExpect(jsonPath("$.decisionComment").value(DEFAULT_DECISION_COMMENT))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1142,6 +1170,187 @@ class LeaveRequestResourceIT {
 
     @Test
     @Transactional
+    void getAllLeaveRequestsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdBy equals to
+        defaultLeaveRequestFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdBy in
+        defaultLeaveRequestFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdBy is not null
+        defaultLeaveRequestFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdBy contains
+        defaultLeaveRequestFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdBy does not contain
+        defaultLeaveRequestFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdDate equals to
+        defaultLeaveRequestFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdDate in
+        defaultLeaveRequestFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where createdDate is not null
+        defaultLeaveRequestFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedBy equals to
+        defaultLeaveRequestFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedBy in
+        defaultLeaveRequestFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedBy is not null
+        defaultLeaveRequestFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedBy contains
+        defaultLeaveRequestFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedBy does not contain
+        defaultLeaveRequestFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedDate equals to
+        defaultLeaveRequestFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedDate in
+        defaultLeaveRequestFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLeaveRequestsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLeaveRequest = leaveRequestRepository.saveAndFlush(leaveRequest);
+
+        // Get all the leaveRequestList where lastModifiedDate is not null
+        defaultLeaveRequestFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllLeaveRequestsByRequestorIsEqualToSomething() throws Exception {
         OrganizationMember requestor;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -1209,7 +1418,11 @@ class LeaveRequestResourceIT {
             .andExpect(jsonPath("$.[*].attachments").value(hasItem(DEFAULT_ATTACHMENTS)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].submittedAt").value(hasItem(sameInstant(DEFAULT_SUBMITTED_AT))))
-            .andExpect(jsonPath("$.[*].decisionComment").value(hasItem(DEFAULT_DECISION_COMMENT)));
+            .andExpect(jsonPath("$.[*].decisionComment").value(hasItem(DEFAULT_DECISION_COMMENT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restLeaveRequestMockMvc
@@ -1269,7 +1482,11 @@ class LeaveRequestResourceIT {
             .attachments(UPDATED_ATTACHMENTS)
             .status(UPDATED_STATUS)
             .submittedAt(UPDATED_SUBMITTED_AT)
-            .decisionComment(UPDATED_DECISION_COMMENT);
+            .decisionComment(UPDATED_DECISION_COMMENT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         LeaveRequestDTO leaveRequestDTO = leaveRequestMapper.toDto(updatedLeaveRequest);
 
         restLeaveRequestMockMvc
@@ -1368,7 +1585,11 @@ class LeaveRequestResourceIT {
             .description(UPDATED_DESCRIPTION)
             .attachments(UPDATED_ATTACHMENTS)
             .status(UPDATED_STATUS)
-            .submittedAt(UPDATED_SUBMITTED_AT);
+            .submittedAt(UPDATED_SUBMITTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLeaveRequestMockMvc
             .perform(
@@ -1411,7 +1632,11 @@ class LeaveRequestResourceIT {
             .attachments(UPDATED_ATTACHMENTS)
             .status(UPDATED_STATUS)
             .submittedAt(UPDATED_SUBMITTED_AT)
-            .decisionComment(UPDATED_DECISION_COMMENT);
+            .decisionComment(UPDATED_DECISION_COMMENT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLeaveRequestMockMvc
             .perform(

@@ -18,7 +18,9 @@ public class SolarInverterTestSamples {
             .serialNumber("serialNumber1")
             .manufacturer("manufacturer1")
             .model("model1")
-            .mpptCount(1);
+            .mpptCount(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static SolarInverter getSolarInverterSample2() {
@@ -28,7 +30,9 @@ public class SolarInverterTestSamples {
             .serialNumber("serialNumber2")
             .manufacturer("manufacturer2")
             .model("model2")
-            .mpptCount(2);
+            .mpptCount(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static SolarInverter getSolarInverterRandomSampleGenerator() {
@@ -38,6 +42,8 @@ public class SolarInverterTestSamples {
             .serialNumber(UUID.randomUUID().toString())
             .manufacturer(UUID.randomUUID().toString())
             .model(UUID.randomUUID().toString())
-            .mpptCount(intCount.incrementAndGet());
+            .mpptCount(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

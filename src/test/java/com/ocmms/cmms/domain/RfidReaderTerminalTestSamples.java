@@ -24,7 +24,9 @@ public class RfidReaderTerminalTestSamples {
             .decoderKey("decoderKey1")
             .configuration("configuration1")
             .antennaCount(1)
-            .firmwareVersion("firmwareVersion1");
+            .firmwareVersion("firmwareVersion1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static RfidReaderTerminal getRfidReaderTerminalSample2() {
@@ -40,7 +42,9 @@ public class RfidReaderTerminalTestSamples {
             .decoderKey("decoderKey2")
             .configuration("configuration2")
             .antennaCount(2)
-            .firmwareVersion("firmwareVersion2");
+            .firmwareVersion("firmwareVersion2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static RfidReaderTerminal getRfidReaderTerminalRandomSampleGenerator() {
@@ -56,6 +60,8 @@ public class RfidReaderTerminalTestSamples {
             .decoderKey(UUID.randomUUID().toString())
             .configuration(UUID.randomUUID().toString())
             .antennaCount(intCount.incrementAndGet())
-            .firmwareVersion(UUID.randomUUID().toString());
+            .firmwareVersion(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

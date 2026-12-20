@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { PpeCategory } from '@/shared/model/enumerations/ppe-category.model';
 import { type IPpeType, PpeType } from '@/shared/model/ppe-type.model';
 
@@ -30,6 +30,8 @@ export default defineComponent({
     const retrievePpeType = async ppeTypeId => {
       try {
         const res = await ppeTypeService().find(ppeTypeId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         ppeType.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -57,6 +59,10 @@ export default defineComponent({
       active: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, ppeType as any);
     v$.value.$validate();
@@ -70,6 +76,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: ppeType }),
       t$,
     };
   },

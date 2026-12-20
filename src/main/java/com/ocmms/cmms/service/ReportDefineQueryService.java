@@ -79,6 +79,10 @@ public class ReportDefineQueryService extends QueryService<ReportDefine> {
                     buildStringSpecification(criteria.getParameters(), ReportDefine_.parameters),
                     buildStringSpecification(criteria.getTitle(), ReportDefine_.title),
                     buildStringSpecification(criteria.getEntityName(), ReportDefine_.entityName),
+                    buildStringSpecification(criteria.getCreatedBy(), ReportDefine_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ReportDefine_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ReportDefine_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ReportDefine_.lastModifiedDate),
                     buildSpecification(criteria.getReportTemplateId(), root ->
                         root.join(ReportDefine_.reportTemplates, JoinType.LEFT).get(ReportTemplate_.id)
                     )

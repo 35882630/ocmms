@@ -66,6 +66,18 @@ class WorkShiftResourceIT {
     private static final Boolean DEFAULT_ACTIVE = false;
     private static final Boolean UPDATED_ACTIVE = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-shifts";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -106,7 +118,11 @@ class WorkShiftResourceIT {
             .endTime(DEFAULT_END_TIME)
             .breakMinutes(DEFAULT_BREAK_MINUTES)
             .crossesMidnight(DEFAULT_CROSSES_MIDNIGHT)
-            .active(DEFAULT_ACTIVE);
+            .active(DEFAULT_ACTIVE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -124,7 +140,11 @@ class WorkShiftResourceIT {
             .endTime(UPDATED_END_TIME)
             .breakMinutes(UPDATED_BREAK_MINUTES)
             .crossesMidnight(UPDATED_CROSSES_MIDNIGHT)
-            .active(UPDATED_ACTIVE);
+            .active(UPDATED_ACTIVE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -337,7 +357,11 @@ class WorkShiftResourceIT {
             .andExpect(jsonPath("$.[*].endTime").value(hasItem(sameInstant(DEFAULT_END_TIME))))
             .andExpect(jsonPath("$.[*].breakMinutes").value(hasItem(DEFAULT_BREAK_MINUTES)))
             .andExpect(jsonPath("$.[*].crossesMidnight").value(hasItem(DEFAULT_CROSSES_MIDNIGHT)))
-            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)));
+            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -359,7 +383,11 @@ class WorkShiftResourceIT {
             .andExpect(jsonPath("$.endTime").value(sameInstant(DEFAULT_END_TIME)))
             .andExpect(jsonPath("$.breakMinutes").value(DEFAULT_BREAK_MINUTES))
             .andExpect(jsonPath("$.crossesMidnight").value(DEFAULT_CROSSES_MIDNIGHT))
-            .andExpect(jsonPath("$.active").value(DEFAULT_ACTIVE));
+            .andExpect(jsonPath("$.active").value(DEFAULT_ACTIVE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -795,6 +823,184 @@ class WorkShiftResourceIT {
         defaultWorkShiftFiltering("active.specified=true", "active.specified=false");
     }
 
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdBy equals to
+        defaultWorkShiftFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdBy in
+        defaultWorkShiftFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdBy is not null
+        defaultWorkShiftFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdBy contains
+        defaultWorkShiftFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdBy does not contain
+        defaultWorkShiftFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdDate equals to
+        defaultWorkShiftFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdDate in
+        defaultWorkShiftFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where createdDate is not null
+        defaultWorkShiftFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedBy equals to
+        defaultWorkShiftFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedBy in
+        defaultWorkShiftFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedBy is not null
+        defaultWorkShiftFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedBy contains
+        defaultWorkShiftFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedBy does not contain
+        defaultWorkShiftFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedDate equals to
+        defaultWorkShiftFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedDate in
+        defaultWorkShiftFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkShiftsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkShift = workShiftRepository.saveAndFlush(workShift);
+
+        // Get all the workShiftList where lastModifiedDate is not null
+        defaultWorkShiftFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultWorkShiftFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultWorkShiftShouldBeFound(shouldBeFound);
         defaultWorkShiftShouldNotBeFound(shouldNotBeFound);
@@ -816,7 +1022,11 @@ class WorkShiftResourceIT {
             .andExpect(jsonPath("$.[*].endTime").value(hasItem(sameInstant(DEFAULT_END_TIME))))
             .andExpect(jsonPath("$.[*].breakMinutes").value(hasItem(DEFAULT_BREAK_MINUTES)))
             .andExpect(jsonPath("$.[*].crossesMidnight").value(hasItem(DEFAULT_CROSSES_MIDNIGHT)))
-            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)));
+            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkShiftMockMvc
@@ -872,7 +1082,11 @@ class WorkShiftResourceIT {
             .endTime(UPDATED_END_TIME)
             .breakMinutes(UPDATED_BREAK_MINUTES)
             .crossesMidnight(UPDATED_CROSSES_MIDNIGHT)
-            .active(UPDATED_ACTIVE);
+            .active(UPDATED_ACTIVE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkShiftDTO workShiftDTO = workShiftMapper.toDto(updatedWorkShift);
 
         restWorkShiftMockMvc
@@ -1001,7 +1215,11 @@ class WorkShiftResourceIT {
             .endTime(UPDATED_END_TIME)
             .breakMinutes(UPDATED_BREAK_MINUTES)
             .crossesMidnight(UPDATED_CROSSES_MIDNIGHT)
-            .active(UPDATED_ACTIVE);
+            .active(UPDATED_ACTIVE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkShiftMockMvc
             .perform(

@@ -16,6 +16,7 @@ import com.ocmms.cmms.domain.enumeration.ConditionComparisonOperator;
 import com.ocmms.cmms.repository.MaintenanceConditionRuleRepository;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -70,6 +71,18 @@ class MaintenanceConditionRuleResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/maintenance-condition-rules";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -111,7 +124,11 @@ class MaintenanceConditionRuleResourceIT {
             .upperThresholdValue(DEFAULT_UPPER_THRESHOLD_VALUE)
             .persistenceMinutes(DEFAULT_PERSISTENCE_MINUTES)
             .enabled(DEFAULT_ENABLED)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         MaintenanceStandard maintenanceStandard;
         if (TestUtil.findAll(em, MaintenanceStandard.class).isEmpty()) {
@@ -141,7 +158,11 @@ class MaintenanceConditionRuleResourceIT {
             .upperThresholdValue(UPDATED_UPPER_THRESHOLD_VALUE)
             .persistenceMinutes(UPDATED_PERSISTENCE_MINUTES)
             .enabled(UPDATED_ENABLED)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         MaintenanceStandard maintenanceStandard;
         if (TestUtil.findAll(em, MaintenanceStandard.class).isEmpty()) {
@@ -328,7 +349,11 @@ class MaintenanceConditionRuleResourceIT {
             .andExpect(jsonPath("$.[*].upperThresholdValue").value(hasItem(sameNumber(DEFAULT_UPPER_THRESHOLD_VALUE))))
             .andExpect(jsonPath("$.[*].persistenceMinutes").value(hasItem(DEFAULT_PERSISTENCE_MINUTES)))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -368,7 +393,11 @@ class MaintenanceConditionRuleResourceIT {
             .andExpect(jsonPath("$.upperThresholdValue").value(sameNumber(DEFAULT_UPPER_THRESHOLD_VALUE)))
             .andExpect(jsonPath("$.persistenceMinutes").value(DEFAULT_PERSISTENCE_MINUTES))
             .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -401,7 +430,11 @@ class MaintenanceConditionRuleResourceIT {
             .upperThresholdValue(UPDATED_UPPER_THRESHOLD_VALUE)
             .persistenceMinutes(UPDATED_PERSISTENCE_MINUTES)
             .enabled(UPDATED_ENABLED)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceConditionRuleMockMvc
             .perform(
@@ -485,7 +518,10 @@ class MaintenanceConditionRuleResourceIT {
             .name(UPDATED_NAME)
             .monitoredParameter(UPDATED_MONITORED_PARAMETER)
             .thresholdValue(UPDATED_THRESHOLD_VALUE)
-            .upperThresholdValue(UPDATED_UPPER_THRESHOLD_VALUE);
+            .upperThresholdValue(UPDATED_UPPER_THRESHOLD_VALUE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceConditionRuleMockMvc
             .perform(
@@ -525,7 +561,11 @@ class MaintenanceConditionRuleResourceIT {
             .upperThresholdValue(UPDATED_UPPER_THRESHOLD_VALUE)
             .persistenceMinutes(UPDATED_PERSISTENCE_MINUTES)
             .enabled(UPDATED_ENABLED)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceConditionRuleMockMvc
             .perform(

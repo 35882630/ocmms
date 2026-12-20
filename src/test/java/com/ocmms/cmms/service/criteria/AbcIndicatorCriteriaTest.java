@@ -76,6 +76,10 @@ class AbcIndicatorCriteriaTest {
         abcIndicatorCriteria.description();
         abcIndicatorCriteria.status();
         abcIndicatorCriteria.indicator();
+        abcIndicatorCriteria.createdBy();
+        abcIndicatorCriteria.createdDate();
+        abcIndicatorCriteria.lastModifiedBy();
+        abcIndicatorCriteria.lastModifiedDate();
         abcIndicatorCriteria.distinct();
     }
 
@@ -87,6 +91,10 @@ class AbcIndicatorCriteriaTest {
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getIndicator()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -103,6 +111,10 @@ class AbcIndicatorCriteriaTest {
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getIndicator(), copy.getIndicator()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

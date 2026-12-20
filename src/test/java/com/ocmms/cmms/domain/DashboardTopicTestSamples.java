@@ -15,7 +15,9 @@ public class DashboardTopicTestSamples {
             .title("title1")
             .department("department1")
             .description("description1")
-            .cronExpression("cronExpression1");
+            .cronExpression("cronExpression1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static DashboardTopic getDashboardTopicSample2() {
@@ -24,7 +26,9 @@ public class DashboardTopicTestSamples {
             .title("title2")
             .department("department2")
             .description("description2")
-            .cronExpression("cronExpression2");
+            .cronExpression("cronExpression2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static DashboardTopic getDashboardTopicRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class DashboardTopicTestSamples {
             .title(UUID.randomUUID().toString())
             .department(UUID.randomUUID().toString())
             .description(UUID.randomUUID().toString())
-            .cronExpression(UUID.randomUUID().toString());
+            .cronExpression(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

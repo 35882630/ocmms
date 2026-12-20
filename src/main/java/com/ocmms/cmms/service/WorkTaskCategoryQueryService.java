@@ -80,6 +80,11 @@ public class WorkTaskCategoryQueryService extends QueryService<WorkTaskCategory>
                     buildRangeSpecification(criteria.getId(), WorkTaskCategory_.id),
                     buildStringSpecification(criteria.getCode(), WorkTaskCategory_.code),
                     buildStringSpecification(criteria.getDescription(), WorkTaskCategory_.description),
+                    buildSpecification(criteria.getShowInDropdown(), WorkTaskCategory_.showInDropdown),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkTaskCategory_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkTaskCategory_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkTaskCategory_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkTaskCategory_.lastModifiedDate),
                     buildSpecification(criteria.getWorkTaskId(), root ->
                         root.join(WorkTaskCategory_.workTasks, JoinType.LEFT).get(WorkTask_.id)
                     )

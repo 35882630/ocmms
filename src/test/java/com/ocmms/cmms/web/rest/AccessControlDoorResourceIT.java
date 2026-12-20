@@ -14,6 +14,7 @@ import com.ocmms.cmms.repository.AccessControlDoorRepository;
 import com.ocmms.cmms.service.dto.AccessControlDoorDTO;
 import com.ocmms.cmms.service.mapper.AccessControlDoorMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -53,6 +54,18 @@ class AccessControlDoorResourceIT {
     private static final String DEFAULT_IN_AND_OUT_TYPE = "AAAAAAAAAA";
     private static final String UPDATED_IN_AND_OUT_TYPE = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/access-control-doors";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -91,7 +104,11 @@ class AccessControlDoorResourceIT {
             .memo(DEFAULT_MEMO)
             .description(DEFAULT_DESCRIPTION)
             .functionType(DEFAULT_FUNCTION_TYPE)
-            .inAndOutType(DEFAULT_IN_AND_OUT_TYPE);
+            .inAndOutType(DEFAULT_IN_AND_OUT_TYPE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -107,7 +124,11 @@ class AccessControlDoorResourceIT {
             .memo(UPDATED_MEMO)
             .description(UPDATED_DESCRIPTION)
             .functionType(UPDATED_FUNCTION_TYPE)
-            .inAndOutType(UPDATED_IN_AND_OUT_TYPE);
+            .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -182,7 +203,11 @@ class AccessControlDoorResourceIT {
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].functionType").value(hasItem(DEFAULT_FUNCTION_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)));
+            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -202,7 +227,11 @@ class AccessControlDoorResourceIT {
             .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.functionType").value(DEFAULT_FUNCTION_TYPE.toString()))
-            .andExpect(jsonPath("$.inAndOutType").value(DEFAULT_IN_AND_OUT_TYPE));
+            .andExpect(jsonPath("$.inAndOutType").value(DEFAULT_IN_AND_OUT_TYPE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -533,6 +562,193 @@ class AccessControlDoorResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdBy equals to
+        defaultAccessControlDoorFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdBy in
+        defaultAccessControlDoorFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdBy is not null
+        defaultAccessControlDoorFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdBy contains
+        defaultAccessControlDoorFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdBy does not contain
+        defaultAccessControlDoorFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdDate equals to
+        defaultAccessControlDoorFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdDate in
+        defaultAccessControlDoorFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where createdDate is not null
+        defaultAccessControlDoorFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedBy equals to
+        defaultAccessControlDoorFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedBy in
+        defaultAccessControlDoorFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedBy is not null
+        defaultAccessControlDoorFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedBy contains
+        defaultAccessControlDoorFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedBy does not contain
+        defaultAccessControlDoorFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedDate equals to
+        defaultAccessControlDoorFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedDate in
+        defaultAccessControlDoorFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessControlDoorsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessControlDoor = accessControlDoorRepository.saveAndFlush(accessControlDoor);
+
+        // Get all the accessControlDoorList where lastModifiedDate is not null
+        defaultAccessControlDoorFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultAccessControlDoorFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultAccessControlDoorShouldBeFound(shouldBeFound);
         defaultAccessControlDoorShouldNotBeFound(shouldNotBeFound);
@@ -552,7 +768,11 @@ class AccessControlDoorResourceIT {
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].functionType").value(hasItem(DEFAULT_FUNCTION_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)));
+            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restAccessControlDoorMockMvc
@@ -606,7 +826,11 @@ class AccessControlDoorResourceIT {
             .memo(UPDATED_MEMO)
             .description(UPDATED_DESCRIPTION)
             .functionType(UPDATED_FUNCTION_TYPE)
-            .inAndOutType(UPDATED_IN_AND_OUT_TYPE);
+            .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         AccessControlDoorDTO accessControlDoorDTO = accessControlDoorMapper.toDto(updatedAccessControlDoor);
 
         restAccessControlDoorMockMvc
@@ -696,7 +920,12 @@ class AccessControlDoorResourceIT {
         AccessControlDoor partialUpdatedAccessControlDoor = new AccessControlDoor();
         partialUpdatedAccessControlDoor.setId(accessControlDoor.getId());
 
-        partialUpdatedAccessControlDoor.description(UPDATED_DESCRIPTION).functionType(UPDATED_FUNCTION_TYPE);
+        partialUpdatedAccessControlDoor
+            .description(UPDATED_DESCRIPTION)
+            .functionType(UPDATED_FUNCTION_TYPE)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAccessControlDoorMockMvc
             .perform(
@@ -733,7 +962,11 @@ class AccessControlDoorResourceIT {
             .memo(UPDATED_MEMO)
             .description(UPDATED_DESCRIPTION)
             .functionType(UPDATED_FUNCTION_TYPE)
-            .inAndOutType(UPDATED_IN_AND_OUT_TYPE);
+            .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAccessControlDoorMockMvc
             .perform(

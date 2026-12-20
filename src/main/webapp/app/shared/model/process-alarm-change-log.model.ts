@@ -9,6 +9,10 @@ export interface IProcessAlarmChangeLog {
   changeReason?: string | null;
   changeDate?: Date | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   releasedBy?: IOrganizationMember | null;
   reviewedBy?: IOrganizationMember | null;
   developedBy?: IOrganizationMember | null;
@@ -24,6 +28,10 @@ export class ProcessAlarmChangeLog implements IProcessAlarmChangeLog {
     public changeReason?: string | null,
     public changeDate?: Date | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public releasedBy?: IOrganizationMember | null,
     public reviewedBy?: IOrganizationMember | null,
     public developedBy?: IOrganizationMember | null,

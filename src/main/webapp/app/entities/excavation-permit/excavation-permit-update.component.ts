@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { ExcavationPermit, type IExcavationPermit } from '@/shared/model/excavation-permit.model';
 import { type IWorkPermit } from '@/shared/model/work-permit.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveExcavationPermit = async excavationPermitId => {
       try {
         const res = await excavationPermitService().find(excavationPermitId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         excavationPermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -78,6 +80,10 @@ export default defineComponent({
       permitToDigObtained: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -94,6 +100,7 @@ export default defineComponent({
       currentLanguage,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: excavationPermit }),
       t$,
     };
   },

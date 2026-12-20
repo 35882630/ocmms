@@ -23,6 +23,10 @@ export interface IRfidTag {
   lastSeenAt?: Date | null;
   lastSignalStrength?: number | null;
   lastEventType?: keyof typeof RfidEventType | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   equipment?: IEquipment | null;
   materialInventory?: IMaterialInventory | null;
   fixedAsset?: IFixedAsset | null;
@@ -45,6 +49,10 @@ export class RfidTag implements IRfidTag {
     public lastSeenAt?: Date | null,
     public lastSignalStrength?: number | null,
     public lastEventType?: keyof typeof RfidEventType | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public equipment?: IEquipment | null,
     public materialInventory?: IMaterialInventory | null,
     public fixedAsset?: IFixedAsset | null,

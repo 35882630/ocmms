@@ -1,5 +1,7 @@
 package com.ocmms.cmms.service.criteria;
 
+import com.ocmms.cmms.domain.enumeration.OrganizationLevel;
+import com.ocmms.cmms.domain.enumeration.OrganizationType;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
@@ -21,6 +23,40 @@ import tech.jhipster.service.filter.*;
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class OrganizationCriteria implements Serializable, Criteria {
 
+    /**
+     * Class for filtering OrganizationLevel
+     */
+    public static class OrganizationLevelFilter extends Filter<OrganizationLevel> {
+
+        public OrganizationLevelFilter() {}
+
+        public OrganizationLevelFilter(OrganizationLevelFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public OrganizationLevelFilter copy() {
+            return new OrganizationLevelFilter(this);
+        }
+    }
+
+    /**
+     * Class for filtering OrganizationType
+     */
+    public static class OrganizationTypeFilter extends Filter<OrganizationType> {
+
+        public OrganizationTypeFilter() {}
+
+        public OrganizationTypeFilter(OrganizationTypeFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public OrganizationTypeFilter copy() {
+            return new OrganizationTypeFilter(this);
+        }
+    }
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -28,7 +64,7 @@ public class OrganizationCriteria implements Serializable, Criteria {
 
     private StringFilter code;
 
-    private StringFilter description;
+    private StringFilter orgName;
 
     private StringFilter address;
 
@@ -36,7 +72,27 @@ public class OrganizationCriteria implements Serializable, Criteria {
 
     private StringFilter mail;
 
+    private BooleanFilter isSubOrg;
+
     private BooleanFilter disabled;
+
+    private OrganizationLevelFilter organizationLevel;
+
+    private OrganizationTypeFilter organizationType;
+
+    private BooleanFilter root;
+
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
+    private LongFilter parentOrganizationId;
+
+    private LongFilter childOrganizationsId;
 
     private Boolean distinct;
 
@@ -45,11 +101,21 @@ public class OrganizationCriteria implements Serializable, Criteria {
     public OrganizationCriteria(OrganizationCriteria other) {
         this.id = other.optionalId().map(LongFilter::copy).orElse(null);
         this.code = other.optionalCode().map(StringFilter::copy).orElse(null);
-        this.description = other.optionalDescription().map(StringFilter::copy).orElse(null);
+        this.orgName = other.optionalOrgName().map(StringFilter::copy).orElse(null);
         this.address = other.optionalAddress().map(StringFilter::copy).orElse(null);
         this.phone = other.optionalPhone().map(StringFilter::copy).orElse(null);
         this.mail = other.optionalMail().map(StringFilter::copy).orElse(null);
+        this.isSubOrg = other.optionalIsSubOrg().map(BooleanFilter::copy).orElse(null);
         this.disabled = other.optionalDisabled().map(BooleanFilter::copy).orElse(null);
+        this.organizationLevel = other.optionalOrganizationLevel().map(OrganizationLevelFilter::copy).orElse(null);
+        this.organizationType = other.optionalOrganizationType().map(OrganizationTypeFilter::copy).orElse(null);
+        this.root = other.optionalRoot().map(BooleanFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
+        this.parentOrganizationId = other.optionalParentOrganizationId().map(LongFilter::copy).orElse(null);
+        this.childOrganizationsId = other.optionalChildOrganizationsId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -96,23 +162,23 @@ public class OrganizationCriteria implements Serializable, Criteria {
         this.code = code;
     }
 
-    public StringFilter getDescription() {
-        return description;
+    public StringFilter getOrgName() {
+        return orgName;
     }
 
-    public Optional<StringFilter> optionalDescription() {
-        return Optional.ofNullable(description);
+    public Optional<StringFilter> optionalOrgName() {
+        return Optional.ofNullable(orgName);
     }
 
-    public StringFilter description() {
-        if (description == null) {
-            setDescription(new StringFilter());
+    public StringFilter orgName() {
+        if (orgName == null) {
+            setOrgName(new StringFilter());
         }
-        return description;
+        return orgName;
     }
 
-    public void setDescription(StringFilter description) {
-        this.description = description;
+    public void setOrgName(StringFilter orgName) {
+        this.orgName = orgName;
     }
 
     public StringFilter getAddress() {
@@ -172,6 +238,25 @@ public class OrganizationCriteria implements Serializable, Criteria {
         this.mail = mail;
     }
 
+    public BooleanFilter getIsSubOrg() {
+        return isSubOrg;
+    }
+
+    public Optional<BooleanFilter> optionalIsSubOrg() {
+        return Optional.ofNullable(isSubOrg);
+    }
+
+    public BooleanFilter isSubOrg() {
+        if (isSubOrg == null) {
+            setIsSubOrg(new BooleanFilter());
+        }
+        return isSubOrg;
+    }
+
+    public void setIsSubOrg(BooleanFilter isSubOrg) {
+        this.isSubOrg = isSubOrg;
+    }
+
     public BooleanFilter getDisabled() {
         return disabled;
     }
@@ -189,6 +274,177 @@ public class OrganizationCriteria implements Serializable, Criteria {
 
     public void setDisabled(BooleanFilter disabled) {
         this.disabled = disabled;
+    }
+
+    public OrganizationLevelFilter getOrganizationLevel() {
+        return organizationLevel;
+    }
+
+    public Optional<OrganizationLevelFilter> optionalOrganizationLevel() {
+        return Optional.ofNullable(organizationLevel);
+    }
+
+    public OrganizationLevelFilter organizationLevel() {
+        if (organizationLevel == null) {
+            setOrganizationLevel(new OrganizationLevelFilter());
+        }
+        return organizationLevel;
+    }
+
+    public void setOrganizationLevel(OrganizationLevelFilter organizationLevel) {
+        this.organizationLevel = organizationLevel;
+    }
+
+    public OrganizationTypeFilter getOrganizationType() {
+        return organizationType;
+    }
+
+    public Optional<OrganizationTypeFilter> optionalOrganizationType() {
+        return Optional.ofNullable(organizationType);
+    }
+
+    public OrganizationTypeFilter organizationType() {
+        if (organizationType == null) {
+            setOrganizationType(new OrganizationTypeFilter());
+        }
+        return organizationType;
+    }
+
+    public void setOrganizationType(OrganizationTypeFilter organizationType) {
+        this.organizationType = organizationType;
+    }
+
+    public BooleanFilter getRoot() {
+        return root;
+    }
+
+    public Optional<BooleanFilter> optionalRoot() {
+        return Optional.ofNullable(root);
+    }
+
+    public BooleanFilter root() {
+        if (root == null) {
+            setRoot(new BooleanFilter());
+        }
+        return root;
+    }
+
+    public void setRoot(BooleanFilter root) {
+        this.root = root;
+    }
+
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    public LongFilter getParentOrganizationId() {
+        return parentOrganizationId;
+    }
+
+    public Optional<LongFilter> optionalParentOrganizationId() {
+        return Optional.ofNullable(parentOrganizationId);
+    }
+
+    public LongFilter parentOrganizationId() {
+        if (parentOrganizationId == null) {
+            setParentOrganizationId(new LongFilter());
+        }
+        return parentOrganizationId;
+    }
+
+    public void setParentOrganizationId(LongFilter parentOrganizationId) {
+        this.parentOrganizationId = parentOrganizationId;
+    }
+
+    public LongFilter getChildOrganizationsId() {
+        return childOrganizationsId;
+    }
+
+    public Optional<LongFilter> optionalChildOrganizationsId() {
+        return Optional.ofNullable(childOrganizationsId);
+    }
+
+    public LongFilter childOrganizationsId() {
+        if (childOrganizationsId == null) {
+            setChildOrganizationsId(new LongFilter());
+        }
+        return childOrganizationsId;
+    }
+
+    public void setChildOrganizationsId(LongFilter childOrganizationsId) {
+        this.childOrganizationsId = childOrganizationsId;
     }
 
     public Boolean getDistinct() {
@@ -222,18 +478,47 @@ public class OrganizationCriteria implements Serializable, Criteria {
         return (
             Objects.equals(id, that.id) &&
             Objects.equals(code, that.code) &&
-            Objects.equals(description, that.description) &&
+            Objects.equals(orgName, that.orgName) &&
             Objects.equals(address, that.address) &&
             Objects.equals(phone, that.phone) &&
             Objects.equals(mail, that.mail) &&
+            Objects.equals(isSubOrg, that.isSubOrg) &&
             Objects.equals(disabled, that.disabled) &&
+            Objects.equals(organizationLevel, that.organizationLevel) &&
+            Objects.equals(organizationType, that.organizationType) &&
+            Objects.equals(root, that.root) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
+            Objects.equals(parentOrganizationId, that.parentOrganizationId) &&
+            Objects.equals(childOrganizationsId, that.childOrganizationsId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, code, description, address, phone, mail, disabled, distinct);
+        return Objects.hash(
+            id,
+            code,
+            orgName,
+            address,
+            phone,
+            mail,
+            isSubOrg,
+            disabled,
+            organizationLevel,
+            organizationType,
+            root,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            parentOrganizationId,
+            childOrganizationsId,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -242,11 +527,21 @@ public class OrganizationCriteria implements Serializable, Criteria {
         return "OrganizationCriteria{" +
             optionalId().map(f -> "id=" + f + ", ").orElse("") +
             optionalCode().map(f -> "code=" + f + ", ").orElse("") +
-            optionalDescription().map(f -> "description=" + f + ", ").orElse("") +
+            optionalOrgName().map(f -> "orgName=" + f + ", ").orElse("") +
             optionalAddress().map(f -> "address=" + f + ", ").orElse("") +
             optionalPhone().map(f -> "phone=" + f + ", ").orElse("") +
             optionalMail().map(f -> "mail=" + f + ", ").orElse("") +
+            optionalIsSubOrg().map(f -> "isSubOrg=" + f + ", ").orElse("") +
             optionalDisabled().map(f -> "disabled=" + f + ", ").orElse("") +
+            optionalOrganizationLevel().map(f -> "organizationLevel=" + f + ", ").orElse("") +
+            optionalOrganizationType().map(f -> "organizationType=" + f + ", ").orElse("") +
+            optionalRoot().map(f -> "root=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
+            optionalParentOrganizationId().map(f -> "parentOrganizationId=" + f + ", ").orElse("") +
+            optionalChildOrganizationsId().map(f -> "childOrganizationsId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

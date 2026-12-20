@@ -72,6 +72,30 @@
           <dd>
             <span>{{ solarPanelModel.warrantyYears }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPanelModel.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarPanelModel.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPanelModel.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarPanelModel.createdDate">{{ formatDateLong(solarPanelModel.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPanelModel.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarPanelModel.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarPanelModel.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarPanelModel.lastModifiedDate">{{ formatDateLong(solarPanelModel.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

@@ -15,7 +15,9 @@ public class ProjectCostRecordTestSamples {
             .costCode("costCode1")
             .invoiceNumber("invoiceNumber1")
             .vendorName("vendorName1")
-            .description("description1");
+            .description("description1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProjectCostRecord getProjectCostRecordSample2() {
@@ -24,7 +26,9 @@ public class ProjectCostRecordTestSamples {
             .costCode("costCode2")
             .invoiceNumber("invoiceNumber2")
             .vendorName("vendorName2")
-            .description("description2");
+            .description("description2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProjectCostRecord getProjectCostRecordRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class ProjectCostRecordTestSamples {
             .costCode(UUID.randomUUID().toString())
             .invoiceNumber(UUID.randomUUID().toString())
             .vendorName(UUID.randomUUID().toString())
-            .description(UUID.randomUUID().toString());
+            .description(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

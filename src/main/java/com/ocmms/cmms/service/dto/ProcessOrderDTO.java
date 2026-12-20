@@ -2,6 +2,7 @@ package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Objects;
 
 /**
@@ -35,6 +36,14 @@ public class ProcessOrderDTO implements Serializable {
     private String trademark;
 
     private String memo;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private UnitOfMeasureDTO unitOfMeasure;
 
@@ -146,6 +155,38 @@ public class ProcessOrderDTO implements Serializable {
         this.memo = memo;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public UnitOfMeasureDTO getUnitOfMeasure() {
         return unitOfMeasure;
     }
@@ -208,6 +249,10 @@ public class ProcessOrderDTO implements Serializable {
             ", quantity=" + getQuantity() +
             ", trademark='" + getTrademark() + "'" +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", unitOfMeasure=" + getUnitOfMeasure() +
             ", customer=" + getCustomer() +
             ", productLabelTemplate=" + getProductLabelTemplate() +

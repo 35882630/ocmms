@@ -46,6 +46,7 @@ public class EhssCriticalTypeServiceImpl implements EhssCriticalTypeService {
     public EhssCriticalTypeDTO update(EhssCriticalTypeDTO ehssCriticalTypeDTO) {
         LOG.debug("Request to update EhssCriticalType : {}", ehssCriticalTypeDTO);
         EhssCriticalType ehssCriticalType = ehssCriticalTypeMapper.toEntity(ehssCriticalTypeDTO);
+        ehssCriticalType.setIsPersisted();
         ehssCriticalType = ehssCriticalTypeRepository.save(ehssCriticalType);
         return ehssCriticalTypeMapper.toDto(ehssCriticalType);
     }

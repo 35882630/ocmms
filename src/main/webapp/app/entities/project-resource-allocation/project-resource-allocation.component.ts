@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProjectResourceAllocation } from '@/shared/model/project-resource-allocation.model';
 
 import ProjectResourceAllocationService from './project-resource-allocation.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'ProjectResourceAllocation',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const projectResourceAllocationService = inject('projectResourceAllocationService', () => new ProjectResourceAllocationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveProjectResourceAllocations,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

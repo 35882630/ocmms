@@ -94,6 +94,10 @@ public class WorkHourSummaryQueryService extends QueryService<WorkHourSummary> {
                     buildRangeSpecification(criteria.getAbsenceHours(), WorkHourSummary_.absenceHours),
                     buildRangeSpecification(criteria.getLateCount(), WorkHourSummary_.lateCount),
                     buildRangeSpecification(criteria.getCalculatedAt(), WorkHourSummary_.calculatedAt),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkHourSummary_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkHourSummary_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkHourSummary_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkHourSummary_.lastModifiedDate),
                     buildSpecification(criteria.getMemberId(), root ->
                         root.join(WorkHourSummary_.member, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

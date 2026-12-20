@@ -18,6 +18,30 @@
           <dd>
             <span>{{ materialDiscipline.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialDiscipline.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ materialDiscipline.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialDiscipline.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="materialDiscipline.createdDate">{{ formatDateLong(materialDiscipline.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialDiscipline.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ materialDiscipline.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialDiscipline.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="materialDiscipline.lastModifiedDate">{{ formatDateLong(materialDiscipline.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

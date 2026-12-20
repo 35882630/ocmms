@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import OrganizationService from '@/entities/organization/organization.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IPlantSection, PlantSection } from '@/shared/model/plant-section.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrievePlantSection = async plantSectionId => {
       try {
         const res = await plantSectionService().find(plantSectionId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         plantSection.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -61,6 +63,10 @@ export default defineComponent({
       code: {},
       sectionPhoneNumber: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       organization: {},
     };
     const v$ = useVuelidate(validationRules, plantSection as any);
@@ -75,6 +81,7 @@ export default defineComponent({
       currentLanguage,
       organizations,
       v$,
+      ...useDateFormat({ entityRef: plantSection }),
       t$,
     };
   },

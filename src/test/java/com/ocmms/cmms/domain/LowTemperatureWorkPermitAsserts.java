@@ -83,7 +83,9 @@ public class LowTemperatureWorkPermitAsserts {
             .satisfies(a ->
                 assertThat(a.getBuddySystemRequired()).as("check buddySystemRequired").isEqualTo(expected.getBuddySystemRequired())
             )
-            .satisfies(a -> assertThat(a.getBuddyAssigned()).as("check buddyAssigned").isEqualTo(expected.getBuddyAssigned()));
+            .satisfies(a -> assertThat(a.getBuddyAssigned()).as("check buddyAssigned").isEqualTo(expected.getBuddyAssigned()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

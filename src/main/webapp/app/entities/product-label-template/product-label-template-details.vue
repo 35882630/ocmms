@@ -43,6 +43,30 @@
             <span>{{ productLabelTemplate.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.productLabelTemplate.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productLabelTemplate.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productLabelTemplate.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productLabelTemplate.createdDate">{{ formatDateLong(productLabelTemplate.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productLabelTemplate.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productLabelTemplate.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productLabelTemplate.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productLabelTemplate.lastModifiedDate">{{ formatDateLong(productLabelTemplate.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.productLabelTemplate.developedBy') }}</span>
           </dt>
           <dd>
@@ -69,7 +93,7 @@
           <dd>
             <div v-if="productLabelTemplate.organization">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: productLabelTemplate.organization.id } }">{{
-                productLabelTemplate.organization.description
+                productLabelTemplate.organization.orgName
               }}</router-link>
             </div>
           </dd>

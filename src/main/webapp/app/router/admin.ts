@@ -9,6 +9,10 @@ const JhiHealthComponent = () => import('@/admin/health/health.vue');
 const JhiLogsComponent = () => import('@/admin/logs/logs.vue');
 const JhiMetricsComponent = () => import('@/admin/metrics/metrics.vue');
 const JhiTrackerComponent = () => import('@/admin/tracker/tracker.vue');
+const EntityMenuManagementComponent = () => import('@/admin/entity-menu-management/entity-menu-management.vue');
+const TranslationManagementComponent = () => import('@/admin/translation-management/translation-management.vue');
+const TableConfigurationComponent = () => import('@/admin/table-configuration/table-configuration.vue');
+const DashboardCarouselSettingsComponent = () => import('@/admin/carousel/carousel.vue');
 
 export default [
   {
@@ -69,6 +73,30 @@ export default [
     path: '/admin/tracker',
     name: 'JhiTrackerComponent',
     component: JhiTrackerComponent,
+    meta: { authorities: [Authority.ADMIN] },
+  },
+  {
+    path: '/admin/entity-menu',
+    name: 'EntityMenuManagement',
+    component: EntityMenuManagementComponent,
+    meta: { authorities: [Authority.ADMIN] },
+  },
+  {
+    path: '/admin/translations',
+    name: 'TranslationManagement',
+    component: TranslationManagementComponent,
+    meta: { authorities: [Authority.ADMIN] },
+  },
+  {
+    path: '/admin/table-configuration',
+    name: 'TableConfiguration',
+    component: TableConfigurationComponent,
+    meta: { authorities: [Authority.ADMIN] },
+  },
+  {
+    path: '/admin/dashboard-carousel',
+    name: 'DashboardCarouselSettings',
+    component: DashboardCarouselSettingsComponent,
     meta: { authorities: [Authority.ADMIN] },
   },
 ];

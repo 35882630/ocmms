@@ -9,14 +9,16 @@ import OrganizationService from '@/entities/organization/organization.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import PlantLocationService from '@/entities/plant-location/plant-location.service';
 import PlantSectionService from '@/entities/plant-section/plant-section.service';
+import WorkTaskService from '@/entities/work-task/work-task.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IAbcIndicator } from '@/shared/model/abc-indicator.model';
 import { FunctionalLocation, type IFunctionalLocation } from '@/shared/model/functional-location.model';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IPlantLocation } from '@/shared/model/plant-location.model';
 import { type IPlantSection } from '@/shared/model/plant-section.model';
+import { type IWorkTask } from '@/shared/model/work-task.model';
 
 import FunctionalLocationService from './functional-location.service';
 
@@ -49,6 +51,10 @@ export default defineComponent({
     const organizationMembers: Ref<IOrganizationMember[]> = ref([]);
 
     const functionalLocations: Ref<IFunctionalLocation[]> = ref([]);
+
+    const workTaskService = inject('workTaskService', () => new WorkTaskService());
+
+    const workTasks: Ref<IWorkTask[]> = ref([]);
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'en'), true);
 
@@ -60,6 +66,8 @@ export default defineComponent({
     const retrieveFunctionalLocation = async functionalLocationId => {
       try {
         const res = await functionalLocationService().find(functionalLocationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         functionalLocation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -101,6 +109,11 @@ export default defineComponent({
         .then(res => {
           functionalLocations.value = res.data;
         });
+      workTaskService()
+        .retrieve()
+        .then(res => {
+          workTasks.value = res.data;
+        });
     };
 
     initRelationships();
@@ -112,12 +125,17 @@ export default defineComponent({
       tag: {},
       description: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       abcIndicator: {},
       organization: {},
       plantSection: {},
       plantLocation: {},
       owner: {},
       parentLocation: {},
+      workTasks: {},
     };
     const v$ = useVuelidate(validationRules, functionalLocation as any);
     v$.value.$validate();
@@ -135,11 +153,15 @@ export default defineComponent({
       plantLocations,
       organizationMembers,
       functionalLocations,
+      workTasks,
       v$,
+      ...useDateFormat({ entityRef: functionalLocation }),
       t$,
     };
   },
-  created(): void {},
+  created(): void {
+    this.functionalLocation.workTasks = [];
+  },
   methods: {
     save(): void {
       this.isSaving = true;
@@ -168,6 +190,13 @@ export default defineComponent({
             this.alertService.showHttpError(error.response);
           });
       }
+    },
+
+    getSelected(selectedVals, option, pkField = 'id'): any {
+      if (selectedVals) {
+        return selectedVals.find(value => option[pkField] === value[pkField]) ?? option;
+      }
+      return option;
     },
   },
 });

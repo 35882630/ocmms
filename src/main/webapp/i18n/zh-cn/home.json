@@ -1,19 +1,71 @@
 {
   "home": {
-    "title": "欢迎, Java Hipster!",
-    "subtitle": "这里是首页",
-    "logged": {
-      "message": "您目前是以 \"{ username }\" 账号登录."
+    "public": {
+      "eyebrow": "OCMMS · 设备运维管理",
+      "title": "让设备与作业管理更清晰",
+      "description": "集中管理设备档案、巡检检修、维修工单与作业许可。",
+      "login": "登录系统",
+      "register": "创建账号",
+      "capabilitiesTitle": "核心业务",
+      "capabilities": {
+        "assets": "设备与设施档案",
+        "inspection": "巡检与检修管理",
+        "workOrders": "维修工单跟踪",
+        "permits": "作业许可与审批"
+      },
+      "updates": {
+        "title": "最近更新",
+        "loading": "正在加载公告…",
+        "empty": "暂无可公开展示的公告。",
+        "error": "暂时无法加载公告，请重试。",
+        "retry": "重新加载"
+      }
     },
-    "question": "如果您有任何有关 JHipster 的问题, 可以查阅下列资源:",
-    "link": {
-      "homepage": "JHipster 首頁",
-      "stackoverflow": "Stack Overflow 上关于 JHipster 的讨论",
-      "bugtracker": "JHipster 的缺陷追踪",
-      "chat": "JHipster public chat room",
-      "follow": "在 Twitter 上联络 {'@'}jhipster"
+    "noticeType": {
+      "NOTICE": "通知",
+      "ALARM": "警报"
     },
-    "like": "如果您喜欢 JHipster, 请记得给我们加星在",
-    "github": "GitHub"
+    "dashboard": {
+      "title": "工作台",
+      "greeting": "你好，{ username }",
+      "refresh": "刷新",
+      "loading": "正在加载工作台…",
+      "error": "暂时无法加载工作台信息，请重试。",
+      "retry": "重试",
+      "tasks": {
+        "title": "待办工单",
+        "viewAll": "查看全部",
+        "empty": "目前没有分配给你的未完成工单。",
+        "untitled": "未命名工单",
+        "due": "计划完成："
+      },
+      "notices": {
+        "title": "最新通知",
+        "viewAll": "查看全部",
+        "empty": "目前没有有效通知。"
+      },
+      "approvals": {
+        "title": "待我审批",
+        "viewAll": "查看全部",
+        "empty": "目前没有分配给你的待审批工作许可。"
+      },
+      "loto": {
+        "title": "LOTO 工作流待办",
+        "label": "LOTO 标签",
+        "hazardousPoints": "关联危险点",
+        "empty": "目前没有分配给你的 LOTO 工作流任务。",
+        "error": "无法加载 LOTO 工作流任务，请重试。",
+        "comment": "审批备注",
+        "action": "审批选项",
+        "selectAction": "请选择",
+        "approve": "通过",
+        "reject": "驳回",
+        "submitOnly": "此节点为开发人员提交，不支持驳回。",
+        "submit": "提交",
+        "submitting": "正在提交…",
+        "submitted": "LOTO 任务已提交。",
+        "submitError": "提交失败，请重试或刷新任务列表。"
+      }
+    }
   }
 }

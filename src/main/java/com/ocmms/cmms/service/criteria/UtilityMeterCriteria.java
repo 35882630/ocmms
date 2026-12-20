@@ -80,6 +80,14 @@ public class UtilityMeterCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter lastReadingAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter unitId;
 
     private LongFilter plantSectionId;
@@ -101,6 +109,10 @@ public class UtilityMeterCriteria implements Serializable, Criteria {
         this.installationDate = other.optionalInstallationDate().map(LocalDateFilter::copy).orElse(null);
         this.active = other.optionalActive().map(BooleanFilter::copy).orElse(null);
         this.lastReadingAt = other.optionalLastReadingAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.unitId = other.optionalUnitId().map(LongFilter::copy).orElse(null);
         this.plantSectionId = other.optionalPlantSectionId().map(LongFilter::copy).orElse(null);
         this.functionalLocationId = other.optionalFunctionalLocationId().map(LongFilter::copy).orElse(null);
@@ -302,6 +314,82 @@ public class UtilityMeterCriteria implements Serializable, Criteria {
         this.lastReadingAt = lastReadingAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getUnitId() {
         return unitId;
     }
@@ -398,6 +486,10 @@ public class UtilityMeterCriteria implements Serializable, Criteria {
             Objects.equals(installationDate, that.installationDate) &&
             Objects.equals(active, that.active) &&
             Objects.equals(lastReadingAt, that.lastReadingAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(unitId, that.unitId) &&
             Objects.equals(plantSectionId, that.plantSectionId) &&
             Objects.equals(functionalLocationId, that.functionalLocationId) &&
@@ -418,6 +510,10 @@ public class UtilityMeterCriteria implements Serializable, Criteria {
             installationDate,
             active,
             lastReadingAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             unitId,
             plantSectionId,
             functionalLocationId,
@@ -439,6 +535,10 @@ public class UtilityMeterCriteria implements Serializable, Criteria {
             optionalInstallationDate().map(f -> "installationDate=" + f + ", ").orElse("") +
             optionalActive().map(f -> "active=" + f + ", ").orElse("") +
             optionalLastReadingAt().map(f -> "lastReadingAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalUnitId().map(f -> "unitId=" + f + ", ").orElse("") +
             optionalPlantSectionId().map(f -> "plantSectionId=" + f + ", ").orElse("") +
             optionalFunctionalLocationId().map(f -> "functionalLocationId=" + f + ", ").orElse("") +

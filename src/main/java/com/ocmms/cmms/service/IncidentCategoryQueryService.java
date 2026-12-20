@@ -78,7 +78,11 @@ public class IncidentCategoryQueryService extends QueryService<IncidentCategory>
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), IncidentCategory_.id),
                     buildStringSpecification(criteria.getCode(), IncidentCategory_.code),
-                    buildStringSpecification(criteria.getDescription(), IncidentCategory_.description)
+                    buildStringSpecification(criteria.getDescription(), IncidentCategory_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), IncidentCategory_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), IncidentCategory_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), IncidentCategory_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), IncidentCategory_.lastModifiedDate)
                 )
             );
         }

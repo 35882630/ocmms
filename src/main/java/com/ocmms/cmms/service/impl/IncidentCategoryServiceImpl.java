@@ -44,6 +44,7 @@ public class IncidentCategoryServiceImpl implements IncidentCategoryService {
     public IncidentCategoryDTO update(IncidentCategoryDTO incidentCategoryDTO) {
         LOG.debug("Request to update IncidentCategory : {}", incidentCategoryDTO);
         IncidentCategory incidentCategory = incidentCategoryMapper.toEntity(incidentCategoryDTO);
+        incidentCategory.setIsPersisted();
         incidentCategory = incidentCategoryRepository.save(incidentCategory);
         return incidentCategoryMapper.toDto(incidentCategory);
     }

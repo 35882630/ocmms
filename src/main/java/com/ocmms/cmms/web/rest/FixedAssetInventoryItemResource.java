@@ -2,6 +2,10 @@ package com.ocmms.cmms.web.rest;
 
 import com.ocmms.cmms.domain.FixedAssetInventoryItem;
 import com.ocmms.cmms.repository.FixedAssetInventoryItemRepository;
+import com.ocmms.cmms.service.FixedAssetInventoryItemQueryService;
+import com.ocmms.cmms.service.criteria.FixedAssetInventoryItemCriteria;
+import com.ocmms.cmms.service.dto.FixedAssetInventoryItemDTO;
+import com.ocmms.cmms.service.mapper.FixedAssetInventoryItemMapper;
 import com.ocmms.cmms.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -10,14 +14,18 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
+import tech.jhipster.web.util.PaginationUtil;
 import tech.jhipster.web.util.ResponseUtil;
 
 /**
@@ -37,51 +45,65 @@ public class FixedAssetInventoryItemResource {
 
     private final FixedAssetInventoryItemRepository fixedAssetInventoryItemRepository;
 
-    public FixedAssetInventoryItemResource(FixedAssetInventoryItemRepository fixedAssetInventoryItemRepository) {
+    private final FixedAssetInventoryItemMapper fixedAssetInventoryItemMapper;
+
+    private final FixedAssetInventoryItemQueryService fixedAssetInventoryItemQueryService;
+
+    public FixedAssetInventoryItemResource(
+        FixedAssetInventoryItemRepository fixedAssetInventoryItemRepository,
+        FixedAssetInventoryItemMapper fixedAssetInventoryItemMapper,
+        FixedAssetInventoryItemQueryService fixedAssetInventoryItemQueryService
+    ) {
         this.fixedAssetInventoryItemRepository = fixedAssetInventoryItemRepository;
+        this.fixedAssetInventoryItemMapper = fixedAssetInventoryItemMapper;
+        this.fixedAssetInventoryItemQueryService = fixedAssetInventoryItemQueryService;
     }
 
     /**
      * {@code POST  /fixed-asset-inventory-items} : Create a new fixedAssetInventoryItem.
      *
-     * @param fixedAssetInventoryItem the fixedAssetInventoryItem to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new fixedAssetInventoryItem, or with status {@code 400 (Bad Request)} if the fixedAssetInventoryItem already has an ID.
+     * @param fixedAssetInventoryItemDTO the fixedAssetInventoryItemDTO to create.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new fixedAssetInventoryItemDTO, or with status {@code 400 (Bad Request)} if the fixedAssetInventoryItem already has an ID.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
-    public ResponseEntity<FixedAssetInventoryItem> createFixedAssetInventoryItem(
-        @Valid @RequestBody FixedAssetInventoryItem fixedAssetInventoryItem
+    public ResponseEntity<FixedAssetInventoryItemDTO> createFixedAssetInventoryItem(
+        @Valid @RequestBody FixedAssetInventoryItemDTO fixedAssetInventoryItemDTO
     ) throws URISyntaxException {
-        LOG.debug("REST request to save FixedAssetInventoryItem : {}", fixedAssetInventoryItem);
-        if (fixedAssetInventoryItem.getId() != null) {
+        LOG.debug("REST request to save FixedAssetInventoryItem : {}", fixedAssetInventoryItemDTO);
+        if (fixedAssetInventoryItemDTO.getId() != null) {
             throw new BadRequestAlertException("A new fixedAssetInventoryItem cannot already have an ID", ENTITY_NAME, "idexists");
         }
+        FixedAssetInventoryItem fixedAssetInventoryItem = fixedAssetInventoryItemMapper.toEntity(fixedAssetInventoryItemDTO);
         fixedAssetInventoryItem = fixedAssetInventoryItemRepository.save(fixedAssetInventoryItem);
-        return ResponseEntity.created(new URI("/api/fixed-asset-inventory-items/" + fixedAssetInventoryItem.getId()))
-            .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, fixedAssetInventoryItem.getId().toString()))
-            .body(fixedAssetInventoryItem);
+        fixedAssetInventoryItemDTO = fixedAssetInventoryItemMapper.toDto(fixedAssetInventoryItem);
+        return ResponseEntity.created(new URI("/api/fixed-asset-inventory-items/" + fixedAssetInventoryItemDTO.getId()))
+            .headers(
+                HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, fixedAssetInventoryItemDTO.getId().toString())
+            )
+            .body(fixedAssetInventoryItemDTO);
     }
 
     /**
      * {@code PUT  /fixed-asset-inventory-items/:id} : Updates an existing fixedAssetInventoryItem.
      *
-     * @param id the id of the fixedAssetInventoryItem to save.
-     * @param fixedAssetInventoryItem the fixedAssetInventoryItem to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated fixedAssetInventoryItem,
-     * or with status {@code 400 (Bad Request)} if the fixedAssetInventoryItem is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the fixedAssetInventoryItem couldn't be updated.
+     * @param id the id of the fixedAssetInventoryItemDTO to save.
+     * @param fixedAssetInventoryItemDTO the fixedAssetInventoryItemDTO to update.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated fixedAssetInventoryItemDTO,
+     * or with status {@code 400 (Bad Request)} if the fixedAssetInventoryItemDTO is not valid,
+     * or with status {@code 500 (Internal Server Error)} if the fixedAssetInventoryItemDTO couldn't be updated.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
-    public ResponseEntity<FixedAssetInventoryItem> updateFixedAssetInventoryItem(
+    public ResponseEntity<FixedAssetInventoryItemDTO> updateFixedAssetInventoryItem(
         @PathVariable(value = "id", required = false) final Long id,
-        @Valid @RequestBody FixedAssetInventoryItem fixedAssetInventoryItem
+        @Valid @RequestBody FixedAssetInventoryItemDTO fixedAssetInventoryItemDTO
     ) throws URISyntaxException {
-        LOG.debug("REST request to update FixedAssetInventoryItem : {}, {}", id, fixedAssetInventoryItem);
-        if (fixedAssetInventoryItem.getId() == null) {
+        LOG.debug("REST request to update FixedAssetInventoryItem : {}, {}", id, fixedAssetInventoryItemDTO);
+        if (fixedAssetInventoryItemDTO.getId() == null) {
             throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
         }
-        if (!Objects.equals(id, fixedAssetInventoryItem.getId())) {
+        if (!Objects.equals(id, fixedAssetInventoryItemDTO.getId())) {
             throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
         }
 
@@ -89,33 +111,36 @@ public class FixedAssetInventoryItemResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        FixedAssetInventoryItem fixedAssetInventoryItem = fixedAssetInventoryItemMapper.toEntity(fixedAssetInventoryItemDTO);
+        fixedAssetInventoryItem.setIsPersisted();
         fixedAssetInventoryItem = fixedAssetInventoryItemRepository.save(fixedAssetInventoryItem);
+        fixedAssetInventoryItemDTO = fixedAssetInventoryItemMapper.toDto(fixedAssetInventoryItem);
         return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, fixedAssetInventoryItem.getId().toString()))
-            .body(fixedAssetInventoryItem);
+            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, fixedAssetInventoryItemDTO.getId().toString()))
+            .body(fixedAssetInventoryItemDTO);
     }
 
     /**
      * {@code PATCH  /fixed-asset-inventory-items/:id} : Partial updates given fields of an existing fixedAssetInventoryItem, field will ignore if it is null
      *
-     * @param id the id of the fixedAssetInventoryItem to save.
-     * @param fixedAssetInventoryItem the fixedAssetInventoryItem to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated fixedAssetInventoryItem,
-     * or with status {@code 400 (Bad Request)} if the fixedAssetInventoryItem is not valid,
-     * or with status {@code 404 (Not Found)} if the fixedAssetInventoryItem is not found,
-     * or with status {@code 500 (Internal Server Error)} if the fixedAssetInventoryItem couldn't be updated.
+     * @param id the id of the fixedAssetInventoryItemDTO to save.
+     * @param fixedAssetInventoryItemDTO the fixedAssetInventoryItemDTO to update.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated fixedAssetInventoryItemDTO,
+     * or with status {@code 400 (Bad Request)} if the fixedAssetInventoryItemDTO is not valid,
+     * or with status {@code 404 (Not Found)} if the fixedAssetInventoryItemDTO is not found,
+     * or with status {@code 500 (Internal Server Error)} if the fixedAssetInventoryItemDTO couldn't be updated.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
-    public ResponseEntity<FixedAssetInventoryItem> partialUpdateFixedAssetInventoryItem(
+    public ResponseEntity<FixedAssetInventoryItemDTO> partialUpdateFixedAssetInventoryItem(
         @PathVariable(value = "id", required = false) final Long id,
-        @NotNull @RequestBody FixedAssetInventoryItem fixedAssetInventoryItem
+        @NotNull @RequestBody FixedAssetInventoryItemDTO fixedAssetInventoryItemDTO
     ) throws URISyntaxException {
-        LOG.debug("REST request to partially update FixedAssetInventoryItem : {}, {}", id, fixedAssetInventoryItem);
-        if (fixedAssetInventoryItem.getId() == null) {
+        LOG.debug("REST request to partially update FixedAssetInventoryItem : {}, {}", id, fixedAssetInventoryItemDTO);
+        if (fixedAssetInventoryItemDTO.getId() == null) {
             throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
         }
-        if (!Objects.equals(id, fixedAssetInventoryItem.getId())) {
+        if (!Objects.equals(id, fixedAssetInventoryItemDTO.getId())) {
             throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
         }
 
@@ -123,80 +148,72 @@ public class FixedAssetInventoryItemResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
-        Optional<FixedAssetInventoryItem> result = fixedAssetInventoryItemRepository
-            .findById(fixedAssetInventoryItem.getId())
+        Optional<FixedAssetInventoryItemDTO> result = fixedAssetInventoryItemRepository
+            .findById(fixedAssetInventoryItemDTO.getId())
             .map(existingFixedAssetInventoryItem -> {
-                updateIfPresent(existingFixedAssetInventoryItem::setLineNumber, fixedAssetInventoryItem.getLineNumber());
-                updateIfPresent(existingFixedAssetInventoryItem::setResultStatus, fixedAssetInventoryItem.getResultStatus());
-                updateIfPresent(existingFixedAssetInventoryItem::setInventoryMethod, fixedAssetInventoryItem.getInventoryMethod());
-                updateIfPresent(existingFixedAssetInventoryItem::setExpectedDepartment, fixedAssetInventoryItem.getExpectedDepartment());
-                updateIfPresent(existingFixedAssetInventoryItem::setActualDepartment, fixedAssetInventoryItem.getActualDepartment());
-                updateIfPresent(existingFixedAssetInventoryItem::setExpectedLocation, fixedAssetInventoryItem.getExpectedLocation());
-                updateIfPresent(existingFixedAssetInventoryItem::setActualLocation, fixedAssetInventoryItem.getActualLocation());
-                updateIfPresent(existingFixedAssetInventoryItem::setExpectedRoom, fixedAssetInventoryItem.getExpectedRoom());
-                updateIfPresent(existingFixedAssetInventoryItem::setActualRoom, fixedAssetInventoryItem.getActualRoom());
-                updateIfPresent(existingFixedAssetInventoryItem::setExpectedCustodian, fixedAssetInventoryItem.getExpectedCustodian());
-                updateIfPresent(existingFixedAssetInventoryItem::setActualCustodian, fixedAssetInventoryItem.getActualCustodian());
-                updateIfPresent(existingFixedAssetInventoryItem::setExpectedAssetStatus, fixedAssetInventoryItem.getExpectedAssetStatus());
-                updateIfPresent(existingFixedAssetInventoryItem::setObservedAssetCode, fixedAssetInventoryItem.getObservedAssetCode());
-                updateIfPresent(existingFixedAssetInventoryItem::setObservedDescription, fixedAssetInventoryItem.getObservedDescription());
-                updateIfPresent(
-                    existingFixedAssetInventoryItem::setObservedSerialNumber,
-                    fixedAssetInventoryItem.getObservedSerialNumber()
-                );
-                updateIfPresent(existingFixedAssetInventoryItem::setObservedCondition, fixedAssetInventoryItem.getObservedCondition());
-                updateIfPresent(existingFixedAssetInventoryItem::setLocationMatches, fixedAssetInventoryItem.getLocationMatches());
-                updateIfPresent(existingFixedAssetInventoryItem::setCustodianMatches, fixedAssetInventoryItem.getCustodianMatches());
-                updateIfPresent(existingFixedAssetInventoryItem::setConditionMatches, fixedAssetInventoryItem.getConditionMatches());
-                updateIfPresent(existingFixedAssetInventoryItem::setTagVerified, fixedAssetInventoryItem.getTagVerified());
-                updateIfPresent(existingFixedAssetInventoryItem::setCountedAt, fixedAssetInventoryItem.getCountedAt());
-                updateIfPresent(existingFixedAssetInventoryItem::setNotes, fixedAssetInventoryItem.getNotes());
+                fixedAssetInventoryItemMapper.partialUpdate(existingFixedAssetInventoryItem, fixedAssetInventoryItemDTO);
 
                 return existingFixedAssetInventoryItem;
             })
-            .map(fixedAssetInventoryItemRepository::save);
+            .map(fixedAssetInventoryItemRepository::save)
+            .map(fixedAssetInventoryItemMapper::toDto);
 
         return ResponseUtil.wrapOrNotFound(
             result,
-            HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, fixedAssetInventoryItem.getId().toString())
+            HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, fixedAssetInventoryItemDTO.getId().toString())
         );
     }
 
     /**
      * {@code GET  /fixed-asset-inventory-items} : get all the Fixed Asset Inventory Items.
      *
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
+     * @param pageable the pagination information.
+     * @param criteria the criteria which the requested entities should match.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Fixed Asset Inventory Items in body.
      */
     @GetMapping("")
-    public List<FixedAssetInventoryItem> getAllFixedAssetInventoryItems(
-        @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
+    public ResponseEntity<List<FixedAssetInventoryItemDTO>> getAllFixedAssetInventoryItems(
+        FixedAssetInventoryItemCriteria criteria,
+        @org.springdoc.core.annotations.ParameterObject Pageable pageable
     ) {
-        LOG.debug("REST request to get all FixedAssetInventoryItems");
-        if (eagerload) {
-            return fixedAssetInventoryItemRepository.findAllWithEagerRelationships();
-        } else {
-            return fixedAssetInventoryItemRepository.findAll();
-        }
+        LOG.debug("REST request to get FixedAssetInventoryItems by criteria: {}", criteria);
+
+        Page<FixedAssetInventoryItemDTO> page = fixedAssetInventoryItemQueryService.findByCriteria(criteria, pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /fixed-asset-inventory-items/count} : count all the fixedAssetInventoryItems.
+     *
+     * @param criteria the criteria which the requested entities should match.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the count in body.
+     */
+    @GetMapping("/count")
+    public ResponseEntity<Long> countFixedAssetInventoryItems(FixedAssetInventoryItemCriteria criteria) {
+        LOG.debug("REST request to count FixedAssetInventoryItems by criteria: {}", criteria);
+        return ResponseEntity.ok().body(fixedAssetInventoryItemQueryService.countByCriteria(criteria));
     }
 
     /**
      * {@code GET  /fixed-asset-inventory-items/:id} : get the "id" fixedAssetInventoryItem.
      *
-     * @param id the id of the fixedAssetInventoryItem to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the fixedAssetInventoryItem, or with status {@code 404 (Not Found)}.
+     * @param id the id of the fixedAssetInventoryItemDTO to retrieve.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the fixedAssetInventoryItemDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
-    public ResponseEntity<FixedAssetInventoryItem> getFixedAssetInventoryItem(@PathVariable("id") Long id) {
+    public ResponseEntity<FixedAssetInventoryItemDTO> getFixedAssetInventoryItem(@PathVariable("id") Long id) {
         LOG.debug("REST request to get FixedAssetInventoryItem : {}", id);
-        Optional<FixedAssetInventoryItem> fixedAssetInventoryItem = fixedAssetInventoryItemRepository.findOneWithEagerRelationships(id);
-        return ResponseUtil.wrapOrNotFound(fixedAssetInventoryItem);
+        Optional<FixedAssetInventoryItemDTO> fixedAssetInventoryItemDTO = fixedAssetInventoryItemRepository
+            .findOneWithEagerRelationships(id)
+            .map(fixedAssetInventoryItemMapper::toDto);
+        return ResponseUtil.wrapOrNotFound(fixedAssetInventoryItemDTO);
     }
 
     /**
      * {@code DELETE  /fixed-asset-inventory-items/:id} : delete the "id" fixedAssetInventoryItem.
      *
-     * @param id the id of the fixedAssetInventoryItem to delete.
+     * @param id the id of the fixedAssetInventoryItemDTO to delete.
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
@@ -206,11 +223,5 @@ public class FixedAssetInventoryItemResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
-    }
-
-    private <T> void updateIfPresent(Consumer<T> setter, T value) {
-        if (value != null) {
-            setter.accept(value);
-        }
     }
 }

@@ -27,7 +27,11 @@
       "installedDcCapacityKw": "Installed Dc Capacity Kw",
       "commissionedAt": "Commissioned At",
       "timezone": "Timezone",
-      "status": "Status"
+      "status": "Status",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

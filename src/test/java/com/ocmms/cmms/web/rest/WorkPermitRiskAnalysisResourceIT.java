@@ -88,6 +88,18 @@ class WorkPermitRiskAnalysisResourceIT {
     private static final ZonedDateTime UPDATED_REVIEWED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1796202572775L), ZoneOffset.UTC);
     private static final ZonedDateTime SMALLER_REVIEWED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-permit-risk-analyses";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -137,7 +149,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .residualRiskLevel(DEFAULT_RESIDUAL_RISK_LEVEL)
             .responsiblePerson(DEFAULT_RESPONSIBLE_PERSON)
             .controlVerified(DEFAULT_CONTROL_VERIFIED)
-            .reviewedAt(DEFAULT_REVIEWED_AT);
+            .reviewedAt(DEFAULT_REVIEWED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -169,7 +185,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .residualRiskLevel(UPDATED_RESIDUAL_RISK_LEVEL)
             .responsiblePerson(UPDATED_RESPONSIBLE_PERSON)
             .controlVerified(UPDATED_CONTROL_VERIFIED)
-            .reviewedAt(UPDATED_REVIEWED_AT);
+            .reviewedAt(UPDATED_REVIEWED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -418,7 +438,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .andExpect(jsonPath("$.[*].residualRiskLevel").value(hasItem(DEFAULT_RESIDUAL_RISK_LEVEL.toString())))
             .andExpect(jsonPath("$.[*].responsiblePerson").value(hasItem(DEFAULT_RESPONSIBLE_PERSON)))
             .andExpect(jsonPath("$.[*].controlVerified").value(hasItem(DEFAULT_CONTROL_VERIFIED)))
-            .andExpect(jsonPath("$.[*].reviewedAt").value(hasItem(sameInstant(DEFAULT_REVIEWED_AT))));
+            .andExpect(jsonPath("$.[*].reviewedAt").value(hasItem(sameInstant(DEFAULT_REVIEWED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -460,7 +484,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .andExpect(jsonPath("$.residualRiskLevel").value(DEFAULT_RESIDUAL_RISK_LEVEL.toString()))
             .andExpect(jsonPath("$.responsiblePerson").value(DEFAULT_RESPONSIBLE_PERSON))
             .andExpect(jsonPath("$.controlVerified").value(DEFAULT_CONTROL_VERIFIED))
-            .andExpect(jsonPath("$.reviewedAt").value(sameInstant(DEFAULT_REVIEWED_AT)));
+            .andExpect(jsonPath("$.reviewedAt").value(sameInstant(DEFAULT_REVIEWED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1054,6 +1082,193 @@ class WorkPermitRiskAnalysisResourceIT {
 
     @Test
     @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdBy equals to
+        defaultWorkPermitRiskAnalysisFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdBy in
+        defaultWorkPermitRiskAnalysisFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdBy is not null
+        defaultWorkPermitRiskAnalysisFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdBy contains
+        defaultWorkPermitRiskAnalysisFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdBy does not contain
+        defaultWorkPermitRiskAnalysisFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdDate equals to
+        defaultWorkPermitRiskAnalysisFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdDate in
+        defaultWorkPermitRiskAnalysisFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where createdDate is not null
+        defaultWorkPermitRiskAnalysisFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedBy equals to
+        defaultWorkPermitRiskAnalysisFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedBy in
+        defaultWorkPermitRiskAnalysisFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedBy is not null
+        defaultWorkPermitRiskAnalysisFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedBy contains
+        defaultWorkPermitRiskAnalysisFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedBy does not contain
+        defaultWorkPermitRiskAnalysisFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedDate equals to
+        defaultWorkPermitRiskAnalysisFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedDate in
+        defaultWorkPermitRiskAnalysisFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitRiskAnalysesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitRiskAnalysis = workPermitRiskAnalysisRepository.saveAndFlush(workPermitRiskAnalysis);
+
+        // Get all the workPermitRiskAnalysisList where lastModifiedDate is not null
+        defaultWorkPermitRiskAnalysisFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWorkPermitRiskAnalysesByWorkPermitIsEqualToSomething() throws Exception {
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -1120,7 +1335,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .andExpect(jsonPath("$.[*].residualRiskLevel").value(hasItem(DEFAULT_RESIDUAL_RISK_LEVEL.toString())))
             .andExpect(jsonPath("$.[*].responsiblePerson").value(hasItem(DEFAULT_RESPONSIBLE_PERSON)))
             .andExpect(jsonPath("$.[*].controlVerified").value(hasItem(DEFAULT_CONTROL_VERIFIED)))
-            .andExpect(jsonPath("$.[*].reviewedAt").value(hasItem(sameInstant(DEFAULT_REVIEWED_AT))));
+            .andExpect(jsonPath("$.[*].reviewedAt").value(hasItem(sameInstant(DEFAULT_REVIEWED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkPermitRiskAnalysisMockMvc
@@ -1181,7 +1400,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .residualRiskLevel(UPDATED_RESIDUAL_RISK_LEVEL)
             .responsiblePerson(UPDATED_RESPONSIBLE_PERSON)
             .controlVerified(UPDATED_CONTROL_VERIFIED)
-            .reviewedAt(UPDATED_REVIEWED_AT);
+            .reviewedAt(UPDATED_REVIEWED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkPermitRiskAnalysisDTO workPermitRiskAnalysisDTO = workPermitRiskAnalysisMapper.toDto(updatedWorkPermitRiskAnalysis);
 
         restWorkPermitRiskAnalysisMockMvc
@@ -1276,7 +1499,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .controlMeasures(UPDATED_CONTROL_MEASURES)
             .residualRiskLevel(UPDATED_RESIDUAL_RISK_LEVEL)
             .controlVerified(UPDATED_CONTROL_VERIFIED)
-            .reviewedAt(UPDATED_REVIEWED_AT);
+            .reviewedAt(UPDATED_REVIEWED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkPermitRiskAnalysisMockMvc
             .perform(
@@ -1318,7 +1545,11 @@ class WorkPermitRiskAnalysisResourceIT {
             .residualRiskLevel(UPDATED_RESIDUAL_RISK_LEVEL)
             .responsiblePerson(UPDATED_RESPONSIBLE_PERSON)
             .controlVerified(UPDATED_CONTROL_VERIFIED)
-            .reviewedAt(UPDATED_REVIEWED_AT);
+            .reviewedAt(UPDATED_REVIEWED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkPermitRiskAnalysisMockMvc
             .perform(

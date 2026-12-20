@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IMaterialInventory } from '@/shared/model/material-inventory.model';
 
 import MaterialInventoryService from './material-inventory.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'MaterialInventory',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const materialInventoryService = inject('materialInventoryService', () => new MaterialInventoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveMaterialInventorys,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

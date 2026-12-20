@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.AlarmPriorityRepository;
 import com.ocmms.cmms.service.dto.AlarmPriorityDTO;
 import com.ocmms.cmms.service.mapper.AlarmPriorityMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class AlarmPriorityResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/alarm-priorities";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class AlarmPriorityResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static AlarmPriority createEntity() {
-        return new AlarmPriority().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new AlarmPriority()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class AlarmPriorityResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static AlarmPriority createUpdatedEntity() {
-        return new AlarmPriority().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new AlarmPriority()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -153,7 +178,11 @@ class AlarmPriorityResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(alarmPriority.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -169,7 +198,11 @@ class AlarmPriorityResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(alarmPriority.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -293,6 +326,190 @@ class AlarmPriorityResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdBy equals to
+        defaultAlarmPriorityFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdBy in
+        defaultAlarmPriorityFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdBy is not null
+        defaultAlarmPriorityFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdBy contains
+        defaultAlarmPriorityFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdBy does not contain
+        defaultAlarmPriorityFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdDate equals to
+        defaultAlarmPriorityFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdDate in
+        defaultAlarmPriorityFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where createdDate is not null
+        defaultAlarmPriorityFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedBy equals to
+        defaultAlarmPriorityFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedBy in
+        defaultAlarmPriorityFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedBy is not null
+        defaultAlarmPriorityFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedBy contains
+        defaultAlarmPriorityFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedBy does not contain
+        defaultAlarmPriorityFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedDate equals to
+        defaultAlarmPriorityFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedDate in
+        defaultAlarmPriorityFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAlarmPrioritiesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAlarmPriority = alarmPriorityRepository.saveAndFlush(alarmPriority);
+
+        // Get all the alarmPriorityList where lastModifiedDate is not null
+        defaultAlarmPriorityFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultAlarmPriorityFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultAlarmPriorityShouldBeFound(shouldBeFound);
         defaultAlarmPriorityShouldNotBeFound(shouldNotBeFound);
@@ -308,7 +525,11 @@ class AlarmPriorityResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(alarmPriority.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restAlarmPriorityMockMvc
@@ -356,7 +577,13 @@ class AlarmPriorityResourceIT {
         AlarmPriority updatedAlarmPriority = alarmPriorityRepository.findById(alarmPriority.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedAlarmPriority are not directly saved in db
         em.detach(updatedAlarmPriority);
-        updatedAlarmPriority.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedAlarmPriority
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         AlarmPriorityDTO alarmPriorityDTO = alarmPriorityMapper.toDto(updatedAlarmPriority);
 
         restAlarmPriorityMockMvc
@@ -446,7 +673,10 @@ class AlarmPriorityResourceIT {
         AlarmPriority partialUpdatedAlarmPriority = new AlarmPriority();
         partialUpdatedAlarmPriority.setId(alarmPriority.getId());
 
-        partialUpdatedAlarmPriority.description(UPDATED_DESCRIPTION);
+        partialUpdatedAlarmPriority
+            .description(UPDATED_DESCRIPTION)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAlarmPriorityMockMvc
             .perform(
@@ -477,7 +707,13 @@ class AlarmPriorityResourceIT {
         AlarmPriority partialUpdatedAlarmPriority = new AlarmPriority();
         partialUpdatedAlarmPriority.setId(alarmPriority.getId());
 
-        partialUpdatedAlarmPriority.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedAlarmPriority
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAlarmPriorityMockMvc
             .perform(

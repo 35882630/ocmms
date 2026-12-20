@@ -9,6 +9,10 @@ export interface ILowTemperatureWorkPermit {
   emergencyWarmingPlan?: string;
   buddySystemRequired?: boolean;
   buddyAssigned?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -22,6 +26,10 @@ export class LowTemperatureWorkPermit implements ILowTemperatureWorkPermit {
     public emergencyWarmingPlan?: string,
     public buddySystemRequired?: boolean,
     public buddyAssigned?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.thermalProtectionAvailable = this.thermalProtectionAvailable ?? false;

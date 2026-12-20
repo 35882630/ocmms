@@ -48,6 +48,22 @@
               <span>{{ t$('ocmmsApp.abcIndicator.indicator') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="indicator"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.abcIndicator.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.abcIndicator.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.abcIndicator.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.abcIndicator.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -62,6 +78,10 @@
             <td>{{ abcIndicator.description }}</td>
             <td>{{ abcIndicator.status }}</td>
             <td>{{ abcIndicator.indicator }}</td>
+            <td>{{ abcIndicator.createdBy }}</td>
+            <td>{{ formatDateShort(abcIndicator.createdDate) || '' }}</td>
+            <td>{{ abcIndicator.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(abcIndicator.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'AbcIndicatorView', params: { abcIndicatorId: abcIndicator.id } }" custom v-slot="{ navigate }">

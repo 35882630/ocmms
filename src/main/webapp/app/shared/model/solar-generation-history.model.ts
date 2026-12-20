@@ -14,6 +14,10 @@ export interface ISolarGenerationHistory {
   performanceRatioPct?: number | null;
   availabilityPct?: number | null;
   faultCount?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   inverter?: ISolarInverter;
 }
 
@@ -31,6 +35,10 @@ export class SolarGenerationHistory implements ISolarGenerationHistory {
     public performanceRatioPct?: number | null,
     public availabilityPct?: number | null,
     public faultCount?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public inverter?: ISolarInverter,
   ) {}
 }

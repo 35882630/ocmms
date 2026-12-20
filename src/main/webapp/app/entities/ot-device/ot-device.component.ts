@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOtDevice } from '@/shared/model/ot-device.model';
 
 import OtDeviceService from './ot-device.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'OtDevice',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const otDeviceService = inject('otDeviceService', () => new OtDeviceService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveOtDevices,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

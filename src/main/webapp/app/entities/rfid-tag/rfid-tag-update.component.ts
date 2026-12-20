@@ -70,6 +70,8 @@ export default defineComponent({
         const res = await rfidTagService().find(rfidTagId);
         res.registeredAt = new Date(res.registeredAt);
         res.lastSeenAt = new Date(res.lastSeenAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         rfidTag.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -141,6 +143,10 @@ export default defineComponent({
       lastSeenAt: {},
       lastSignalStrength: {},
       lastEventType: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       equipment: {},
       materialInventory: {},
       fixedAsset: {},

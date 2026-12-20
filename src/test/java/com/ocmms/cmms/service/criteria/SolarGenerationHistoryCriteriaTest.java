@@ -83,6 +83,10 @@ class SolarGenerationHistoryCriteriaTest {
         solarGenerationHistoryCriteria.performanceRatioPct();
         solarGenerationHistoryCriteria.availabilityPct();
         solarGenerationHistoryCriteria.faultCount();
+        solarGenerationHistoryCriteria.createdBy();
+        solarGenerationHistoryCriteria.createdDate();
+        solarGenerationHistoryCriteria.lastModifiedBy();
+        solarGenerationHistoryCriteria.lastModifiedDate();
         solarGenerationHistoryCriteria.inverterId();
         solarGenerationHistoryCriteria.distinct();
     }
@@ -102,6 +106,10 @@ class SolarGenerationHistoryCriteriaTest {
                 condition.apply(criteria.getPerformanceRatioPct()) &&
                 condition.apply(criteria.getAvailabilityPct()) &&
                 condition.apply(criteria.getFaultCount()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getInverterId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -126,6 +134,10 @@ class SolarGenerationHistoryCriteriaTest {
                 condition.apply(criteria.getPerformanceRatioPct(), copy.getPerformanceRatioPct()) &&
                 condition.apply(criteria.getAvailabilityPct(), copy.getAvailabilityPct()) &&
                 condition.apply(criteria.getFaultCount(), copy.getFaultCount()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getInverterId(), copy.getInverterId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

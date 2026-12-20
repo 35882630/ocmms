@@ -1,55 +1,43 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ref } from 'vue';
+import { nextTick, ref, type Ref } from 'vue';
+import { shallowMount, type VueWrapper } from '@vue/test-utils';
 
-import { createTestingPinia } from '@pinia/testing';
-import { shallowMount } from '@vue/test-utils';
-
-import { useLoginModal } from '@/account/login-modal';
-
+import AuthenticatedHome from './home-authenticated.vue';
 import Home from './home.vue';
+import PublicHome from './home-public.vue';
 
 type HomeComponentType = InstanceType<typeof Home>;
 
 describe('Home', () => {
   let home: HomeComponentType;
-  let authenticated;
-  let currentUsername;
-  let login: ReturnType<typeof useLoginModal>;
+  let authenticated: Ref<boolean>;
+  let wrapper: VueWrapper;
 
   beforeEach(() => {
     authenticated = ref(false);
-    currentUsername = ref('');
-    const wrapper = shallowMount(Home, {
+    wrapper = shallowMount(Home, {
       global: {
-        plugins: [createTestingPinia()],
-        stubs: {
-          'router-link': true,
-        },
+        stubs: { AuthenticatedHome: true, PublicHome: true },
         provide: {
           authenticated,
-          currentUsername,
         },
       },
     });
     home = wrapper.vm;
-    login = useLoginModal();
   });
 
-  it('should not have user data set', () => {
-    expect(home.authenticated).toBeFalsy();
-    expect(home.username).toBe('');
+  it('should show the public home when the user is not authenticated', () => {
+    expect(home.authenticated).toBe(false);
+    expect(wrapper.findComponent(PublicHome).exists()).toBe(true);
+    expect(wrapper.findComponent(AuthenticatedHome).exists()).toBe(false);
   });
 
-  it('should have user data set after authentication', () => {
+  it('should switch to the dashboard after authentication', async () => {
     authenticated.value = true;
-    currentUsername.value = 'test';
+    await nextTick();
 
-    expect(home.authenticated).toBeTruthy();
-    expect(home.username).toBe('test');
-  });
-
-  it('should use login service', () => {
-    home.showLogin();
-    expect(login.showLogin).toHaveBeenCalled();
+    expect(home.authenticated).toBe(true);
+    expect(wrapper.findComponent(AuthenticatedHome).exists()).toBe(true);
+    expect(wrapper.findComponent(PublicHome).exists()).toBe(false);
   });
 });

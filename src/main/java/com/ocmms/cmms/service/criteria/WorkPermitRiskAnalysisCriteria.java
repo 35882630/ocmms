@@ -103,6 +103,14 @@ public class WorkPermitRiskAnalysisCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter reviewedAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter workPermitId;
 
     private LongFilter assessedById;
@@ -124,6 +132,10 @@ public class WorkPermitRiskAnalysisCriteria implements Serializable, Criteria {
         this.responsiblePerson = other.optionalResponsiblePerson().map(StringFilter::copy).orElse(null);
         this.controlVerified = other.optionalControlVerified().map(BooleanFilter::copy).orElse(null);
         this.reviewedAt = other.optionalReviewedAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.workPermitId = other.optionalWorkPermitId().map(LongFilter::copy).orElse(null);
         this.assessedById = other.optionalAssessedById().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -362,6 +374,82 @@ public class WorkPermitRiskAnalysisCriteria implements Serializable, Criteria {
         this.reviewedAt = reviewedAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getWorkPermitId() {
         return workPermitId;
     }
@@ -441,6 +529,10 @@ public class WorkPermitRiskAnalysisCriteria implements Serializable, Criteria {
             Objects.equals(responsiblePerson, that.responsiblePerson) &&
             Objects.equals(controlVerified, that.controlVerified) &&
             Objects.equals(reviewedAt, that.reviewedAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(workPermitId, that.workPermitId) &&
             Objects.equals(assessedById, that.assessedById) &&
             Objects.equals(distinct, that.distinct)
@@ -462,6 +554,10 @@ public class WorkPermitRiskAnalysisCriteria implements Serializable, Criteria {
             responsiblePerson,
             controlVerified,
             reviewedAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             workPermitId,
             assessedById,
             distinct
@@ -484,6 +580,10 @@ public class WorkPermitRiskAnalysisCriteria implements Serializable, Criteria {
             optionalResponsiblePerson().map(f -> "responsiblePerson=" + f + ", ").orElse("") +
             optionalControlVerified().map(f -> "controlVerified=" + f + ", ").orElse("") +
             optionalReviewedAt().map(f -> "reviewedAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalWorkPermitId().map(f -> "workPermitId=" + f + ", ").orElse("") +
             optionalAssessedById().map(f -> "assessedById=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

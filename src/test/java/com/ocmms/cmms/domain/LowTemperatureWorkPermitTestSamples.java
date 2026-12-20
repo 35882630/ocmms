@@ -16,7 +16,9 @@ public class LowTemperatureWorkPermitTestSamples {
             .id(1L)
             .exposureDurationMinutes(1)
             .warmUpBreakPlan("warmUpBreakPlan1")
-            .emergencyWarmingPlan("emergencyWarmingPlan1");
+            .emergencyWarmingPlan("emergencyWarmingPlan1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static LowTemperatureWorkPermit getLowTemperatureWorkPermitSample2() {
@@ -24,7 +26,9 @@ public class LowTemperatureWorkPermitTestSamples {
             .id(2L)
             .exposureDurationMinutes(2)
             .warmUpBreakPlan("warmUpBreakPlan2")
-            .emergencyWarmingPlan("emergencyWarmingPlan2");
+            .emergencyWarmingPlan("emergencyWarmingPlan2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static LowTemperatureWorkPermit getLowTemperatureWorkPermitRandomSampleGenerator() {
@@ -32,6 +36,8 @@ public class LowTemperatureWorkPermitTestSamples {
             .id(longCount.incrementAndGet())
             .exposureDurationMinutes(intCount.incrementAndGet())
             .warmUpBreakPlan(UUID.randomUUID().toString())
-            .emergencyWarmingPlan(UUID.randomUUID().toString());
+            .emergencyWarmingPlan(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

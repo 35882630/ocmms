@@ -17,7 +17,9 @@ public class ProductLabelTemplateTestSamples {
             .labelBarcodeText("labelBarcodeText1")
             .labelDesc("labelDesc1")
             .code("code1")
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProductLabelTemplate getProductLabelTemplateSample2() {
@@ -28,7 +30,9 @@ public class ProductLabelTemplateTestSamples {
             .labelBarcodeText("labelBarcodeText2")
             .labelDesc("labelDesc2")
             .code("code2")
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProductLabelTemplate getProductLabelTemplateRandomSampleGenerator() {
@@ -39,6 +43,8 @@ public class ProductLabelTemplateTestSamples {
             .labelBarcodeText(UUID.randomUUID().toString())
             .labelDesc(UUID.randomUUID().toString())
             .code(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

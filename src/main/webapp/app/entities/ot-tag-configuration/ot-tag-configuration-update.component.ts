@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import OtDataSourceService from '@/entities/ot-data-source/ot-data-source.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { OtTagType } from '@/shared/model/enumerations/ot-tag-type.model';
 import { type IOtDataSource } from '@/shared/model/ot-data-source.model';
 import { type IOtTagConfiguration, OtTagConfiguration } from '@/shared/model/ot-tag-configuration.model';
@@ -36,6 +36,8 @@ export default defineComponent({
     const retrieveOtTagConfiguration = async otTagConfigurationId => {
       try {
         const res = await otTagConfigurationService().find(otTagConfigurationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         otTagConfiguration.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -70,6 +72,10 @@ export default defineComponent({
       singleValue: {},
       capacity: {},
       dataType: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       dataSource: {},
     };
     const v$ = useVuelidate(validationRules, otTagConfiguration as any);
@@ -85,6 +91,7 @@ export default defineComponent({
       currentLanguage,
       otDataSources,
       v$,
+      ...useDateFormat({ entityRef: otTagConfiguration }),
       t$,
     };
   },

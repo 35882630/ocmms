@@ -41,6 +41,7 @@ public class OtDeviceServiceImpl implements OtDeviceService {
     public OtDeviceDTO update(OtDeviceDTO otDeviceDTO) {
         LOG.debug("Request to update OtDevice : {}", otDeviceDTO);
         OtDevice otDevice = otDeviceMapper.toEntity(otDeviceDTO);
+        otDevice.setIsPersisted();
         otDevice = otDeviceRepository.save(otDevice);
         return otDeviceMapper.toDto(otDevice);
     }

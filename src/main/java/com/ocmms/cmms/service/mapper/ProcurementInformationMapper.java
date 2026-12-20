@@ -26,7 +26,7 @@ public interface ProcurementInformationMapper extends EntityMapper<ProcurementIn
     @Mapping(target = "currency", source = "currency", qualifiedByName = "currencyCode")
     @Mapping(target = "purchaseRequestPriority", source = "purchaseRequestPriority", qualifiedByName = "purchaseRequestPriorityCode")
     @Mapping(target = "purchaseRequestCategory", source = "purchaseRequestCategory", qualifiedByName = "purchaseRequestCategoryCode")
-    @Mapping(target = "supplier", source = "supplier", qualifiedByName = "organizationDescription")
+    @Mapping(target = "supplier", source = "supplier", qualifiedByName = "organizationOrgName")
     ProcurementInformationDTO toDto(ProcurementInformation s);
 
     @Named("organizationMemberFullName")
@@ -59,9 +59,9 @@ public interface ProcurementInformationMapper extends EntityMapper<ProcurementIn
     @Mapping(target = "code", source = "code")
     PurchaseRequestCategoryDTO toDtoPurchaseRequestCategoryCode(PurchaseRequestCategory purchaseRequestCategory);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 }

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProcessAlarmDefinition } from '@/shared/model/process-alarm-definition.model';
 
 import ProcessAlarmDefinitionService from './process-alarm-definition.service';
@@ -10,6 +11,7 @@ import ProcessAlarmDefinitionService from './process-alarm-definition.service';
 export default defineComponent({
   name: 'ProcessAlarmDefinitionDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const processAlarmDefinitionService = inject('processAlarmDefinitionService', () => new ProcessAlarmDefinitionService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       processAlarmDefinition,
 
       previousState,

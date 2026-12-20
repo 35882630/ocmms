@@ -54,6 +54,30 @@
           <dd>
             <span>{{ lotoGeneralInformation.pointReminder }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoGeneralInformation.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoGeneralInformation.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoGeneralInformation.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoGeneralInformation.createdDate">{{ formatDateLong(lotoGeneralInformation.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoGeneralInformation.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoGeneralInformation.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoGeneralInformation.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoGeneralInformation.lastModifiedDate">{{ formatDateLong(lotoGeneralInformation.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

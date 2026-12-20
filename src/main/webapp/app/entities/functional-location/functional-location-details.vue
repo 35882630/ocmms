@@ -31,6 +31,30 @@
             <span>{{ functionalLocation.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.functionalLocation.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ functionalLocation.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.functionalLocation.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="functionalLocation.createdDate">{{ formatDateLong(functionalLocation.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.functionalLocation.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ functionalLocation.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.functionalLocation.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="functionalLocation.lastModifiedDate">{{ formatDateLong(functionalLocation.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.functionalLocation.abcIndicator') }}</span>
           </dt>
           <dd>
@@ -46,7 +70,7 @@
           <dd>
             <div v-if="functionalLocation.organization">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: functionalLocation.organization.id } }">{{
-                functionalLocation.organization.description
+                functionalLocation.organization.orgName
               }}</router-link>
             </div>
           </dd>
@@ -90,6 +114,15 @@
                 >{{ functionalLocation.parentLocation.tag }}</router-link
               >
             </div>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.functionalLocation.workTask') }}</span>
+          </dt>
+          <dd>
+            <span v-for="(workTask, i) in functionalLocation.workTasks" :key="workTask.id"
+              >{{ i > 0 ? ', ' : '' }}
+              <router-link :to="{ name: 'WorkTaskView', params: { workTaskId: workTask.id } }">{{ workTask.id }}</router-link>
+            </span>
           </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">

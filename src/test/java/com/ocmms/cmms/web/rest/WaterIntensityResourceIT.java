@@ -82,6 +82,18 @@ class WaterIntensityResourceIT {
     private static final BigDecimal UPDATED_PRODUCTION_QUANTITY = new BigDecimal(2);
     private static final BigDecimal SMALLER_PRODUCTION_QUANTITY = new BigDecimal(1 - 1);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/water-intensities";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -127,7 +139,11 @@ class WaterIntensityResourceIT {
             .periodStart(DEFAULT_PERIOD_START)
             .periodEnd(DEFAULT_PERIOD_END)
             .consumptionM3(DEFAULT_CONSUMPTION_M_3)
-            .productionQuantity(DEFAULT_PRODUCTION_QUANTITY);
+            .productionQuantity(DEFAULT_PRODUCTION_QUANTITY)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -144,7 +160,11 @@ class WaterIntensityResourceIT {
             .periodStart(UPDATED_PERIOD_START)
             .periodEnd(UPDATED_PERIOD_END)
             .consumptionM3(UPDATED_CONSUMPTION_M_3)
-            .productionQuantity(UPDATED_PRODUCTION_QUANTITY);
+            .productionQuantity(UPDATED_PRODUCTION_QUANTITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -220,7 +240,11 @@ class WaterIntensityResourceIT {
             .andExpect(jsonPath("$.[*].periodStart").value(hasItem(sameInstant(DEFAULT_PERIOD_START))))
             .andExpect(jsonPath("$.[*].periodEnd").value(hasItem(sameInstant(DEFAULT_PERIOD_END))))
             .andExpect(jsonPath("$.[*].consumptionM3").value(hasItem(sameNumber(DEFAULT_CONSUMPTION_M_3))))
-            .andExpect(jsonPath("$.[*].productionQuantity").value(hasItem(sameNumber(DEFAULT_PRODUCTION_QUANTITY))));
+            .andExpect(jsonPath("$.[*].productionQuantity").value(hasItem(sameNumber(DEFAULT_PRODUCTION_QUANTITY))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -258,7 +282,11 @@ class WaterIntensityResourceIT {
             .andExpect(jsonPath("$.periodStart").value(sameInstant(DEFAULT_PERIOD_START)))
             .andExpect(jsonPath("$.periodEnd").value(sameInstant(DEFAULT_PERIOD_END)))
             .andExpect(jsonPath("$.consumptionM3").value(sameNumber(DEFAULT_CONSUMPTION_M_3)))
-            .andExpect(jsonPath("$.productionQuantity").value(sameNumber(DEFAULT_PRODUCTION_QUANTITY)));
+            .andExpect(jsonPath("$.productionQuantity").value(sameNumber(DEFAULT_PRODUCTION_QUANTITY)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -835,6 +863,190 @@ class WaterIntensityResourceIT {
 
     @Test
     @Transactional
+    void getAllWaterIntensitiesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdBy equals to
+        defaultWaterIntensityFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdBy in
+        defaultWaterIntensityFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdBy is not null
+        defaultWaterIntensityFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdBy contains
+        defaultWaterIntensityFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdBy does not contain
+        defaultWaterIntensityFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdDate equals to
+        defaultWaterIntensityFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdDate in
+        defaultWaterIntensityFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where createdDate is not null
+        defaultWaterIntensityFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedBy equals to
+        defaultWaterIntensityFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedBy in
+        defaultWaterIntensityFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedBy is not null
+        defaultWaterIntensityFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedBy contains
+        defaultWaterIntensityFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedBy does not contain
+        defaultWaterIntensityFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedDate equals to
+        defaultWaterIntensityFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedDate in
+        defaultWaterIntensityFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterIntensitiesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterIntensity = waterIntensityRepository.saveAndFlush(waterIntensity);
+
+        // Get all the waterIntensityList where lastModifiedDate is not null
+        defaultWaterIntensityFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWaterIntensitiesByPlantSectionIsEqualToSomething() throws Exception {
         PlantSection plantSection;
         if (TestUtil.findAll(em, PlantSection.class).isEmpty()) {
@@ -919,7 +1131,11 @@ class WaterIntensityResourceIT {
             .andExpect(jsonPath("$.[*].periodStart").value(hasItem(sameInstant(DEFAULT_PERIOD_START))))
             .andExpect(jsonPath("$.[*].periodEnd").value(hasItem(sameInstant(DEFAULT_PERIOD_END))))
             .andExpect(jsonPath("$.[*].consumptionM3").value(hasItem(sameNumber(DEFAULT_CONSUMPTION_M_3))))
-            .andExpect(jsonPath("$.[*].productionQuantity").value(hasItem(sameNumber(DEFAULT_PRODUCTION_QUANTITY))));
+            .andExpect(jsonPath("$.[*].productionQuantity").value(hasItem(sameNumber(DEFAULT_PRODUCTION_QUANTITY))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWaterIntensityMockMvc
@@ -974,7 +1190,11 @@ class WaterIntensityResourceIT {
             .periodStart(UPDATED_PERIOD_START)
             .periodEnd(UPDATED_PERIOD_END)
             .consumptionM3(UPDATED_CONSUMPTION_M_3)
-            .productionQuantity(UPDATED_PRODUCTION_QUANTITY);
+            .productionQuantity(UPDATED_PRODUCTION_QUANTITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WaterIntensityDTO waterIntensityDTO = waterIntensityMapper.toDto(updatedWaterIntensity);
 
         restWaterIntensityMockMvc
@@ -1064,7 +1284,14 @@ class WaterIntensityResourceIT {
         WaterIntensity partialUpdatedWaterIntensity = new WaterIntensity();
         partialUpdatedWaterIntensity.setId(waterIntensity.getId());
 
-        partialUpdatedWaterIntensity.periodStart(UPDATED_PERIOD_START).periodEnd(UPDATED_PERIOD_END).consumptionM3(UPDATED_CONSUMPTION_M_3);
+        partialUpdatedWaterIntensity
+            .periodStart(UPDATED_PERIOD_START)
+            .periodEnd(UPDATED_PERIOD_END)
+            .consumptionM3(UPDATED_CONSUMPTION_M_3)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWaterIntensityMockMvc
             .perform(
@@ -1102,7 +1329,11 @@ class WaterIntensityResourceIT {
             .periodStart(UPDATED_PERIOD_START)
             .periodEnd(UPDATED_PERIOD_END)
             .consumptionM3(UPDATED_CONSUMPTION_M_3)
-            .productionQuantity(UPDATED_PRODUCTION_QUANTITY);
+            .productionQuantity(UPDATED_PRODUCTION_QUANTITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWaterIntensityMockMvc
             .perform(

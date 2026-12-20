@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import OverhaulStandardService from '@/entities/overhaul-standard/overhaul-standard.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IOverhaulStandardStep, OverhaulStandardStep } from '@/shared/model/overhaul-standard-step.model';
 import { type IOverhaulStandard } from '@/shared/model/overhaul-standard.model';
@@ -35,6 +35,8 @@ export default defineComponent({
     const retrieveOverhaulStandardStep = async overhaulStandardStepId => {
       try {
         const res = await overhaulStandardStepService().find(overhaulStandardStepId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         overhaulStandardStep.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -78,6 +80,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       estimatedDurationHours: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       standard: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -95,6 +101,7 @@ export default defineComponent({
       overhaulStandards,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: overhaulStandardStep }),
       t$,
     };
   },

@@ -18,7 +18,9 @@ public class InspectionStandardItemTestSamples {
             .itemName("itemName1")
             .inspectionPoint("inspectionPoint1")
             .unit("unit1")
-            .sequenceNumber(1);
+            .sequenceNumber(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static InspectionStandardItem getInspectionStandardItemSample2() {
@@ -28,7 +30,9 @@ public class InspectionStandardItemTestSamples {
             .itemName("itemName2")
             .inspectionPoint("inspectionPoint2")
             .unit("unit2")
-            .sequenceNumber(2);
+            .sequenceNumber(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static InspectionStandardItem getInspectionStandardItemRandomSampleGenerator() {
@@ -38,6 +42,8 @@ public class InspectionStandardItemTestSamples {
             .itemName(UUID.randomUUID().toString())
             .inspectionPoint(UUID.randomUUID().toString())
             .unit(UUID.randomUUID().toString())
-            .sequenceNumber(intCount.incrementAndGet());
+            .sequenceNumber(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

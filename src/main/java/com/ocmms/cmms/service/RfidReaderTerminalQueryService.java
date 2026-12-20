@@ -100,6 +100,10 @@ public class RfidReaderTerminalQueryService extends QueryService<RfidReaderTermi
                     buildStringSpecification(criteria.getFirmwareVersion(), RfidReaderTerminal_.firmwareVersion),
                     buildSpecification(criteria.getEnabled(), RfidReaderTerminal_.enabled),
                     buildRangeSpecification(criteria.getLastHeartbeatAt(), RfidReaderTerminal_.lastHeartbeatAt),
+                    buildStringSpecification(criteria.getCreatedBy(), RfidReaderTerminal_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), RfidReaderTerminal_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), RfidReaderTerminal_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), RfidReaderTerminal_.lastModifiedDate),
                     buildSpecification(criteria.getWarehouseId(), root ->
                         root.join(RfidReaderTerminal_.warehouse, JoinType.LEFT).get(Warehouse_.id)
                     ),

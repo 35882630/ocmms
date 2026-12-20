@@ -43,6 +43,7 @@ public class CustomerVoiceServiceImpl implements CustomerVoiceService {
     public CustomerVoiceDTO update(CustomerVoiceDTO customerVoiceDTO) {
         LOG.debug("Request to update CustomerVoice : {}", customerVoiceDTO);
         CustomerVoice customerVoice = customerVoiceMapper.toEntity(customerVoiceDTO);
+        customerVoice.setIsPersisted();
         customerVoice = customerVoiceRepository.save(customerVoice);
         return customerVoiceMapper.toDto(customerVoice);
     }

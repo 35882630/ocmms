@@ -85,7 +85,9 @@ public class WaterIntensityAsserts {
                     .as("check productionQuantity")
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getProductionQuantity())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -14,6 +14,10 @@ export interface IUtilityMeter {
   installationDate?: Date | null;
   active?: boolean;
   lastReadingAt?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   unit?: IUnitOfMeasure;
   plantSection?: IPlantSection | null;
   functionalLocation?: IFunctionalLocation | null;
@@ -31,6 +35,10 @@ export class UtilityMeter implements IUtilityMeter {
     public installationDate?: Date | null,
     public active?: boolean,
     public lastReadingAt?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public unit?: IUnitOfMeasure,
     public plantSection?: IPlantSection | null,
     public functionalLocation?: IFunctionalLocation | null,

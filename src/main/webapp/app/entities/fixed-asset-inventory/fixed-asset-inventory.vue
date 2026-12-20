@@ -28,56 +28,89 @@
       <table class="table table-striped" aria-describedby="fixedAssetInventories">
         <thead>
           <tr>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('id')">
               <span>{{ t$('global.field.id') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="id"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('inventoryCode')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.inventoryCode') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inventoryCode"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('name')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.name') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="name"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('inventoryType')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.inventoryType') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inventoryType"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('status')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.status') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="status"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('scopeDescription')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.scopeDescription') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="scopeDescription"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('inventoryDate')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.inventoryDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inventoryDate"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('plannedStart')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.plannedStart') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="plannedStart"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('plannedFinish')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.plannedFinish') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="plannedFinish"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('startedAt')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.startedAt') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="startedAt"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('submittedAt')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.submittedAt') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="submittedAt"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('approvedAt')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.approvedAt') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="approvedAt"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('closedAt')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.closedAt') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="closedAt"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('includeDisposedAssets')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.includeDisposedAssets') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="includeDisposedAssets"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('memo')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.memo') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.fixedAssetInventory.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.fixedAssetInventory.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.fixedAssetInventory.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.fixedAssetInventory.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('coordinator.fullName')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.coordinator') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="coordinator.fullName"></jhi-sort-indicator>
             </th>
-            <th scope="col">
+            <th scope="col" @click="changeOrder('approvedBy.fullName')">
               <span>{{ t$('ocmmsApp.fixedAssetInventory.approvedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="approvedBy.fullName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -103,6 +136,10 @@
             <td>{{ formatDateShort(fixedAssetInventory.closedAt) || '' }}</td>
             <td>{{ fixedAssetInventory.includeDisposedAssets }}</td>
             <td>{{ fixedAssetInventory.memo }}</td>
+            <td>{{ fixedAssetInventory.createdBy }}</td>
+            <td>{{ formatDateShort(fixedAssetInventory.createdDate) || '' }}</td>
+            <td>{{ fixedAssetInventory.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(fixedAssetInventory.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="fixedAssetInventory.coordinator">
                 <router-link
@@ -175,6 +212,14 @@
         </div>
       </template>
     </b-modal>
+    <div v-show="fixedAssetInventories?.length > 0">
+      <div class="d-flex justify-content-center">
+        <jhi-item-count :page="page" :total="queryCount" :items-per-page="itemsPerPage"></jhi-item-count>
+      </div>
+      <div class="d-flex justify-content-center">
+        <b-pagination size="md" :total-rows="totalItems" v-model="page" :per-page="itemsPerPage"></b-pagination>
+      </div>
+    </div>
   </div>
 </template>
 

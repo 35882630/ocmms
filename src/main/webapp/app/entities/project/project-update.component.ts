@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import OrganizationService from '@/entities/organization/organization.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { ProjectPriority } from '@/shared/model/enumerations/project-priority.model';
 import { ProjectStatus } from '@/shared/model/enumerations/project-status.model';
@@ -47,6 +47,8 @@ export default defineComponent({
     const retrieveProject = async projectId => {
       try {
         const res = await projectService().find(projectId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         project.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -100,6 +102,10 @@ export default defineComponent({
       approvedBudget: {},
       forecastCost: {},
       actualCost: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       manager: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -123,6 +129,7 @@ export default defineComponent({
       organizations,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: project }),
       t$,
     };
   },

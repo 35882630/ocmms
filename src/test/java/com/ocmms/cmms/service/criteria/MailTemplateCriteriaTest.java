@@ -78,6 +78,10 @@ class MailTemplateCriteriaTest {
         mailTemplateCriteria.name();
         mailTemplateCriteria.recepientAddress();
         mailTemplateCriteria.copyAddress();
+        mailTemplateCriteria.createdBy();
+        mailTemplateCriteria.createdDate();
+        mailTemplateCriteria.lastModifiedBy();
+        mailTemplateCriteria.lastModifiedDate();
         mailTemplateCriteria.reportTemplateId();
         mailTemplateCriteria.distinct();
     }
@@ -92,6 +96,10 @@ class MailTemplateCriteriaTest {
                 condition.apply(criteria.getName()) &&
                 condition.apply(criteria.getRecepientAddress()) &&
                 condition.apply(criteria.getCopyAddress()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getReportTemplateId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -111,6 +119,10 @@ class MailTemplateCriteriaTest {
                 condition.apply(criteria.getName(), copy.getName()) &&
                 condition.apply(criteria.getRecepientAddress(), copy.getRecepientAddress()) &&
                 condition.apply(criteria.getCopyAddress(), copy.getCopyAddress()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getReportTemplateId(), copy.getReportTemplateId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

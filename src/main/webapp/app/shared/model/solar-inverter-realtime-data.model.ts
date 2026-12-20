@@ -23,6 +23,10 @@ export interface ISolarInverterRealtimeData {
   communicationStatus?: keyof typeof SolarCommunicationStatus;
   faultCode?: string | null;
   dataQuality?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   inverter?: ISolarInverter;
 }
 
@@ -48,6 +52,10 @@ export class SolarInverterRealtimeData implements ISolarInverterRealtimeData {
     public communicationStatus?: keyof typeof SolarCommunicationStatus,
     public faultCode?: string | null,
     public dataQuality?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public inverter?: ISolarInverter,
   ) {}
 }

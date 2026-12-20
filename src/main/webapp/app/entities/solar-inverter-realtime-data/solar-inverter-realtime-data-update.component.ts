@@ -40,6 +40,8 @@ export default defineComponent({
         const res = await solarInverterRealtimeDataService().find(solarInverterRealtimeDataId);
         res.sampledAt = new Date(res.sampledAt);
         res.receivedAt = new Date(res.receivedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarInverterRealtimeData.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -90,6 +92,10 @@ export default defineComponent({
       },
       faultCode: {},
       dataQuality: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       inverter: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

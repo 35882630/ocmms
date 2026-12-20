@@ -25,6 +25,10 @@
       "emergencyWarmingPlan": "Emergency Warming Plan",
       "buddySystemRequired": "Buddy System Required",
       "buddyAssigned": "Buddy Assigned",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

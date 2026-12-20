@@ -78,6 +78,10 @@ class AccessControlDoorCriteriaTest {
         accessControlDoorCriteria.description();
         accessControlDoorCriteria.functionType();
         accessControlDoorCriteria.inAndOutType();
+        accessControlDoorCriteria.createdBy();
+        accessControlDoorCriteria.createdDate();
+        accessControlDoorCriteria.lastModifiedBy();
+        accessControlDoorCriteria.lastModifiedDate();
         accessControlDoorCriteria.distinct();
     }
 
@@ -91,6 +95,10 @@ class AccessControlDoorCriteriaTest {
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getFunctionType()) &&
                 condition.apply(criteria.getInAndOutType()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -109,6 +117,10 @@ class AccessControlDoorCriteriaTest {
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getFunctionType(), copy.getFunctionType()) &&
                 condition.apply(criteria.getInAndOutType(), copy.getInAndOutType()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

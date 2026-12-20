@@ -61,6 +61,22 @@
     {
       "fieldName": "disposedDate",
       "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -68,7 +84,7 @@
   "pagination": "pagination",
   "relationships": [
     {
-      "otherEntityField": "description",
+      "otherEntityField": "orgName",
       "otherEntityName": "organization",
       "relationshipName": "manufacturer",
       "relationshipSide": "left",

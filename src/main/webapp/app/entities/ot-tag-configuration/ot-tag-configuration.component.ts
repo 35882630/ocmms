@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOtTagConfiguration } from '@/shared/model/ot-tag-configuration.model';
 
 import OtTagConfigurationService from './ot-tag-configuration.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'OtTagConfiguration',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const otTagConfigurationService = inject('otTagConfigurationService', () => new OtTagConfigurationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveOtTagConfigurations,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

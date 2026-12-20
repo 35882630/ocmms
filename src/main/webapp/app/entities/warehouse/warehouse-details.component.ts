@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IWarehouse } from '@/shared/model/warehouse.model';
 
 import WarehouseService from './warehouse.service';
@@ -10,6 +11,7 @@ import WarehouseService from './warehouse.service';
 export default defineComponent({
   name: 'WarehouseDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const warehouseService = inject('warehouseService', () => new WarehouseService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       warehouse,
 
       previousState,

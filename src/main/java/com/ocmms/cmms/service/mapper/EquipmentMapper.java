@@ -14,6 +14,7 @@ import com.ocmms.cmms.domain.PlantSection;
 import com.ocmms.cmms.domain.ProcurementInformation;
 import com.ocmms.cmms.domain.RegulatoryType;
 import com.ocmms.cmms.domain.UnitOfMeasure;
+import com.ocmms.cmms.domain.WorkTask;
 import com.ocmms.cmms.service.dto.EhssCriticalTypeDTO;
 import com.ocmms.cmms.service.dto.EquipmentCategoryDTO;
 import com.ocmms.cmms.service.dto.EquipmentDTO;
@@ -28,6 +29,9 @@ import com.ocmms.cmms.service.dto.PlantSectionDTO;
 import com.ocmms.cmms.service.dto.ProcurementInformationDTO;
 import com.ocmms.cmms.service.dto.RegulatoryTypeDTO;
 import com.ocmms.cmms.service.dto.UnitOfMeasureDTO;
+import com.ocmms.cmms.service.dto.WorkTaskDTO;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.mapstruct.*;
 
 /**
@@ -35,7 +39,7 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface EquipmentMapper extends EntityMapper<EquipmentDTO, Equipment> {
-    @Mapping(target = "manufacturer", source = "manufacturer", qualifiedByName = "organizationDescription")
+    @Mapping(target = "manufacturer", source = "manufacturer", qualifiedByName = "organizationOrgName")
     @Mapping(target = "plantSection", source = "plantSection", qualifiedByName = "plantSectionCode")
     @Mapping(target = "equipmentCategory", source = "equipmentCategory", qualifiedByName = "equipmentCategoryCode")
     @Mapping(target = "equipmentType", source = "equipmentType", qualifiedByName = "equipmentTypeCode")
@@ -48,13 +52,18 @@ public interface EquipmentMapper extends EntityMapper<EquipmentDTO, Equipment> {
     @Mapping(target = "owner", source = "owner", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "fixedAsset", source = "fixedAsset", qualifiedByName = "fixedAssetAssetCode")
     @Mapping(target = "materialInventory", source = "materialInventory", qualifiedByName = "materialInventoryCode")
+    @Mapping(target = "workTasks", source = "workTasks", qualifiedByName = "workTaskIdSet")
     EquipmentDTO toDto(Equipment s);
 
-    @Named("organizationDescription")
+    @Mapping(target = "workTasks", ignore = true)
+    @Mapping(target = "removeWorkTask", ignore = true)
+    Equipment toEntity(EquipmentDTO equipmentDTO);
+
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 
     @Named("plantSectionCode")
     @BeanMapping(ignoreByDefault = true)
@@ -127,4 +136,14 @@ public interface EquipmentMapper extends EntityMapper<EquipmentDTO, Equipment> {
     @Mapping(target = "id", source = "id")
     @Mapping(target = "code", source = "code")
     MaterialInventoryDTO toDtoMaterialInventoryCode(MaterialInventory materialInventory);
+
+    @Named("workTaskId")
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "id", source = "id")
+    WorkTaskDTO toDtoWorkTaskId(WorkTask workTask);
+
+    @Named("workTaskIdSet")
+    default Set<WorkTaskDTO> toDtoWorkTaskIdSet(Set<WorkTask> workTask) {
+        return workTask.stream().map(this::toDtoWorkTaskId).collect(Collectors.toSet());
+    }
 }

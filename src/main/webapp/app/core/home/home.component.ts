@@ -1,19 +1,21 @@
-import { type ComputedRef, defineComponent, inject } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { computed, type ComputedRef, defineComponent, inject } from 'vue';
 
-import { useLoginModal } from '@/account/login-modal';
+import AuthenticatedHome from './home-authenticated.vue';
+import PublicHome from './home-public.vue';
 
 export default defineComponent({
+  components: {
+    AuthenticatedHome,
+    PublicHome,
+  },
   setup() {
-    const { showLogin } = useLoginModal();
-    const authenticated = inject<ComputedRef<boolean>>('authenticated');
-    const username = inject<ComputedRef<string>>('currentUsername');
+    const authenticated = inject<ComputedRef<boolean>>(
+      'authenticated',
+      computed(() => false),
+    );
 
     return {
       authenticated,
-      username,
-      showLogin,
-      t$: useI18n().t,
     };
   },
 });

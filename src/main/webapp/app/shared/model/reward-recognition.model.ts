@@ -8,6 +8,10 @@ export interface IRewardRecognition {
   avatar?: string | null;
   enabled?: boolean | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   member?: IOrganizationMember | null;
   release?: IOrganization | null;
 }
@@ -20,6 +24,10 @@ export class RewardRecognition implements IRewardRecognition {
     public avatar?: string | null,
     public enabled?: boolean | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public member?: IOrganizationMember | null,
     public release?: IOrganization | null,
   ) {

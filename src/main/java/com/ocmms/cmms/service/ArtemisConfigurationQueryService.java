@@ -82,7 +82,11 @@ public class ArtemisConfigurationQueryService extends QueryService<ArtemisConfig
                     buildStringSpecification(criteria.getAppKey(), ArtemisConfiguration_.appKey),
                     buildStringSpecification(criteria.getAppSecret(), ArtemisConfiguration_.appSecret),
                     buildStringSpecification(criteria.getPageSize(), ArtemisConfiguration_.pageSize),
-                    buildSpecification(criteria.getEnabled(), ArtemisConfiguration_.enabled)
+                    buildSpecification(criteria.getEnabled(), ArtemisConfiguration_.enabled),
+                    buildStringSpecification(criteria.getCreatedBy(), ArtemisConfiguration_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ArtemisConfiguration_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ArtemisConfiguration_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ArtemisConfiguration_.lastModifiedDate)
                 )
             );
         }

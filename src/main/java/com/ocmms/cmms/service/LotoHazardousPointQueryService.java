@@ -98,6 +98,10 @@ public class LotoHazardousPointQueryService extends QueryService<LotoHazardousPo
                     buildStringSpecification(criteria.getEnergyRelease(), LotoHazardousPoint_.energyRelease),
                     buildSpecification(criteria.getStatus(), LotoHazardousPoint_.status),
                     buildRangeSpecification(criteria.getVersion(), LotoHazardousPoint_.version),
+                    buildStringSpecification(criteria.getCreatedBy(), LotoHazardousPoint_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), LotoHazardousPoint_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), LotoHazardousPoint_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), LotoHazardousPoint_.lastModifiedDate),
                     buildSpecification(criteria.getLotoPotentialHazardousId(), root ->
                         root.join(LotoHazardousPoint_.lotoPotentialHazardous, JoinType.LEFT).get(LotoPotentialHazardous_.id)
                     ),

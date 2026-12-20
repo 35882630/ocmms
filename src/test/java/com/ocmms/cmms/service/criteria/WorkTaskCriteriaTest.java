@@ -77,13 +77,17 @@ class WorkTaskCriteriaTest {
         workTaskCriteria.memo();
         workTaskCriteria.plannedCompletionDate();
         workTaskCriteria.actualCompletionDate();
+        workTaskCriteria.createdBy();
+        workTaskCriteria.createdDate();
+        workTaskCriteria.lastModifiedBy();
+        workTaskCriteria.lastModifiedDate();
         workTaskCriteria.observationHazardousId();
-        workTaskCriteria.functionalLocationId();
-        workTaskCriteria.equipmentId();
         workTaskCriteria.workTaskPriorityId();
         workTaskCriteria.ownerId();
         workTaskCriteria.observationStatusId();
         workTaskCriteria.approverId();
+        workTaskCriteria.functionalLocationId();
+        workTaskCriteria.equipmentId();
         workTaskCriteria.workTaskCategoriesId();
         workTaskCriteria.distinct();
     }
@@ -97,13 +101,17 @@ class WorkTaskCriteriaTest {
                 condition.apply(criteria.getMemo()) &&
                 condition.apply(criteria.getPlannedCompletionDate()) &&
                 condition.apply(criteria.getActualCompletionDate()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getObservationHazardousId()) &&
-                condition.apply(criteria.getFunctionalLocationId()) &&
-                condition.apply(criteria.getEquipmentId()) &&
                 condition.apply(criteria.getWorkTaskPriorityId()) &&
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getObservationStatusId()) &&
                 condition.apply(criteria.getApproverId()) &&
+                condition.apply(criteria.getFunctionalLocationId()) &&
+                condition.apply(criteria.getEquipmentId()) &&
                 condition.apply(criteria.getWorkTaskCategoriesId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -119,13 +127,17 @@ class WorkTaskCriteriaTest {
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
                 condition.apply(criteria.getPlannedCompletionDate(), copy.getPlannedCompletionDate()) &&
                 condition.apply(criteria.getActualCompletionDate(), copy.getActualCompletionDate()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getObservationHazardousId(), copy.getObservationHazardousId()) &&
-                condition.apply(criteria.getFunctionalLocationId(), copy.getFunctionalLocationId()) &&
-                condition.apply(criteria.getEquipmentId(), copy.getEquipmentId()) &&
                 condition.apply(criteria.getWorkTaskPriorityId(), copy.getWorkTaskPriorityId()) &&
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getObservationStatusId(), copy.getObservationStatusId()) &&
                 condition.apply(criteria.getApproverId(), copy.getApproverId()) &&
+                condition.apply(criteria.getFunctionalLocationId(), copy.getFunctionalLocationId()) &&
+                condition.apply(criteria.getEquipmentId(), copy.getEquipmentId()) &&
                 condition.apply(criteria.getWorkTaskCategoriesId(), copy.getWorkTaskCategoriesId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

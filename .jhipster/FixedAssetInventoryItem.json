@@ -4,6 +4,7 @@
     "enableAudit": true
   },
   "applications": ["OCMMS"],
+  "dto": "mapstruct",
   "fields": [
     {
       "fieldName": "lineNumber",
@@ -98,9 +99,28 @@
     {
       "fieldName": "notes",
       "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
+  "jpaMetamodelFiltering": true,
   "name": "FixedAssetInventoryItem",
+  "pagination": "pagination",
+  "readOnly": false,
   "relationships": [
     {
       "otherEntityField": "inventoryCode",

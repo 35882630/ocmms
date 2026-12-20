@@ -102,6 +102,10 @@ public class ObservationHazardousQueryService extends QueryService<ObservationHa
                     buildSpecification(criteria.getCategory(), ObservationHazardous_.category),
                     buildSpecification(criteria.getType(), ObservationHazardous_.type),
                     buildSpecification(criteria.getStatus(), ObservationHazardous_.status),
+                    buildStringSpecification(criteria.getCreatedBy(), ObservationHazardous_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ObservationHazardous_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ObservationHazardous_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ObservationHazardous_.lastModifiedDate),
                     buildSpecification(criteria.getSubmitterId(), root ->
                         root.join(ObservationHazardous_.submitter, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

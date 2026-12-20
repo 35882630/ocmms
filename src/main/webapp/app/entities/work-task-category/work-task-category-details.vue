@@ -19,6 +19,36 @@
             <span>{{ workTaskCategory.description }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workTaskCategory.showInDropdown') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTaskCategory.showInDropdown }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskCategory.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTaskCategory.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskCategory.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workTaskCategory.createdDate">{{ formatDateLong(workTaskCategory.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskCategory.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTaskCategory.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskCategory.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workTaskCategory.lastModifiedDate">{{ formatDateLong(workTaskCategory.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workTaskCategory.workTask') }}</span>
           </dt>
           <dd>

@@ -11,6 +11,10 @@ export interface IReportTemplate {
   title?: string | null;
   subReport?: string | null;
   subReportEntityName?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   mailTemplates?: IMailTemplate[] | null;
   reportDefines?: IReportDefine[] | null;
 }
@@ -26,6 +30,10 @@ export class ReportTemplate implements IReportTemplate {
     public title?: string | null,
     public subReport?: string | null,
     public subReportEntityName?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public mailTemplates?: IMailTemplate[] | null,
     public reportDefines?: IReportDefine[] | null,
   ) {}

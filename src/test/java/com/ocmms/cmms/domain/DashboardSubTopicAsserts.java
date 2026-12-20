@@ -59,7 +59,9 @@ public class DashboardSubTopicAsserts {
             .satisfies(a -> assertThat(a.getEnabled()).as("check enabled").isEqualTo(expected.getEnabled()))
             .satisfies(a -> assertThat(a.getServiceClass()).as("check serviceClass").isEqualTo(expected.getServiceClass()))
             .satisfies(a -> assertThat(a.getPeriodType()).as("check periodType").isEqualTo(expected.getPeriodType()))
-            .satisfies(a -> assertThat(a.getChartType()).as("check chartType").isEqualTo(expected.getChartType()));
+            .satisfies(a -> assertThat(a.getChartType()).as("check chartType").isEqualTo(expected.getChartType()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

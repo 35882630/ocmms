@@ -62,6 +62,22 @@
     {
       "fieldName": "disposedDate",
       "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -69,21 +85,21 @@
   "pagination": "pagination",
   "relationships": [
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "assetStatus",
       "relationshipName": "assetStatus",
       "relationshipSide": "left",
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "assetType",
       "relationshipName": "assetType",
       "relationshipSide": "left",
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "description",
+      "otherEntityField": "orgName",
       "otherEntityName": "organization",
       "relationshipName": "organization",
       "relationshipSide": "left",
@@ -104,7 +120,7 @@
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "costCenter",
       "relationshipName": "costCenter",
       "relationshipSide": "left",

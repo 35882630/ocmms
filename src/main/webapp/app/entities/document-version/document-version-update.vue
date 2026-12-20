@@ -196,6 +196,64 @@
             </div>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="document-version-createdBy">{{ t$('ocmmsApp.documentVersion.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="document-version-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="document-version-createdDate">{{ t$('ocmmsApp.documentVersion.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="document-version-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="document-version-lastModifiedBy">{{
+              t$('ocmmsApp.documentVersion.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="document-version-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="document-version-lastModifiedDate">{{
+              t$('ocmmsApp.documentVersion.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="document-version-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="document-version">{{ t$('ocmmsApp.documentVersion.document') }}</label>
             <select
               class="form-select"

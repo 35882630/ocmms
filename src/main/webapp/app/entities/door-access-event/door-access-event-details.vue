@@ -126,6 +126,30 @@
           <dd>
             <span>{{ doorAccessEvent.inAndOutType }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.doorAccessEvent.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ doorAccessEvent.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.doorAccessEvent.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="doorAccessEvent.createdDate">{{ formatDateLong(doorAccessEvent.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.doorAccessEvent.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ doorAccessEvent.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.doorAccessEvent.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="doorAccessEvent.lastModifiedDate">{{ formatDateLong(doorAccessEvent.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

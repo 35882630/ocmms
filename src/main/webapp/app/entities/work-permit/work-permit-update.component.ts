@@ -61,6 +61,8 @@ export default defineComponent({
         res.submittedAt = new Date(res.submittedAt);
         res.approvedAt = new Date(res.approvedAt);
         res.closedAt = new Date(res.closedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workPermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -129,6 +131,10 @@ export default defineComponent({
       emergency: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       requester: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

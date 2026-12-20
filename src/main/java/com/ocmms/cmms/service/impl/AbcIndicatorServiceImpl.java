@@ -41,6 +41,7 @@ public class AbcIndicatorServiceImpl implements AbcIndicatorService {
     public AbcIndicatorDTO update(AbcIndicatorDTO abcIndicatorDTO) {
         LOG.debug("Request to update AbcIndicator : {}", abcIndicatorDTO);
         AbcIndicator abcIndicator = abcIndicatorMapper.toEntity(abcIndicatorDTO);
+        abcIndicator.setIsPersisted();
         abcIndicator = abcIndicatorRepository.save(abcIndicator);
         return abcIndicatorMapper.toDto(abcIndicator);
     }

@@ -54,6 +54,66 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="total-finished-goods-createdBy">{{ t$('ocmmsApp.totalFinishedGoods.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="total-finished-goods-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="total-finished-goods-createdDate">{{
+              t$('ocmmsApp.totalFinishedGoods.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="total-finished-goods-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="total-finished-goods-lastModifiedBy">{{
+              t$('ocmmsApp.totalFinishedGoods.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="total-finished-goods-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="total-finished-goods-lastModifiedDate">{{
+              t$('ocmmsApp.totalFinishedGoods.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="total-finished-goods-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="total-finished-goods">{{ t$('ocmmsApp.totalFinishedGoods.uom') }}</label>
             <select class="form-select" id="total-finished-goods-uom" data-cy="uom" name="uom" v-model="totalFinishedGoods.uom">
               <option :value="null"></option>

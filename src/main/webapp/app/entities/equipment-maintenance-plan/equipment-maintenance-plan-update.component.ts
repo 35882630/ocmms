@@ -78,6 +78,8 @@ export default defineComponent({
         res.plannedStart = new Date(res.plannedStart);
         res.plannedFinish = new Date(res.plannedFinish);
         res.triggeredAt = new Date(res.triggeredAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         equipmentMaintenancePlan.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -157,6 +159,10 @@ export default defineComponent({
       recurrenceValue: {},
       recurrenceUnit: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       equipment: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

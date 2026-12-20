@@ -3,6 +3,7 @@ package com.ocmms.cmms.repository;
 import com.ocmms.cmms.domain.WorkPermit;
 import java.util.List;
 import java.util.Optional;
+import org.javers.spring.annotation.JaversSpringDataAuditable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Repository;
  * For more information refer to https://github.com/jhipster/generator-jhipster/issues/17990.
  */
 @Repository
+@JaversSpringDataAuditable
 public interface WorkPermitRepository extends WorkPermitRepositoryWithBagRelationships, JpaRepository<WorkPermit, Long> {
     default Optional<WorkPermit> findOneWithEagerRelationships(Long id) {
         return this.fetchBagRelationships(this.findOneWithToOneRelationships(id));

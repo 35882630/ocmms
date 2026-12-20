@@ -23,7 +23,11 @@
       "system": "System",
       "type": "Type",
       "description": "Description",
-      "measurement": "Measurement"
+      "measurement": "Measurement",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

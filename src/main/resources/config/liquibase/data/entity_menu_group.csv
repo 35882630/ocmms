@@ -1,0 +1,12 @@
+id;code;label_key;authorities;display_order;active;created_by
+1;task;global.menu.entities.groups.task;;0;true;system
+2;safety;global.menu.entities.groups.safety;;1;true;system
+3;assets;global.menu.entities.groups.assets;;2;true;system
+4;materials;global.menu.entities.groups.materials;;3;true;system
+5;maintenance;global.menu.entities.groups.maintenance;;4;true;system
+6;production;global.menu.entities.groups.production;;5;true;system
+7;projects;global.menu.entities.groups.projects;;6;true;system
+8;energy;global.menu.entities.groups.energy;;7;true;system
+9;people;global.menu.entities.groups.people;;8;true;system
+10;digital;global.menu.entities.groups.digital;;9;true;system
+11;dashboard;global.menu.entities.groups.dashboard;;10;true;system

@@ -47,6 +47,7 @@ public class WorkPermitServiceImpl implements WorkPermitService {
     public WorkPermitDTO update(WorkPermitDTO workPermitDTO) {
         LOG.debug("Request to update WorkPermit : {}", workPermitDTO);
         WorkPermit workPermit = workPermitMapper.toEntity(workPermitDTO);
+        workPermit.setIsPersisted();
         workPermit = workPermitRepository.save(workPermit);
         return workPermitMapper.toDto(workPermit);
     }

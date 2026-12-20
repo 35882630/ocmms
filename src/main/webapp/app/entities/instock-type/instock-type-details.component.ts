@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IInstockType } from '@/shared/model/instock-type.model';
 
 import InstockTypeService from './instock-type.service';
@@ -10,6 +11,7 @@ import InstockTypeService from './instock-type.service';
 export default defineComponent({
   name: 'InstockTypeDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const instockTypeService = inject('instockTypeService', () => new InstockTypeService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       instockType,
 
       previousState,

@@ -25,6 +25,30 @@
             <span>{{ productGrade.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.productGrade.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productGrade.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productGrade.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productGrade.createdDate">{{ formatDateLong(productGrade.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productGrade.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productGrade.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productGrade.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productGrade.lastModifiedDate">{{ formatDateLong(productGrade.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.productGrade.uom') }}</span>
           </dt>
           <dd>

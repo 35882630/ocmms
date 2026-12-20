@@ -80,12 +80,17 @@ class ProcurementInformationCriteriaTest {
         procurementInformationCriteria.instocked();
         procurementInformationCriteria.unitPrice();
         procurementInformationCriteria.memo();
+        procurementInformationCriteria.createdBy();
+        procurementInformationCriteria.createdDate();
+        procurementInformationCriteria.lastModifiedBy();
+        procurementInformationCriteria.lastModifiedDate();
         procurementInformationCriteria.requesterId();
         procurementInformationCriteria.materialInventoryId();
         procurementInformationCriteria.currencyId();
         procurementInformationCriteria.purchaseRequestPriorityId();
         procurementInformationCriteria.purchaseRequestCategoryId();
         procurementInformationCriteria.supplierId();
+        procurementInformationCriteria.materialInstockId();
         procurementInformationCriteria.distinct();
     }
 
@@ -101,12 +106,17 @@ class ProcurementInformationCriteriaTest {
                 condition.apply(criteria.getInstocked()) &&
                 condition.apply(criteria.getUnitPrice()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getRequesterId()) &&
                 condition.apply(criteria.getMaterialInventoryId()) &&
                 condition.apply(criteria.getCurrencyId()) &&
                 condition.apply(criteria.getPurchaseRequestPriorityId()) &&
                 condition.apply(criteria.getPurchaseRequestCategoryId()) &&
                 condition.apply(criteria.getSupplierId()) &&
+                condition.apply(criteria.getMaterialInstockId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -127,12 +137,17 @@ class ProcurementInformationCriteriaTest {
                 condition.apply(criteria.getInstocked(), copy.getInstocked()) &&
                 condition.apply(criteria.getUnitPrice(), copy.getUnitPrice()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getRequesterId(), copy.getRequesterId()) &&
                 condition.apply(criteria.getMaterialInventoryId(), copy.getMaterialInventoryId()) &&
                 condition.apply(criteria.getCurrencyId(), copy.getCurrencyId()) &&
                 condition.apply(criteria.getPurchaseRequestPriorityId(), copy.getPurchaseRequestPriorityId()) &&
                 condition.apply(criteria.getPurchaseRequestCategoryId(), copy.getPurchaseRequestCategoryId()) &&
                 condition.apply(criteria.getSupplierId(), copy.getSupplierId()) &&
+                condition.apply(criteria.getMaterialInstockId(), copy.getMaterialInstockId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

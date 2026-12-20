@@ -12,14 +12,19 @@ public class SafetyOperationDayTestSamples {
     private static final AtomicInteger intCount = new AtomicInteger(random.nextInt() + 2 * Short.MAX_VALUE);
 
     public static SafetyOperationDay getSafetyOperationDaySample1() {
-        return new SafetyOperationDay().id(1L).days(1).memo("memo1");
+        return new SafetyOperationDay().id(1L).days(1).memo("memo1").createdBy("createdBy1").lastModifiedBy("lastModifiedBy1");
     }
 
     public static SafetyOperationDay getSafetyOperationDaySample2() {
-        return new SafetyOperationDay().id(2L).days(2).memo("memo2");
+        return new SafetyOperationDay().id(2L).days(2).memo("memo2").createdBy("createdBy2").lastModifiedBy("lastModifiedBy2");
     }
 
     public static SafetyOperationDay getSafetyOperationDayRandomSampleGenerator() {
-        return new SafetyOperationDay().id(longCount.incrementAndGet()).days(intCount.incrementAndGet()).memo(UUID.randomUUID().toString());
+        return new SafetyOperationDay()
+            .id(longCount.incrementAndGet())
+            .days(intCount.incrementAndGet())
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

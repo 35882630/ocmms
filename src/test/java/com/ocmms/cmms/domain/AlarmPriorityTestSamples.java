@@ -10,17 +10,29 @@ public class AlarmPriorityTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static AlarmPriority getAlarmPrioritySample1() {
-        return new AlarmPriority().id(1L).code("code1").description("description1");
+        return new AlarmPriority()
+            .id(1L)
+            .code("code1")
+            .description("description1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static AlarmPriority getAlarmPrioritySample2() {
-        return new AlarmPriority().id(2L).code("code2").description("description2");
+        return new AlarmPriority()
+            .id(2L)
+            .code("code2")
+            .description("description2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static AlarmPriority getAlarmPriorityRandomSampleGenerator() {
         return new AlarmPriority()
             .id(longCount.incrementAndGet())
             .code(UUID.randomUUID().toString())
-            .description(UUID.randomUUID().toString());
+            .description(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -41,6 +41,7 @@ public class WarehouseServiceImpl implements WarehouseService {
     public WarehouseDTO update(WarehouseDTO warehouseDTO) {
         LOG.debug("Request to update Warehouse : {}", warehouseDTO);
         Warehouse warehouse = warehouseMapper.toEntity(warehouseDTO);
+        warehouse.setIsPersisted();
         warehouse = warehouseRepository.save(warehouse);
         return warehouseMapper.toDto(warehouse);
     }

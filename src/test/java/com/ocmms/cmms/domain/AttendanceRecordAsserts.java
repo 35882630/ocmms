@@ -69,7 +69,9 @@ public class AttendanceRecordAsserts {
             .satisfies(a -> assertThat(a.getEarlyLeaveMinutes()).as("check earlyLeaveMinutes").isEqualTo(expected.getEarlyLeaveMinutes()))
             .satisfies(a -> assertThat(a.getStatus()).as("check status").isEqualTo(expected.getStatus()))
             .satisfies(a -> assertThat(a.getSource()).as("check source").isEqualTo(expected.getSource()))
-            .satisfies(a -> assertThat(a.getCorrectionReason()).as("check correctionReason").isEqualTo(expected.getCorrectionReason()));
+            .satisfies(a -> assertThat(a.getCorrectionReason()).as("check correctionReason").isEqualTo(expected.getCorrectionReason()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

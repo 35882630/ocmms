@@ -30,6 +30,16 @@ public class WorkTaskCategoryCriteria implements Serializable, Criteria {
 
     private StringFilter description;
 
+    private BooleanFilter showInDropdown;
+
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter workTaskId;
 
     private Boolean distinct;
@@ -40,6 +50,11 @@ public class WorkTaskCategoryCriteria implements Serializable, Criteria {
         this.id = other.optionalId().map(LongFilter::copy).orElse(null);
         this.code = other.optionalCode().map(StringFilter::copy).orElse(null);
         this.description = other.optionalDescription().map(StringFilter::copy).orElse(null);
+        this.showInDropdown = other.optionalShowInDropdown().map(BooleanFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.workTaskId = other.optionalWorkTaskId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
@@ -106,6 +121,101 @@ public class WorkTaskCategoryCriteria implements Serializable, Criteria {
         this.description = description;
     }
 
+    public BooleanFilter getShowInDropdown() {
+        return showInDropdown;
+    }
+
+    public Optional<BooleanFilter> optionalShowInDropdown() {
+        return Optional.ofNullable(showInDropdown);
+    }
+
+    public BooleanFilter showInDropdown() {
+        if (showInDropdown == null) {
+            setShowInDropdown(new BooleanFilter());
+        }
+        return showInDropdown;
+    }
+
+    public void setShowInDropdown(BooleanFilter showInDropdown) {
+        this.showInDropdown = showInDropdown;
+    }
+
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getWorkTaskId() {
         return workTaskId;
     }
@@ -157,6 +267,11 @@ public class WorkTaskCategoryCriteria implements Serializable, Criteria {
             Objects.equals(id, that.id) &&
             Objects.equals(code, that.code) &&
             Objects.equals(description, that.description) &&
+            Objects.equals(showInDropdown, that.showInDropdown) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(workTaskId, that.workTaskId) &&
             Objects.equals(distinct, that.distinct)
         );
@@ -164,7 +279,18 @@ public class WorkTaskCategoryCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, code, description, workTaskId, distinct);
+        return Objects.hash(
+            id,
+            code,
+            description,
+            showInDropdown,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            workTaskId,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -174,6 +300,11 @@ public class WorkTaskCategoryCriteria implements Serializable, Criteria {
             optionalId().map(f -> "id=" + f + ", ").orElse("") +
             optionalCode().map(f -> "code=" + f + ", ").orElse("") +
             optionalDescription().map(f -> "description=" + f + ", ").orElse("") +
+            optionalShowInDropdown().map(f -> "showInDropdown=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalWorkTaskId().map(f -> "workTaskId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";

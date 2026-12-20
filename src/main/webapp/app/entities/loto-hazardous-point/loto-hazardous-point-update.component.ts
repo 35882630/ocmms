@@ -8,7 +8,7 @@ import LotoLabelInformationService from '@/entities/loto-label-information/loto-
 import LotoPotentialHazardousService from '@/entities/loto-potential-hazardous/loto-potential-hazardous.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { LotoStatus } from '@/shared/model/enumerations/loto-status.model';
 import { type ILotoHazardousPoint, LotoHazardousPoint } from '@/shared/model/loto-hazardous-point.model';
 import { type ILotoLabelInformation } from '@/shared/model/loto-label-information.model';
@@ -48,6 +48,8 @@ export default defineComponent({
     const retrieveLotoHazardousPoint = async lotoHazardousPointId => {
       try {
         const res = await lotoHazardousPointService().find(lotoHazardousPointId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         lotoHazardousPoint.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -90,6 +92,10 @@ export default defineComponent({
       energyRelease: {},
       status: {},
       version: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       lotoPotentialHazardous: {},
       developedBy: {},
       reviewedBy: {},
@@ -111,6 +117,7 @@ export default defineComponent({
       organizationMembers,
       lotoLabelInformations,
       v$,
+      ...useDateFormat({ entityRef: lotoHazardousPoint }),
       t$,
     };
   },

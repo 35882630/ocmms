@@ -67,6 +67,30 @@
             <span>{{ liftingWorkPermit.signalPersonName }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.liftingWorkPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ liftingWorkPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.liftingWorkPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="liftingWorkPermit.createdDate">{{ formatDateLong(liftingWorkPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.liftingWorkPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ liftingWorkPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.liftingWorkPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="liftingWorkPermit.lastModifiedDate">{{ formatDateLong(liftingWorkPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.liftingWorkPermit.workPermit') }}</span>
           </dt>
           <dd>

@@ -76,7 +76,11 @@ public class WarehouseQueryService extends QueryService<Warehouse> {
                     buildRangeSpecification(criteria.getId(), Warehouse_.id),
                     buildStringSpecification(criteria.getCode(), Warehouse_.code),
                     buildStringSpecification(criteria.getDescription(), Warehouse_.description),
-                    buildStringSpecification(criteria.getMemo(), Warehouse_.memo)
+                    buildStringSpecification(criteria.getMemo(), Warehouse_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), Warehouse_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), Warehouse_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), Warehouse_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), Warehouse_.lastModifiedDate)
                 )
             );
         }

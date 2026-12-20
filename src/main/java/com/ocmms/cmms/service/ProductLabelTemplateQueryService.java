@@ -92,6 +92,10 @@ public class ProductLabelTemplateQueryService extends QueryService<ProductLabelT
                     buildStringSpecification(criteria.getLabelDesc(), ProductLabelTemplate_.labelDesc),
                     buildStringSpecification(criteria.getCode(), ProductLabelTemplate_.code),
                     buildStringSpecification(criteria.getMemo(), ProductLabelTemplate_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProductLabelTemplate_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProductLabelTemplate_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProductLabelTemplate_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProductLabelTemplate_.lastModifiedDate),
                     buildSpecification(criteria.getDevelopedById(), root ->
                         root.join(ProductLabelTemplate_.developedBy, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

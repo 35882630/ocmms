@@ -11,6 +11,7 @@ import { type IPlantSection } from '@/shared/model/plant-section.model';
 import { type IProcurementInformation } from '@/shared/model/procurement-information.model';
 import { type IRegulatoryType } from '@/shared/model/regulatory-type.model';
 import { type IUnitOfMeasure } from '@/shared/model/unit-of-measure.model';
+import { type IWorkTask } from '@/shared/model/work-task.model';
 
 export interface IEquipment {
   id?: number;
@@ -28,6 +29,10 @@ export interface IEquipment {
   warrantyStartDate?: Date | null;
   warrantyEndDate?: Date | null;
   disposedDate?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   manufacturer?: IOrganization | null;
   plantSection?: IPlantSection | null;
   equipmentCategory?: IEquipmentCategory | null;
@@ -41,6 +46,7 @@ export interface IEquipment {
   owner?: IOrganizationMember | null;
   fixedAsset?: IFixedAsset | null;
   materialInventory?: IMaterialInventory | null;
+  workTasks?: IWorkTask[] | null;
 }
 
 export class Equipment implements IEquipment {
@@ -60,6 +66,10 @@ export class Equipment implements IEquipment {
     public warrantyStartDate?: Date | null,
     public warrantyEndDate?: Date | null,
     public disposedDate?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public manufacturer?: IOrganization | null,
     public plantSection?: IPlantSection | null,
     public equipmentCategory?: IEquipmentCategory | null,
@@ -73,6 +83,7 @@ export class Equipment implements IEquipment {
     public owner?: IOrganizationMember | null,
     public fixedAsset?: IFixedAsset | null,
     public materialInventory?: IMaterialInventory | null,
+    public workTasks?: IWorkTask[] | null,
   ) {
     this.ehssCritical = this.ehssCritical ?? false;
     this.regulatory = this.regulatory ?? false;

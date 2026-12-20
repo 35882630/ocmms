@@ -96,6 +96,18 @@ class DocumentChangeResourceIT {
     private static final String DEFAULT_AFTER_METADATA = "AAAAAAAAAA";
     private static final String UPDATED_AFTER_METADATA = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/document-changes";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -148,7 +160,11 @@ class DocumentChangeResourceIT {
             .previousContentHash(DEFAULT_PREVIOUS_CONTENT_HASH)
             .currentContentHash(DEFAULT_CURRENT_CONTENT_HASH)
             .beforeMetadata(DEFAULT_BEFORE_METADATA)
-            .afterMetadata(DEFAULT_AFTER_METADATA);
+            .afterMetadata(DEFAULT_AFTER_METADATA)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         Document document;
         if (TestUtil.findAll(em, Document.class).isEmpty()) {
@@ -193,7 +209,11 @@ class DocumentChangeResourceIT {
             .previousContentHash(UPDATED_PREVIOUS_CONTENT_HASH)
             .currentContentHash(UPDATED_CURRENT_CONTENT_HASH)
             .beforeMetadata(UPDATED_BEFORE_METADATA)
-            .afterMetadata(UPDATED_AFTER_METADATA);
+            .afterMetadata(UPDATED_AFTER_METADATA)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         Document document;
         if (TestUtil.findAll(em, Document.class).isEmpty()) {
@@ -348,7 +368,11 @@ class DocumentChangeResourceIT {
             .andExpect(jsonPath("$.[*].previousContentHash").value(hasItem(DEFAULT_PREVIOUS_CONTENT_HASH)))
             .andExpect(jsonPath("$.[*].currentContentHash").value(hasItem(DEFAULT_CURRENT_CONTENT_HASH)))
             .andExpect(jsonPath("$.[*].beforeMetadata").value(hasItem(DEFAULT_BEFORE_METADATA)))
-            .andExpect(jsonPath("$.[*].afterMetadata").value(hasItem(DEFAULT_AFTER_METADATA)));
+            .andExpect(jsonPath("$.[*].afterMetadata").value(hasItem(DEFAULT_AFTER_METADATA)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -393,7 +417,11 @@ class DocumentChangeResourceIT {
             .andExpect(jsonPath("$.previousContentHash").value(DEFAULT_PREVIOUS_CONTENT_HASH))
             .andExpect(jsonPath("$.currentContentHash").value(DEFAULT_CURRENT_CONTENT_HASH))
             .andExpect(jsonPath("$.beforeMetadata").value(DEFAULT_BEFORE_METADATA))
-            .andExpect(jsonPath("$.afterMetadata").value(DEFAULT_AFTER_METADATA));
+            .andExpect(jsonPath("$.afterMetadata").value(DEFAULT_AFTER_METADATA))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1173,6 +1201,190 @@ class DocumentChangeResourceIT {
 
     @Test
     @Transactional
+    void getAllDocumentChangesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdBy equals to
+        defaultDocumentChangeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdBy in
+        defaultDocumentChangeFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdBy is not null
+        defaultDocumentChangeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdBy contains
+        defaultDocumentChangeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdBy does not contain
+        defaultDocumentChangeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdDate equals to
+        defaultDocumentChangeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdDate in
+        defaultDocumentChangeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where createdDate is not null
+        defaultDocumentChangeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedBy equals to
+        defaultDocumentChangeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedBy in
+        defaultDocumentChangeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedBy is not null
+        defaultDocumentChangeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedBy contains
+        defaultDocumentChangeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedBy does not contain
+        defaultDocumentChangeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedDate equals to
+        defaultDocumentChangeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedDate in
+        defaultDocumentChangeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentChangesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocumentChange = documentChangeRepository.saveAndFlush(documentChange);
+
+        // Get all the documentChangeList where lastModifiedDate is not null
+        defaultDocumentChangeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllDocumentChangesByDocumentIsEqualToSomething() throws Exception {
         Document document;
         if (TestUtil.findAll(em, Document.class).isEmpty()) {
@@ -1264,7 +1476,11 @@ class DocumentChangeResourceIT {
             .andExpect(jsonPath("$.[*].previousContentHash").value(hasItem(DEFAULT_PREVIOUS_CONTENT_HASH)))
             .andExpect(jsonPath("$.[*].currentContentHash").value(hasItem(DEFAULT_CURRENT_CONTENT_HASH)))
             .andExpect(jsonPath("$.[*].beforeMetadata").value(hasItem(DEFAULT_BEFORE_METADATA)))
-            .andExpect(jsonPath("$.[*].afterMetadata").value(hasItem(DEFAULT_AFTER_METADATA)));
+            .andExpect(jsonPath("$.[*].afterMetadata").value(hasItem(DEFAULT_AFTER_METADATA)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restDocumentChangeMockMvc
@@ -1326,7 +1542,11 @@ class DocumentChangeResourceIT {
             .previousContentHash(UPDATED_PREVIOUS_CONTENT_HASH)
             .currentContentHash(UPDATED_CURRENT_CONTENT_HASH)
             .beforeMetadata(UPDATED_BEFORE_METADATA)
-            .afterMetadata(UPDATED_AFTER_METADATA);
+            .afterMetadata(UPDATED_AFTER_METADATA)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DocumentChangeDTO documentChangeDTO = documentChangeMapper.toDto(updatedDocumentChange);
 
         restDocumentChangeMockMvc
@@ -1423,7 +1643,9 @@ class DocumentChangeResourceIT {
             .currentTitle(UPDATED_CURRENT_TITLE)
             .previousParentCode(UPDATED_PREVIOUS_PARENT_CODE)
             .currentContentHash(UPDATED_CURRENT_CONTENT_HASH)
-            .beforeMetadata(UPDATED_BEFORE_METADATA);
+            .beforeMetadata(UPDATED_BEFORE_METADATA)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDocumentChangeMockMvc
             .perform(
@@ -1468,7 +1690,11 @@ class DocumentChangeResourceIT {
             .previousContentHash(UPDATED_PREVIOUS_CONTENT_HASH)
             .currentContentHash(UPDATED_CURRENT_CONTENT_HASH)
             .beforeMetadata(UPDATED_BEFORE_METADATA)
-            .afterMetadata(UPDATED_AFTER_METADATA);
+            .afterMetadata(UPDATED_AFTER_METADATA)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDocumentChangeMockMvc
             .perform(

@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IRewardRecognition } from '@/shared/model/reward-recognition.model';
 
 import RewardRecognitionService from './reward-recognition.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'RewardRecognition',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const rewardRecognitionService = inject('rewardRecognitionService', () => new RewardRecognitionService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveRewardRecognitions,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

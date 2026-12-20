@@ -16,6 +16,10 @@ export interface IElectricityConsumption {
   currentReading?: number | null;
   consumptionKwh?: number | null;
   recordQuality?: keyof typeof ConsumptionRecordQuality | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   meter?: IUtilityMeter | null;
   plantSection?: IPlantSection | null;
   uom?: IUnitOfMeasure | null;
@@ -35,6 +39,10 @@ export class ElectricityConsumption implements IElectricityConsumption {
     public currentReading?: number | null,
     public consumptionKwh?: number | null,
     public recordQuality?: keyof typeof ConsumptionRecordQuality | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public meter?: IUtilityMeter | null,
     public plantSection?: IPlantSection | null,
     public uom?: IUnitOfMeasure | null,

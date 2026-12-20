@@ -31,6 +31,30 @@
             <span v-if="workPermitPpe.verifiedAt">{{ formatDateLong(workPermitPpe.verifiedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workPermitPpe.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermitPpe.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitPpe.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermitPpe.createdDate">{{ formatDateLong(workPermitPpe.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitPpe.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermitPpe.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitPpe.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermitPpe.lastModifiedDate">{{ formatDateLong(workPermitPpe.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workPermitPpe.workPermit') }}</span>
           </dt>
           <dd>

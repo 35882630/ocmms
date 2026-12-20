@@ -41,6 +41,7 @@ public class AssetStatusServiceImpl implements AssetStatusService {
     public AssetStatusDTO update(AssetStatusDTO assetStatusDTO) {
         LOG.debug("Request to update AssetStatus : {}", assetStatusDTO);
         AssetStatus assetStatus = assetStatusMapper.toEntity(assetStatusDTO);
+        assetStatus.setIsPersisted();
         assetStatus = assetStatusRepository.save(assetStatus);
         return assetStatusMapper.toDto(assetStatus);
     }

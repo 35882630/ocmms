@@ -79,12 +79,36 @@
             <span v-if="workHourSummary.calculatedAt">{{ formatDateLong(workHourSummary.calculatedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workHourSummary.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workHourSummary.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workHourSummary.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workHourSummary.createdDate">{{ formatDateLong(workHourSummary.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workHourSummary.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workHourSummary.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workHourSummary.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workHourSummary.lastModifiedDate">{{ formatDateLong(workHourSummary.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workHourSummary.member') }}</span>
           </dt>
           <dd>
             <div v-if="workHourSummary.member">
               <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: workHourSummary.member.id } }">{{
-                workHourSummary.member.personnelId
+                workHourSummary.member.fullName
               }}</router-link>
             </div>
           </dd>

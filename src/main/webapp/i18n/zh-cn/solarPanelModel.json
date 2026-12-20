@@ -28,7 +28,11 @@
       "maxPowerVoltageV": "Max Power Voltage V",
       "maxPowerCurrentA": "Max Power Current A",
       "powerTemperatureCoefficientPctPerC": "Power Temperature Coefficient Pct Per C",
-      "warrantyYears": "Warranty Years"
+      "warrantyYears": "Warranty Years",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

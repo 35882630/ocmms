@@ -12,11 +12,23 @@ public class OverhaulStandardTestSamples {
     private static final AtomicInteger intCount = new AtomicInteger(random.nextInt() + 2 * Short.MAX_VALUE);
 
     public static OverhaulStandard getOverhaulStandardSample1() {
-        return new OverhaulStandard().id(1L).standardCode("standardCode1").name("name1").version(1);
+        return new OverhaulStandard()
+            .id(1L)
+            .standardCode("standardCode1")
+            .name("name1")
+            .version(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static OverhaulStandard getOverhaulStandardSample2() {
-        return new OverhaulStandard().id(2L).standardCode("standardCode2").name("name2").version(2);
+        return new OverhaulStandard()
+            .id(2L)
+            .standardCode("standardCode2")
+            .name("name2")
+            .version(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static OverhaulStandard getOverhaulStandardRandomSampleGenerator() {
@@ -24,6 +36,8 @@ public class OverhaulStandardTestSamples {
             .id(longCount.incrementAndGet())
             .standardCode(UUID.randomUUID().toString())
             .name(UUID.randomUUID().toString())
-            .version(intCount.incrementAndGet());
+            .version(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

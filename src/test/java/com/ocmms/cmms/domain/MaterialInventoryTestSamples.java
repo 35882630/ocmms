@@ -17,7 +17,9 @@ public class MaterialInventoryTestSamples {
             .name("name1")
             .shortDescription("shortDescription1")
             .longDescription("longDescription1")
-            .instockRequirement("instockRequirement1");
+            .instockRequirement("instockRequirement1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static MaterialInventory getMaterialInventorySample2() {
@@ -28,7 +30,9 @@ public class MaterialInventoryTestSamples {
             .name("name2")
             .shortDescription("shortDescription2")
             .longDescription("longDescription2")
-            .instockRequirement("instockRequirement2");
+            .instockRequirement("instockRequirement2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static MaterialInventory getMaterialInventoryRandomSampleGenerator() {
@@ -39,6 +43,8 @@ public class MaterialInventoryTestSamples {
             .name(UUID.randomUUID().toString())
             .shortDescription(UUID.randomUUID().toString())
             .longDescription(UUID.randomUUID().toString())
-            .instockRequirement(UUID.randomUUID().toString());
+            .instockRequirement(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -10,14 +10,18 @@ public class TotalFinishedGoodsTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static TotalFinishedGoods getTotalFinishedGoodsSample1() {
-        return new TotalFinishedGoods().id(1L).memo("memo1");
+        return new TotalFinishedGoods().id(1L).memo("memo1").createdBy("createdBy1").lastModifiedBy("lastModifiedBy1");
     }
 
     public static TotalFinishedGoods getTotalFinishedGoodsSample2() {
-        return new TotalFinishedGoods().id(2L).memo("memo2");
+        return new TotalFinishedGoods().id(2L).memo("memo2").createdBy("createdBy2").lastModifiedBy("lastModifiedBy2");
     }
 
     public static TotalFinishedGoods getTotalFinishedGoodsRandomSampleGenerator() {
-        return new TotalFinishedGoods().id(longCount.incrementAndGet()).memo(UUID.randomUUID().toString());
+        return new TotalFinishedGoods()
+            .id(longCount.incrementAndGet())
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

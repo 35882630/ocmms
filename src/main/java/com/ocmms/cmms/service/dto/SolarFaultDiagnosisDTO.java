@@ -7,6 +7,7 @@ import jakarta.persistence.Lob;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -53,6 +54,14 @@ public class SolarFaultDiagnosisDTO implements Serializable {
 
     @Lob
     private String evidence;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private SolarInverterDTO inverter;
@@ -187,6 +196,38 @@ public class SolarFaultDiagnosisDTO implements Serializable {
         this.evidence = evidence;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public SolarInverterDTO getInverter() {
         return inverter;
     }
@@ -244,6 +285,10 @@ public class SolarFaultDiagnosisDTO implements Serializable {
             ", summary='" + getSummary() + "'" +
             ", recommendation='" + getRecommendation() + "'" +
             ", evidence='" + getEvidence() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", inverter=" + getInverter() +
             ", dcArray=" + getDcArray() +
             "}";

@@ -17,6 +17,10 @@ export interface IUtilityCostRecord {
   invoiceNumber?: string | null;
   recordedAt?: Date;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   meter?: IUtilityMeter;
   currency?: ICurrency;
 }
@@ -37,6 +41,10 @@ export class UtilityCostRecord implements IUtilityCostRecord {
     public invoiceNumber?: string | null,
     public recordedAt?: Date,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public meter?: IUtilityMeter,
     public currency?: ICurrency,
   ) {}

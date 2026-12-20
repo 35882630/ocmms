@@ -89,6 +89,7 @@ public class MaintenanceConditionRuleResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        maintenanceConditionRule.setIsPersisted();
         maintenanceConditionRule = maintenanceConditionRuleRepository.save(maintenanceConditionRule);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, maintenanceConditionRule.getId().toString()))
@@ -138,6 +139,10 @@ public class MaintenanceConditionRuleResource {
                 updateIfPresent(existingMaintenanceConditionRule::setPersistenceMinutes, maintenanceConditionRule.getPersistenceMinutes());
                 updateIfPresent(existingMaintenanceConditionRule::setEnabled, maintenanceConditionRule.getEnabled());
                 updateIfPresent(existingMaintenanceConditionRule::setMemo, maintenanceConditionRule.getMemo());
+                updateIfPresent(existingMaintenanceConditionRule::setCreatedBy, maintenanceConditionRule.getCreatedBy());
+                updateIfPresent(existingMaintenanceConditionRule::setCreatedDate, maintenanceConditionRule.getCreatedDate());
+                updateIfPresent(existingMaintenanceConditionRule::setLastModifiedBy, maintenanceConditionRule.getLastModifiedBy());
+                updateIfPresent(existingMaintenanceConditionRule::setLastModifiedDate, maintenanceConditionRule.getLastModifiedDate());
 
                 return existingMaintenanceConditionRule;
             })

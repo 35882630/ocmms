@@ -76,7 +76,11 @@ public class EquipmentStatusQueryService extends QueryService<EquipmentStatus> {
                     buildRangeSpecification(criteria.getId(), EquipmentStatus_.id),
                     buildStringSpecification(criteria.getCode(), EquipmentStatus_.code),
                     buildStringSpecification(criteria.getDescription(), EquipmentStatus_.description),
-                    buildStringSpecification(criteria.getMemo(), EquipmentStatus_.memo)
+                    buildStringSpecification(criteria.getMemo(), EquipmentStatus_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), EquipmentStatus_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), EquipmentStatus_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), EquipmentStatus_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), EquipmentStatus_.lastModifiedDate)
                 )
             );
         }

@@ -46,6 +46,8 @@ export default defineComponent({
         const res = await workPermitApprovalService().find(workPermitApprovalId);
         res.assignedAt = new Date(res.assignedAt);
         res.decidedAt = new Date(res.decidedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workPermitApproval.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -89,6 +91,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       decidedAt: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

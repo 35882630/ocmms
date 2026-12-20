@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.LowTemperatureWorkPermitDTO;
 import com.ocmms.cmms.service.mapper.LowTemperatureWorkPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -67,6 +68,18 @@ class LowTemperatureWorkPermitResourceIT {
     private static final Boolean DEFAULT_BUDDY_ASSIGNED = false;
     private static final Boolean UPDATED_BUDDY_ASSIGNED = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/low-temperature-work-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -112,7 +125,11 @@ class LowTemperatureWorkPermitResourceIT {
             .warmUpBreakPlan(DEFAULT_WARM_UP_BREAK_PLAN)
             .emergencyWarmingPlan(DEFAULT_EMERGENCY_WARMING_PLAN)
             .buddySystemRequired(DEFAULT_BUDDY_SYSTEM_REQUIRED)
-            .buddyAssigned(DEFAULT_BUDDY_ASSIGNED);
+            .buddyAssigned(DEFAULT_BUDDY_ASSIGNED)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -140,7 +157,11 @@ class LowTemperatureWorkPermitResourceIT {
             .warmUpBreakPlan(UPDATED_WARM_UP_BREAK_PLAN)
             .emergencyWarmingPlan(UPDATED_EMERGENCY_WARMING_PLAN)
             .buddySystemRequired(UPDATED_BUDDY_SYSTEM_REQUIRED)
-            .buddyAssigned(UPDATED_BUDDY_ASSIGNED);
+            .buddyAssigned(UPDATED_BUDDY_ASSIGNED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -367,7 +388,11 @@ class LowTemperatureWorkPermitResourceIT {
             .andExpect(jsonPath("$.[*].warmUpBreakPlan").value(hasItem(DEFAULT_WARM_UP_BREAK_PLAN)))
             .andExpect(jsonPath("$.[*].emergencyWarmingPlan").value(hasItem(DEFAULT_EMERGENCY_WARMING_PLAN)))
             .andExpect(jsonPath("$.[*].buddySystemRequired").value(hasItem(DEFAULT_BUDDY_SYSTEM_REQUIRED)))
-            .andExpect(jsonPath("$.[*].buddyAssigned").value(hasItem(DEFAULT_BUDDY_ASSIGNED)));
+            .andExpect(jsonPath("$.[*].buddyAssigned").value(hasItem(DEFAULT_BUDDY_ASSIGNED)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -405,7 +430,11 @@ class LowTemperatureWorkPermitResourceIT {
             .andExpect(jsonPath("$.warmUpBreakPlan").value(DEFAULT_WARM_UP_BREAK_PLAN))
             .andExpect(jsonPath("$.emergencyWarmingPlan").value(DEFAULT_EMERGENCY_WARMING_PLAN))
             .andExpect(jsonPath("$.buddySystemRequired").value(DEFAULT_BUDDY_SYSTEM_REQUIRED))
-            .andExpect(jsonPath("$.buddyAssigned").value(DEFAULT_BUDDY_ASSIGNED));
+            .andExpect(jsonPath("$.buddyAssigned").value(DEFAULT_BUDDY_ASSIGNED))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -436,7 +465,11 @@ class LowTemperatureWorkPermitResourceIT {
             .warmUpBreakPlan(UPDATED_WARM_UP_BREAK_PLAN)
             .emergencyWarmingPlan(UPDATED_EMERGENCY_WARMING_PLAN)
             .buddySystemRequired(UPDATED_BUDDY_SYSTEM_REQUIRED)
-            .buddyAssigned(UPDATED_BUDDY_ASSIGNED);
+            .buddyAssigned(UPDATED_BUDDY_ASSIGNED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         LowTemperatureWorkPermitDTO lowTemperatureWorkPermitDTO = lowTemperatureWorkPermitMapper.toDto(updatedLowTemperatureWorkPermit);
 
         restLowTemperatureWorkPermitMockMvc
@@ -531,7 +564,11 @@ class LowTemperatureWorkPermitResourceIT {
             .thermalProtectionAvailable(UPDATED_THERMAL_PROTECTION_AVAILABLE)
             .warmUpBreakPlan(UPDATED_WARM_UP_BREAK_PLAN)
             .buddySystemRequired(UPDATED_BUDDY_SYSTEM_REQUIRED)
-            .buddyAssigned(UPDATED_BUDDY_ASSIGNED);
+            .buddyAssigned(UPDATED_BUDDY_ASSIGNED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLowTemperatureWorkPermitMockMvc
             .perform(
@@ -569,7 +606,11 @@ class LowTemperatureWorkPermitResourceIT {
             .warmUpBreakPlan(UPDATED_WARM_UP_BREAK_PLAN)
             .emergencyWarmingPlan(UPDATED_EMERGENCY_WARMING_PLAN)
             .buddySystemRequired(UPDATED_BUDDY_SYSTEM_REQUIRED)
-            .buddyAssigned(UPDATED_BUDDY_ASSIGNED);
+            .buddyAssigned(UPDATED_BUDDY_ASSIGNED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLowTemperatureWorkPermitMockMvc
             .perform(

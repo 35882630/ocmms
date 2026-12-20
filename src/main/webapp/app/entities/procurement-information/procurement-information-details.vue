@@ -55,6 +55,30 @@
             <span>{{ procurementInformation.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.procurementInformation.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ procurementInformation.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.procurementInformation.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="procurementInformation.createdDate">{{ formatDateLong(procurementInformation.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.procurementInformation.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ procurementInformation.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.procurementInformation.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="procurementInformation.lastModifiedDate">{{ formatDateLong(procurementInformation.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.procurementInformation.requester') }}</span>
           </dt>
           <dd>
@@ -120,7 +144,7 @@
           <dd>
             <div v-if="procurementInformation.supplier">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: procurementInformation.supplier.id } }">{{
-                procurementInformation.supplier.description
+                procurementInformation.supplier.orgName
               }}</router-link>
             </div>
           </dd>

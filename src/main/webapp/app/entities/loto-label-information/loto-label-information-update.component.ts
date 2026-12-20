@@ -51,6 +51,8 @@ export default defineComponent({
         res.developedDate = new Date(res.developedDate);
         res.reviewedDate = new Date(res.reviewedDate);
         res.releasedDate = new Date(res.releasedDate);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         lotoLabelInformation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -97,6 +99,10 @@ export default defineComponent({
       processComment: {},
       releasedDate: {},
       version: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       developedBy: {},
       reviewedBy: {},
       releasedBy: {},

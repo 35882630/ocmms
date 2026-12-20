@@ -82,7 +82,11 @@ public class AccessControlDoorQueryService extends QueryService<AccessControlDoo
                     buildStringSpecification(criteria.getMemo(), AccessControlDoor_.memo),
                     buildStringSpecification(criteria.getDescription(), AccessControlDoor_.description),
                     buildSpecification(criteria.getFunctionType(), AccessControlDoor_.functionType),
-                    buildStringSpecification(criteria.getInAndOutType(), AccessControlDoor_.inAndOutType)
+                    buildStringSpecification(criteria.getInAndOutType(), AccessControlDoor_.inAndOutType),
+                    buildStringSpecification(criteria.getCreatedBy(), AccessControlDoor_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), AccessControlDoor_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), AccessControlDoor_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AccessControlDoor_.lastModifiedDate)
                 )
             );
         }

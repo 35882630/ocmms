@@ -81,6 +81,10 @@ public class MailTemplateQueryService extends QueryService<MailTemplate> {
                     buildStringSpecification(criteria.getName(), MailTemplate_.name),
                     buildStringSpecification(criteria.getRecepientAddress(), MailTemplate_.recepientAddress),
                     buildStringSpecification(criteria.getCopyAddress(), MailTemplate_.copyAddress),
+                    buildStringSpecification(criteria.getCreatedBy(), MailTemplate_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), MailTemplate_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), MailTemplate_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), MailTemplate_.lastModifiedDate),
                     buildSpecification(criteria.getReportTemplateId(), root ->
                         root.join(MailTemplate_.reportTemplates, JoinType.LEFT).get(ReportTemplate_.id)
                     )

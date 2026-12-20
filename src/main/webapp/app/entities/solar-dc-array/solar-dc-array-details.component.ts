@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ISolarDcArray } from '@/shared/model/solar-dc-array.model';
 
 import SolarDcArrayService from './solar-dc-array.service';
@@ -10,6 +11,7 @@ import SolarDcArrayService from './solar-dc-array.service';
 export default defineComponent({
   name: 'SolarDcArrayDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const solarDcArrayService = inject('solarDcArrayService', () => new SolarDcArrayService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       solarDcArray,
 
       previousState,

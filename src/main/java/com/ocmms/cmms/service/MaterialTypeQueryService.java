@@ -75,7 +75,11 @@ public class MaterialTypeQueryService extends QueryService<MaterialType> {
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), MaterialType_.id),
                     buildStringSpecification(criteria.getCode(), MaterialType_.code),
-                    buildStringSpecification(criteria.getDescription(), MaterialType_.description)
+                    buildStringSpecification(criteria.getDescription(), MaterialType_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), MaterialType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), MaterialType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), MaterialType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), MaterialType_.lastModifiedDate)
                 )
             );
         }

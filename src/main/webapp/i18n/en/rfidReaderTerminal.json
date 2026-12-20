@@ -33,6 +33,10 @@
       "firmwareVersion": "Firmware Version",
       "enabled": "Enabled",
       "lastHeartbeatAt": "Last Heartbeat At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "warehouse": "Warehouse",
       "functionalLocation": "Functional Location"
     }

@@ -27,6 +27,10 @@
       "validFrom": "Valid From",
       "validTo": "Valid To",
       "active": "Active",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "inverter": "Inverter",
       "panelModel": "Panel Model"
     }

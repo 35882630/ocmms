@@ -90,7 +90,9 @@ public class FixedAssetInventoryAsserts {
             .satisfies(a ->
                 assertThat(a.getIncludeDisposedAssets()).as("check includeDisposedAssets").isEqualTo(expected.getIncludeDisposedAssets())
             )
-            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()));
+            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

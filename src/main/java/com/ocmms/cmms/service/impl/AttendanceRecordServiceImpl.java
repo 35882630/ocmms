@@ -46,6 +46,7 @@ public class AttendanceRecordServiceImpl implements AttendanceRecordService {
     public AttendanceRecordDTO update(AttendanceRecordDTO attendanceRecordDTO) {
         LOG.debug("Request to update AttendanceRecord : {}", attendanceRecordDTO);
         AttendanceRecord attendanceRecord = attendanceRecordMapper.toEntity(attendanceRecordDTO);
+        attendanceRecord.setIsPersisted();
         attendanceRecord = attendanceRecordRepository.save(attendanceRecord);
         return attendanceRecordMapper.toDto(attendanceRecord);
     }

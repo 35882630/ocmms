@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ISolarDcArray } from '@/shared/model/solar-dc-array.model';
 
 import SolarDcArrayService from './solar-dc-array.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'SolarDcArray',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const solarDcArrayService = inject('solarDcArrayService', () => new SolarDcArrayService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveSolarDcArrays,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

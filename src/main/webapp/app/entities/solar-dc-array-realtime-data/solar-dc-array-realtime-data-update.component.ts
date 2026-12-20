@@ -35,6 +35,8 @@ export default defineComponent({
       try {
         const res = await solarDcArrayRealtimeDataService().find(solarDcArrayRealtimeDataId);
         res.sampledAt = new Date(res.sampledAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarDcArrayRealtimeData.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -66,6 +68,10 @@ export default defineComponent({
       powerKw: {},
       normalizedOutputPct: {},
       alarmCode: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       dcArray: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

@@ -88,6 +88,7 @@ public class MaintenanceStandardResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        maintenanceStandard.setIsPersisted();
         maintenanceStandard = maintenanceStandardRepository.save(maintenanceStandard);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, maintenanceStandard.getId().toString()))
@@ -138,6 +139,10 @@ public class MaintenanceStandardResource {
                 updateIfPresent(existingMaintenanceStandard::setValidTo, maintenanceStandard.getValidTo());
                 updateIfPresent(existingMaintenanceStandard::setApprovedAt, maintenanceStandard.getApprovedAt());
                 updateIfPresent(existingMaintenanceStandard::setNotes, maintenanceStandard.getNotes());
+                updateIfPresent(existingMaintenanceStandard::setCreatedBy, maintenanceStandard.getCreatedBy());
+                updateIfPresent(existingMaintenanceStandard::setCreatedDate, maintenanceStandard.getCreatedDate());
+                updateIfPresent(existingMaintenanceStandard::setLastModifiedBy, maintenanceStandard.getLastModifiedBy());
+                updateIfPresent(existingMaintenanceStandard::setLastModifiedDate, maintenanceStandard.getLastModifiedDate());
 
                 return existingMaintenanceStandard;
             })

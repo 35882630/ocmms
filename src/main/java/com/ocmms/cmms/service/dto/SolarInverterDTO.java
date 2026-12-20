@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.SolarInverterStatus;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.Objects;
@@ -40,6 +41,14 @@ public class SolarInverterDTO implements Serializable {
     private SolarInverterStatus status;
 
     private ZonedDateTime lastCommunicationAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private SolarPowerStationDTO station;
@@ -140,6 +149,38 @@ public class SolarInverterDTO implements Serializable {
         this.lastCommunicationAt = lastCommunicationAt;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public SolarPowerStationDTO getStation() {
         return station;
     }
@@ -185,6 +226,10 @@ public class SolarInverterDTO implements Serializable {
             ", commissionedAt='" + getCommissionedAt() + "'" +
             ", status='" + getStatus() + "'" +
             ", lastCommunicationAt='" + getLastCommunicationAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", station=" + getStation() +
             "}";
     }

@@ -84,7 +84,11 @@ public class LotoGeneralInformationQueryService extends QueryService<LotoGeneral
                     buildStringSpecification(criteria.getShutdown(), LotoGeneralInformation_.shutdown),
                     buildStringSpecification(criteria.getTitle(), LotoGeneralInformation_.title),
                     buildStringSpecification(criteria.getExecution(), LotoGeneralInformation_.execution),
-                    buildStringSpecification(criteria.getPointReminder(), LotoGeneralInformation_.pointReminder)
+                    buildStringSpecification(criteria.getPointReminder(), LotoGeneralInformation_.pointReminder),
+                    buildStringSpecification(criteria.getCreatedBy(), LotoGeneralInformation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), LotoGeneralInformation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), LotoGeneralInformation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), LotoGeneralInformation_.lastModifiedDate)
                 )
             );
         }

@@ -43,6 +43,7 @@ public class DocumentServiceImpl implements DocumentService {
     public DocumentDTO update(DocumentDTO documentDTO) {
         LOG.debug("Request to update Document : {}", documentDTO);
         Document document = documentMapper.toEntity(documentDTO);
+        document.setIsPersisted();
         document = documentRepository.save(document);
         return documentMapper.toDto(document);
     }

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IPurchaseRequestCategory } from '@/shared/model/purchase-request-category.model';
 
 import PurchaseRequestCategoryService from './purchase-request-category.service';
@@ -10,6 +11,7 @@ import PurchaseRequestCategoryService from './purchase-request-category.service'
 export default defineComponent({
   name: 'PurchaseRequestCategoryDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const purchaseRequestCategoryService = inject('purchaseRequestCategoryService', () => new PurchaseRequestCategoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       purchaseRequestCategory,
 
       previousState,

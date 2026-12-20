@@ -12,6 +12,10 @@ export interface IProjectExecutionRecord {
   nextSteps?: string | null;
   status?: keyof typeof ProjectExecutionStatus;
   recordedAt?: Date;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   projectTask?: IProjectTask;
   recordedBy?: IOrganizationMember;
 }
@@ -27,6 +31,10 @@ export class ProjectExecutionRecord implements IProjectExecutionRecord {
     public nextSteps?: string | null,
     public status?: keyof typeof ProjectExecutionStatus,
     public recordedAt?: Date,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public projectTask?: IProjectTask,
     public recordedBy?: IOrganizationMember,
   ) {}

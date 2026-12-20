@@ -14,6 +14,7 @@ import com.ocmms.cmms.repository.PpeTypeRepository;
 import com.ocmms.cmms.service.dto.PpeTypeDTO;
 import com.ocmms.cmms.service.mapper.PpeTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -53,6 +54,18 @@ class PpeTypeResourceIT {
     private static final Boolean DEFAULT_ACTIVE = false;
     private static final Boolean UPDATED_ACTIVE = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/ppe-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -91,7 +104,11 @@ class PpeTypeResourceIT {
             .category(DEFAULT_CATEGORY)
             .description(DEFAULT_DESCRIPTION)
             .standard(DEFAULT_STANDARD)
-            .active(DEFAULT_ACTIVE);
+            .active(DEFAULT_ACTIVE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -107,7 +124,11 @@ class PpeTypeResourceIT {
             .category(UPDATED_CATEGORY)
             .description(UPDATED_DESCRIPTION)
             .standard(UPDATED_STANDARD)
-            .active(UPDATED_ACTIVE);
+            .active(UPDATED_ACTIVE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -250,7 +271,11 @@ class PpeTypeResourceIT {
             .andExpect(jsonPath("$.[*].category").value(hasItem(DEFAULT_CATEGORY.toString())))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].standard").value(hasItem(DEFAULT_STANDARD)))
-            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)));
+            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -270,7 +295,11 @@ class PpeTypeResourceIT {
             .andExpect(jsonPath("$.category").value(DEFAULT_CATEGORY.toString()))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.standard").value(DEFAULT_STANDARD))
-            .andExpect(jsonPath("$.active").value(DEFAULT_ACTIVE));
+            .andExpect(jsonPath("$.active").value(DEFAULT_ACTIVE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -551,6 +580,184 @@ class PpeTypeResourceIT {
         defaultPpeTypeFiltering("active.specified=true", "active.specified=false");
     }
 
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdBy equals to
+        defaultPpeTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdBy in
+        defaultPpeTypeFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdBy is not null
+        defaultPpeTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdBy contains
+        defaultPpeTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdBy does not contain
+        defaultPpeTypeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdDate equals to
+        defaultPpeTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdDate in
+        defaultPpeTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where createdDate is not null
+        defaultPpeTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedBy equals to
+        defaultPpeTypeFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedBy in
+        defaultPpeTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedBy is not null
+        defaultPpeTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedBy contains
+        defaultPpeTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedBy does not contain
+        defaultPpeTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedDate equals to
+        defaultPpeTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedDate in
+        defaultPpeTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPpeTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPpeType = ppeTypeRepository.saveAndFlush(ppeType);
+
+        // Get all the ppeTypeList where lastModifiedDate is not null
+        defaultPpeTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultPpeTypeFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultPpeTypeShouldBeFound(shouldBeFound);
         defaultPpeTypeShouldNotBeFound(shouldNotBeFound);
@@ -570,7 +777,11 @@ class PpeTypeResourceIT {
             .andExpect(jsonPath("$.[*].category").value(hasItem(DEFAULT_CATEGORY.toString())))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].standard").value(hasItem(DEFAULT_STANDARD)))
-            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)));
+            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restPpeTypeMockMvc
@@ -624,7 +835,11 @@ class PpeTypeResourceIT {
             .category(UPDATED_CATEGORY)
             .description(UPDATED_DESCRIPTION)
             .standard(UPDATED_STANDARD)
-            .active(UPDATED_ACTIVE);
+            .active(UPDATED_ACTIVE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         PpeTypeDTO ppeTypeDTO = ppeTypeMapper.toDto(updatedPpeType);
 
         restPpeTypeMockMvc
@@ -710,7 +925,12 @@ class PpeTypeResourceIT {
         PpeType partialUpdatedPpeType = new PpeType();
         partialUpdatedPpeType.setId(ppeType.getId());
 
-        partialUpdatedPpeType.category(UPDATED_CATEGORY).description(UPDATED_DESCRIPTION).standard(UPDATED_STANDARD).active(UPDATED_ACTIVE);
+        partialUpdatedPpeType
+            .category(UPDATED_CATEGORY)
+            .description(UPDATED_DESCRIPTION)
+            .standard(UPDATED_STANDARD)
+            .active(UPDATED_ACTIVE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPpeTypeMockMvc
             .perform(
@@ -744,7 +964,11 @@ class PpeTypeResourceIT {
             .category(UPDATED_CATEGORY)
             .description(UPDATED_DESCRIPTION)
             .standard(UPDATED_STANDARD)
-            .active(UPDATED_ACTIVE);
+            .active(UPDATED_ACTIVE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPpeTypeMockMvc
             .perform(

@@ -85,6 +85,30 @@
             <span>{{ t$('ocmmsApp.ChartType.' + dashboardSubTopic.chartType) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.dashboardSubTopic.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ dashboardSubTopic.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardSubTopic.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="dashboardSubTopic.createdDate">{{ formatDateLong(dashboardSubTopic.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardSubTopic.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ dashboardSubTopic.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardSubTopic.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="dashboardSubTopic.lastModifiedDate">{{ formatDateLong(dashboardSubTopic.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.dashboardSubTopic.dashboardTopic') }}</span>
           </dt>
           <dd>

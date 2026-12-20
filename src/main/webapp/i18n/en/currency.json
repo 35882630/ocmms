@@ -20,7 +20,11 @@
       "id": "ID",
       "code": "Code",
       "showabled": "Showabled",
-      "description": "Description"
+      "description": "Description",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

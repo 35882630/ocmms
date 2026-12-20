@@ -17,6 +17,7 @@ import com.ocmms.cmms.service.ReportTemplateService;
 import com.ocmms.cmms.service.dto.ReportTemplateDTO;
 import com.ocmms.cmms.service.mapper.ReportTemplateMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -69,6 +70,18 @@ class ReportTemplateResourceIT {
     private static final String DEFAULT_SUB_REPORT_ENTITY_NAME = "AAAAAAAAAA";
     private static final String UPDATED_SUB_REPORT_ENTITY_NAME = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/report-templates";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -115,7 +128,11 @@ class ReportTemplateResourceIT {
             .reportTemplate(DEFAULT_REPORT_TEMPLATE)
             .title(DEFAULT_TITLE)
             .subReport(DEFAULT_SUB_REPORT)
-            .subReportEntityName(DEFAULT_SUB_REPORT_ENTITY_NAME);
+            .subReportEntityName(DEFAULT_SUB_REPORT_ENTITY_NAME)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -133,7 +150,11 @@ class ReportTemplateResourceIT {
             .reportTemplate(UPDATED_REPORT_TEMPLATE)
             .title(UPDATED_TITLE)
             .subReport(UPDATED_SUB_REPORT)
-            .subReportEntityName(UPDATED_SUB_REPORT_ENTITY_NAME);
+            .subReportEntityName(UPDATED_SUB_REPORT_ENTITY_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -210,7 +231,11 @@ class ReportTemplateResourceIT {
             .andExpect(jsonPath("$.[*].reportTemplate").value(hasItem(DEFAULT_REPORT_TEMPLATE)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
             .andExpect(jsonPath("$.[*].subReport").value(hasItem(DEFAULT_SUB_REPORT)))
-            .andExpect(jsonPath("$.[*].subReportEntityName").value(hasItem(DEFAULT_SUB_REPORT_ENTITY_NAME)));
+            .andExpect(jsonPath("$.[*].subReportEntityName").value(hasItem(DEFAULT_SUB_REPORT_ENTITY_NAME)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -249,7 +274,11 @@ class ReportTemplateResourceIT {
             .andExpect(jsonPath("$.reportTemplate").value(DEFAULT_REPORT_TEMPLATE))
             .andExpect(jsonPath("$.title").value(DEFAULT_TITLE))
             .andExpect(jsonPath("$.subReport").value(DEFAULT_SUB_REPORT))
-            .andExpect(jsonPath("$.subReportEntityName").value(DEFAULT_SUB_REPORT_ENTITY_NAME));
+            .andExpect(jsonPath("$.subReportEntityName").value(DEFAULT_SUB_REPORT_ENTITY_NAME))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -714,6 +743,190 @@ class ReportTemplateResourceIT {
 
     @Test
     @Transactional
+    void getAllReportTemplatesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdBy equals to
+        defaultReportTemplateFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdBy in
+        defaultReportTemplateFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdBy is not null
+        defaultReportTemplateFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdBy contains
+        defaultReportTemplateFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdBy does not contain
+        defaultReportTemplateFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdDate equals to
+        defaultReportTemplateFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdDate in
+        defaultReportTemplateFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where createdDate is not null
+        defaultReportTemplateFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedBy equals to
+        defaultReportTemplateFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedBy in
+        defaultReportTemplateFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedBy is not null
+        defaultReportTemplateFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedBy contains
+        defaultReportTemplateFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedBy does not contain
+        defaultReportTemplateFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedDate equals to
+        defaultReportTemplateFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedDate in
+        defaultReportTemplateFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportTemplatesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportTemplate = reportTemplateRepository.saveAndFlush(reportTemplate);
+
+        // Get all the reportTemplateList where lastModifiedDate is not null
+        defaultReportTemplateFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllReportTemplatesByMailTemplateIsEqualToSomething() throws Exception {
         MailTemplate mailTemplate;
         if (TestUtil.findAll(em, MailTemplate.class).isEmpty()) {
@@ -777,7 +990,11 @@ class ReportTemplateResourceIT {
             .andExpect(jsonPath("$.[*].reportTemplate").value(hasItem(DEFAULT_REPORT_TEMPLATE)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
             .andExpect(jsonPath("$.[*].subReport").value(hasItem(DEFAULT_SUB_REPORT)))
-            .andExpect(jsonPath("$.[*].subReportEntityName").value(hasItem(DEFAULT_SUB_REPORT_ENTITY_NAME)));
+            .andExpect(jsonPath("$.[*].subReportEntityName").value(hasItem(DEFAULT_SUB_REPORT_ENTITY_NAME)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restReportTemplateMockMvc
@@ -833,7 +1050,11 @@ class ReportTemplateResourceIT {
             .reportTemplate(UPDATED_REPORT_TEMPLATE)
             .title(UPDATED_TITLE)
             .subReport(UPDATED_SUB_REPORT)
-            .subReportEntityName(UPDATED_SUB_REPORT_ENTITY_NAME);
+            .subReportEntityName(UPDATED_SUB_REPORT_ENTITY_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ReportTemplateDTO reportTemplateDTO = reportTemplateMapper.toDto(updatedReportTemplate);
 
         restReportTemplateMockMvc
@@ -927,7 +1148,8 @@ class ReportTemplateResourceIT {
             .entityName(UPDATED_ENTITY_NAME)
             .sqlQuery(UPDATED_SQL_QUERY)
             .reportTemplate(UPDATED_REPORT_TEMPLATE)
-            .subReport(UPDATED_SUB_REPORT);
+            .subReport(UPDATED_SUB_REPORT)
+            .createdBy(UPDATED_CREATED_BY);
 
         restReportTemplateMockMvc
             .perform(
@@ -966,7 +1188,11 @@ class ReportTemplateResourceIT {
             .reportTemplate(UPDATED_REPORT_TEMPLATE)
             .title(UPDATED_TITLE)
             .subReport(UPDATED_SUB_REPORT)
-            .subReportEntityName(UPDATED_SUB_REPORT_ENTITY_NAME);
+            .subReportEntityName(UPDATED_SUB_REPORT_ENTITY_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restReportTemplateMockMvc
             .perform(

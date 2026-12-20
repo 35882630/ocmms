@@ -54,7 +54,9 @@ public class DocumentAsserts {
             .satisfies(a -> assertThat(a.getStatus()).as("check status").isEqualTo(expected.getStatus()))
             .satisfies(a -> assertThat(a.getNodeType()).as("check nodeType").isEqualTo(expected.getNodeType()))
             .satisfies(a -> assertThat(a.getSortOrder()).as("check sortOrder").isEqualTo(expected.getSortOrder()))
-            .satisfies(a -> assertThat(a.getCurrentVersion()).as("check currentVersion").isEqualTo(expected.getCurrentVersion()));
+            .satisfies(a -> assertThat(a.getCurrentVersion()).as("check currentVersion").isEqualTo(expected.getCurrentVersion()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

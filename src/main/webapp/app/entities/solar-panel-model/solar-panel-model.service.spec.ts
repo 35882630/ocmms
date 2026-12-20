@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import axios from 'axios';
+import dayjs from 'dayjs';
 
+import { DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { SolarPanelModel } from '@/shared/model/solar-panel-model.model';
 
 import SolarPanelModelService from './solar-panel-model.service';
@@ -27,15 +29,38 @@ describe('Service Tests', () => {
   describe('SolarPanelModel Service', () => {
     let service: SolarPanelModelService;
     let elemDefault;
+    let currentDate: Date;
 
     beforeEach(() => {
       service = new SolarPanelModelService();
-      elemDefault = new SolarPanelModel(123, 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 0, 0, 0, 0, 0, 0, 0, 0);
+      currentDate = new Date();
+      elemDefault = new SolarPanelModel(
+        123,
+        'AAAAAAA',
+        'AAAAAAA',
+        'AAAAAAA',
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+      );
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { ...elemDefault };
+        const returnedFromService = {
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -54,8 +79,13 @@ describe('Service Tests', () => {
       });
 
       it('should create a SolarPanelModel', async () => {
-        const returnedFromService = { id: 123, ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -87,10 +117,14 @@ describe('Service Tests', () => {
           maxPowerCurrentA: 1,
           powerTemperatureCoefficientPctPerC: 1,
           warrantyYears: 1,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -115,11 +149,13 @@ describe('Service Tests', () => {
           ratedPowerW: 1,
           moduleEfficiencyPct: 1,
           powerTemperatureCoefficientPctPerC: 1,
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...new SolarPanelModel(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -151,9 +187,13 @@ describe('Service Tests', () => {
           maxPowerCurrentA: 1,
           powerTemperatureCoefficientPctPerC: 1,
           warrantyYears: 1,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

@@ -18,6 +18,30 @@
           <dd>
             <span>{{ equipmentCategory.code }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentCategory.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentCategory.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentCategory.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentCategory.createdDate">{{ formatDateLong(equipmentCategory.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentCategory.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentCategory.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentCategory.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentCategory.lastModifiedDate">{{ formatDateLong(equipmentCategory.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

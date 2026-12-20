@@ -17,6 +17,10 @@ export interface IProjectSummary {
   nextSteps?: string | null;
   finalCost?: number | null;
   reportedAt?: Date;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   project?: IProject;
   reportedBy?: IOrganizationMember;
 }
@@ -36,6 +40,10 @@ export class ProjectSummary implements IProjectSummary {
     public nextSteps?: string | null,
     public finalCost?: number | null,
     public reportedAt?: Date,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public project?: IProject,
     public reportedBy?: IOrganizationMember,
   ) {}

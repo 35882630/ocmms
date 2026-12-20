@@ -7,7 +7,8 @@ application {
     buildTool maven
     cacheProvider ehcache
     clientFramework vue
-    creationTimestamp 1792822371986
+    clientTheme none
+    creationTimestamp 1796202572775
     databaseType sql
     devDatabaseType mysql
     enableHibernateCache true
@@ -21,6 +22,7 @@ application {
     nodePackageManager npm
     packageName com.ocmms.cmms
     prodDatabaseType mysql
+    reactive false
     searchEngine false
     serverPort 8080
     serviceDiscoveryType false
@@ -29,7 +31,7 @@ application {
     withAdminUi true
   }
 
-  entities AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductItem, ProductLabelTemplate, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, SafetyOperationDay, ShortMessage, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, Warehouse, WaterIntensity, WorkTask, WorkTaskCategory, WorkTaskPriority, Document, DocumentVersion, DocumentAccess, WorkPermit, WorkPermitApproval, HotWorkPermit, ConfinedSpacePermit, WorkAtHeightPermit, ElectricalWorkPermit, ExcavationPermit, RfidReaderTerminal, RfidReadRecord, PpeType, WorkPermitPpe, WorkPermitRiskAnalysis, LowTemperatureWorkPermit, RadiationWorkPermit, LiftingWorkPermit, DocumentChange, RfidTag, SolarPowerStation, SolarInverter, SolarPanelModel, SolarDcArray, SolarInverterRealtimeData, SolarGenerationHistory, SolarDcArrayRealtimeData, SolarFaultDiagnosis, UtilityMeter, WaterConsumption, UtilityCostRecord, ProductionRecord, WorkShift, ProductionShiftSchedule, ShiftAssignment, AttendanceRecord, WorkHourSummary, Project, ProjectPlan, ProjectTask, ProjectResourceAllocation, ProjectExecutionRecord, ProjectCostRecord, ProjectSummary, InspectionStandard, InspectionStandardItem, MaintenanceStandard, MaintenanceStandardItem, MaintenanceConditionRule, OverhaulStandard, OverhaulStandardStep, EquipmentMaintenancePlan, MaintenanceExecution, MaintenanceExecutionItem, FixedAssetInventory, FixedAssetInventoryItem
+  entities AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, AttendanceRecord, ConfinedSpacePermit, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, Document, DocumentAccess, DocumentChange, DocumentVersion, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricalWorkPermit, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentMaintenancePlan, EquipmentStatus, EquipmentType, ExcavationPermit, FixedAsset, FixedAssetInventory, FixedAssetInventoryItem, FunctionalLocation, HotWorkPermit, IncidentCategory, IncidentSeverity, IncidentType, InspectionStandard, InspectionStandardItem, InstockType, LeaveRequest, LiftingWorkPermit, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, LowTemperatureWorkPermit, MailTemplate, MaintenanceConditionRule, MaintenanceExecution, MaintenanceExecutionItem, MaintenanceStandard, MaintenanceStandardItem, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialStockBalance, MaterialStockDocument, MaterialStockLine, MaterialStockReconciliation, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OverhaulStandard, OverhaulStandardStep, OvertimeRegister, PlantLocation, PlantSection, PpeType, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductionRecord, ProductionShiftSchedule, ProductItem, ProductLabelTemplate, Project, ProjectCostRecord, ProjectExecutionRecord, ProjectPlan, ProjectResourceAllocation, ProjectSummary, ProjectTask, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RadiationWorkPermit, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, RfidReaderTerminal, RfidReadRecord, RfidTag, SafetyOperationDay, ShiftAssignment, ShortMessage, SolarDcArray, SolarDcArrayRealtimeData, SolarFaultDiagnosis, SolarGenerationHistory, SolarInverter, SolarInverterRealtimeData, SolarPanelModel, SolarPowerStation, SpecialEquipment, StockLocation, TotalFinishedGoods, UnitOfMeasure, UnspscCode, UtilityCostRecord, UtilityMeter, Warehouse, WaterConsumption, WaterIntensity, WorkAtHeightPermit, WorkHourSummary, WorkPermit, WorkPermitApproval, WorkPermitPpe, WorkPermitRiskAnalysis, WorkShift, WorkTask, WorkTaskCategory, WorkTaskPriority
 }
 
 @ChangelogDate("20261021141216")
@@ -39,7 +41,10 @@ entity AbcIndicator {
   description String
   status String
   indicator String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021134748")
 @EnableAudit
@@ -50,7 +55,10 @@ entity AccessControlDoor {
   description String
   functionType DoorFunctionType
   inAndOutType String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021135219")
 @EnableAudit
@@ -61,14 +69,20 @@ entity AccessMember {
   personName String
   inAndOutType String
   lastEventTime ZonedDateTime
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022060534")
 @EnableAudit
 entity AlarmPriority {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021135720")
 @EnableAudit
@@ -79,28 +93,76 @@ entity ArtemisConfiguration {
   appSecret String
   pageSize String
   enabled Boolean
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021111349")
 @EnableAudit
 entity AssetStatus {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021111603")
 @EnableAudit
 entity AssetType {
   code String required unique
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201164845")
+@EnableAudit
+entity AttendanceRecord {
+  recordCode String required unique
+  workDate LocalDate required
+  checkInAt ZonedDateTime
+  checkOutAt ZonedDateTime
+  breakMinutes Integer
+  workedMinutes Integer
+  overtimeMinutes Integer
+  lateMinutes Integer
+  earlyLeaveMinutes Integer
+  status AttendanceStatus required
+  source AttendanceSource required
+  correctionReason String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154244")
+@EnableAudit
+entity ConfinedSpacePermit {
+  spaceDescription String required
+  oxygenPercent BigDecimal required
+  combustibleGasPercentLEL BigDecimal required
+  toxicGasPpm BigDecimal required
+  ventilationProvided Boolean required
+  attendantName String required
+  rescuePlan String required
+  isolationVerified Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021113759")
 @EnableAudit
 entity CostCenter {
   code String required unique
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021113400")
 @EnableAudit
@@ -108,7 +170,10 @@ entity Currency {
   code String required unique
   showabled Boolean
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102020720")
 @EnableAudit
@@ -116,21 +181,30 @@ entity CustomerVoice {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022052337")
 @EnableAudit
 entity DashboardChartType {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022052508")
 @EnableAudit
 entity DashboardPeriodType {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022052244")
 @EnableAudit
@@ -148,7 +222,10 @@ entity DashboardSubTopic {
   serviceClass String
   periodType PeriodType
   chartType ChartType
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022051529")
 @EnableAudit
@@ -159,7 +236,77 @@ entity DashboardTopic {
   topic Topic
   enabled Boolean
   cronExpression String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201161116")
+@EnableAudit
+entity Document {
+  documentCode String required unique
+  title String required
+  description String
+  category String
+  status DocumentStatus required
+  nodeType DocumentNodeType required
+  sortOrder Integer required
+  currentVersion Integer required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201153311")
+@EnableAudit
+entity DocumentAccess {
+  permission AccessPermission required
+  grantedAt ZonedDateTime required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201161118")
+@EnableAudit
+entity DocumentChange {
+  changeType DocumentChangeType required
+  changedAt ZonedDateTime required
+  summary String required
+  changedFields String
+  previousTitle String
+  currentTitle String
+  previousParentCode String
+  currentParentCode String
+  previousVersionNumber Integer
+  currentVersionNumber Integer
+  previousContentHash String
+  currentContentHash String
+  beforeMetadata TextBlob
+  afterMetadata TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201161117")
+@EnableAudit
+entity DocumentVersion {
+  versionNumber Integer required
+  versionLabel String
+  changeType DocumentVersionChangeType required
+  previousVersionNumber Integer
+  originalFileName String required
+  storageKey String required unique
+  contentType String required
+  sizeBytes Long required
+  sha256 String required
+  changeSummary String
+  createdAt ZonedDateTime required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021140348")
 @EnableAudit
@@ -184,7 +331,10 @@ entity DoorAccessEvent {
   receiveTime ZonedDateTime
   eventAlarm Boolean
   inAndOutType String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102022627")
 @EnableAudit
@@ -192,7 +342,10 @@ entity EffectiveCapability {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021234345")
 @EnableAudit
@@ -202,7 +355,10 @@ entity EhssCriticalType {
   description String
   riskMatrix String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261031100749")
 @EnableAudit
@@ -210,7 +366,25 @@ entity EhssRate {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154246")
+@EnableAudit
+entity ElectricalWorkPermit {
+  equipmentOrCircuit String required
+  voltage BigDecimal required
+  isolationVerified Boolean required
+  lotoApplied Boolean required
+  absenceOfVoltageVerified Boolean required
+  groundingApplied Boolean required
+  arcFlashPpeAvailable Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201163850")
 @EnableAudit
@@ -225,7 +399,10 @@ entity ElectricityConsumption {
   currentReading BigDecimal
   consumptionKwh BigDecimal
   recordQuality ConsumptionRecordQuality
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201163851")
 @EnableAudit
@@ -237,189 +414,10 @@ entity ElectricityIntensity {
   periodEnd ZonedDateTime
   consumptionKwh BigDecimal
   productionQuantity BigDecimal
-
-}
-@ChangelogDate("20261201163853")
-@EnableAudit
-entity UtilityMeter {
-  meterCode String required unique
-  name String required
-  utilityType UtilityType required
-  serialNumber String unique
-  readingMode MeterReadingMode required
-  multiplier BigDecimal required
-  installationDate LocalDate
-  active Boolean required
-  lastReadingAt ZonedDateTime
-
-}
-@ChangelogDate("20261201163854")
-@EnableAudit
-entity WaterConsumption {
-  dataRecordTime ZonedDateTime required
-  periodStart ZonedDateTime required
-  periodEnd ZonedDateTime required
-  previousReading BigDecimal
-  currentReading BigDecimal
-  consumptionM3 BigDecimal required
-  recordQuality ConsumptionRecordQuality required
-  memo String
-
-}
-@ChangelogDate("20261201163855")
-@EnableAudit
-entity UtilityCostRecord {
-  costRecordCode String required unique
-  utilityType UtilityType required
-  costType UtilityCostType required
-  periodStart ZonedDateTime required
-  periodEnd ZonedDateTime required
-  usageQuantity BigDecimal
-  unitPrice BigDecimal
-  fixedCharge BigDecimal
-  taxAmount BigDecimal
-  totalAmount BigDecimal required
-  invoiceNumber String
-  recordedAt ZonedDateTime required
-  memo String
-
-}
-@ChangelogDate("20261201164848")
-@EnableAudit
-entity ProductionRecord {
-  recordCode String required unique
-  periodStart ZonedDateTime required
-  periodEnd ZonedDateTime required
-  productionType ProductionRecordType required
-  productCode String
-  productName String
-  producedQuantity BigDecimal required
-  goodQuantity BigDecimal
-  scrapQuantity BigDecimal
-  recordedAt ZonedDateTime required
-  memo String
-
-}
-@ChangelogDate("20261201165722")
-@EnableAudit
-entity Project {
-  projectCode String required unique
-  name String required
-  projectType ProjectType required
-  status ProjectStatus required
-  priority ProjectPriority required
-  description TextBlob
-  plannedStart LocalDate
-  plannedFinish LocalDate
-  actualStart LocalDate
-  actualFinish LocalDate
-  approvedBudget BigDecimal
-  forecastCost BigDecimal
-  actualCost BigDecimal
-
-}
-@ChangelogDate("20261201165723")
-@EnableAudit
-entity ProjectPlan {
-  planCode String required unique
-  versionNumber Integer required
-  planType ProjectPlanType required
-  status ProjectPlanStatus required
-  plannedStart LocalDate
-  plannedFinish LocalDate
-  baselineStart LocalDate
-  baselineFinish LocalDate
-  budgetBaseline BigDecimal
-  approvedAt ZonedDateTime
-  changeSummary String
-
-}
-@ChangelogDate("20261201165724")
-@EnableAudit
-entity ProjectTask {
-  taskCode String required unique
-  wbsCode String required
-  name String required
-  description TextBlob
-  taskType ProjectTaskType required
-  status ProjectTaskStatus required
-  priority ProjectPriority required
-  sortOrder Integer
-  plannedStart LocalDate
-  plannedFinish LocalDate
-  baselineStart LocalDate
-  baselineFinish LocalDate
-  actualStart LocalDate
-  actualFinish LocalDate
-  progressPct BigDecimal
-  estimatedHours BigDecimal
-  actualHours BigDecimal
-  plannedCost BigDecimal
-  actualCost BigDecimal
-
-}
-@ChangelogDate("20261201165725")
-@EnableAudit
-entity ProjectResourceAllocation {
-  allocationCode String required unique
-  resourceType ProjectResourceType required
-  resourceName String required
-  plannedQuantity BigDecimal
-  actualQuantity BigDecimal
-  unit String
-  plannedHours BigDecimal
-  actualHours BigDecimal
-  plannedCost BigDecimal
-  actualCost BigDecimal
-  assignedFrom LocalDate
-  assignedTo LocalDate
-  status ProjectResourceStatus required
-
-}
-@ChangelogDate("20261201165726")
-@EnableAudit
-entity ProjectExecutionRecord {
-  executionDate LocalDate required
-  progressPct BigDecimal
-  workedHours BigDecimal
-  completedWork TextBlob
-  issues TextBlob
-  nextSteps TextBlob
-  status ProjectExecutionStatus required
-  recordedAt ZonedDateTime required
-
-}
-@ChangelogDate("20261201165727")
-@EnableAudit
-entity ProjectCostRecord {
-  costCode String required unique
-  costType ProjectCostType required
-  incurredAt LocalDate required
-  amount BigDecimal required
-  taxAmount BigDecimal
-  invoiceNumber String
-  vendorName String
-  description String
-  status ProjectCostStatus required
-  recordedAt ZonedDateTime required
-
-}
-@ChangelogDate("20261201165728")
-@EnableAudit
-entity ProjectSummary {
-  summaryCode String required unique
-  summaryType ProjectSummaryType required
-  periodStart LocalDate
-  periodEnd LocalDate
-  overallStatus ProjectStatus required
-  executiveSummary TextBlob required
-  completedMilestones TextBlob
-  risksAndIssues TextBlob
-  lessonsLearned TextBlob
-  nextSteps TextBlob
-  finalCost BigDecimal
-  reportedAt ZonedDateTime required
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022001048")
 @EnableAudit
@@ -438,110 +436,20 @@ entity Equipment {
   warrantyStartDate LocalDate
   warrantyEndDate LocalDate
   disposedDate LocalDate
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261202090001")
+@ChangelogDate("20261021142941")
 @EnableAudit
-entity InspectionStandard {
-  standardCode String required unique
-  name String required
-  version Integer required
-  status MaintenanceStandardStatus required
-  description TextBlob
-  frequencyValue Integer
-  frequencyUnit MaintenanceIntervalUnit
-  validFrom LocalDate
-  validTo LocalDate
-  approvedAt ZonedDateTime
-  notes TextBlob
-
-}
-@ChangelogDate("20261202090002")
-@EnableAudit
-entity InspectionStandardItem {
-  itemCode String required unique
-  itemName String required
-  inspectionPoint String
-  inspectionMethod InspectionMethod required
-  acceptanceCriteria TextBlob required
-  unit String
-  lowerLimit BigDecimal
-  upperLimit BigDecimal
-  sequenceNumber Integer required
-  mandatory Boolean required
-
-}
-@ChangelogDate("20261202090003")
-@EnableAudit
-entity MaintenanceStandard {
-  standardCode String required unique
-  name String required
-  version Integer required
-  strategy MaintenanceStrategy required
-  status MaintenanceStandardStatus required
-  description TextBlob
-  intervalValue Integer
-  intervalUnit MaintenanceIntervalUnit
-  recommendedAction TextBlob
-  validFrom LocalDate
-  validTo LocalDate
-  approvedAt ZonedDateTime
-  notes TextBlob
-
-}
-@ChangelogDate("20261202090004")
-@EnableAudit
-entity MaintenanceStandardItem {
-  itemCode String required unique
-  sequenceNumber Integer required
-  action String required
-  acceptanceCriteria TextBlob
-  mandatory Boolean required
-  estimatedDurationHours BigDecimal
-
-}
-@ChangelogDate("20261202090005")
-@EnableAudit
-entity MaintenanceConditionRule {
-  ruleCode String required unique
-  name String required
-  monitoredParameter String required
-  comparisonOperator ConditionComparisonOperator required
-  thresholdValue BigDecimal required
-  upperThresholdValue BigDecimal
-  persistenceMinutes Integer
-  enabled Boolean required
-  memo TextBlob
-
-}
-@ChangelogDate("20261202090006")
-@EnableAudit
-entity OverhaulStandard {
-  standardCode String required unique
-  name String required
-  version Integer required
-  status MaintenanceStandardStatus required
-  scope TextBlob required
-  acceptanceCriteria TextBlob required
-  safetyRequirements TextBlob
-  estimatedDurationHours BigDecimal
-  validFrom LocalDate
-  validTo LocalDate
-  approvedAt ZonedDateTime
-  notes TextBlob
-
-}
-@ChangelogDate("20261202090007")
-@EnableAudit
-entity OverhaulStandardStep {
-  stepCode String required unique
-  sequenceNumber Integer required
-  name String required
-  description TextBlob
-  acceptanceCriteria TextBlob required
-  mandatory Boolean required
-  estimatedDurationHours BigDecimal
-
+entity EquipmentCategory {
+  description String
+  code String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261202090008")
 @EnableAudit
@@ -561,45 +469,10 @@ entity EquipmentMaintenancePlan {
   recurrenceValue Integer
   recurrenceUnit MaintenanceIntervalUnit
   memo TextBlob
-
-}
-@ChangelogDate("20261202090009")
-@EnableAudit
-entity MaintenanceExecution {
-  executionCode String required unique
-  status MaintenanceExecutionStatus required
-  result MaintenanceResultStatus
-  actualStart ZonedDateTime
-  actualFinish ZonedDateTime
-  findings TextBlob
-  workPerformed TextBlob
-  downtimeMinutes Integer
-  laborHours BigDecimal
-  totalCost BigDecimal
-  followUpRequired Boolean required
-  followUpDescription TextBlob
-  signoffNotes TextBlob
-
-}
-@ChangelogDate("20261202090010")
-@EnableAudit
-entity MaintenanceExecutionItem {
-  sequenceNumber Integer required
-  itemName String required
-  expectedCriteria TextBlob
-  measuredValue BigDecimal
-  measuredText String
-  actualResult TextBlob
-  resultStatus MaintenanceResultStatus required
-  notes TextBlob
-
-}
-@ChangelogDate("20261021142941")
-@EnableAudit
-entity EquipmentCategory {
-  description String
-  code String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021235038")
 @EnableAudit
@@ -607,7 +480,10 @@ entity EquipmentStatus {
   code String
   description String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021143137")
 @EnableAudit
@@ -616,7 +492,25 @@ entity EquipmentType {
   description String
   root Boolean
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154247")
+@EnableAudit
+entity ExcavationPermit {
+  depthMeters BigDecimal required
+  soilType String required
+  undergroundUtilitiesLocated Boolean required
+  shoringRequired Boolean required
+  shoringInstalled Boolean required
+  barricadesInstalled Boolean required
+  permitToDigObtained Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021115057")
 @EnableAudit
@@ -635,7 +529,10 @@ entity FixedAsset {
   room String
   memo String
   disposedDate LocalDate
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261202090011")
 @EnableAudit
@@ -654,7 +551,10 @@ entity FixedAssetInventory {
   closedAt ZonedDateTime
   includeDisposedAssets Boolean required
   memo TextBlob
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261202090012")
 @EnableAudit
@@ -681,7 +581,10 @@ entity FixedAssetInventoryItem {
   tagVerified Boolean
   countedAt ZonedDateTime
   notes TextBlob
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021142650")
 @EnableAudit
@@ -690,35 +593,103 @@ entity FunctionalLocation {
   tag String
   description String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154243")
+@EnableAudit
+entity HotWorkPermit {
+  activityType String required
+  fireWatchRequired Boolean required
+  fireWatchName String
+  fireExtinguisherAvailable Boolean required
+  combustibleMaterialsCleared Boolean required
+  gasTestRequired Boolean required
+  gasTestResult BigDecimal
+  fireBlanketUsed Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022002434")
 @EnableAudit
 entity IncidentCategory {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022002707")
 @EnableAudit
 entity IncidentSeverity {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022002946")
 @EnableAudit
 entity IncidentType {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090001")
+@EnableAudit
+entity InspectionStandard {
+  standardCode String required unique
+  name String required
+  version Integer required
+  status MaintenanceStandardStatus required
+  description TextBlob
+  frequencyValue Integer
+  frequencyUnit MaintenanceIntervalUnit
+  validFrom LocalDate
+  validTo LocalDate
+  approvedAt ZonedDateTime
+  notes TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090002")
+@EnableAudit
+entity InspectionStandardItem {
+  itemCode String required unique
+  itemName String required
+  inspectionPoint String
+  inspectionMethod InspectionMethod required
+  acceptanceCriteria TextBlob required
+  unit String
+  lowerLimit BigDecimal
+  upperLimit BigDecimal
+  sequenceNumber Integer required
+  mandatory Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021144217")
 @EnableAudit
 entity InstockType {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201164841")
 @EnableAudit
@@ -735,76 +706,28 @@ entity LeaveRequest {
   status LeaveRequestStatus required
   submittedAt ZonedDateTime
   decisionComment String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261201164842")
+@ChangelogDate("20261201160734")
 @EnableAudit
-entity WorkShift {
-  shiftCode String required unique
-  name String required
-  shiftType WorkShiftType required
-  startTime ZonedDateTime required
-  endTime ZonedDateTime required
-  breakMinutes Integer required
-  crossesMidnight Boolean required
-  active Boolean required
-
-}
-@ChangelogDate("20261201164843")
-@EnableAudit
-entity ProductionShiftSchedule {
-  scheduleCode String required unique
-  workDate LocalDate required
-  plannedStart ZonedDateTime required
-  plannedEnd ZonedDateTime required
-  plannedQuantity BigDecimal
-  status ShiftScheduleStatus required
-  memo String
-
-}
-@ChangelogDate("20261201164844")
-@EnableAudit
-entity ShiftAssignment {
-  assignmentCode String required unique
-  assignmentRole String
-  status ShiftAssignmentStatus required
-  assignedAt ZonedDateTime required
-  memo String
-
-}
-@ChangelogDate("20261201164845")
-@EnableAudit
-entity AttendanceRecord {
-  recordCode String required unique
-  workDate LocalDate required
-  checkInAt ZonedDateTime
-  checkOutAt ZonedDateTime
-  breakMinutes Integer
-  workedMinutes Integer
-  overtimeMinutes Integer
-  lateMinutes Integer
-  earlyLeaveMinutes Integer
-  status AttendanceStatus required
-  source AttendanceSource required
-  correctionReason String
-
-}
-@ChangelogDate("20261201164846")
-@EnableAudit
-entity WorkHourSummary {
-  periodType WorkHourPeriodType required
-  periodStart LocalDate required
-  periodEnd LocalDate required
-  scheduledHours BigDecimal
-  actualHours BigDecimal
-  regularHours BigDecimal
-  overtimeHours BigDecimal
-  approvedOvertimeHours BigDecimal
-  leaveHours BigDecimal
-  absenceHours BigDecimal
-  lateCount Integer
-  calculatedAt ZonedDateTime required
-
+entity LiftingWorkPermit {
+  liftingPlanNumber String required
+  loadDescription String required
+  loadWeightTons BigDecimal required
+  liftingEquipment String required
+  equipmentInspectionValid Boolean required
+  operatorQualified Boolean required
+  riggingInspected Boolean required
+  groundBearingChecked Boolean required
+  exclusionZoneEstablished Boolean required
+  signalPersonName String required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261112054142")
 @EnableAudit
@@ -817,7 +740,10 @@ entity LotoGeneralInformation {
   title String
   execution String
   pointReminder String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261112062008")
 @EnableAudit
@@ -830,8 +756,11 @@ entity LotoHazardousPoint {
   energyDimension String
   energyRelease String
   status LotoStatus
-
   version Long
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261112060828")
 @EnableAudit
@@ -844,19 +773,40 @@ entity LotoLabelInformation {
   location String
   memo String
   status LotoStatus
-
   developedDate ZonedDateTime
   reviewedDate ZonedDateTime
   processComment String
   releasedDate ZonedDateTime
   version Long
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261112061035")
 @EnableAudit
 entity LotoPotentialHazardous {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201160732")
+@EnableAudit
+entity LowTemperatureWorkPermit {
+  workTemperatureCelsius BigDecimal required
+  exposureDurationMinutes Integer required
+  thermalProtectionAvailable Boolean required
+  warmUpBreakPlan String required
+  emergencyWarmingPlan String required
+  buddySystemRequired Boolean required
+  buddyAssigned Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261112045709")
 @EnableAudit
@@ -867,7 +817,99 @@ entity MailTemplate {
   name String
   recepientAddress String
   copyAddress String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090005")
+@EnableAudit
+entity MaintenanceConditionRule {
+  ruleCode String required unique
+  name String required
+  monitoredParameter String required
+  comparisonOperator ConditionComparisonOperator required
+  thresholdValue BigDecimal required
+  upperThresholdValue BigDecimal
+  persistenceMinutes Integer
+  enabled Boolean required
+  memo TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090009")
+@EnableAudit
+entity MaintenanceExecution {
+  executionCode String required unique
+  status MaintenanceExecutionStatus required
+  result MaintenanceResultStatus
+  actualStart ZonedDateTime
+  actualFinish ZonedDateTime
+  findings TextBlob
+  workPerformed TextBlob
+  downtimeMinutes Integer
+  laborHours BigDecimal
+  totalCost BigDecimal
+  followUpRequired Boolean required
+  followUpDescription TextBlob
+  signoffNotes TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090010")
+@EnableAudit
+entity MaintenanceExecutionItem {
+  sequenceNumber Integer required
+  itemName String required
+  expectedCriteria TextBlob
+  measuredValue BigDecimal
+  measuredText String
+  actualResult TextBlob
+  resultStatus MaintenanceResultStatus required
+  notes TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090003")
+@EnableAudit
+entity MaintenanceStandard {
+  standardCode String required unique
+  name String required
+  version Integer required
+  strategy MaintenanceStrategy required
+  status MaintenanceStandardStatus required
+  description TextBlob
+  intervalValue Integer
+  intervalUnit MaintenanceIntervalUnit
+  recommendedAction TextBlob
+  validFrom LocalDate
+  validTo LocalDate
+  approvedAt ZonedDateTime
+  notes TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090004")
+@EnableAudit
+entity MaintenanceStandardItem {
+  itemCode String required unique
+  sequenceNumber Integer required
+  action String required
+  acceptanceCriteria TextBlob
+  mandatory Boolean required
+  estimatedDurationHours BigDecimal
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021144037")
 @EnableAudit
@@ -875,23 +917,25 @@ entity MaterialCategory {
   code String
   description String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021143926")
 @EnableAudit
 entity MaterialDiscipline {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021150331")
 @EnableAudit
 entity MaterialInventory {
-  totalInstocked BigDecimal
-  currentStock BigDecimal
   availableStock BigDecimal
-  minStock BigDecimal
-  maxStock BigDecimal
   reorderStock BigDecimal
   shelfLifeDay Long
   useLife Boolean
@@ -902,19 +946,45 @@ entity MaterialInventory {
   longDescription String
   hazardousMaterial Boolean
   instockRequirement String
-  totalOutstocked BigDecimal
-  avgUnitPrice BigDecimal
   safetyStock BigDecimal
-  onOrderQuantity BigDecimal
-  toOrderQuantity BigDecimal
-
+  materialStatus MaterialStatus
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+entity MaterialStockBalance {
+  quantity BigDecimal required
+  revision Long required
+}
+entity MaterialStockDocument {
+  kind String required
+  status String required
+}
+entity MaterialStockLine {
+  quantity BigDecimal required
+  snapshotQuantity BigDecimal
+  snapshotRevision Long
+  postedDelta BigDecimal
+}
+entity MaterialStockReconciliation {
+  entityType String required
+  entityId Long required
+  previousValueKnown Boolean required
+  previousQuantity BigDecimal
+  quantity BigDecimal required
+  reconciledBy String required
+  reconciledAt Instant required
 }
 @ChangelogDate("20261021143801")
 @EnableAudit
 entity MaterialType {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022002153")
 @EnableAudit
@@ -933,14 +1003,20 @@ entity ObservationHazardous {
   category IncidentCategory
   type IncidentType
   status ObservationStatus
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022004200")
 @EnableAudit
 entity ObservationStatus {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021140756")
 @EnableAudit
@@ -951,7 +1027,10 @@ entity OnSiteHeadCount {
   orgGroupIndexCode String
   orgCount Integer
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102021948")
 @EnableAudit
@@ -959,7 +1038,10 @@ entity OnStreamFactor {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021112102")
 @EnableAudit
@@ -970,7 +1052,13 @@ entity Organization {
   phone String pattern(/^[a-zA-Z0-9]*$/)
   mail String
   disabled Boolean
-
+  organizationLevel OrganizationLevel
+  organizationType OrganizationType
+  root Boolean
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021113113")
 @EnableAudit
@@ -983,7 +1071,10 @@ entity OrganizationMember {
   resignationDate ZonedDateTime
   memo String
   memberType MemberType
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022053644")
 @EnableAudit
@@ -991,7 +1082,10 @@ entity OtDataSource {
   name String
   connectionString String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022053402")
 @EnableAudit
@@ -1005,7 +1099,10 @@ entity OtDevice {
   subnetMask String
   userName String
   password String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022054215")
 @EnableAudit
@@ -1021,7 +1118,10 @@ entity OtTagConfiguration {
   singleValue String
   capacity String
   dataType String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102023441")
 @EnableAudit
@@ -1029,7 +1129,45 @@ entity OutputPerManHour {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090006")
+@EnableAudit
+entity OverhaulStandard {
+  standardCode String required unique
+  name String required
+  version Integer required
+  status MaintenanceStandardStatus required
+  scope TextBlob required
+  acceptanceCriteria TextBlob required
+  safetyRequirements TextBlob
+  estimatedDurationHours BigDecimal
+  validFrom LocalDate
+  validTo LocalDate
+  approvedAt ZonedDateTime
+  notes TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261202090007")
+@EnableAudit
+entity OverhaulStandardStep {
+  stepCode String required unique
+  sequenceNumber Integer required
+  name String required
+  description TextBlob
+  acceptanceCriteria TextBlob required
+  mandatory Boolean required
+  estimatedDurationHours BigDecimal
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201164847")
 @EnableAudit
@@ -1050,14 +1188,20 @@ entity OvertimeRegister {
   requestApproveDate LocalDate
   confirmApproveDate LocalDate
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021141936")
 @EnableAudit
 entity PlantLocation {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021141609")
 @EnableAudit
@@ -1066,7 +1210,24 @@ entity PlantSection {
   code String
   sectionPhoneNumber String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201160729")
+@EnableAudit
+entity PpeType {
+  ppeCode String required unique
+  name String required
+  category PpeCategory required
+  description String
+  standard String
+  active Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022061916")
 @EnableAudit
@@ -1077,7 +1238,10 @@ entity ProcessAlarmChangeLog {
   changeReason String
   changeDate LocalDate
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022061202")
 @EnableAudit
@@ -1097,7 +1261,10 @@ entity ProcessAlarmDefinition {
   recommendAction String
   memo String
   alarmAction String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022101602")
 @EnableAudit
@@ -1114,7 +1281,10 @@ entity ProcessOrder {
   quantity BigDecimal
   trademark String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021152020")
 @EnableAudit
@@ -1127,7 +1297,10 @@ entity ProcurementInformation {
   instocked BigDecimal
   unitPrice BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102021347")
 @EnableAudit
@@ -1135,7 +1308,44 @@ entity ProductGrade {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201164848")
+@EnableAudit
+entity ProductionRecord {
+  recordCode String required unique
+  periodStart ZonedDateTime required
+  periodEnd ZonedDateTime required
+  productionType ProductionRecordType required
+  productCode String
+  productName String
+  producedQuantity BigDecimal required
+  goodQuantity BigDecimal
+  scrapQuantity BigDecimal
+  recordedAt ZonedDateTime required
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201164843")
+@EnableAudit
+entity ProductionShiftSchedule {
+  scheduleCode String required unique
+  workDate LocalDate required
+  plannedStart ZonedDateTime required
+  plannedEnd ZonedDateTime required
+  plannedQuantity BigDecimal
+  status ShiftScheduleStatus required
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102021647")
 @EnableAudit
@@ -1143,7 +1353,10 @@ entity ProductItem {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261022100852")
 @EnableAudit
@@ -1154,21 +1367,172 @@ entity ProductLabelTemplate {
   labelDesc String
   code String
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165722")
+@EnableAudit
+entity Project {
+  projectCode String required unique
+  name String required
+  projectType ProjectType required
+  status ProjectStatus required
+  priority ProjectPriority required
+  description TextBlob
+  plannedStart LocalDate
+  plannedFinish LocalDate
+  actualStart LocalDate
+  actualFinish LocalDate
+  approvedBudget BigDecimal
+  forecastCost BigDecimal
+  actualCost BigDecimal
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165727")
+@EnableAudit
+entity ProjectCostRecord {
+  costCode String required unique
+  costType ProjectCostType required
+  incurredAt LocalDate required
+  amount BigDecimal required
+  taxAmount BigDecimal
+  invoiceNumber String
+  vendorName String
+  description String
+  status ProjectCostStatus required
+  recordedAt ZonedDateTime required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165726")
+@EnableAudit
+entity ProjectExecutionRecord {
+  executionDate LocalDate required
+  progressPct BigDecimal
+  workedHours BigDecimal
+  completedWork TextBlob
+  issues TextBlob
+  nextSteps TextBlob
+  status ProjectExecutionStatus required
+  recordedAt ZonedDateTime required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165723")
+@EnableAudit
+entity ProjectPlan {
+  planCode String required unique
+  versionNumber Integer required
+  planType ProjectPlanType required
+  status ProjectPlanStatus required
+  plannedStart LocalDate
+  plannedFinish LocalDate
+  baselineStart LocalDate
+  baselineFinish LocalDate
+  budgetBaseline BigDecimal
+  approvedAt ZonedDateTime
+  changeSummary String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165725")
+@EnableAudit
+entity ProjectResourceAllocation {
+  allocationCode String required unique
+  resourceType ProjectResourceType required
+  resourceName String required
+  plannedQuantity BigDecimal
+  actualQuantity BigDecimal
+  unit String
+  plannedHours BigDecimal
+  actualHours BigDecimal
+  plannedCost BigDecimal
+  actualCost BigDecimal
+  assignedFrom LocalDate
+  assignedTo LocalDate
+  status ProjectResourceStatus required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165728")
+@EnableAudit
+entity ProjectSummary {
+  summaryCode String required unique
+  summaryType ProjectSummaryType required
+  periodStart LocalDate
+  periodEnd LocalDate
+  overallStatus ProjectStatus required
+  executiveSummary TextBlob required
+  completedMilestones TextBlob
+  risksAndIssues TextBlob
+  lessonsLearned TextBlob
+  nextSteps TextBlob
+  finalCost BigDecimal
+  reportedAt ZonedDateTime required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201165724")
+@EnableAudit
+entity ProjectTask {
+  taskCode String required unique
+  wbsCode String required
+  name String required
+  description TextBlob
+  taskType ProjectTaskType required
+  status ProjectTaskStatus required
+  priority ProjectPriority required
+  sortOrder Integer
+  plannedStart LocalDate
+  plannedFinish LocalDate
+  baselineStart LocalDate
+  baselineFinish LocalDate
+  actualStart LocalDate
+  actualFinish LocalDate
+  progressPct BigDecimal
+  estimatedHours BigDecimal
+  actualHours BigDecimal
+  plannedCost BigDecimal
+  actualCost BigDecimal
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021151300")
 @EnableAudit
 entity PurchaseRequestCategory {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261021151137")
 @EnableAudit
 entity PurchaseRequestPriority {
   code String
   description String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102021020")
 @EnableAudit
@@ -1176,7 +1540,10 @@ entity QualityIssue {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261102022237")
 @EnableAudit
@@ -1184,347 +1551,10 @@ entity QualityRate {
   dataRecordTime ZonedDateTime
   resultValue BigDecimal
   memo String
-
-}
-@ChangelogDate("20261021234721")
-@EnableAudit
-entity RegulatoryType {
-  code String
-  description String
-  root Boolean
-  memo String
-
-}
-@ChangelogDate("20261112050106")
-@EnableAudit
-entity ReportDefine {
-  name String
-  parameters String
-  title String
-  entityName String
-
-}
-@ChangelogDate("20261112050529")
-@EnableAudit
-entity ReportTemplate {
-  entityName String
-  description String
-  parameters String
-  sqlQuery String
-  reportTemplate String
-  title String
-  subReport String
-  subReportEntityName String
-
-}
-@ChangelogDate("20261022055530")
-@EnableAudit
-entity RewardRecognition {
-  description String
-  department String
-  avatar String
-  enabled Boolean
-  memo String
-
-}
-@ChangelogDate("20261022055821")
-@EnableAudit
-entity SafetyOperationDay {
-  safetyDayType SafetyDayType
-  startDay ZonedDateTime
-  days Integer
-  endDay ZonedDateTime
-  memo String
-
-}
-@ChangelogDate("20261022060210")
-@EnableAudit
-entity ShortMessage {
-  message String
-  messageType MessageType
-  enabled Boolean
-  startDay ZonedDateTime
-  endDate ZonedDateTime
-  memo String
-
-}
-@ChangelogDate("20261024051335")
-@EnableAudit
-entity SpecialEquipment {
-  buildDate LocalDate
-  buildUnitName String
-  buildUnitUnitCode String
-  unitName String
-  desUseDate Integer
-
-}
-@ChangelogDate("20261102023023")
-@EnableAudit
-entity TotalFinishedGoods {
-  dataRecordTime ZonedDateTime
-  resultValue BigDecimal
-  memo String
-
-}
-@ChangelogDate("20261021143407")
-@EnableAudit
-entity UnitOfMeasure {
-  symbol String
-  unit String
-  system String
-  type String
-  description String
-  measurement String
-
-}
-@ChangelogDate("20261021144446")
-@EnableAudit
-entity UnspscCode {
-  code String
-  chineseDescription String
-  englishDescription String
-  memo String
-  root Boolean
-
-}
-@ChangelogDate("20261024053300")
-@EnableAudit
-entity Warehouse {
-  code String
-  description String
-  memo String
-
-}
-@ChangelogDate("20261201163852")
-@EnableAudit
-entity WaterIntensity {
-  resultValue BigDecimal
-  dataRecordTime ZonedDateTime
-  memo String
-  periodStart ZonedDateTime
-  periodEnd ZonedDateTime
-  consumptionM3 BigDecimal
-  productionQuantity BigDecimal
-
-}
-@ChangelogDate("20261022050413")
-@EnableAudit
-entity WorkTask {
-  taskNumber String
-  description String
-  memo String
-  plannedCompletionDate ZonedDateTime
-  actualCompletionDate ZonedDateTime
-
-}
-@ChangelogDate("20261022044809")
-@EnableAudit
-entity WorkTaskCategory {
-  code String
-  description String
-
-}
-@ChangelogDate("20261022045445")
-@EnableAudit
-entity WorkTaskPriority {
-  priority String
-  schedule String
-  complete String
-  description String
-
-}
-
-@ChangelogDate("20261201161116")
-@EnableAudit
-entity Document {
-  documentCode String required unique
-  title String required
-  description String
-  category String
-  status DocumentStatus required
-  nodeType DocumentNodeType required
-  sortOrder Integer required
-  currentVersion Integer required
-
-}
-@ChangelogDate("20261201161117")
-@EnableAudit
-entity DocumentVersion {
-  versionNumber Integer required
-  versionLabel String
-  changeType DocumentVersionChangeType required
-  previousVersionNumber Integer
-  originalFileName String required
-  storageKey String required unique
-  contentType String required
-  sizeBytes Long required
-  sha256 String required
-  changeSummary String
-  createdAt ZonedDateTime required
-
-}
-@ChangelogDate("20261201161118")
-@EnableAudit
-entity DocumentChange {
-  changeType DocumentChangeType required
-  changedAt ZonedDateTime required
-  summary String required
-  changedFields String
-  previousTitle String
-  currentTitle String
-  previousParentCode String
-  currentParentCode String
-  previousVersionNumber Integer
-  currentVersionNumber Integer
-  previousContentHash String
-  currentContentHash String
-  beforeMetadata TextBlob
-  afterMetadata TextBlob
-
-}
-@ChangelogDate("20261201153311")
-@EnableAudit
-entity DocumentAccess {
-  permission AccessPermission required
-  grantedAt ZonedDateTime required
-
-}
-@ChangelogDate("20261201154241")
-@EnableAudit
-entity WorkPermit {
-  permitNumber String required unique
-  title String required
-  workDescription String required
-  worksite String required
-  permitType WorkPermitType required
-  status WorkPermitStatus required
-  plannedStart ZonedDateTime required
-  plannedEnd ZonedDateTime required
-  submittedAt ZonedDateTime
-  approvedAt ZonedDateTime
-  closedAt ZonedDateTime
-  emergency Boolean required
-
-}
-@ChangelogDate("20261201154242")
-@EnableAudit
-entity WorkPermitApproval {
-  stepNumber Integer required
-  stage PermitApprovalStage required
-  status PermitApprovalStatus required
-  comment String
-  assignedAt ZonedDateTime required
-  decidedAt ZonedDateTime
-
-}
-@ChangelogDate("20261201154243")
-@EnableAudit
-entity HotWorkPermit {
-  activityType String required
-  fireWatchRequired Boolean required
-  fireWatchName String
-  fireExtinguisherAvailable Boolean required
-  combustibleMaterialsCleared Boolean required
-  gasTestRequired Boolean required
-  gasTestResult BigDecimal
-  fireBlanketUsed Boolean required
-
-}
-@ChangelogDate("20261201154244")
-@EnableAudit
-entity ConfinedSpacePermit {
-  spaceDescription String required
-  oxygenPercent BigDecimal required
-  combustibleGasPercentLEL BigDecimal required
-  toxicGasPpm BigDecimal required
-  ventilationProvided Boolean required
-  attendantName String required
-  rescuePlan String required
-  isolationVerified Boolean required
-
-}
-@ChangelogDate("20261201154245")
-@EnableAudit
-entity WorkAtHeightPermit {
-  workHeightMeters BigDecimal required
-  fallProtectionRequired Boolean required
-  fallProtectionInspected Boolean required
-  scaffoldUsed Boolean required
-  scaffoldInspectionValid Boolean required
-  rescuePlan String required
-
-}
-@ChangelogDate("20261201154246")
-@EnableAudit
-entity ElectricalWorkPermit {
-  equipmentOrCircuit String required
-  voltage BigDecimal required
-  isolationVerified Boolean required
-  lotoApplied Boolean required
-  absenceOfVoltageVerified Boolean required
-  groundingApplied Boolean required
-  arcFlashPpeAvailable Boolean required
-
-}
-@ChangelogDate("20261201154247")
-@EnableAudit
-entity ExcavationPermit {
-  depthMeters BigDecimal required
-  soilType String required
-  undergroundUtilitiesLocated Boolean required
-  shoringRequired Boolean required
-  shoringInstalled Boolean required
-  barricadesInstalled Boolean required
-  permitToDigObtained Boolean required
-
-}
-@ChangelogDate("20261201160729")
-@EnableAudit
-entity PpeType {
-  ppeCode String required unique
-  name String required
-  category PpeCategory required
-  description String
-  standard String
-  active Boolean required
-
-}
-@ChangelogDate("20261201160730")
-@EnableAudit
-entity WorkPermitPpe {
-  quantityRequired Integer required
-  verified Boolean required
-  verificationNote String
-  verifiedAt ZonedDateTime
-
-}
-@ChangelogDate("20261201160731")
-@EnableAudit
-entity WorkPermitRiskAnalysis {
-  riskNumber Integer required
-  hazard String required
-  potentialConsequence String required
-  likelihood RiskLikelihood required
-  severity RiskSeverity required
-  initialRiskLevel RiskLevel required
-  controlMeasures String required
-  residualRiskLevel RiskLevel required
-  responsiblePerson String
-  controlVerified Boolean required
-  reviewedAt ZonedDateTime
-
-}
-@ChangelogDate("20261201160732")
-@EnableAudit
-entity LowTemperatureWorkPermit {
-  workTemperatureCelsius BigDecimal required
-  exposureDurationMinutes Integer required
-  thermalProtectionAvailable Boolean required
-  warmUpBreakPlan String required
-  emergencyWarmingPlan String required
-  buddySystemRequired Boolean required
-  buddyAssigned Boolean required
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201160733")
 @EnableAudit
@@ -1538,22 +1568,63 @@ entity RadiationWorkPermit {
   controlledAreaEstablished Boolean required
   radiationSafetyOfficer String required
   emergencyPlan String required
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261201160734")
+@ChangelogDate("20261021234721")
 @EnableAudit
-entity LiftingWorkPermit {
-  liftingPlanNumber String required
-  loadDescription String required
-  loadWeightTons BigDecimal required
-  liftingEquipment String required
-  equipmentInspectionValid Boolean required
-  operatorQualified Boolean required
-  riggingInspected Boolean required
-  groundBearingChecked Boolean required
-  exclusionZoneEstablished Boolean required
-  signalPersonName String required
-
+entity RegulatoryType {
+  code String
+  description String
+  root Boolean
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261112050106")
+@EnableAudit
+entity ReportDefine {
+  name String
+  parameters String
+  title String
+  entityName String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261112050529")
+@EnableAudit
+entity ReportTemplate {
+  entityName String
+  description String
+  parameters String
+  sqlQuery String
+  reportTemplate String
+  title String
+  subReport String
+  subReportEntityName String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261022055530")
+@EnableAudit
+entity RewardRecognition {
+  description String
+  department String
+  avatar String
+  enabled Boolean
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201155909")
 @EnableAudit
@@ -1573,7 +1644,10 @@ entity RfidReaderTerminal {
   firmwareVersion String
   enabled Boolean required
   lastHeartbeatAt ZonedDateTime
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201161531")
 @EnableAudit
@@ -1591,7 +1665,10 @@ entity RfidReadRecord {
   processingMessage String
   trackingStatusSnapshot RfidTrackingStatus
   locationNameAtRead String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201161530")
 @EnableAudit
@@ -1608,22 +1685,123 @@ entity RfidTag {
   lastSeenAt ZonedDateTime
   lastSignalStrength Integer
   lastEventType RfidEventType
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261201162451")
+@ChangelogDate("20261022055821")
 @EnableAudit
-entity SolarPowerStation {
-  stationCode String required unique
-  name String required
-  location String
-  latitude BigDecimal
-  longitude BigDecimal
-  ratedAcCapacityKw BigDecimal required
-  installedDcCapacityKw BigDecimal required
-  commissionedAt LocalDate
-  timezone String
-  status SolarStationStatus required
-
+entity SafetyOperationDay {
+  safetyDayType SafetyDayType
+  startDay ZonedDateTime
+  days Integer
+  endDay ZonedDateTime
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201164844")
+@EnableAudit
+entity ShiftAssignment {
+  assignmentCode String required unique
+  assignmentRole String
+  status ShiftAssignmentStatus required
+  assignedAt ZonedDateTime required
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261022060210")
+@EnableAudit
+entity ShortMessage {
+  message String
+  messageType MessageType
+  enabled Boolean
+  startDay ZonedDateTime
+  endDate ZonedDateTime
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201162454")
+@EnableAudit
+entity SolarDcArray {
+  arrayCode String required unique
+  stringCount Integer required
+  modulesPerString Integer required
+  ratedDcCapacityKw BigDecimal required
+  azimuthDegrees BigDecimal
+  tiltDegrees BigDecimal
+  validFrom LocalDate required
+  validTo LocalDate
+  active Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201162457")
+@EnableAudit
+entity SolarDcArrayRealtimeData {
+  sampledAt ZonedDateTime required
+  voltageV BigDecimal
+  currentA BigDecimal
+  powerKw BigDecimal
+  normalizedOutputPct BigDecimal
+  alarmCode String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201162458")
+@EnableAudit
+entity SolarFaultDiagnosis {
+  diagnosisType SolarDiagnosisType required
+  severity SolarAlarmSeverity required
+  status SolarDiagnosisStatus required
+  detectedAt ZonedDateTime required
+  lastDetectedAt ZonedDateTime
+  resolvedAt ZonedDateTime
+  expectedPowerKw BigDecimal
+  measuredPowerKw BigDecimal
+  deviationPct BigDecimal
+  baselinePerformanceRatioPct BigDecimal
+  observedPerformanceRatioPct BigDecimal
+  confidencePct BigDecimal
+  summary String required
+  recommendation String
+  evidence TextBlob
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201162456")
+@EnableAudit
+entity SolarGenerationHistory {
+  periodType SolarGenerationPeriod required
+  periodStart ZonedDateTime required
+  periodEnd ZonedDateTime required
+  energyKwh BigDecimal required
+  maxPowerKw BigDecimal
+  averagePowerKw BigDecimal
+  installedDcCapacityKwSnapshot BigDecimal
+  specificYieldKwhPerKw BigDecimal
+  performanceRatioPct BigDecimal
+  availabilityPct BigDecimal
+  faultCount Integer
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201162452")
 @EnableAudit
@@ -1639,37 +1817,10 @@ entity SolarInverter {
   commissionedAt LocalDate
   status SolarInverterStatus required
   lastCommunicationAt ZonedDateTime
-
-}
-@ChangelogDate("20261201162453")
-@EnableAudit
-entity SolarPanelModel {
-  modelCode String required unique
-  manufacturer String
-  model String required
-  ratedPowerW BigDecimal required
-  moduleEfficiencyPct BigDecimal
-  openCircuitVoltageV BigDecimal
-  shortCircuitCurrentA BigDecimal
-  maxPowerVoltageV BigDecimal
-  maxPowerCurrentA BigDecimal
-  powerTemperatureCoefficientPctPerC BigDecimal
-  warrantyYears Integer
-
-}
-@ChangelogDate("20261201162454")
-@EnableAudit
-entity SolarDcArray {
-  arrayCode String required unique
-  stringCount Integer required
-  modulesPerString Integer required
-  ratedDcCapacityKw BigDecimal required
-  azimuthDegrees BigDecimal
-  tiltDegrees BigDecimal
-  validFrom LocalDate required
-  validTo LocalDate
-  active Boolean required
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 @ChangelogDate("20261201162455")
 @EnableAudit
@@ -1693,54 +1844,333 @@ entity SolarInverterRealtimeData {
   communicationStatus SolarCommunicationStatus required
   faultCode String
   dataQuality String
-
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261201162456")
+@ChangelogDate("20261201162453")
 @EnableAudit
-entity SolarGenerationHistory {
-  periodType SolarGenerationPeriod required
+entity SolarPanelModel {
+  modelCode String required unique
+  manufacturer String
+  model String required
+  ratedPowerW BigDecimal required
+  moduleEfficiencyPct BigDecimal
+  openCircuitVoltageV BigDecimal
+  shortCircuitCurrentA BigDecimal
+  maxPowerVoltageV BigDecimal
+  maxPowerCurrentA BigDecimal
+  powerTemperatureCoefficientPctPerC BigDecimal
+  warrantyYears Integer
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201162451")
+@EnableAudit
+entity SolarPowerStation {
+  stationCode String required unique
+  name String required
+  location String
+  latitude BigDecimal
+  longitude BigDecimal
+  ratedAcCapacityKw BigDecimal required
+  installedDcCapacityKw BigDecimal required
+  commissionedAt LocalDate
+  timezone String
+  status SolarStationStatus required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261024051335")
+@EnableAudit
+entity SpecialEquipment {
+  buildDate LocalDate
+  buildUnitName String
+  buildUnitUnitCode String
+  unitName String
+  desUseDate Integer
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+entity StockLocation {
+  code String required unique
+  description String
+}
+@ChangelogDate("20261102023023")
+@EnableAudit
+entity TotalFinishedGoods {
+  dataRecordTime ZonedDateTime
+  resultValue BigDecimal
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261021143407")
+@EnableAudit
+entity UnitOfMeasure {
+  symbol String
+  unit String
+  system String
+  type String
+  description String
+  measurement String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261021144446")
+@EnableAudit
+entity UnspscCode {
+  code String
+  chineseDescription String
+  englishDescription String
+  memo String
+  root Boolean
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201163855")
+@EnableAudit
+entity UtilityCostRecord {
+  costRecordCode String required unique
+  utilityType UtilityType required
+  costType UtilityCostType required
   periodStart ZonedDateTime required
   periodEnd ZonedDateTime required
-  energyKwh BigDecimal required
-  maxPowerKw BigDecimal
-  averagePowerKw BigDecimal
-  installedDcCapacityKwSnapshot BigDecimal
-  specificYieldKwhPerKw BigDecimal
-  performanceRatioPct BigDecimal
-  availabilityPct BigDecimal
-  faultCount Integer
-
+  usageQuantity BigDecimal
+  unitPrice BigDecimal
+  fixedCharge BigDecimal
+  taxAmount BigDecimal
+  totalAmount BigDecimal required
+  invoiceNumber String
+  recordedAt ZonedDateTime required
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261201162457")
+@ChangelogDate("20261201163853")
 @EnableAudit
-entity SolarDcArrayRealtimeData {
-  sampledAt ZonedDateTime required
-  voltageV BigDecimal
-  currentA BigDecimal
-  powerKw BigDecimal
-  normalizedOutputPct BigDecimal
-  alarmCode String
-
+entity UtilityMeter {
+  meterCode String required unique
+  name String required
+  utilityType UtilityType required
+  serialNumber String unique
+  readingMode MeterReadingMode required
+  multiplier BigDecimal required
+  installationDate LocalDate
+  active Boolean required
+  lastReadingAt ZonedDateTime
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
-@ChangelogDate("20261201162458")
+@ChangelogDate("20261024053300")
 @EnableAudit
-entity SolarFaultDiagnosis {
-  diagnosisType SolarDiagnosisType required
-  severity SolarAlarmSeverity required
-  status SolarDiagnosisStatus required
-  detectedAt ZonedDateTime required
-  lastDetectedAt ZonedDateTime
-  resolvedAt ZonedDateTime
-  expectedPowerKw BigDecimal
-  measuredPowerKw BigDecimal
-  deviationPct BigDecimal
-  baselinePerformanceRatioPct BigDecimal
-  observedPerformanceRatioPct BigDecimal
-  confidencePct BigDecimal
-  summary String required
-  recommendation String
-  evidence TextBlob
-
+entity Warehouse {
+  code String
+  description String
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201163854")
+@EnableAudit
+entity WaterConsumption {
+  dataRecordTime ZonedDateTime required
+  periodStart ZonedDateTime required
+  periodEnd ZonedDateTime required
+  previousReading BigDecimal
+  currentReading BigDecimal
+  consumptionM3 BigDecimal required
+  recordQuality ConsumptionRecordQuality required
+  memo String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201163852")
+@EnableAudit
+entity WaterIntensity {
+  resultValue BigDecimal
+  dataRecordTime ZonedDateTime
+  memo String
+  periodStart ZonedDateTime
+  periodEnd ZonedDateTime
+  consumptionM3 BigDecimal
+  productionQuantity BigDecimal
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154245")
+@EnableAudit
+entity WorkAtHeightPermit {
+  workHeightMeters BigDecimal required
+  fallProtectionRequired Boolean required
+  fallProtectionInspected Boolean required
+  scaffoldUsed Boolean required
+  scaffoldInspectionValid Boolean required
+  rescuePlan String required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201164846")
+@EnableAudit
+entity WorkHourSummary {
+  periodType WorkHourPeriodType required
+  periodStart LocalDate required
+  periodEnd LocalDate required
+  scheduledHours BigDecimal
+  actualHours BigDecimal
+  regularHours BigDecimal
+  overtimeHours BigDecimal
+  approvedOvertimeHours BigDecimal
+  leaveHours BigDecimal
+  absenceHours BigDecimal
+  lateCount Integer
+  calculatedAt ZonedDateTime required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154241")
+@EnableAudit
+entity WorkPermit {
+  permitNumber String required unique
+  title String required
+  workDescription String required
+  worksite String required
+  permitType WorkPermitType required
+  status WorkPermitStatus required
+  plannedStart ZonedDateTime required
+  plannedEnd ZonedDateTime required
+  submittedAt ZonedDateTime
+  approvedAt ZonedDateTime
+  closedAt ZonedDateTime
+  emergency Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201154242")
+@EnableAudit
+entity WorkPermitApproval {
+  stepNumber Integer required
+  stage PermitApprovalStage required
+  status PermitApprovalStatus required
+  comment String
+  assignedAt ZonedDateTime required
+  decidedAt ZonedDateTime
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201160730")
+@EnableAudit
+entity WorkPermitPpe {
+  quantityRequired Integer required
+  verified Boolean required
+  verificationNote String
+  verifiedAt ZonedDateTime
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201160731")
+@EnableAudit
+entity WorkPermitRiskAnalysis {
+  riskNumber Integer required
+  hazard String required
+  potentialConsequence String required
+  likelihood RiskLikelihood required
+  severity RiskSeverity required
+  initialRiskLevel RiskLevel required
+  controlMeasures String required
+  residualRiskLevel RiskLevel required
+  responsiblePerson String
+  controlVerified Boolean required
+  reviewedAt ZonedDateTime
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261201164842")
+@EnableAudit
+entity WorkShift {
+  shiftCode String required unique
+  name String required
+  shiftType WorkShiftType required
+  startTime ZonedDateTime required
+  endTime ZonedDateTime required
+  breakMinutes Integer required
+  crossesMidnight Boolean required
+  active Boolean required
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261022050413")
+@EnableAudit
+entity WorkTask {
+  taskNumber String
+  description String
+  memo String
+  plannedCompletionDate ZonedDateTime
+  actualCompletionDate ZonedDateTime
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261022044809")
+@EnableAudit
+entity WorkTaskCategory {
+  code String
+  description String
+  showInDropdown Boolean
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+@ChangelogDate("20261022045445")
+@EnableAudit
+entity WorkTaskPriority {
+  priority String
+  schedule String
+  complete String
+  description String
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
 }
 
 enum DoorFunctionType {
@@ -1750,6 +2180,22 @@ enum DoorFunctionType {
   CONTROL_ROOM,
   OFFICE_ROOM,
   MEETING_ROOM
+}
+enum AttendanceStatus {
+  PRESENT,
+  LATE,
+  EARLY_LEAVE,
+  ABSENT,
+  LEAVE,
+  REST_DAY,
+  PENDING_REVIEW
+}
+enum AttendanceSource {
+  RFID,
+  BIOMETRIC_TERMINAL,
+  MANUAL,
+  IMPORT,
+  OTHER
 }
 enum PeriodType {
   LATEST,
@@ -1796,49 +2242,63 @@ enum Topic {
   SHORT_MESSAGE,
   PLANT_SOLAR
 }
+enum DocumentStatus {
+  DRAFT,
+  ACTIVE,
+  ARCHIVED
+}
+enum DocumentNodeType {
+  FOLDER,
+  FILE
+}
+enum AccessPermission {
+  READ,
+  EDIT,
+  MANAGE
+}
+enum DocumentChangeType {
+  CREATED,
+  CONTENT_UPDATED,
+  METADATA_UPDATED,
+  RENAMED,
+  MOVED,
+  RESTORED,
+  ARCHIVED
+}
+enum DocumentVersionChangeType {
+  INITIAL,
+  CONTENT_UPDATE,
+  RESTORE
+}
 enum ElectricityType {
   EXTERNAL_GREEN_POWER,
   INTERNAL_SOLAR_POWER,
   GRID_POWER
-}
-enum UtilityType {
-  ELECTRICITY,
-  WATER
-}
-enum MeterReadingMode {
-  CUMULATIVE,
-  INTERVAL
 }
 enum ConsumptionRecordQuality {
   ACTUAL,
   ESTIMATED,
   CORRECTED
 }
-enum UtilityCostType {
-  CONSUMPTION,
-  DEMAND,
-  FIXED,
-  TAX,
-  ADJUSTMENT
+enum EquipmentMaintenanceType {
+  INSPECTION,
+  PREVENTIVE,
+  PREDICTIVE,
+  OVERHAUL
 }
-enum ProductionRecordType {
-  ACTUAL,
-  PLANNED
-}
-enum ProjectType {
-  CAPITAL,
-  MAINTENANCE,
-  IT,
-  IMPROVEMENT,
-  OTHER
-}
-enum ProjectStatus {
+enum MaintenancePlanStatus {
   DRAFT,
   PLANNED,
-  ACTIVE,
-  ON_HOLD,
+  APPROVED,
+  IN_PROGRESS,
   COMPLETED,
-  CANCELLED
+  CANCELLED,
+  OVERDUE
+}
+enum MaintenanceTriggerSource {
+  SCHEDULED,
+  MANUAL,
+  OT_CONDITION_RULE
 }
 enum ProjectPriority {
   LOW,
@@ -1846,67 +2306,61 @@ enum ProjectPriority {
   HIGH,
   CRITICAL
 }
-enum ProjectPlanType {
-  INITIAL,
-  BASELINE,
-  REVISION
+enum MaintenanceIntervalUnit {
+  HOURS,
+  DAYS,
+  WEEKS,
+  MONTHS,
+  YEARS
 }
-enum ProjectPlanStatus {
+enum FixedAssetInventoryType {
+  FULL,
+  CYCLE_COUNT,
+  SPOT_CHECK
+}
+enum FixedAssetInventoryStatus {
   DRAFT,
-  UNDER_REVIEW,
-  APPROVED,
-  SUPERSEDED
-}
-enum ProjectTaskType {
-  TASK,
-  MILESTONE
-}
-enum ProjectTaskStatus {
-  NOT_STARTED,
-  IN_PROGRESS,
-  BLOCKED,
-  COMPLETED,
-  CANCELLED
-}
-enum ProjectResourceType {
-  PERSONNEL,
-  EQUIPMENT,
-  MATERIAL,
-  CONTRACTOR,
-  OTHER
-}
-enum ProjectResourceStatus {
   PLANNED,
-  ALLOCATED,
-  RELEASED,
+  IN_PROGRESS,
+  SUBMITTED,
+  APPROVED,
+  CLOSED,
   CANCELLED
 }
-enum ProjectExecutionStatus {
-  ON_TRACK,
-  AT_RISK,
-  BLOCKED,
-  COMPLETED
+enum FixedAssetInventoryResult {
+  PENDING,
+  MATCHED,
+  MISMATCH,
+  MISSING,
+  UNREGISTERED,
+  EXCLUDED
 }
-enum ProjectCostType {
-  LABOR,
-  MATERIAL,
-  EQUIPMENT,
-  CONTRACTOR,
-  TRAVEL,
-  SERVICE,
+enum FixedAssetInventoryMethod {
+  MANUAL,
+  BARCODE,
+  RFID,
   OTHER
 }
-enum ProjectCostStatus {
-  PENDING_APPROVAL,
-  APPROVED,
-  REJECTED,
-  PAID
+enum FixedAssetObservedCondition {
+  UNKNOWN,
+  GOOD,
+  FAIR,
+  POOR,
+  DAMAGED,
+  NOT_APPLICABLE
 }
-enum ProjectSummaryType {
-  WEEKLY,
-  MONTHLY,
-  MILESTONE,
-  CLOSEOUT
+enum MaintenanceStandardStatus {
+  DRAFT,
+  ACTIVE,
+  SUPERSEDED,
+  RETIRED
+}
+enum InspectionMethod {
+  VISUAL,
+  MEASUREMENT,
+  FUNCTIONAL_TEST,
+  SENSOR,
+  OTHER
 }
 enum LeaveType {
   ANNUALLEAVE,
@@ -1921,61 +2375,42 @@ enum LeaveRequestStatus {
   REJECTED,
   CANCELLED
 }
-enum WorkShiftType {
-  DAY,
-  NIGHT,
-  ROTATING,
-  FLEXIBLE
-}
-enum ShiftScheduleStatus {
-  PLANNED,
-  PUBLISHED,
-  IN_PROGRESS,
-  COMPLETED,
-  CANCELLED
-}
-enum ShiftAssignmentStatus {
-  ASSIGNED,
-  CONFIRMED,
-  SWAPPED,
-  CANCELLED
-}
-enum AttendanceStatus {
-  PRESENT,
-  LATE,
-  EARLY_LEAVE,
-  ABSENT,
-  LEAVE,
-  REST_DAY,
-  PENDING_REVIEW
-}
-enum AttendanceSource {
-  RFID,
-  BIOMETRIC_TERMINAL,
-  MANUAL,
-  IMPORT,
-  OTHER
-}
-enum OvertimeRequestStatus {
-  DRAFT,
-  SUBMITTED,
-  APPROVED,
-  REJECTED,
-  CONFIRMED,
-  CANCELLED
-}
-enum WorkHourPeriodType {
-  DAY,
-  WEEK,
-  MONTH,
-  YEAR
-}
 enum LotoStatus {
   DRAFT,
   REVIEWING,
   APPROVING,
   COMPLETED,
   REJECTED
+}
+enum ConditionComparisonOperator {
+  GREATER_THAN,
+  GREATER_THAN_OR_EQUAL,
+  LESS_THAN,
+  LESS_THAN_OR_EQUAL,
+  EQUAL,
+  OUTSIDE_RANGE
+}
+enum MaintenanceExecutionStatus {
+  NOT_STARTED,
+  IN_PROGRESS,
+  COMPLETED,
+  BLOCKED,
+  CANCELLED
+}
+enum MaintenanceResultStatus {
+  PASS,
+  FAIL,
+  CONDITIONAL,
+  NOT_APPLICABLE
+}
+enum MaintenanceStrategy {
+  PREVENTIVE,
+  PREDICTIVE
+}
+enum MaterialStatus {
+  ACTIVE,
+  INACTIVE,
+  BLOCKED
 }
 enum IncidentSeverity {
   A,
@@ -2002,6 +2437,17 @@ enum ObservationStatus {
   OVERDUE,
   CLOSED
 }
+enum OrganizationLevel {
+  COMPANY,
+  DEPARTMENT,
+  SHIFT_TEAM
+}
+enum OrganizationType {
+  SUPPLIER,
+  CUSTOMER,
+  GOVERNMENT,
+  OTHER
+}
 enum MemberType {
   CONTRACTOR,
   FTE,
@@ -2026,42 +2472,261 @@ enum CompensationType {
   COMPENSATORYLEAVE,
   OVERTIMEPAY
 }
+enum OvertimeRequestStatus {
+  DRAFT,
+  SUBMITTED,
+  APPROVED,
+  REJECTED,
+  CONFIRMED,
+  CANCELLED
+}
+enum PpeCategory {
+  HEAD,
+  EYE_FACE,
+  HEARING,
+  RESPIRATORY,
+  HAND,
+  BODY,
+  FOOT,
+  FALL_PROTECTION,
+  RADIATION,
+  THERMAL,
+  OTHER
+}
+enum ProductionRecordType {
+  ACTUAL,
+  PLANNED
+}
+enum ShiftScheduleStatus {
+  PLANNED,
+  PUBLISHED,
+  IN_PROGRESS,
+  COMPLETED,
+  CANCELLED
+}
+enum ProjectType {
+  CAPITAL,
+  MAINTENANCE,
+  IT,
+  IMPROVEMENT,
+  OTHER
+}
+enum ProjectStatus {
+  DRAFT,
+  PLANNED,
+  ACTIVE,
+  ON_HOLD,
+  COMPLETED,
+  CANCELLED
+}
+enum ProjectCostType {
+  LABOR,
+  MATERIAL,
+  EQUIPMENT,
+  CONTRACTOR,
+  TRAVEL,
+  SERVICE,
+  OTHER
+}
+enum ProjectCostStatus {
+  PENDING_APPROVAL,
+  APPROVED,
+  REJECTED,
+  PAID
+}
+enum ProjectExecutionStatus {
+  ON_TRACK,
+  AT_RISK,
+  BLOCKED,
+  COMPLETED
+}
+enum ProjectPlanType {
+  INITIAL,
+  BASELINE,
+  REVISION
+}
+enum ProjectPlanStatus {
+  DRAFT,
+  UNDER_REVIEW,
+  APPROVED,
+  SUPERSEDED
+}
+enum ProjectResourceType {
+  PERSONNEL,
+  EQUIPMENT,
+  MATERIAL,
+  CONTRACTOR,
+  OTHER
+}
+enum ProjectResourceStatus {
+  PLANNED,
+  ALLOCATED,
+  RELEASED,
+  CANCELLED
+}
+enum ProjectSummaryType {
+  WEEKLY,
+  MONTHLY,
+  MILESTONE,
+  CLOSEOUT
+}
+enum ProjectTaskType {
+  TASK,
+  MILESTONE
+}
+enum ProjectTaskStatus {
+  NOT_STARTED,
+  IN_PROGRESS,
+  BLOCKED,
+  COMPLETED,
+  CANCELLED
+}
+enum RadiationType {
+  IONIZING,
+  NON_IONIZING
+}
+enum RfidTerminalType {
+  FIXED,
+  HANDHELD,
+  GATE,
+  MOBILE
+}
+enum RfidProtocol {
+  HTTP,
+  MQTT,
+  TCP,
+  OPC_UA,
+  MODBUS,
+  OTHER
+}
+enum RfidEventType {
+  INVENTORY,
+  ENTER,
+  EXIT,
+  TAMPER,
+  UNKNOWN
+}
+enum RfidProcessingStatus {
+  RECEIVED,
+  PROCESSED,
+  DUPLICATE,
+  FAILED
+}
+enum RfidTrackingStatus {
+  UNKNOWN,
+  IN_STOCK,
+  IN_TRANSIT,
+  STORED,
+  ISSUED,
+  DISPATCHED
+}
+enum RfidTagType {
+  UHF,
+  HF,
+  LF,
+  NFC,
+  OTHER
+}
+enum RfidGoodsType {
+  MATERIAL,
+  EQUIPMENT,
+  FIXED_ASSET,
+  OTHER
+}
+enum RfidTagStatus {
+  ACTIVE,
+  INACTIVE,
+  LOST,
+  RETIRED
+}
 enum SafetyDayType {
   NOSHOW,
   CURRENT,
   HISTORICAL
 }
+enum ShiftAssignmentStatus {
+  ASSIGNED,
+  CONFIRMED,
+  SWAPPED,
+  CANCELLED
+}
 enum MessageType {
   ALARM,
   NOTICE
 }
-enum DocumentStatus {
-  DRAFT,
+enum SolarDiagnosisType {
+  LOW_OUTPUT,
+  LOW_PERFORMANCE_RATIO,
+  PERFORMANCE_DEGRADATION,
+  STRING_IMBALANCE,
+  INVERTER_FAULT,
+  COMMUNICATION_LOSS,
+  OVER_TEMPERATURE,
+  OTHER
+}
+enum SolarAlarmSeverity {
+  INFO,
+  WARNING,
+  MAJOR,
+  CRITICAL
+}
+enum SolarDiagnosisStatus {
+  OPEN,
+  ACKNOWLEDGED,
+  RESOLVED,
+  FALSE_POSITIVE
+}
+enum SolarGenerationPeriod {
+  FIFTEEN_MINUTES,
+  HOUR,
+  DAY,
+  MONTH
+}
+enum SolarInverterStatus {
+  ONLINE,
+  OFFLINE,
+  FAULT,
+  MAINTENANCE
+}
+enum SolarOperationState {
+  RUNNING,
+  STANDBY,
+  FAULT,
+  OFFLINE,
+  CURTAILED,
+  UNKNOWN
+}
+enum SolarCommunicationStatus {
+  ONLINE,
+  DELAYED,
+  OFFLINE,
+  UNKNOWN
+}
+enum SolarStationStatus {
   ACTIVE,
-  ARCHIVED
+  INACTIVE,
+  MAINTENANCE
 }
-enum DocumentNodeType {
-  FOLDER,
-  FILE
+enum UtilityType {
+  ELECTRICITY,
+  WATER
 }
-enum DocumentVersionChangeType {
-  INITIAL,
-  CONTENT_UPDATE,
-  RESTORE
+enum UtilityCostType {
+  CONSUMPTION,
+  DEMAND,
+  FIXED,
+  TAX,
+  ADJUSTMENT
 }
-enum DocumentChangeType {
-  CREATED,
-  CONTENT_UPDATED,
-  METADATA_UPDATED,
-  RENAMED,
-  MOVED,
-  RESTORED,
-  ARCHIVED
+enum MeterReadingMode {
+  CUMULATIVE,
+  INTERVAL
 }
-enum AccessPermission {
-  READ,
-  EDIT,
-  MANAGE
+enum WorkHourPeriodType {
+  DAY,
+  WEEK,
+  MONTH,
+  YEAR
 }
 enum WorkPermitType {
   HOT_WORK,
@@ -2100,73 +2765,6 @@ enum PermitApprovalStatus {
   RETURNED,
   SKIPPED
 }
-enum RfidTerminalType {
-  FIXED,
-  HANDHELD,
-  GATE,
-  MOBILE
-}
-enum RfidProtocol {
-  HTTP,
-  MQTT,
-  TCP,
-  OPC_UA,
-  MODBUS,
-  OTHER
-}
-enum RfidEventType {
-  INVENTORY,
-  ENTER,
-  EXIT,
-  TAMPER,
-  UNKNOWN
-}
-enum RfidProcessingStatus {
-  RECEIVED,
-  PROCESSED,
-  DUPLICATE,
-  FAILED
-}
-enum RfidTagType {
-  UHF,
-  HF,
-  LF,
-  NFC,
-  OTHER
-}
-enum RfidGoodsType {
-  MATERIAL,
-  EQUIPMENT,
-  FIXED_ASSET,
-  OTHER
-}
-enum RfidTagStatus {
-  ACTIVE,
-  INACTIVE,
-  LOST,
-  RETIRED
-}
-enum RfidTrackingStatus {
-  UNKNOWN,
-  IN_STOCK,
-  IN_TRANSIT,
-  STORED,
-  ISSUED,
-  DISPATCHED
-}
-enum PpeCategory {
-  HEAD,
-  EYE_FACE,
-  HEARING,
-  RESPIRATORY,
-  HAND,
-  BODY,
-  FOOT,
-  FALL_PROTECTION,
-  RADIATION,
-  THERMAL,
-  OTHER
-}
 enum RiskLikelihood {
   RARE,
   UNLIKELY,
@@ -2187,283 +2785,57 @@ enum RiskLevel {
   HIGH,
   CRITICAL
 }
-enum RadiationType {
-  IONIZING,
-  NON_IONIZING
-}
-enum SolarStationStatus {
-  ACTIVE,
-  INACTIVE,
-  MAINTENANCE
-}
-enum SolarInverterStatus {
-  ONLINE,
-  OFFLINE,
-  FAULT,
-  MAINTENANCE
-}
-enum SolarOperationState {
-  RUNNING,
-  STANDBY,
-  FAULT,
-  OFFLINE,
-  CURTAILED,
-  UNKNOWN
-}
-enum SolarCommunicationStatus {
-  ONLINE,
-  DELAYED,
-  OFFLINE,
-  UNKNOWN
-}
-enum SolarGenerationPeriod {
-  FIFTEEN_MINUTES,
-  HOUR,
+enum WorkShiftType {
   DAY,
-  MONTH
-}
-enum SolarDiagnosisType {
-  LOW_OUTPUT,
-  LOW_PERFORMANCE_RATIO,
-  PERFORMANCE_DEGRADATION,
-  STRING_IMBALANCE,
-  INVERTER_FAULT,
-  COMMUNICATION_LOSS,
-  OVER_TEMPERATURE,
-  OTHER
-}
-enum SolarAlarmSeverity {
-  INFO,
-  WARNING,
-  MAJOR,
-  CRITICAL
-}
-enum SolarDiagnosisStatus {
-  OPEN,
-  ACKNOWLEDGED,
-  RESOLVED,
-  FALSE_POSITIVE
-}
-enum MaintenanceStandardStatus {
-  DRAFT,
-  ACTIVE,
-  SUPERSEDED,
-  RETIRED
-}
-enum MaintenanceIntervalUnit {
-  HOURS,
-  DAYS,
-  WEEKS,
-  MONTHS,
-  YEARS
-}
-enum InspectionMethod {
-  VISUAL,
-  MEASUREMENT,
-  FUNCTIONAL_TEST,
-  SENSOR,
-  OTHER
-}
-enum MaintenanceStrategy {
-  PREVENTIVE,
-  PREDICTIVE
-}
-enum ConditionComparisonOperator {
-  GREATER_THAN,
-  GREATER_THAN_OR_EQUAL,
-  LESS_THAN,
-  LESS_THAN_OR_EQUAL,
-  EQUAL,
-  OUTSIDE_RANGE
-}
-enum EquipmentMaintenanceType {
-  INSPECTION,
-  PREVENTIVE,
-  PREDICTIVE,
-  OVERHAUL
-}
-enum MaintenancePlanStatus {
-  DRAFT,
-  PLANNED,
-  APPROVED,
-  IN_PROGRESS,
-  COMPLETED,
-  CANCELLED,
-  OVERDUE
-}
-enum MaintenanceTriggerSource {
-  SCHEDULED,
-  MANUAL,
-  OT_CONDITION_RULE
-}
-enum MaintenanceExecutionStatus {
-  NOT_STARTED,
-  IN_PROGRESS,
-  COMPLETED,
-  BLOCKED,
-  CANCELLED
-}
-enum MaintenanceResultStatus {
-  PASS,
-  FAIL,
-  CONDITIONAL,
-  NOT_APPLICABLE
-}
-enum FixedAssetInventoryType {
-  FULL,
-  CYCLE_COUNT,
-  SPOT_CHECK
-}
-enum FixedAssetInventoryStatus {
-  DRAFT,
-  PLANNED,
-  IN_PROGRESS,
-  SUBMITTED,
-  APPROVED,
-  CLOSED,
-  CANCELLED
-}
-enum FixedAssetInventoryResult {
-  PENDING,
-  MATCHED,
-  MISMATCH,
-  MISSING,
-  UNREGISTERED,
-  EXCLUDED
-}
-enum FixedAssetInventoryMethod {
-  MANUAL,
-  BARCODE,
-  RFID,
-  OTHER
-}
-enum FixedAssetObservedCondition {
-  UNKNOWN,
-  GOOD,
-  FAIR,
-  POOR,
-  DAMAGED,
-  NOT_APPLICABLE
+  NIGHT,
+  ROTATING,
+  FLEXIBLE
 }
 
 relationship OneToOne {
-  OrganizationMember{user(login)} to User with builtInEntity
-  HotWorkPermit{workPermit(permitNumber) required} to WorkPermit
   ConfinedSpacePermit{workPermit(permitNumber) required} to WorkPermit
-  WorkAtHeightPermit{workPermit(permitNumber) required} to WorkPermit
   ElectricalWorkPermit{workPermit(permitNumber) required} to WorkPermit
   ExcavationPermit{workPermit(permitNumber) required} to WorkPermit
-  LowTemperatureWorkPermit{workPermit(permitNumber) required} to WorkPermit
-  RadiationWorkPermit{workPermit(permitNumber) required} to WorkPermit
+  HotWorkPermit{workPermit(permitNumber) required} to WorkPermit
   LiftingWorkPermit{workPermit(permitNumber) required} to WorkPermit
+  LowTemperatureWorkPermit{workPermit(permitNumber) required} to WorkPermit
+  MaterialStockDocument{originalDocument} to MaterialStockDocument
+  OrganizationMember{user(login)} to User with builtInEntity
+  RadiationWorkPermit{workPermit(permitNumber) required} to WorkPermit
+  WorkAtHeightPermit{workPermit(permitNumber) required} to WorkPermit
 }
 relationship ManyToOne {
-  Project{manager(fullName) required} to OrganizationMember
-  Project{sponsor(fullName)} to OrganizationMember
-  Project{customer(description)} to Organization
-  ProjectPlan{project(projectCode) required} to Project
-  ProjectPlan{approvedBy(fullName)} to OrganizationMember
-  ProjectTask{project(projectCode) required} to Project
-  ProjectTask{plan(planCode) required} to ProjectPlan
-  ProjectTask{parent(wbsCode)} to ProjectTask{children}
-  ProjectTask{assignee(fullName)} to OrganizationMember
-  ProjectResourceAllocation{project(projectCode) required} to Project
-  ProjectResourceAllocation{projectTask(taskCode)} to ProjectTask
-  ProjectResourceAllocation{member(personnelId)} to OrganizationMember
-  ProjectResourceAllocation{equipment(tag)} to Equipment
-  ProjectResourceAllocation{materialInventory(code)} to MaterialInventory
-  ProjectExecutionRecord{projectTask(taskCode) required} to ProjectTask
-  ProjectExecutionRecord{recordedBy(fullName) required} to OrganizationMember
-  ProjectCostRecord{project(projectCode) required} to Project
-  ProjectCostRecord{projectTask(taskCode)} to ProjectTask
-  ProjectCostRecord{resourceAllocation(allocationCode)} to ProjectResourceAllocation
-  ProjectCostRecord{currency(code) required} to Currency
-  ProjectCostRecord{approvedBy(fullName)} to OrganizationMember
-  ProjectSummary{project(projectCode) required} to Project
-  ProjectSummary{reportedBy(fullName) required} to OrganizationMember
-  ProductionShiftSchedule{workShift(shiftCode) required} to WorkShift
-  ProductionShiftSchedule{plantSection(code) required} to PlantSection
-  ProductionShiftSchedule{processOrder(processOrder)} to ProcessOrder
-  ShiftAssignment{schedule(scheduleCode) required} to ProductionShiftSchedule
-  ShiftAssignment{member(personnelId) required} to OrganizationMember
   AttendanceRecord{member(personnelId) required} to OrganizationMember
   AttendanceRecord{shiftAssignment(assignmentCode)} to ShiftAssignment
   AttendanceRecord{leaveRequest(requestCode)} to LeaveRequest
   AttendanceRecord{checkInRead(readAt)} to RfidReadRecord
   AttendanceRecord{checkOutRead(readAt)} to RfidReadRecord
-  WorkHourSummary{member(personnelId) required} to OrganizationMember
-  WorkHourSummary{plantSection(code)} to PlantSection
-  ProductionRecord{productionShiftSchedule(scheduleCode)} to ProductionShiftSchedule
-  UtilityMeter{unit(measurement) required} to UnitOfMeasure
-  UtilityMeter{plantSection(code)} to PlantSection
-  UtilityMeter{functionalLocation(tag)} to FunctionalLocation
-  ElectricityConsumption{meter(meterCode)} to UtilityMeter
-  ElectricityConsumption{plantSection(code)} to PlantSection
-  WaterConsumption{meter(meterCode) required} to UtilityMeter
-  WaterConsumption{unit(measurement) required} to UnitOfMeasure
-  UtilityCostRecord{meter(meterCode) required} to UtilityMeter
-  UtilityCostRecord{currency(code) required} to Currency
-  ProductionRecord{plantSection(code) required} to PlantSection
-  ProductionRecord{unit(measurement) required} to UnitOfMeasure
-  ProductionRecord{processOrder(processOrder)} to ProcessOrder
-  ElectricityIntensity{plantSection(code)} to PlantSection
-  WaterIntensity{plantSection(code)} to PlantSection
-  SolarInverter{station(stationCode) required} to SolarPowerStation
-  SolarDcArray{inverter(inverterCode) required} to SolarInverter
-  SolarDcArray{panelModel(modelCode) required} to SolarPanelModel
-  SolarInverterRealtimeData{inverter(inverterCode) required} to SolarInverter
-  SolarGenerationHistory{inverter(inverterCode) required} to SolarInverter
-  SolarDcArrayRealtimeData{dcArray(arrayCode) required} to SolarDcArray
-  SolarFaultDiagnosis{inverter(inverterCode) required} to SolarInverter
-  SolarFaultDiagnosis{dcArray(arrayCode)} to SolarDcArray
-  RfidReaderTerminal{warehouse(code)} to Warehouse
-  RfidReadRecord{rfidTag(tagUid)} to RfidTag
-  RfidReadRecord{functionalLocationAtRead(tag)} to FunctionalLocation
-  RfidReadRecord{warehouseAtRead(code)} to Warehouse
-  RfidTag{equipment(tag)} to Equipment
-  RfidTag{materialInventory(code)} to MaterialInventory
-  RfidTag{fixedAsset(assetCode)} to FixedAsset
-  RfidTag{lastKnownFunctionalLocation(tag)} to FunctionalLocation
-  RfidTag{lastKnownWarehouse(code)} to Warehouse
-  Document{parent(title)} to Document{children}
-  DocumentChange{document(documentCode) required} to Document
-  DocumentChange{documentVersion(versionNumber)} to DocumentVersion
-  DocumentChange{changedBy(fullName) required} to OrganizationMember
-  WorkPermitPpe{workPermit(permitNumber) required} to WorkPermit
-  WorkPermitPpe{ppeType(ppeCode) required} to PpeType
-  WorkPermitPpe{verifiedBy(fullName)} to OrganizationMember
-  WorkPermitRiskAnalysis{workPermit(permitNumber) required} to WorkPermit
-  WorkPermitRiskAnalysis{assessedBy(fullName)} to OrganizationMember
-  RfidReaderTerminal{functionalLocation(tag)} to FunctionalLocation
-  RfidReadRecord{terminal(terminalCode) required} to RfidReaderTerminal
-  RfidReadRecord{equipment(tag)} to Equipment
-  RfidReadRecord{member(fullName)} to OrganizationMember
-  RfidReadRecord{accessControlDoor(doorName)} to AccessControlDoor
-  WorkPermit{requester(fullName) required} to OrganizationMember
-  WorkPermit{functionalLocation(tag)} to FunctionalLocation
-  WorkPermit{equipment(tag)} to Equipment
-  WorkPermitApproval{workPermit(permitNumber) required} to WorkPermit
-  WorkPermitApproval{reviewer(fullName) required} to OrganizationMember
-  WorkPermitApproval{actionBy(fullName)} to OrganizationMember
-  Document{owner(fullName) required} to OrganizationMember
-  DocumentVersion{document(title) required} to Document
-  DocumentVersion{uploadedBy(fullName) required} to OrganizationMember
-  DocumentAccess{document(title) required} to Document
-  DocumentAccess{member(fullName) required} to OrganizationMember
-  DocumentAccess{grantedBy(fullName)} to OrganizationMember
   CostCenter{organization(description)} to Organization
   CustomerVoice{uom(measurement)} to UnitOfMeasure
   CustomerVoice{dashboardSubTopic(subTopic)} to DashboardSubTopic
   DashboardSubTopic{dashboardTopic(topic)} to DashboardTopic
   DashboardSubTopic{owner(fullName)} to OrganizationMember
   DashboardSubTopic{otTagName(tagName)} to OtTagConfiguration
+  Document{parent(title)} to Document{children}
+  Document{owner(fullName) required} to OrganizationMember
+  DocumentAccess{document(title) required} to Document
+  DocumentAccess{member(fullName) required} to OrganizationMember
+  DocumentAccess{grantedBy(fullName)} to OrganizationMember
+  DocumentChange{document(documentCode) required} to Document
+  DocumentChange{documentVersion(versionNumber)} to DocumentVersion
+  DocumentChange{changedBy(fullName) required} to OrganizationMember
+  DocumentVersion{document(title) required} to Document
+  DocumentVersion{uploadedBy(fullName) required} to OrganizationMember
   EffectiveCapability{uom(measurement)} to UnitOfMeasure
   EffectiveCapability{dashboardSubTopic(subTopic)} to DashboardSubTopic
   EhssCriticalType{parentCriticalType(description)} to EhssCriticalType
   EhssRate{uom(measurement)} to UnitOfMeasure
   EhssRate{dashboardSubTopic(subTopic)} to DashboardSubTopic
+  ElectricityConsumption{meter(meterCode)} to UtilityMeter
+  ElectricityConsumption{plantSection(code)} to PlantSection
   ElectricityConsumption{uom(measurement)} to UnitOfMeasure
   ElectricityConsumption{dashboardSubTopic(subTopic)} to DashboardSubTopic
+  ElectricityIntensity{plantSection(code)} to PlantSection
   ElectricityIntensity{uom(measurement)} to UnitOfMeasure
   ElectricityIntensity{dashboardSubTopic(subTopic)} to DashboardSubTopic
   Equipment{manufacturer(description)} to Organization
@@ -2479,19 +2851,32 @@ relationship ManyToOne {
   Equipment{owner(fullName)} to OrganizationMember
   Equipment{fixedAsset(assetCode)} to FixedAsset
   Equipment{materialInventory(code)} to MaterialInventory
+  EquipmentMaintenancePlan{equipment(tag) required} to Equipment
+  EquipmentMaintenancePlan{inspectionStandard(standardCode)} to InspectionStandard
+  EquipmentMaintenancePlan{maintenanceStandard(standardCode)} to MaintenanceStandard
+  EquipmentMaintenancePlan{conditionRule(ruleCode)} to MaintenanceConditionRule
+  EquipmentMaintenancePlan{overhaulStandard(standardCode)} to OverhaulStandard
+  EquipmentMaintenancePlan{assignedTo(fullName)} to OrganizationMember
   EquipmentType{parentEquipmentType(description)} to EquipmentType
-  FixedAsset{assetStatus(code)} to AssetStatus
-  FixedAsset{assetType(code)} to AssetType
+  FixedAsset{assetStatus(description)} to AssetStatus
+  FixedAsset{assetType(description)} to AssetType
   FixedAsset{organization(description)} to Organization
   FixedAsset{focalPoint(fullName)} to OrganizationMember
   FixedAsset{capitalizedCurrency(code)} to Currency
-  FixedAsset{costCenter(code)} to CostCenter
+  FixedAsset{costCenter(description)} to CostCenter
+  FixedAssetInventory{coordinator(fullName)} to OrganizationMember
+  FixedAssetInventory{approvedBy(fullName)} to OrganizationMember
+  FixedAssetInventoryItem{inventory(inventoryCode) required} to FixedAssetInventory
+  FixedAssetInventoryItem{fixedAsset(assetCode)} to FixedAsset
+  FixedAssetInventoryItem{countedBy(fullName)} to OrganizationMember
+  FixedAssetInventoryItem{rfidTag(tagUid)} to RfidTag
   FunctionalLocation{abcIndicator(indicator)} to AbcIndicator
   FunctionalLocation{organization(description)} to Organization
   FunctionalLocation{plantSection(description)} to PlantSection
   FunctionalLocation{plantLocation(description)} to PlantLocation
   FunctionalLocation{owner(fullName)} to OrganizationMember
   FunctionalLocation{parentLocation(tag)} to FunctionalLocation
+  InspectionStandardItem{standard(standardCode) required} to InspectionStandard
   LeaveRequest{requestor(fullName)} to OrganizationMember
   LeaveRequest{approver(fullName)} to OrganizationMember
   LotoHazardousPoint{lotoPotentialHazardous(code)} to LotoPotentialHazardous
@@ -2502,14 +2887,29 @@ relationship ManyToOne {
   LotoLabelInformation{reviewedBy(fullName)} to OrganizationMember
   LotoLabelInformation{releasedBy(fullName)} to OrganizationMember
   LotoLabelInformation{lotoGeneralInformation(title)} to LotoGeneralInformation
+  MaintenanceConditionRule{standard(standardCode) required} to MaintenanceStandard
+  MaintenanceConditionRule{otTagConfiguration(tagName)} to OtTagConfiguration
+  MaintenanceExecution{plan(planCode) required} to EquipmentMaintenancePlan
+  MaintenanceExecution{executedBy(fullName)} to OrganizationMember
+  MaintenanceExecutionItem{execution(executionCode) required} to MaintenanceExecution
+  MaintenanceExecutionItem{inspectionStandardItem(itemCode)} to InspectionStandardItem
+  MaintenanceExecutionItem{maintenanceStandardItem(itemCode)} to MaintenanceStandardItem
+  MaintenanceExecutionItem{overhaulStandardStep(stepCode)} to OverhaulStandardStep
+  MaintenanceStandardItem{standard(standardCode) required} to MaintenanceStandard
   MaterialInventory{owner(fullName)} to OrganizationMember
   MaterialInventory{abcIndicator(indicator)} to AbcIndicator
   MaterialInventory{unitOfMeasure(measurement)} to UnitOfMeasure
-  MaterialInventory{materialType(code)} to MaterialType
-  MaterialInventory{materialDiscipline(code)} to MaterialDiscipline
-  MaterialInventory{materialCategory(code)} to MaterialCategory
-  MaterialInventory{instockType(code)} to InstockType
+  MaterialInventory{materialType(description)} to MaterialType
+  MaterialInventory{materialDiscipline(description)} to MaterialDiscipline
+  MaterialInventory{materialCategory(description)} to MaterialCategory
+  MaterialInventory{instockType(description)} to InstockType
   MaterialInventory{unspscCode(code)} to UnspscCode
+  MaterialStockBalance{material(code) required} to MaterialInventory
+  MaterialStockBalance{location(code) required} to StockLocation
+  MaterialStockLine{document required} to MaterialStockDocument
+  MaterialStockLine{material(code) required} to MaterialInventory
+  MaterialStockLine{location(code) required} to StockLocation
+  MaterialStockLine{procurement(requisition)} to ProcurementInformation
   ObservationHazardous{submitter(fullName)} to OrganizationMember
   ObservationHazardous{owner(fullName)} to OrganizationMember
   ObservationHazardous{functionalLocation(tag)} to FunctionalLocation
@@ -2517,11 +2917,13 @@ relationship ManyToOne {
   ObservationHazardous{abcIndicator(riskLevel)} to AbcIndicator
   OnStreamFactor{uom(measurement)} to UnitOfMeasure
   OnStreamFactor{dashboardSubTopic(subTopic)} to DashboardSubTopic
+  Organization{parentOrganization(code)} to Organization{childOrganizations}
   OrganizationMember{organization(description)} to Organization
   OtDataSource{otDevice(name)} to OtDevice
   OtTagConfiguration{dataSource(name)} to OtDataSource
   OutputPerManHour{uom(measurement)} to UnitOfMeasure
   OutputPerManHour{dashboardSubTopic(subTopic)} to DashboardSubTopic
+  OverhaulStandardStep{standard(standardCode) required} to OverhaulStandard
   OvertimeRegister{requester} to OrganizationMember
   OvertimeRegister{approvedBy(fullName)} to OrganizationMember
   OvertimeRegister{confirmedBy(fullName)} to OrganizationMember
@@ -2544,11 +2946,41 @@ relationship ManyToOne {
   ProcurementInformation{supplier(description)} to Organization
   ProductGrade{uom(measurement)} to UnitOfMeasure
   ProductGrade{dashboardSubTopic(subTopic)} to DashboardSubTopic
+  ProductionRecord{productionShiftSchedule(scheduleCode)} to ProductionShiftSchedule
+  ProductionRecord{plantSection(code) required} to PlantSection
+  ProductionRecord{unit(measurement) required} to UnitOfMeasure
+  ProductionRecord{processOrder(processOrder)} to ProcessOrder
+  ProductionShiftSchedule{workShift(shiftCode) required} to WorkShift
+  ProductionShiftSchedule{plantSection(code) required} to PlantSection
+  ProductionShiftSchedule{processOrder(processOrder)} to ProcessOrder
   ProductItem{uom(measurement)} to UnitOfMeasure
   ProductItem{dashboardSubTopic(subTopic)} to DashboardSubTopic
   ProductLabelTemplate{developedBy(fullName)} to OrganizationMember
   ProductLabelTemplate{approvedBy(fullName)} to OrganizationMember
   ProductLabelTemplate{organization(description)} to Organization
+  Project{manager(fullName) required} to OrganizationMember
+  Project{sponsor(fullName)} to OrganizationMember
+  Project{customer(description)} to Organization
+  ProjectCostRecord{project(projectCode) required} to Project
+  ProjectCostRecord{projectTask(taskCode)} to ProjectTask
+  ProjectCostRecord{resourceAllocation(allocationCode)} to ProjectResourceAllocation
+  ProjectCostRecord{currency(code) required} to Currency
+  ProjectCostRecord{approvedBy(fullName)} to OrganizationMember
+  ProjectExecutionRecord{projectTask(taskCode) required} to ProjectTask
+  ProjectExecutionRecord{recordedBy(fullName) required} to OrganizationMember
+  ProjectPlan{project(projectCode) required} to Project
+  ProjectPlan{approvedBy(fullName)} to OrganizationMember
+  ProjectResourceAllocation{project(projectCode) required} to Project
+  ProjectResourceAllocation{projectTask(taskCode)} to ProjectTask
+  ProjectResourceAllocation{member(personnelId)} to OrganizationMember
+  ProjectResourceAllocation{equipment(tag)} to Equipment
+  ProjectResourceAllocation{materialInventory(code)} to MaterialInventory
+  ProjectSummary{project(projectCode) required} to Project
+  ProjectSummary{reportedBy(fullName) required} to OrganizationMember
+  ProjectTask{project(projectCode) required} to Project
+  ProjectTask{plan(planCode) required} to ProjectPlan
+  ProjectTask{parent(wbsCode)} to ProjectTask{children}
+  ProjectTask{assignee(fullName)} to OrganizationMember
   QualityIssue{uom(measurement)} to UnitOfMeasure
   QualityIssue{dashboardSubTopic(subTopic)} to DashboardSubTopic
   QualityRate{uom(measurement)} to UnitOfMeasure
@@ -2556,92 +2988,76 @@ relationship ManyToOne {
   RegulatoryType{parentType(description)} to RegulatoryType
   RewardRecognition{member(fullName)} to OrganizationMember
   RewardRecognition{release(description)} to Organization
+  RfidReaderTerminal{warehouse(code)} to Warehouse
+  RfidReaderTerminal{functionalLocation(tag)} to FunctionalLocation
+  RfidReadRecord{rfidTag(tagUid)} to RfidTag
+  RfidReadRecord{functionalLocationAtRead(tag)} to FunctionalLocation
+  RfidReadRecord{warehouseAtRead(code)} to Warehouse
+  RfidReadRecord{terminal(terminalCode) required} to RfidReaderTerminal
+  RfidReadRecord{equipment(tag)} to Equipment
+  RfidReadRecord{member(fullName)} to OrganizationMember
+  RfidReadRecord{accessControlDoor(doorName)} to AccessControlDoor
+  RfidTag{equipment(tag)} to Equipment
+  RfidTag{materialInventory(code)} to MaterialInventory
+  RfidTag{fixedAsset(assetCode)} to FixedAsset
+  RfidTag{lastKnownFunctionalLocation(tag)} to FunctionalLocation
+  RfidTag{lastKnownWarehouse(code)} to Warehouse
+  ShiftAssignment{schedule(scheduleCode) required} to ProductionShiftSchedule
+  ShiftAssignment{member(personnelId) required} to OrganizationMember
   ShortMessage{submitter(fullName)} to OrganizationMember
   ShortMessage{approver(fullName)} to OrganizationMember
+  SolarDcArray{inverter(inverterCode) required} to SolarInverter
+  SolarDcArray{panelModel(modelCode) required} to SolarPanelModel
+  SolarDcArrayRealtimeData{dcArray(arrayCode) required} to SolarDcArray
+  SolarFaultDiagnosis{inverter(inverterCode) required} to SolarInverter
+  SolarFaultDiagnosis{dcArray(arrayCode)} to SolarDcArray
+  SolarGenerationHistory{inverter(inverterCode) required} to SolarInverter
+  SolarInverter{station(stationCode) required} to SolarPowerStation
+  SolarInverterRealtimeData{inverter(inverterCode) required} to SolarInverter
+  StockLocation{warehouse(code) required} to Warehouse
   TotalFinishedGoods{uom(measurement)} to UnitOfMeasure
   TotalFinishedGoods{dashboardSubTopic(subTopic)} to DashboardSubTopic
+  UtilityCostRecord{meter(meterCode) required} to UtilityMeter
+  UtilityCostRecord{currency(code) required} to Currency
+  UtilityMeter{unit(measurement) required} to UnitOfMeasure
+  UtilityMeter{plantSection(code)} to PlantSection
+  UtilityMeter{functionalLocation(tag)} to FunctionalLocation
+  WaterConsumption{meter(meterCode) required} to UtilityMeter
+  WaterConsumption{unit(measurement) required} to UnitOfMeasure
+  WaterIntensity{plantSection(code)} to PlantSection
   WaterIntensity{uom(measurement)} to UnitOfMeasure
   WaterIntensity{dashboardSubTopic(subTopic)} to DashboardSubTopic
-  WorkTask{observationHazardous(code)} to ObservationHazardous
-  WorkTask{functionalLocation(tag)} to FunctionalLocation
-  WorkTask{equipment(tag)} to Equipment
+  WorkHourSummary{member(personnelId) required} to OrganizationMember
+  WorkHourSummary{plantSection(code)} to PlantSection
+  WorkPermit{requester(fullName) required} to OrganizationMember
+  WorkPermit{functionalLocation(tag)} to FunctionalLocation
+  WorkPermit{equipment(tag)} to Equipment
+  WorkPermitApproval{workPermit(permitNumber) required} to WorkPermit
+  WorkPermitApproval{reviewer(fullName) required} to OrganizationMember
+  WorkPermitApproval{actionBy(fullName)} to OrganizationMember
+  WorkPermitPpe{workPermit(permitNumber) required} to WorkPermit
+  WorkPermitPpe{ppeType(ppeCode) required} to PpeType
+  WorkPermitPpe{verifiedBy(fullName)} to OrganizationMember
+  WorkPermitRiskAnalysis{workPermit(permitNumber) required} to WorkPermit
+  WorkPermitRiskAnalysis{assessedBy(fullName)} to OrganizationMember
+  WorkTask{observationHazardous(description)} to ObservationHazardous
   WorkTask{workTaskPriority(priority)} to WorkTaskPriority
   WorkTask{owner(fullName)} to OrganizationMember
   WorkTask{observationStatus(code)} to ObservationStatus
   WorkTask{approver(fullName)} to OrganizationMember
-  InspectionStandardItem{standard(standardCode) required} to InspectionStandard
-  MaintenanceConditionRule{standard(standardCode) required} to MaintenanceStandard
-  MaintenanceConditionRule{otTagConfiguration(tagName)} to OtTagConfiguration
-  OverhaulStandardStep{standard(standardCode) required} to OverhaulStandard
-  EquipmentMaintenancePlan{equipment(tag) required} to Equipment
-  EquipmentMaintenancePlan{inspectionStandard(standardCode)} to InspectionStandard
-  EquipmentMaintenancePlan{maintenanceStandard(standardCode)} to MaintenanceStandard
-  EquipmentMaintenancePlan{conditionRule(ruleCode)} to MaintenanceConditionRule
-  EquipmentMaintenancePlan{overhaulStandard(standardCode)} to OverhaulStandard
-  EquipmentMaintenancePlan{assignedTo(fullName)} to OrganizationMember
-  MaintenanceExecution{plan(planCode) required} to EquipmentMaintenancePlan
-  MaintenanceExecution{executedBy(fullName)} to OrganizationMember
-  MaintenanceExecutionItem{execution(executionCode) required} to MaintenanceExecution
-  MaintenanceExecutionItem{inspectionStandardItem(itemCode)} to InspectionStandardItem
-  MaintenanceExecutionItem{maintenanceStandardItem(itemCode)} to MaintenanceStandardItem
-  MaintenanceExecutionItem{overhaulStandardStep(stepCode)} to OverhaulStandardStep
-  MaintenanceStandardItem{standard(standardCode) required} to MaintenanceStandard
-  FixedAssetInventory{coordinator(fullName)} to OrganizationMember
-  FixedAssetInventory{approvedBy(fullName)} to OrganizationMember
-  FixedAssetInventoryItem{inventory(inventoryCode) required} to FixedAssetInventory
-  FixedAssetInventoryItem{fixedAsset(assetCode)} to FixedAsset
-  FixedAssetInventoryItem{countedBy(fullName)} to OrganizationMember
-  FixedAssetInventoryItem{rfidTag(tagUid)} to RfidTag
 }
 relationship ManyToMany {
-  WorkPermit{supportingDocuments(title)} to Document
   LotoHazardousPoint{lotoLabelInformation(lotoTag)} to LotoLabelInformation
   ReportTemplate{mailTemplate(title)} to MailTemplate
   ReportTemplate{reportDefine(title)} to ReportDefine
-  WorkTask{workTaskCategories(code)} to WorkTaskCategory
+  WorkPermit{supportingDocuments(title)} to Document
+  WorkTask{functionalLocation(tag)} to FunctionalLocation
+  WorkTask{equipment(tag)} to Equipment
+  WorkTask{workTaskCategories(description)} to WorkTaskCategory
 }
 
-dto AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductItem, ProductLabelTemplate, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, SafetyOperationDay, ShortMessage, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, Warehouse, WaterIntensity, WorkTask, WorkTaskCategory, WorkTaskPriority with mapstruct
-paginate AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductItem, ProductLabelTemplate, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, SafetyOperationDay, ShortMessage, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, Warehouse, WaterIntensity, WorkTask, WorkTaskCategory, WorkTaskPriority with pagination
-service AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductItem, ProductLabelTemplate, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, SafetyOperationDay, ShortMessage, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, Warehouse, WaterIntensity, WorkTask, WorkTaskCategory, WorkTaskPriority with serviceImpl
-search AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductItem, ProductLabelTemplate, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, SafetyOperationDay, ShortMessage, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, Warehouse, WaterIntensity, WorkTask, WorkTaskCategory, WorkTaskPriority with no
-filter AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductItem, ProductLabelTemplate, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, SafetyOperationDay, ShortMessage, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, Warehouse, WaterIntensity, WorkTask, WorkTaskCategory, WorkTaskPriority
-
-dto Document, DocumentVersion, DocumentAccess with mapstruct
-paginate Document, DocumentVersion, DocumentAccess with pagination
-service Document, DocumentVersion, DocumentAccess with serviceImpl
-dto DocumentChange with mapstruct
-paginate DocumentChange with pagination
-service DocumentChange with serviceImpl
-filter Document, DocumentVersion, DocumentChange
-dto WorkPermit, WorkPermitApproval, HotWorkPermit, ConfinedSpacePermit, WorkAtHeightPermit, ElectricalWorkPermit, ExcavationPermit with mapstruct
-paginate WorkPermit, WorkPermitApproval, HotWorkPermit, ConfinedSpacePermit, WorkAtHeightPermit, ElectricalWorkPermit, ExcavationPermit with pagination
-service WorkPermit, WorkPermitApproval, HotWorkPermit, ConfinedSpacePermit, WorkAtHeightPermit, ElectricalWorkPermit, ExcavationPermit with serviceImpl
-dto RfidReaderTerminal, RfidReadRecord with mapstruct
-paginate RfidReaderTerminal, RfidReadRecord with pagination
-service RfidReaderTerminal, RfidReadRecord with serviceImpl
-filter RfidReaderTerminal, RfidReadRecord
-dto RfidTag with mapstruct
-paginate RfidTag with pagination
-service RfidTag with serviceImpl
-filter RfidTag
-dto SolarPowerStation, SolarInverter, SolarPanelModel, SolarDcArray, SolarInverterRealtimeData, SolarGenerationHistory, SolarDcArrayRealtimeData, SolarFaultDiagnosis with mapstruct
-paginate SolarPowerStation, SolarInverter, SolarPanelModel, SolarDcArray, SolarInverterRealtimeData, SolarGenerationHistory, SolarDcArrayRealtimeData, SolarFaultDiagnosis with pagination
-service SolarPowerStation, SolarInverter, SolarPanelModel, SolarDcArray, SolarInverterRealtimeData, SolarGenerationHistory, SolarDcArrayRealtimeData, SolarFaultDiagnosis with serviceImpl
-filter SolarPowerStation, SolarInverter, SolarGenerationHistory, SolarFaultDiagnosis
-dto UtilityMeter, WaterConsumption, UtilityCostRecord, ProductionRecord with mapstruct
-paginate UtilityMeter, WaterConsumption, UtilityCostRecord, ProductionRecord with pagination
-service UtilityMeter, WaterConsumption, UtilityCostRecord, ProductionRecord with serviceImpl
-filter ElectricityConsumption, ElectricityIntensity, WaterIntensity, UtilityMeter, WaterConsumption, UtilityCostRecord, ProductionRecord
-dto PpeType, WorkPermitPpe, WorkPermitRiskAnalysis, LowTemperatureWorkPermit, RadiationWorkPermit, LiftingWorkPermit with mapstruct
-paginate PpeType, WorkPermitPpe, WorkPermitRiskAnalysis, LowTemperatureWorkPermit, RadiationWorkPermit, LiftingWorkPermit with pagination
-service PpeType, WorkPermitPpe, WorkPermitRiskAnalysis, LowTemperatureWorkPermit, RadiationWorkPermit, LiftingWorkPermit with serviceImpl
-filter PpeType, WorkPermitPpe, WorkPermitRiskAnalysis
-dto WorkShift, ProductionShiftSchedule, ShiftAssignment, AttendanceRecord, WorkHourSummary with mapstruct
-paginate WorkShift, ProductionShiftSchedule, ShiftAssignment, AttendanceRecord, WorkHourSummary with pagination
-service WorkShift, ProductionShiftSchedule, ShiftAssignment, AttendanceRecord, WorkHourSummary with serviceImpl
-filter WorkShift, ProductionShiftSchedule, ShiftAssignment, AttendanceRecord, WorkHourSummary, LeaveRequest, OvertimeRegister
-dto Project, ProjectPlan, ProjectTask, ProjectResourceAllocation, ProjectExecutionRecord, ProjectCostRecord, ProjectSummary with mapstruct
-paginate Project, ProjectPlan, ProjectTask, ProjectResourceAllocation, ProjectExecutionRecord, ProjectCostRecord, ProjectSummary with pagination
-service Project, ProjectPlan, ProjectTask, ProjectResourceAllocation, ProjectExecutionRecord, ProjectCostRecord, ProjectSummary with serviceImpl
-filter Project, ProjectPlan, ProjectTask, ProjectResourceAllocation, ProjectExecutionRecord, ProjectCostRecord, ProjectSummary
+dto AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, AttendanceRecord, ConfinedSpacePermit, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, Document, DocumentAccess, DocumentChange, DocumentVersion, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricalWorkPermit, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, ExcavationPermit, FixedAsset, FunctionalLocation, HotWorkPermit, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LiftingWorkPermit, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, LowTemperatureWorkPermit, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, PpeType, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductionRecord, ProductionShiftSchedule, ProductItem, ProductLabelTemplate, Project, ProjectCostRecord, ProjectExecutionRecord, ProjectPlan, ProjectResourceAllocation, ProjectSummary, ProjectTask, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RadiationWorkPermit, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, RfidReaderTerminal, RfidReadRecord, RfidTag, SafetyOperationDay, ShiftAssignment, ShortMessage, SolarDcArray, SolarDcArrayRealtimeData, SolarFaultDiagnosis, SolarGenerationHistory, SolarInverter, SolarInverterRealtimeData, SolarPanelModel, SolarPowerStation, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, UtilityCostRecord, UtilityMeter, Warehouse, WaterConsumption, WaterIntensity, WorkAtHeightPermit, WorkHourSummary, WorkPermit, WorkPermitApproval, WorkPermitPpe, WorkPermitRiskAnalysis, WorkShift, WorkTask, WorkTaskCategory, WorkTaskPriority with mapstruct
+paginate AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, AttendanceRecord, ConfinedSpacePermit, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, Document, DocumentAccess, DocumentChange, DocumentVersion, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricalWorkPermit, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, ExcavationPermit, FixedAsset, FunctionalLocation, HotWorkPermit, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LiftingWorkPermit, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, LowTemperatureWorkPermit, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, PpeType, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductionRecord, ProductionShiftSchedule, ProductItem, ProductLabelTemplate, Project, ProjectCostRecord, ProjectExecutionRecord, ProjectPlan, ProjectResourceAllocation, ProjectSummary, ProjectTask, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RadiationWorkPermit, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, RfidReaderTerminal, RfidReadRecord, RfidTag, SafetyOperationDay, ShiftAssignment, ShortMessage, SolarDcArray, SolarDcArrayRealtimeData, SolarFaultDiagnosis, SolarGenerationHistory, SolarInverter, SolarInverterRealtimeData, SolarPanelModel, SolarPowerStation, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, UtilityCostRecord, UtilityMeter, Warehouse, WaterConsumption, WaterIntensity, WorkAtHeightPermit, WorkHourSummary, WorkPermit, WorkPermitApproval, WorkPermitPpe, WorkPermitRiskAnalysis, WorkShift, WorkTask, WorkTaskCategory, WorkTaskPriority with pagination
+service AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, AttendanceRecord, ConfinedSpacePermit, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, Document, DocumentAccess, DocumentChange, DocumentVersion, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricalWorkPermit, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, ExcavationPermit, FixedAsset, FunctionalLocation, HotWorkPermit, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LiftingWorkPermit, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, LowTemperatureWorkPermit, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, PpeType, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductionRecord, ProductionShiftSchedule, ProductItem, ProductLabelTemplate, Project, ProjectCostRecord, ProjectExecutionRecord, ProjectPlan, ProjectResourceAllocation, ProjectSummary, ProjectTask, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RadiationWorkPermit, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, RfidReaderTerminal, RfidReadRecord, RfidTag, SafetyOperationDay, ShiftAssignment, ShortMessage, SolarDcArray, SolarDcArrayRealtimeData, SolarFaultDiagnosis, SolarGenerationHistory, SolarInverter, SolarInverterRealtimeData, SolarPanelModel, SolarPowerStation, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, UtilityCostRecord, UtilityMeter, Warehouse, WaterConsumption, WaterIntensity, WorkAtHeightPermit, WorkHourSummary, WorkPermit, WorkPermitApproval, WorkPermitPpe, WorkPermitRiskAnalysis, WorkShift, WorkTask, WorkTaskCategory, WorkTaskPriority with serviceImpl
+search AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, AttendanceRecord, ConfinedSpacePermit, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, Document, DocumentAccess, DocumentChange, DocumentVersion, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricalWorkPermit, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentMaintenancePlan, EquipmentStatus, EquipmentType, ExcavationPermit, FixedAsset, FixedAssetInventory, FixedAssetInventoryItem, FunctionalLocation, HotWorkPermit, IncidentCategory, IncidentSeverity, IncidentType, InspectionStandard, InspectionStandardItem, InstockType, LeaveRequest, LiftingWorkPermit, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, LowTemperatureWorkPermit, MailTemplate, MaintenanceConditionRule, MaintenanceExecution, MaintenanceExecutionItem, MaintenanceStandard, MaintenanceStandardItem, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialStockBalance, MaterialStockDocument, MaterialStockLine, MaterialStockReconciliation, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OverhaulStandard, OverhaulStandardStep, OvertimeRegister, PlantLocation, PlantSection, PpeType, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductionRecord, ProductionShiftSchedule, ProductItem, ProductLabelTemplate, Project, ProjectCostRecord, ProjectExecutionRecord, ProjectPlan, ProjectResourceAllocation, ProjectSummary, ProjectTask, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RadiationWorkPermit, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, RfidReaderTerminal, RfidReadRecord, RfidTag, SafetyOperationDay, ShiftAssignment, ShortMessage, SolarDcArray, SolarDcArrayRealtimeData, SolarFaultDiagnosis, SolarGenerationHistory, SolarInverter, SolarInverterRealtimeData, SolarPanelModel, SolarPowerStation, SpecialEquipment, StockLocation, TotalFinishedGoods, UnitOfMeasure, UnspscCode, UtilityCostRecord, UtilityMeter, Warehouse, WaterConsumption, WaterIntensity, WorkAtHeightPermit, WorkHourSummary, WorkPermit, WorkPermitApproval, WorkPermitPpe, WorkPermitRiskAnalysis, WorkShift, WorkTask, WorkTaskCategory, WorkTaskPriority with no
+filter AbcIndicator, AccessControlDoor, AccessMember, AlarmPriority, ArtemisConfiguration, AssetStatus, AssetType, AttendanceRecord, CostCenter, Currency, CustomerVoice, DashboardChartType, DashboardPeriodType, DashboardSubTopic, DashboardTopic, Document, DocumentChange, DocumentVersion, DoorAccessEvent, EffectiveCapability, EhssCriticalType, EhssRate, ElectricityConsumption, ElectricityIntensity, Equipment, EquipmentCategory, EquipmentStatus, EquipmentType, FixedAsset, FunctionalLocation, IncidentCategory, IncidentSeverity, IncidentType, InstockType, LeaveRequest, LotoGeneralInformation, LotoHazardousPoint, LotoLabelInformation, LotoPotentialHazardous, MailTemplate, MaterialCategory, MaterialDiscipline, MaterialInventory, MaterialType, ObservationHazardous, ObservationStatus, OnSiteHeadCount, OnStreamFactor, Organization, OrganizationMember, OtDataSource, OtDevice, OtTagConfiguration, OutputPerManHour, OvertimeRegister, PlantLocation, PlantSection, PpeType, ProcessAlarmChangeLog, ProcessAlarmDefinition, ProcessOrder, ProcurementInformation, ProductGrade, ProductionRecord, ProductionShiftSchedule, ProductItem, ProductLabelTemplate, Project, ProjectCostRecord, ProjectExecutionRecord, ProjectPlan, ProjectResourceAllocation, ProjectSummary, ProjectTask, PurchaseRequestCategory, PurchaseRequestPriority, QualityIssue, QualityRate, RegulatoryType, ReportDefine, ReportTemplate, RewardRecognition, RfidReaderTerminal, RfidReadRecord, RfidTag, SafetyOperationDay, ShiftAssignment, ShortMessage, SolarFaultDiagnosis, SolarGenerationHistory, SolarInverter, SolarPowerStation, SpecialEquipment, TotalFinishedGoods, UnitOfMeasure, UnspscCode, UtilityCostRecord, UtilityMeter, Warehouse, WaterConsumption, WaterIntensity, WorkHourSummary, WorkPermitPpe, WorkPermitRiskAnalysis, WorkShift, WorkTask, WorkTaskCategory, WorkTaskPriority

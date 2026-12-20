@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkTaskService from '@/entities/work-task/work-task.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IWorkTaskCategory, WorkTaskCategory } from '@/shared/model/work-task-category.model';
 import { type IWorkTask } from '@/shared/model/work-task.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveWorkTaskCategory = async workTaskCategoryId => {
       try {
         const res = await workTaskCategoryService().find(workTaskCategoryId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workTaskCategory.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -59,6 +61,11 @@ export default defineComponent({
     const validationRules = {
       code: {},
       description: {},
+      showInDropdown: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workTasks: {},
     };
     const v$ = useVuelidate(validationRules, workTaskCategory as any);
@@ -73,6 +80,7 @@ export default defineComponent({
       currentLanguage,
       workTasks,
       v$,
+      ...useDateFormat({ entityRef: workTaskCategory }),
       t$,
     };
   },

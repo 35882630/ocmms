@@ -40,6 +40,22 @@
               <span>{{ t$('ocmmsApp.documentAccess.grantedAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="grantedAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.documentAccess.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.documentAccess.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.documentAccess.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.documentAccess.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('document.title')">
               <span>{{ t$('ocmmsApp.documentAccess.document') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="document.title"></jhi-sort-indicator>
@@ -64,6 +80,10 @@
             </td>
             <td>{{ t$('ocmmsApp.AccessPermission.' + documentAccess.permission) }}</td>
             <td>{{ formatDateShort(documentAccess.grantedAt) || '' }}</td>
+            <td>{{ documentAccess.createdBy }}</td>
+            <td>{{ formatDateShort(documentAccess.createdDate) || '' }}</td>
+            <td>{{ documentAccess.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(documentAccess.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="documentAccess.document">
                 <router-link :to="{ name: 'DocumentView', params: { documentId: documentAccess.document.id } }">{{

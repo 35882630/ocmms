@@ -34,6 +34,14 @@ public class WorkPermitPpeCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter verifiedAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter workPermitId;
 
     private LongFilter ppeTypeId;
@@ -50,6 +58,10 @@ public class WorkPermitPpeCriteria implements Serializable, Criteria {
         this.verified = other.optionalVerified().map(BooleanFilter::copy).orElse(null);
         this.verificationNote = other.optionalVerificationNote().map(StringFilter::copy).orElse(null);
         this.verifiedAt = other.optionalVerifiedAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.workPermitId = other.optionalWorkPermitId().map(LongFilter::copy).orElse(null);
         this.ppeTypeId = other.optionalPpeTypeId().map(LongFilter::copy).orElse(null);
         this.verifiedById = other.optionalVerifiedById().map(LongFilter::copy).orElse(null);
@@ -156,6 +168,82 @@ public class WorkPermitPpeCriteria implements Serializable, Criteria {
         this.verifiedAt = verifiedAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getWorkPermitId() {
         return workPermitId;
     }
@@ -247,6 +335,10 @@ public class WorkPermitPpeCriteria implements Serializable, Criteria {
             Objects.equals(verified, that.verified) &&
             Objects.equals(verificationNote, that.verificationNote) &&
             Objects.equals(verifiedAt, that.verifiedAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(workPermitId, that.workPermitId) &&
             Objects.equals(ppeTypeId, that.ppeTypeId) &&
             Objects.equals(verifiedById, that.verifiedById) &&
@@ -256,7 +348,21 @@ public class WorkPermitPpeCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, quantityRequired, verified, verificationNote, verifiedAt, workPermitId, ppeTypeId, verifiedById, distinct);
+        return Objects.hash(
+            id,
+            quantityRequired,
+            verified,
+            verificationNote,
+            verifiedAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            workPermitId,
+            ppeTypeId,
+            verifiedById,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -268,6 +374,10 @@ public class WorkPermitPpeCriteria implements Serializable, Criteria {
             optionalVerified().map(f -> "verified=" + f + ", ").orElse("") +
             optionalVerificationNote().map(f -> "verificationNote=" + f + ", ").orElse("") +
             optionalVerifiedAt().map(f -> "verifiedAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalWorkPermitId().map(f -> "workPermitId=" + f + ", ").orElse("") +
             optionalPpeTypeId().map(f -> "ppeTypeId=" + f + ", ").orElse("") +
             optionalVerifiedById().map(f -> "verifiedById=" + f + ", ").orElse("") +

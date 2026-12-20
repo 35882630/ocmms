@@ -13,15 +13,15 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface WorkHourSummaryMapper extends EntityMapper<WorkHourSummaryDTO, WorkHourSummary> {
-    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberPersonnelId")
+    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "plantSection", source = "plantSection", qualifiedByName = "plantSectionCode")
     WorkHourSummaryDTO toDto(WorkHourSummary s);
 
-    @Named("organizationMemberPersonnelId")
+    @Named("organizationMemberFullName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "personnelId", source = "personnelId")
-    OrganizationMemberDTO toDtoOrganizationMemberPersonnelId(OrganizationMember organizationMember);
+    @Mapping(target = "fullName", source = "fullName")
+    OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 
     @Named("plantSectionCode")
     @BeanMapping(ignoreByDefault = true)

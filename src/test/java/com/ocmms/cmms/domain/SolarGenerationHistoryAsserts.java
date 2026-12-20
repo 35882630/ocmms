@@ -107,7 +107,9 @@ public class SolarGenerationHistoryAsserts {
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getAvailabilityPct())
             )
-            .satisfies(a -> assertThat(a.getFaultCount()).as("check faultCount").isEqualTo(expected.getFaultCount()));
+            .satisfies(a -> assertThat(a.getFaultCount()).as("check faultCount").isEqualTo(expected.getFaultCount()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

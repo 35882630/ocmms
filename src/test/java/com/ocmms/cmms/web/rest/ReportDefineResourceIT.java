@@ -14,6 +14,7 @@ import com.ocmms.cmms.repository.ReportDefineRepository;
 import com.ocmms.cmms.service.dto.ReportDefineDTO;
 import com.ocmms.cmms.service.mapper.ReportDefineMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -47,6 +48,18 @@ class ReportDefineResourceIT {
     private static final String DEFAULT_ENTITY_NAME = "AAAAAAAAAA";
     private static final String UPDATED_ENTITY_NAME = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/report-defines";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -79,7 +92,15 @@ class ReportDefineResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ReportDefine createEntity() {
-        return new ReportDefine().name(DEFAULT_NAME).parameters(DEFAULT_PARAMETERS).title(DEFAULT_TITLE).entityName(DEFAULT_ENTITY_NAME);
+        return new ReportDefine()
+            .name(DEFAULT_NAME)
+            .parameters(DEFAULT_PARAMETERS)
+            .title(DEFAULT_TITLE)
+            .entityName(DEFAULT_ENTITY_NAME)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -89,7 +110,15 @@ class ReportDefineResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ReportDefine createUpdatedEntity() {
-        return new ReportDefine().name(UPDATED_NAME).parameters(UPDATED_PARAMETERS).title(UPDATED_TITLE).entityName(UPDATED_ENTITY_NAME);
+        return new ReportDefine()
+            .name(UPDATED_NAME)
+            .parameters(UPDATED_PARAMETERS)
+            .title(UPDATED_TITLE)
+            .entityName(UPDATED_ENTITY_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -162,7 +191,11 @@ class ReportDefineResourceIT {
             .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
             .andExpect(jsonPath("$.[*].parameters").value(hasItem(DEFAULT_PARAMETERS)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
-            .andExpect(jsonPath("$.[*].entityName").value(hasItem(DEFAULT_ENTITY_NAME)));
+            .andExpect(jsonPath("$.[*].entityName").value(hasItem(DEFAULT_ENTITY_NAME)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -180,7 +213,11 @@ class ReportDefineResourceIT {
             .andExpect(jsonPath("$.name").value(DEFAULT_NAME))
             .andExpect(jsonPath("$.parameters").value(DEFAULT_PARAMETERS))
             .andExpect(jsonPath("$.title").value(DEFAULT_TITLE))
-            .andExpect(jsonPath("$.entityName").value(DEFAULT_ENTITY_NAME));
+            .andExpect(jsonPath("$.entityName").value(DEFAULT_ENTITY_NAME))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -409,6 +446,187 @@ class ReportDefineResourceIT {
 
     @Test
     @Transactional
+    void getAllReportDefinesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdBy equals to
+        defaultReportDefineFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdBy in
+        defaultReportDefineFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdBy is not null
+        defaultReportDefineFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdBy contains
+        defaultReportDefineFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdBy does not contain
+        defaultReportDefineFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdDate equals to
+        defaultReportDefineFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdDate in
+        defaultReportDefineFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where createdDate is not null
+        defaultReportDefineFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedBy equals to
+        defaultReportDefineFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedBy in
+        defaultReportDefineFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedBy is not null
+        defaultReportDefineFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedBy contains
+        defaultReportDefineFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedBy does not contain
+        defaultReportDefineFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedDate equals to
+        defaultReportDefineFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedDate in
+        defaultReportDefineFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllReportDefinesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedReportDefine = reportDefineRepository.saveAndFlush(reportDefine);
+
+        // Get all the reportDefineList where lastModifiedDate is not null
+        defaultReportDefineFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllReportDefinesByReportTemplateIsEqualToSomething() throws Exception {
         ReportTemplate reportTemplate;
         if (TestUtil.findAll(em, ReportTemplate.class).isEmpty()) {
@@ -446,7 +664,11 @@ class ReportDefineResourceIT {
             .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
             .andExpect(jsonPath("$.[*].parameters").value(hasItem(DEFAULT_PARAMETERS)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
-            .andExpect(jsonPath("$.[*].entityName").value(hasItem(DEFAULT_ENTITY_NAME)));
+            .andExpect(jsonPath("$.[*].entityName").value(hasItem(DEFAULT_ENTITY_NAME)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restReportDefineMockMvc
@@ -494,7 +716,15 @@ class ReportDefineResourceIT {
         ReportDefine updatedReportDefine = reportDefineRepository.findById(reportDefine.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedReportDefine are not directly saved in db
         em.detach(updatedReportDefine);
-        updatedReportDefine.name(UPDATED_NAME).parameters(UPDATED_PARAMETERS).title(UPDATED_TITLE).entityName(UPDATED_ENTITY_NAME);
+        updatedReportDefine
+            .name(UPDATED_NAME)
+            .parameters(UPDATED_PARAMETERS)
+            .title(UPDATED_TITLE)
+            .entityName(UPDATED_ENTITY_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ReportDefineDTO reportDefineDTO = reportDefineMapper.toDto(updatedReportDefine);
 
         restReportDefineMockMvc
@@ -584,7 +814,11 @@ class ReportDefineResourceIT {
         ReportDefine partialUpdatedReportDefine = new ReportDefine();
         partialUpdatedReportDefine.setId(reportDefine.getId());
 
-        partialUpdatedReportDefine.name(UPDATED_NAME).parameters(UPDATED_PARAMETERS).entityName(UPDATED_ENTITY_NAME);
+        partialUpdatedReportDefine
+            .name(UPDATED_NAME)
+            .parameters(UPDATED_PARAMETERS)
+            .entityName(UPDATED_ENTITY_NAME)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restReportDefineMockMvc
             .perform(
@@ -615,7 +849,15 @@ class ReportDefineResourceIT {
         ReportDefine partialUpdatedReportDefine = new ReportDefine();
         partialUpdatedReportDefine.setId(reportDefine.getId());
 
-        partialUpdatedReportDefine.name(UPDATED_NAME).parameters(UPDATED_PARAMETERS).title(UPDATED_TITLE).entityName(UPDATED_ENTITY_NAME);
+        partialUpdatedReportDefine
+            .name(UPDATED_NAME)
+            .parameters(UPDATED_PARAMETERS)
+            .title(UPDATED_TITLE)
+            .entityName(UPDATED_ENTITY_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restReportDefineMockMvc
             .perform(

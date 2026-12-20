@@ -31,6 +31,10 @@
       "invoiceNumber": "Invoice Number",
       "recordedAt": "Recorded At",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "meter": "Meter",
       "currency": "Currency"
     }

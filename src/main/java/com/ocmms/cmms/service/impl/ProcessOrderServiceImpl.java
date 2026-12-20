@@ -43,6 +43,7 @@ public class ProcessOrderServiceImpl implements ProcessOrderService {
     public ProcessOrderDTO update(ProcessOrderDTO processOrderDTO) {
         LOG.debug("Request to update ProcessOrder : {}", processOrderDTO);
         ProcessOrder processOrder = processOrderMapper.toEntity(processOrderDTO);
+        processOrder.setIsPersisted();
         processOrder = processOrderRepository.save(processOrder);
         return processOrderMapper.toDto(processOrder);
     }

@@ -87,6 +87,10 @@ class RfidReaderTerminalCriteriaTest {
         rfidReaderTerminalCriteria.firmwareVersion();
         rfidReaderTerminalCriteria.enabled();
         rfidReaderTerminalCriteria.lastHeartbeatAt();
+        rfidReaderTerminalCriteria.createdBy();
+        rfidReaderTerminalCriteria.createdDate();
+        rfidReaderTerminalCriteria.lastModifiedBy();
+        rfidReaderTerminalCriteria.lastModifiedDate();
         rfidReaderTerminalCriteria.warehouseId();
         rfidReaderTerminalCriteria.functionalLocationId();
         rfidReaderTerminalCriteria.distinct();
@@ -111,6 +115,10 @@ class RfidReaderTerminalCriteriaTest {
                 condition.apply(criteria.getFirmwareVersion()) &&
                 condition.apply(criteria.getEnabled()) &&
                 condition.apply(criteria.getLastHeartbeatAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getWarehouseId()) &&
                 condition.apply(criteria.getFunctionalLocationId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -140,6 +148,10 @@ class RfidReaderTerminalCriteriaTest {
                 condition.apply(criteria.getFirmwareVersion(), copy.getFirmwareVersion()) &&
                 condition.apply(criteria.getEnabled(), copy.getEnabled()) &&
                 condition.apply(criteria.getLastHeartbeatAt(), copy.getLastHeartbeatAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getWarehouseId(), copy.getWarehouseId()) &&
                 condition.apply(criteria.getFunctionalLocationId(), copy.getFunctionalLocationId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

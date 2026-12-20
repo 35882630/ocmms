@@ -13,6 +13,10 @@ export interface IDocument {
   nodeType?: keyof typeof DocumentNodeType;
   sortOrder?: number;
   currentVersion?: number;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   parent?: IDocument | null;
   owner?: IOrganizationMember;
   workPermits?: IWorkPermit[] | null;
@@ -29,6 +33,10 @@ export class Document implements IDocument {
     public nodeType?: keyof typeof DocumentNodeType,
     public sortOrder?: number,
     public currentVersion?: number,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public parent?: IDocument | null,
     public owner?: IOrganizationMember,
     public workPermits?: IWorkPermit[] | null,

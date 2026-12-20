@@ -30,6 +30,30 @@
           <dd>
             <span>{{ workTaskPriority.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskPriority.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTaskPriority.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskPriority.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workTaskPriority.createdDate">{{ formatDateLong(workTaskPriority.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskPriority.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTaskPriority.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTaskPriority.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workTaskPriority.lastModifiedDate">{{ formatDateLong(workTaskPriority.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

@@ -61,6 +61,30 @@
             <span>{{ lotoHazardousPoint.version }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.lotoHazardousPoint.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoHazardousPoint.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoHazardousPoint.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoHazardousPoint.createdDate">{{ formatDateLong(lotoHazardousPoint.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoHazardousPoint.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoHazardousPoint.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoHazardousPoint.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoHazardousPoint.lastModifiedDate">{{ formatDateLong(lotoHazardousPoint.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.lotoHazardousPoint.lotoPotentialHazardous') }}</span>
           </dt>
           <dd>

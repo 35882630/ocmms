@@ -89,6 +89,7 @@ public class EquipmentMaintenancePlanResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        equipmentMaintenancePlan.setIsPersisted();
         equipmentMaintenancePlan = equipmentMaintenancePlanRepository.save(equipmentMaintenancePlan);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, equipmentMaintenancePlan.getId().toString()))
@@ -144,6 +145,10 @@ public class EquipmentMaintenancePlanResource {
                 updateIfPresent(existingEquipmentMaintenancePlan::setRecurrenceValue, equipmentMaintenancePlan.getRecurrenceValue());
                 updateIfPresent(existingEquipmentMaintenancePlan::setRecurrenceUnit, equipmentMaintenancePlan.getRecurrenceUnit());
                 updateIfPresent(existingEquipmentMaintenancePlan::setMemo, equipmentMaintenancePlan.getMemo());
+                updateIfPresent(existingEquipmentMaintenancePlan::setCreatedBy, equipmentMaintenancePlan.getCreatedBy());
+                updateIfPresent(existingEquipmentMaintenancePlan::setCreatedDate, equipmentMaintenancePlan.getCreatedDate());
+                updateIfPresent(existingEquipmentMaintenancePlan::setLastModifiedBy, equipmentMaintenancePlan.getLastModifiedBy());
+                updateIfPresent(existingEquipmentMaintenancePlan::setLastModifiedDate, equipmentMaintenancePlan.getLastModifiedDate());
 
                 return existingEquipmentMaintenancePlan;
             })

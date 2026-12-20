@@ -30,6 +30,10 @@
       "nextSteps": "Next Steps",
       "finalCost": "Final Cost",
       "reportedAt": "Reported At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "project": "Project",
       "reportedBy": "Reported By"
     }

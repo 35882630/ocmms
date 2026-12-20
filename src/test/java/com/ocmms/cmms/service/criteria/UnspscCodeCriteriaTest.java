@@ -77,6 +77,10 @@ class UnspscCodeCriteriaTest {
         unspscCodeCriteria.englishDescription();
         unspscCodeCriteria.memo();
         unspscCodeCriteria.root();
+        unspscCodeCriteria.createdBy();
+        unspscCodeCriteria.createdDate();
+        unspscCodeCriteria.lastModifiedBy();
+        unspscCodeCriteria.lastModifiedDate();
         unspscCodeCriteria.distinct();
     }
 
@@ -89,6 +93,10 @@ class UnspscCodeCriteriaTest {
                 condition.apply(criteria.getEnglishDescription()) &&
                 condition.apply(criteria.getMemo()) &&
                 condition.apply(criteria.getRoot()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -103,6 +111,10 @@ class UnspscCodeCriteriaTest {
                 condition.apply(criteria.getEnglishDescription(), copy.getEnglishDescription()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
                 condition.apply(criteria.getRoot(), copy.getRoot()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

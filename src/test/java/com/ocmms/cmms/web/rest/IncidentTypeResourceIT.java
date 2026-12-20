@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.IncidentTypeRepository;
 import com.ocmms.cmms.service.dto.IncidentTypeDTO;
 import com.ocmms.cmms.service.mapper.IncidentTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class IncidentTypeResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/incident-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class IncidentTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static IncidentType createEntity() {
-        return new IncidentType().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new IncidentType()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class IncidentTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static IncidentType createUpdatedEntity() {
-        return new IncidentType().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new IncidentType()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -153,7 +178,11 @@ class IncidentTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(incidentType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -169,7 +198,11 @@ class IncidentTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(incidentType.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -293,6 +326,187 @@ class IncidentTypeResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdBy equals to
+        defaultIncidentTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdBy in
+        defaultIncidentTypeFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdBy is not null
+        defaultIncidentTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdBy contains
+        defaultIncidentTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdBy does not contain
+        defaultIncidentTypeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdDate equals to
+        defaultIncidentTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdDate in
+        defaultIncidentTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where createdDate is not null
+        defaultIncidentTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedBy equals to
+        defaultIncidentTypeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedBy in
+        defaultIncidentTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedBy is not null
+        defaultIncidentTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedBy contains
+        defaultIncidentTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedBy does not contain
+        defaultIncidentTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedDate equals to
+        defaultIncidentTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedDate in
+        defaultIncidentTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllIncidentTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedIncidentType = incidentTypeRepository.saveAndFlush(incidentType);
+
+        // Get all the incidentTypeList where lastModifiedDate is not null
+        defaultIncidentTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultIncidentTypeFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultIncidentTypeShouldBeFound(shouldBeFound);
         defaultIncidentTypeShouldNotBeFound(shouldNotBeFound);
@@ -308,7 +522,11 @@ class IncidentTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(incidentType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restIncidentTypeMockMvc
@@ -356,7 +574,13 @@ class IncidentTypeResourceIT {
         IncidentType updatedIncidentType = incidentTypeRepository.findById(incidentType.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedIncidentType are not directly saved in db
         em.detach(updatedIncidentType);
-        updatedIncidentType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedIncidentType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         IncidentTypeDTO incidentTypeDTO = incidentTypeMapper.toDto(updatedIncidentType);
 
         restIncidentTypeMockMvc
@@ -446,7 +670,11 @@ class IncidentTypeResourceIT {
         IncidentType partialUpdatedIncidentType = new IncidentType();
         partialUpdatedIncidentType.setId(incidentType.getId());
 
-        partialUpdatedIncidentType.description(UPDATED_DESCRIPTION);
+        partialUpdatedIncidentType
+            .description(UPDATED_DESCRIPTION)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restIncidentTypeMockMvc
             .perform(
@@ -477,7 +705,13 @@ class IncidentTypeResourceIT {
         IncidentType partialUpdatedIncidentType = new IncidentType();
         partialUpdatedIncidentType.setId(incidentType.getId());
 
-        partialUpdatedIncidentType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedIncidentType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restIncidentTypeMockMvc
             .perform(

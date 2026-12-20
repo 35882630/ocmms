@@ -41,6 +41,7 @@ public class MaterialTypeServiceImpl implements MaterialTypeService {
     public MaterialTypeDTO update(MaterialTypeDTO materialTypeDTO) {
         LOG.debug("Request to update MaterialType : {}", materialTypeDTO);
         MaterialType materialType = materialTypeMapper.toEntity(materialTypeDTO);
+        materialType.setIsPersisted();
         materialType = materialTypeRepository.save(materialType);
         return materialTypeMapper.toDto(materialType);
     }

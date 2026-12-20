@@ -105,6 +105,18 @@ class LotoLabelInformationResourceIT {
     private static final Long UPDATED_VERSION = 2L;
     private static final Long SMALLER_VERSION = 1L - 1L;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/loto-label-informations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -156,7 +168,11 @@ class LotoLabelInformationResourceIT {
             .reviewedDate(DEFAULT_REVIEWED_DATE)
             .processComment(DEFAULT_PROCESS_COMMENT)
             .releasedDate(DEFAULT_RELEASED_DATE)
-            .version(DEFAULT_VERSION);
+            .version(DEFAULT_VERSION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -179,7 +195,11 @@ class LotoLabelInformationResourceIT {
             .reviewedDate(UPDATED_REVIEWED_DATE)
             .processComment(UPDATED_PROCESS_COMMENT)
             .releasedDate(UPDATED_RELEASED_DATE)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -266,7 +286,11 @@ class LotoLabelInformationResourceIT {
             .andExpect(jsonPath("$.[*].reviewedDate").value(hasItem(sameInstant(DEFAULT_REVIEWED_DATE))))
             .andExpect(jsonPath("$.[*].processComment").value(hasItem(DEFAULT_PROCESS_COMMENT)))
             .andExpect(jsonPath("$.[*].releasedDate").value(hasItem(sameInstant(DEFAULT_RELEASED_DATE))))
-            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())));
+            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -310,7 +334,11 @@ class LotoLabelInformationResourceIT {
             .andExpect(jsonPath("$.reviewedDate").value(sameInstant(DEFAULT_REVIEWED_DATE)))
             .andExpect(jsonPath("$.processComment").value(DEFAULT_PROCESS_COMMENT))
             .andExpect(jsonPath("$.releasedDate").value(sameInstant(DEFAULT_RELEASED_DATE)))
-            .andExpect(jsonPath("$.version").value(DEFAULT_VERSION.intValue()));
+            .andExpect(jsonPath("$.version").value(DEFAULT_VERSION.intValue()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1165,6 +1193,193 @@ class LotoLabelInformationResourceIT {
 
     @Test
     @Transactional
+    void getAllLotoLabelInformationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdBy equals to
+        defaultLotoLabelInformationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdBy in
+        defaultLotoLabelInformationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdBy is not null
+        defaultLotoLabelInformationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdBy contains
+        defaultLotoLabelInformationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdBy does not contain
+        defaultLotoLabelInformationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdDate equals to
+        defaultLotoLabelInformationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdDate in
+        defaultLotoLabelInformationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where createdDate is not null
+        defaultLotoLabelInformationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedBy equals to
+        defaultLotoLabelInformationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedBy in
+        defaultLotoLabelInformationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedBy is not null
+        defaultLotoLabelInformationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedBy contains
+        defaultLotoLabelInformationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedBy does not contain
+        defaultLotoLabelInformationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedDate equals to
+        defaultLotoLabelInformationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedDate in
+        defaultLotoLabelInformationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoLabelInformationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoLabelInformation = lotoLabelInformationRepository.saveAndFlush(lotoLabelInformation);
+
+        // Get all the lotoLabelInformationList where lastModifiedDate is not null
+        defaultLotoLabelInformationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllLotoLabelInformationsByDevelopedByIsEqualToSomething() throws Exception {
         OrganizationMember developedBy;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -1299,7 +1514,11 @@ class LotoLabelInformationResourceIT {
             .andExpect(jsonPath("$.[*].reviewedDate").value(hasItem(sameInstant(DEFAULT_REVIEWED_DATE))))
             .andExpect(jsonPath("$.[*].processComment").value(hasItem(DEFAULT_PROCESS_COMMENT)))
             .andExpect(jsonPath("$.[*].releasedDate").value(hasItem(sameInstant(DEFAULT_RELEASED_DATE))))
-            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())));
+            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restLotoLabelInformationMockMvc
@@ -1362,7 +1581,11 @@ class LotoLabelInformationResourceIT {
             .reviewedDate(UPDATED_REVIEWED_DATE)
             .processComment(UPDATED_PROCESS_COMMENT)
             .releasedDate(UPDATED_RELEASED_DATE)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         LotoLabelInformationDTO lotoLabelInformationDTO = lotoLabelInformationMapper.toDto(updatedLotoLabelInformation);
 
         restLotoLabelInformationMockMvc
@@ -1459,7 +1682,9 @@ class LotoLabelInformationResourceIT {
             .memo(UPDATED_MEMO)
             .reviewedDate(UPDATED_REVIEWED_DATE)
             .processComment(UPDATED_PROCESS_COMMENT)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLotoLabelInformationMockMvc
             .perform(
@@ -1503,7 +1728,11 @@ class LotoLabelInformationResourceIT {
             .reviewedDate(UPDATED_REVIEWED_DATE)
             .processComment(UPDATED_PROCESS_COMMENT)
             .releasedDate(UPDATED_RELEASED_DATE)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLotoLabelInformationMockMvc
             .perform(

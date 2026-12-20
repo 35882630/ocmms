@@ -60,6 +60,22 @@
               <span>{{ t$('ocmmsApp.electricityIntensity.productionQuantity') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="productionQuantity"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.electricityIntensity.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.electricityIntensity.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.electricityIntensity.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.electricityIntensity.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('plantSection.code')">
               <span>{{ t$('ocmmsApp.electricityIntensity.plantSection') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="plantSection.code"></jhi-sort-indicator>
@@ -93,6 +109,10 @@
             <td>{{ formatDateShort(electricityIntensity.periodEnd) || '' }}</td>
             <td>{{ electricityIntensity.consumptionKwh }}</td>
             <td>{{ electricityIntensity.productionQuantity }}</td>
+            <td>{{ electricityIntensity.createdBy }}</td>
+            <td>{{ formatDateShort(electricityIntensity.createdDate) || '' }}</td>
+            <td>{{ electricityIntensity.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(electricityIntensity.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="electricityIntensity.plantSection">
                 <router-link :to="{ name: 'PlantSectionView', params: { plantSectionId: electricityIntensity.plantSection.id } }">{{

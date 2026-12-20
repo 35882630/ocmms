@@ -97,6 +97,30 @@
             <span>{{ equipmentMaintenancePlan.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentMaintenancePlan.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentMaintenancePlan.createdDate">{{ formatDateLong(equipmentMaintenancePlan.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentMaintenancePlan.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentMaintenancePlan.lastModifiedDate">{{ formatDateLong(equipmentMaintenancePlan.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.equipment') }}</span>
           </dt>
           <dd>

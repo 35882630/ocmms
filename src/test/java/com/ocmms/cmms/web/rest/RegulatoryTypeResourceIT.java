@@ -16,6 +16,7 @@ import com.ocmms.cmms.service.RegulatoryTypeService;
 import com.ocmms.cmms.service.dto.RegulatoryTypeDTO;
 import com.ocmms.cmms.service.mapper.RegulatoryTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -56,6 +57,18 @@ class RegulatoryTypeResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/regulatory-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -94,7 +107,15 @@ class RegulatoryTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static RegulatoryType createEntity() {
-        return new RegulatoryType().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION).root(DEFAULT_ROOT).memo(DEFAULT_MEMO);
+        return new RegulatoryType()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .root(DEFAULT_ROOT)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -104,7 +125,15 @@ class RegulatoryTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static RegulatoryType createUpdatedEntity() {
-        return new RegulatoryType().code(UPDATED_CODE).description(UPDATED_DESCRIPTION).root(UPDATED_ROOT).memo(UPDATED_MEMO);
+        return new RegulatoryType()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .root(UPDATED_ROOT)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -177,7 +206,11 @@ class RegulatoryTypeResourceIT {
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -212,7 +245,11 @@ class RegulatoryTypeResourceIT {
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.root").value(DEFAULT_ROOT))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -418,6 +455,190 @@ class RegulatoryTypeResourceIT {
 
     @Test
     @Transactional
+    void getAllRegulatoryTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdBy equals to
+        defaultRegulatoryTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdBy in
+        defaultRegulatoryTypeFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdBy is not null
+        defaultRegulatoryTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdBy contains
+        defaultRegulatoryTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdBy does not contain
+        defaultRegulatoryTypeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdDate equals to
+        defaultRegulatoryTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdDate in
+        defaultRegulatoryTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where createdDate is not null
+        defaultRegulatoryTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedBy equals to
+        defaultRegulatoryTypeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedBy in
+        defaultRegulatoryTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedBy is not null
+        defaultRegulatoryTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedBy contains
+        defaultRegulatoryTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedBy does not contain
+        defaultRegulatoryTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedDate equals to
+        defaultRegulatoryTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedDate in
+        defaultRegulatoryTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRegulatoryTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRegulatoryType = regulatoryTypeRepository.saveAndFlush(regulatoryType);
+
+        // Get all the regulatoryTypeList where lastModifiedDate is not null
+        defaultRegulatoryTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllRegulatoryTypesByParentTypeIsEqualToSomething() throws Exception {
         RegulatoryType parentType;
         if (TestUtil.findAll(em, RegulatoryType.class).isEmpty()) {
@@ -455,7 +676,11 @@ class RegulatoryTypeResourceIT {
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restRegulatoryTypeMockMvc
@@ -503,7 +728,15 @@ class RegulatoryTypeResourceIT {
         RegulatoryType updatedRegulatoryType = regulatoryTypeRepository.findById(regulatoryType.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedRegulatoryType are not directly saved in db
         em.detach(updatedRegulatoryType);
-        updatedRegulatoryType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).root(UPDATED_ROOT).memo(UPDATED_MEMO);
+        updatedRegulatoryType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .root(UPDATED_ROOT)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         RegulatoryTypeDTO regulatoryTypeDTO = regulatoryTypeMapper.toDto(updatedRegulatoryType);
 
         restRegulatoryTypeMockMvc
@@ -624,7 +857,15 @@ class RegulatoryTypeResourceIT {
         RegulatoryType partialUpdatedRegulatoryType = new RegulatoryType();
         partialUpdatedRegulatoryType.setId(regulatoryType.getId());
 
-        partialUpdatedRegulatoryType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).root(UPDATED_ROOT).memo(UPDATED_MEMO);
+        partialUpdatedRegulatoryType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .root(UPDATED_ROOT)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRegulatoryTypeMockMvc
             .perform(

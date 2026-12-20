@@ -85,6 +85,10 @@ public class ReportTemplateQueryService extends QueryService<ReportTemplate> {
                     buildStringSpecification(criteria.getTitle(), ReportTemplate_.title),
                     buildStringSpecification(criteria.getSubReport(), ReportTemplate_.subReport),
                     buildStringSpecification(criteria.getSubReportEntityName(), ReportTemplate_.subReportEntityName),
+                    buildStringSpecification(criteria.getCreatedBy(), ReportTemplate_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ReportTemplate_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ReportTemplate_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ReportTemplate_.lastModifiedDate),
                     buildSpecification(criteria.getMailTemplateId(), root ->
                         root.join(ReportTemplate_.mailTemplates, JoinType.LEFT).get(MailTemplate_.id)
                     ),

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOrganization } from '@/shared/model/organization.model';
 
 import OrganizationService from './organization.service';
@@ -10,6 +11,7 @@ import OrganizationService from './organization.service';
 export default defineComponent({
   name: 'OrganizationDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const organizationService = inject('organizationService', () => new OrganizationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       organization,
 
       previousState,

@@ -20,6 +20,7 @@ import com.ocmms.cmms.service.DocumentService;
 import com.ocmms.cmms.service.dto.DocumentDTO;
 import com.ocmms.cmms.service.mapper.DocumentMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -74,6 +75,18 @@ class DocumentResourceIT {
     private static final Integer UPDATED_CURRENT_VERSION = 2;
     private static final Integer SMALLER_CURRENT_VERSION = 1 - 1;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/documents";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -120,7 +133,11 @@ class DocumentResourceIT {
             .status(DEFAULT_STATUS)
             .nodeType(DEFAULT_NODE_TYPE)
             .sortOrder(DEFAULT_SORT_ORDER)
-            .currentVersion(DEFAULT_CURRENT_VERSION);
+            .currentVersion(DEFAULT_CURRENT_VERSION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -149,7 +166,11 @@ class DocumentResourceIT {
             .status(UPDATED_STATUS)
             .nodeType(UPDATED_NODE_TYPE)
             .sortOrder(UPDATED_SORT_ORDER)
-            .currentVersion(UPDATED_CURRENT_VERSION);
+            .currentVersion(UPDATED_CURRENT_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -339,7 +360,11 @@ class DocumentResourceIT {
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].nodeType").value(hasItem(DEFAULT_NODE_TYPE.toString())))
             .andExpect(jsonPath("$.[*].sortOrder").value(hasItem(DEFAULT_SORT_ORDER)))
-            .andExpect(jsonPath("$.[*].currentVersion").value(hasItem(DEFAULT_CURRENT_VERSION)));
+            .andExpect(jsonPath("$.[*].currentVersion").value(hasItem(DEFAULT_CURRENT_VERSION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -378,7 +403,11 @@ class DocumentResourceIT {
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
             .andExpect(jsonPath("$.nodeType").value(DEFAULT_NODE_TYPE.toString()))
             .andExpect(jsonPath("$.sortOrder").value(DEFAULT_SORT_ORDER))
-            .andExpect(jsonPath("$.currentVersion").value(DEFAULT_CURRENT_VERSION));
+            .andExpect(jsonPath("$.currentVersion").value(DEFAULT_CURRENT_VERSION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -825,6 +854,184 @@ class DocumentResourceIT {
 
     @Test
     @Transactional
+    void getAllDocumentsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdBy equals to
+        defaultDocumentFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdBy in
+        defaultDocumentFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdBy is not null
+        defaultDocumentFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdBy contains
+        defaultDocumentFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdBy does not contain
+        defaultDocumentFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdDate equals to
+        defaultDocumentFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdDate in
+        defaultDocumentFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where createdDate is not null
+        defaultDocumentFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedBy equals to
+        defaultDocumentFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedBy in
+        defaultDocumentFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedBy is not null
+        defaultDocumentFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedBy contains
+        defaultDocumentFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedBy does not contain
+        defaultDocumentFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedDate equals to
+        defaultDocumentFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedDate in
+        defaultDocumentFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDocumentsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDocument = documentRepository.saveAndFlush(document);
+
+        // Get all the documentList where lastModifiedDate is not null
+        defaultDocumentFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllDocumentsByParentIsEqualToSomething() throws Exception {
         Document parent;
         if (TestUtil.findAll(em, Document.class).isEmpty()) {
@@ -910,7 +1117,11 @@ class DocumentResourceIT {
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].nodeType").value(hasItem(DEFAULT_NODE_TYPE.toString())))
             .andExpect(jsonPath("$.[*].sortOrder").value(hasItem(DEFAULT_SORT_ORDER)))
-            .andExpect(jsonPath("$.[*].currentVersion").value(hasItem(DEFAULT_CURRENT_VERSION)));
+            .andExpect(jsonPath("$.[*].currentVersion").value(hasItem(DEFAULT_CURRENT_VERSION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restDocumentMockMvc
@@ -966,7 +1177,11 @@ class DocumentResourceIT {
             .status(UPDATED_STATUS)
             .nodeType(UPDATED_NODE_TYPE)
             .sortOrder(UPDATED_SORT_ORDER)
-            .currentVersion(UPDATED_CURRENT_VERSION);
+            .currentVersion(UPDATED_CURRENT_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DocumentDTO documentDTO = documentMapper.toDto(updatedDocument);
 
         restDocumentMockMvc
@@ -1056,7 +1271,12 @@ class DocumentResourceIT {
         Document partialUpdatedDocument = new Document();
         partialUpdatedDocument.setId(document.getId());
 
-        partialUpdatedDocument.title(UPDATED_TITLE).description(UPDATED_DESCRIPTION).status(UPDATED_STATUS);
+        partialUpdatedDocument
+            .title(UPDATED_TITLE)
+            .description(UPDATED_DESCRIPTION)
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDocumentMockMvc
             .perform(
@@ -1092,7 +1312,11 @@ class DocumentResourceIT {
             .status(UPDATED_STATUS)
             .nodeType(UPDATED_NODE_TYPE)
             .sortOrder(UPDATED_SORT_ORDER)
-            .currentVersion(UPDATED_CURRENT_VERSION);
+            .currentVersion(UPDATED_CURRENT_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDocumentMockMvc
             .perform(

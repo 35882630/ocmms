@@ -75,6 +75,10 @@ class EquipmentStatusCriteriaTest {
         equipmentStatusCriteria.code();
         equipmentStatusCriteria.description();
         equipmentStatusCriteria.memo();
+        equipmentStatusCriteria.createdBy();
+        equipmentStatusCriteria.createdDate();
+        equipmentStatusCriteria.lastModifiedBy();
+        equipmentStatusCriteria.lastModifiedDate();
         equipmentStatusCriteria.distinct();
     }
 
@@ -85,6 +89,10 @@ class EquipmentStatusCriteriaTest {
                 condition.apply(criteria.getCode()) &&
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -100,6 +108,10 @@ class EquipmentStatusCriteriaTest {
                 condition.apply(criteria.getCode(), copy.getCode()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

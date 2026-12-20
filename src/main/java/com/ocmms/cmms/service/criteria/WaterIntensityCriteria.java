@@ -40,6 +40,14 @@ public class WaterIntensityCriteria implements Serializable, Criteria {
 
     private BigDecimalFilter productionQuantity;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter plantSectionId;
 
     private LongFilter uomId;
@@ -59,6 +67,10 @@ public class WaterIntensityCriteria implements Serializable, Criteria {
         this.periodEnd = other.optionalPeriodEnd().map(ZonedDateTimeFilter::copy).orElse(null);
         this.consumptionM3 = other.optionalConsumptionM3().map(BigDecimalFilter::copy).orElse(null);
         this.productionQuantity = other.optionalProductionQuantity().map(BigDecimalFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.plantSectionId = other.optionalPlantSectionId().map(LongFilter::copy).orElse(null);
         this.uomId = other.optionalUomId().map(LongFilter::copy).orElse(null);
         this.dashboardSubTopicId = other.optionalDashboardSubTopicId().map(LongFilter::copy).orElse(null);
@@ -222,6 +234,82 @@ public class WaterIntensityCriteria implements Serializable, Criteria {
         this.productionQuantity = productionQuantity;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getPlantSectionId() {
         return plantSectionId;
     }
@@ -316,6 +404,10 @@ public class WaterIntensityCriteria implements Serializable, Criteria {
             Objects.equals(periodEnd, that.periodEnd) &&
             Objects.equals(consumptionM3, that.consumptionM3) &&
             Objects.equals(productionQuantity, that.productionQuantity) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(plantSectionId, that.plantSectionId) &&
             Objects.equals(uomId, that.uomId) &&
             Objects.equals(dashboardSubTopicId, that.dashboardSubTopicId) &&
@@ -334,6 +426,10 @@ public class WaterIntensityCriteria implements Serializable, Criteria {
             periodEnd,
             consumptionM3,
             productionQuantity,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             plantSectionId,
             uomId,
             dashboardSubTopicId,
@@ -353,6 +449,10 @@ public class WaterIntensityCriteria implements Serializable, Criteria {
             optionalPeriodEnd().map(f -> "periodEnd=" + f + ", ").orElse("") +
             optionalConsumptionM3().map(f -> "consumptionM3=" + f + ", ").orElse("") +
             optionalProductionQuantity().map(f -> "productionQuantity=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalPlantSectionId().map(f -> "plantSectionId=" + f + ", ").orElse("") +
             optionalUomId().map(f -> "uomId=" + f + ", ").orElse("") +
             optionalDashboardSubTopicId().map(f -> "dashboardSubTopicId=" + f + ", ").orElse("") +

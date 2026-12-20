@@ -19,7 +19,9 @@ public class DocumentTestSamples {
             .description("description1")
             .category("category1")
             .sortOrder(1)
-            .currentVersion(1);
+            .currentVersion(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static Document getDocumentSample2() {
@@ -30,7 +32,9 @@ public class DocumentTestSamples {
             .description("description2")
             .category("category2")
             .sortOrder(2)
-            .currentVersion(2);
+            .currentVersion(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static Document getDocumentRandomSampleGenerator() {
@@ -41,6 +45,8 @@ public class DocumentTestSamples {
             .description(UUID.randomUUID().toString())
             .category(UUID.randomUUID().toString())
             .sortOrder(intCount.incrementAndGet())
-            .currentVersion(intCount.incrementAndGet());
+            .currentVersion(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

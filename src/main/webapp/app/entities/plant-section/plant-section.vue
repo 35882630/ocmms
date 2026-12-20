@@ -48,9 +48,25 @@
               <span>{{ t$('ocmmsApp.plantSection.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('organization.description')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.plantSection.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.plantSection.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.plantSection.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.plantSection.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('organization.orgName')">
               <span>{{ t$('ocmmsApp.plantSection.organization') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -66,10 +82,14 @@
             <td>{{ plantSection.code }}</td>
             <td>{{ plantSection.sectionPhoneNumber }}</td>
             <td>{{ plantSection.memo }}</td>
+            <td>{{ plantSection.createdBy }}</td>
+            <td>{{ formatDateShort(plantSection.createdDate) || '' }}</td>
+            <td>{{ plantSection.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(plantSection.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="plantSection.organization">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: plantSection.organization.id } }">{{
-                  plantSection.organization.description
+                  plantSection.organization.orgName
                 }}</router-link>
               </div>
             </td>

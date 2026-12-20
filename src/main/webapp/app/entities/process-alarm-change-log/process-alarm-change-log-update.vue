@@ -109,6 +109,68 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="process-alarm-change-log-createdBy">{{
+              t$('ocmmsApp.processAlarmChangeLog.createdBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="process-alarm-change-log-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="process-alarm-change-log-createdDate">{{
+              t$('ocmmsApp.processAlarmChangeLog.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="process-alarm-change-log-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="process-alarm-change-log-lastModifiedBy">{{
+              t$('ocmmsApp.processAlarmChangeLog.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="process-alarm-change-log-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="process-alarm-change-log-lastModifiedDate">{{
+              t$('ocmmsApp.processAlarmChangeLog.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="process-alarm-change-log-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="process-alarm-change-log">{{ t$('ocmmsApp.processAlarmChangeLog.releasedBy') }}</label>
             <select
               class="form-select"

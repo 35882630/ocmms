@@ -46,6 +46,7 @@ public class EffectiveCapabilityServiceImpl implements EffectiveCapabilityServic
     public EffectiveCapabilityDTO update(EffectiveCapabilityDTO effectiveCapabilityDTO) {
         LOG.debug("Request to update EffectiveCapability : {}", effectiveCapabilityDTO);
         EffectiveCapability effectiveCapability = effectiveCapabilityMapper.toEntity(effectiveCapabilityDTO);
+        effectiveCapability.setIsPersisted();
         effectiveCapability = effectiveCapabilityRepository.save(effectiveCapability);
         return effectiveCapabilityMapper.toDto(effectiveCapability);
     }

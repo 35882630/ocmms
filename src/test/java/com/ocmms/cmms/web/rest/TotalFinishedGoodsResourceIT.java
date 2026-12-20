@@ -65,6 +65,18 @@ class TotalFinishedGoodsResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/total-finished-goods";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -103,7 +115,14 @@ class TotalFinishedGoodsResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static TotalFinishedGoods createEntity() {
-        return new TotalFinishedGoods().dataRecordTime(DEFAULT_DATA_RECORD_TIME).resultValue(DEFAULT_RESULT_VALUE).memo(DEFAULT_MEMO);
+        return new TotalFinishedGoods()
+            .dataRecordTime(DEFAULT_DATA_RECORD_TIME)
+            .resultValue(DEFAULT_RESULT_VALUE)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -113,7 +132,14 @@ class TotalFinishedGoodsResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static TotalFinishedGoods createUpdatedEntity() {
-        return new TotalFinishedGoods().dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        return new TotalFinishedGoods()
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -188,7 +214,11 @@ class TotalFinishedGoodsResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(totalFinishedGoods.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -222,7 +252,11 @@ class TotalFinishedGoodsResourceIT {
             .andExpect(jsonPath("$.id").value(totalFinishedGoods.getId().intValue()))
             .andExpect(jsonPath("$.dataRecordTime").value(sameInstant(DEFAULT_DATA_RECORD_TIME)))
             .andExpect(jsonPath("$.resultValue").value(sameNumber(DEFAULT_RESULT_VALUE)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -462,6 +496,193 @@ class TotalFinishedGoodsResourceIT {
 
     @Test
     @Transactional
+    void getAllTotalFinishedGoodsesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdBy equals to
+        defaultTotalFinishedGoodsFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdBy in
+        defaultTotalFinishedGoodsFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdBy is not null
+        defaultTotalFinishedGoodsFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdBy contains
+        defaultTotalFinishedGoodsFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdBy does not contain
+        defaultTotalFinishedGoodsFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdDate equals to
+        defaultTotalFinishedGoodsFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdDate in
+        defaultTotalFinishedGoodsFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where createdDate is not null
+        defaultTotalFinishedGoodsFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedBy equals to
+        defaultTotalFinishedGoodsFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedBy in
+        defaultTotalFinishedGoodsFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedBy is not null
+        defaultTotalFinishedGoodsFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedBy contains
+        defaultTotalFinishedGoodsFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedBy does not contain
+        defaultTotalFinishedGoodsFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedDate equals to
+        defaultTotalFinishedGoodsFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedDate in
+        defaultTotalFinishedGoodsFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllTotalFinishedGoodsesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedTotalFinishedGoods = totalFinishedGoodsRepository.saveAndFlush(totalFinishedGoods);
+
+        // Get all the totalFinishedGoodsList where lastModifiedDate is not null
+        defaultTotalFinishedGoodsFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllTotalFinishedGoodsesByUomIsEqualToSomething() throws Exception {
         UnitOfMeasure uom;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -520,7 +741,11 @@ class TotalFinishedGoodsResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(totalFinishedGoods.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restTotalFinishedGoodsMockMvc
@@ -568,7 +793,14 @@ class TotalFinishedGoodsResourceIT {
         TotalFinishedGoods updatedTotalFinishedGoods = totalFinishedGoodsRepository.findById(totalFinishedGoods.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedTotalFinishedGoods are not directly saved in db
         em.detach(updatedTotalFinishedGoods);
-        updatedTotalFinishedGoods.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        updatedTotalFinishedGoods
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         TotalFinishedGoodsDTO totalFinishedGoodsDTO = totalFinishedGoodsMapper.toDto(updatedTotalFinishedGoods);
 
         restTotalFinishedGoodsMockMvc
@@ -658,7 +890,11 @@ class TotalFinishedGoodsResourceIT {
         TotalFinishedGoods partialUpdatedTotalFinishedGoods = new TotalFinishedGoods();
         partialUpdatedTotalFinishedGoods.setId(totalFinishedGoods.getId());
 
-        partialUpdatedTotalFinishedGoods.dataRecordTime(UPDATED_DATA_RECORD_TIME);
+        partialUpdatedTotalFinishedGoods
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restTotalFinishedGoodsMockMvc
             .perform(
@@ -689,7 +925,14 @@ class TotalFinishedGoodsResourceIT {
         TotalFinishedGoods partialUpdatedTotalFinishedGoods = new TotalFinishedGoods();
         partialUpdatedTotalFinishedGoods.setId(totalFinishedGoods.getId());
 
-        partialUpdatedTotalFinishedGoods.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        partialUpdatedTotalFinishedGoods
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restTotalFinishedGoodsMockMvc
             .perform(

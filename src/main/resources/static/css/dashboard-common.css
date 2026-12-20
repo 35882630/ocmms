@@ -1,0 +1,15 @@
+.dashboard-update-status {
+  color: #ffd879;
+  font-size: 0.6em;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker,
+  .scroll-list,
+  .ws-dot,
+  .dot {
+    animation-play-state: paused !important;
+  }
+}

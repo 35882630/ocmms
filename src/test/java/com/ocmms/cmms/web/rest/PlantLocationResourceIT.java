@@ -16,6 +16,7 @@ import com.ocmms.cmms.service.PlantLocationService;
 import com.ocmms.cmms.service.dto.PlantLocationDTO;
 import com.ocmms.cmms.service.mapper.PlantLocationMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -49,6 +50,18 @@ class PlantLocationResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/plant-locations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -88,7 +101,13 @@ class PlantLocationResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static PlantLocation createEntity() {
-        return new PlantLocation().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new PlantLocation()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -98,7 +117,13 @@ class PlantLocationResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static PlantLocation createUpdatedEntity() {
-        return new PlantLocation().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new PlantLocation()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -169,7 +194,11 @@ class PlantLocationResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(plantLocation.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -202,7 +231,11 @@ class PlantLocationResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(plantLocation.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -328,6 +361,190 @@ class PlantLocationResourceIT {
 
     @Test
     @Transactional
+    void getAllPlantLocationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdBy equals to
+        defaultPlantLocationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdBy in
+        defaultPlantLocationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdBy is not null
+        defaultPlantLocationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdBy contains
+        defaultPlantLocationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdBy does not contain
+        defaultPlantLocationFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdDate equals to
+        defaultPlantLocationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdDate in
+        defaultPlantLocationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where createdDate is not null
+        defaultPlantLocationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedBy equals to
+        defaultPlantLocationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedBy in
+        defaultPlantLocationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedBy is not null
+        defaultPlantLocationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedBy contains
+        defaultPlantLocationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedBy does not contain
+        defaultPlantLocationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedDate equals to
+        defaultPlantLocationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedDate in
+        defaultPlantLocationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPlantLocationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPlantLocation = plantLocationRepository.saveAndFlush(plantLocation);
+
+        // Get all the plantLocationList where lastModifiedDate is not null
+        defaultPlantLocationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllPlantLocationsByOrganizationIsEqualToSomething() throws Exception {
         Organization organization;
         if (TestUtil.findAll(em, Organization.class).isEmpty()) {
@@ -363,7 +580,11 @@ class PlantLocationResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(plantLocation.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restPlantLocationMockMvc
@@ -411,7 +632,13 @@ class PlantLocationResourceIT {
         PlantLocation updatedPlantLocation = plantLocationRepository.findById(plantLocation.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedPlantLocation are not directly saved in db
         em.detach(updatedPlantLocation);
-        updatedPlantLocation.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedPlantLocation
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         PlantLocationDTO plantLocationDTO = plantLocationMapper.toDto(updatedPlantLocation);
 
         restPlantLocationMockMvc
@@ -501,7 +728,12 @@ class PlantLocationResourceIT {
         PlantLocation partialUpdatedPlantLocation = new PlantLocation();
         partialUpdatedPlantLocation.setId(plantLocation.getId());
 
-        partialUpdatedPlantLocation.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedPlantLocation
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPlantLocationMockMvc
             .perform(
@@ -532,7 +764,13 @@ class PlantLocationResourceIT {
         PlantLocation partialUpdatedPlantLocation = new PlantLocation();
         partialUpdatedPlantLocation.setId(plantLocation.getId());
 
-        partialUpdatedPlantLocation.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedPlantLocation
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPlantLocationMockMvc
             .perform(

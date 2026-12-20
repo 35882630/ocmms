@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.unitOfMeasure.measurement') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="measurement"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.unitOfMeasure.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.unitOfMeasure.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.unitOfMeasure.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.unitOfMeasure.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -72,6 +88,10 @@
             <td>{{ unitOfMeasure.type }}</td>
             <td>{{ unitOfMeasure.description }}</td>
             <td>{{ unitOfMeasure.measurement }}</td>
+            <td>{{ unitOfMeasure.createdBy }}</td>
+            <td>{{ formatDateShort(unitOfMeasure.createdDate) || '' }}</td>
+            <td>{{ unitOfMeasure.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(unitOfMeasure.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

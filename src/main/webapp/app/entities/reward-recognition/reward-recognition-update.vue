@@ -73,6 +73,66 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="reward-recognition-createdBy">{{ t$('ocmmsApp.rewardRecognition.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="reward-recognition-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="reward-recognition-createdDate">{{
+              t$('ocmmsApp.rewardRecognition.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="reward-recognition-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="reward-recognition-lastModifiedBy">{{
+              t$('ocmmsApp.rewardRecognition.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="reward-recognition-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="reward-recognition-lastModifiedDate">{{
+              t$('ocmmsApp.rewardRecognition.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="reward-recognition-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="reward-recognition">{{ t$('ocmmsApp.rewardRecognition.member') }}</label>
             <select class="form-select" id="reward-recognition-member" data-cy="member" name="member" v-model="rewardRecognition.member">
               <option :value="null"></option>
@@ -108,7 +168,7 @@
                 v-for="organizationOption in organizations"
                 :key="organizationOption.id"
               >
-                {{ organizationOption.description }}
+                {{ organizationOption.orgName }}
               </option>
             </select>
           </div>

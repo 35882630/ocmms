@@ -96,6 +96,22 @@
               <span>{{ t$('ocmmsApp.overtimeRegister.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.overtimeRegister.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.overtimeRegister.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.overtimeRegister.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.overtimeRegister.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('requester.id')">
               <span>{{ t$('ocmmsApp.overtimeRegister.requester') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="requester.id"></jhi-sort-indicator>
@@ -134,6 +150,10 @@
             <td>{{ overtimeRegister.requestApproveDate }}</td>
             <td>{{ overtimeRegister.confirmApproveDate }}</td>
             <td>{{ overtimeRegister.memo }}</td>
+            <td>{{ overtimeRegister.createdBy }}</td>
+            <td>{{ formatDateShort(overtimeRegister.createdDate) || '' }}</td>
+            <td>{{ overtimeRegister.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(overtimeRegister.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="overtimeRegister.requester">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: overtimeRegister.requester.id } }">{{

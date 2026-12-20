@@ -9,10 +9,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.ocmms.cmms.IntegrationTest;
 import com.ocmms.cmms.domain.OnSiteHeadCount;
+import com.ocmms.cmms.domain.enumeration.PersonType;
 import com.ocmms.cmms.repository.OnSiteHeadCountRepository;
 import com.ocmms.cmms.service.dto.OnSiteHeadCountDTO;
 import com.ocmms.cmms.service.mapper.OnSiteHeadCountMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -43,8 +45,8 @@ class OnSiteHeadCountResourceIT {
     private static final String DEFAULT_ORG_NAME = "AAAAAAAAAA";
     private static final String UPDATED_ORG_NAME = "BBBBBBBBBB";
 
-    private static final String DEFAULT_ORG_GROUP_INDEX_CODE = "AAAAAAAAAA";
-    private static final String UPDATED_ORG_GROUP_INDEX_CODE = "BBBBBBBBBB";
+    private static final PersonType DEFAULT_PERSON_TYPE = PersonType.FTE;
+    private static final PersonType UPDATED_PERSON_TYPE = PersonType.CONTRACTOR;
 
     private static final Integer DEFAULT_ORG_COUNT = 1;
     private static final Integer UPDATED_ORG_COUNT = 2;
@@ -52,6 +54,18 @@ class OnSiteHeadCountResourceIT {
 
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/on-site-head-counts";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -89,9 +103,13 @@ class OnSiteHeadCountResourceIT {
             .orgIndexCode(DEFAULT_ORG_INDEX_CODE)
             .orgGroupName(DEFAULT_ORG_GROUP_NAME)
             .orgName(DEFAULT_ORG_NAME)
-            .orgGroupIndexCode(DEFAULT_ORG_GROUP_INDEX_CODE)
+            .personType(DEFAULT_PERSON_TYPE)
             .orgCount(DEFAULT_ORG_COUNT)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -105,9 +123,13 @@ class OnSiteHeadCountResourceIT {
             .orgIndexCode(UPDATED_ORG_INDEX_CODE)
             .orgGroupName(UPDATED_ORG_GROUP_NAME)
             .orgName(UPDATED_ORG_NAME)
-            .orgGroupIndexCode(UPDATED_ORG_GROUP_INDEX_CODE)
+            .personType(UPDATED_PERSON_TYPE)
             .orgCount(UPDATED_ORG_COUNT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -167,6 +189,23 @@ class OnSiteHeadCountResourceIT {
 
     @Test
     @Transactional
+    void checkPersonTypeIsRequired() throws Exception {
+        long databaseSizeBeforeTest = getRepositoryCount();
+        // set the field null
+        onSiteHeadCount.setPersonType(null);
+
+        // Create the OnSiteHeadCount, which fails.
+        OnSiteHeadCountDTO onSiteHeadCountDTO = onSiteHeadCountMapper.toDto(onSiteHeadCount);
+
+        restOnSiteHeadCountMockMvc
+            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(onSiteHeadCountDTO)))
+            .andExpect(status().isBadRequest());
+
+        assertSameRepositoryCount(databaseSizeBeforeTest);
+    }
+
+    @Test
+    @Transactional
     void getAllOnSiteHeadCounts() throws Exception {
         // Initialize the database
         insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
@@ -180,9 +219,13 @@ class OnSiteHeadCountResourceIT {
             .andExpect(jsonPath("$.[*].orgIndexCode").value(hasItem(DEFAULT_ORG_INDEX_CODE)))
             .andExpect(jsonPath("$.[*].orgGroupName").value(hasItem(DEFAULT_ORG_GROUP_NAME)))
             .andExpect(jsonPath("$.[*].orgName").value(hasItem(DEFAULT_ORG_NAME)))
-            .andExpect(jsonPath("$.[*].orgGroupIndexCode").value(hasItem(DEFAULT_ORG_GROUP_INDEX_CODE)))
+            .andExpect(jsonPath("$.[*].personType").value(hasItem(DEFAULT_PERSON_TYPE.toString())))
             .andExpect(jsonPath("$.[*].orgCount").value(hasItem(DEFAULT_ORG_COUNT)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -200,9 +243,13 @@ class OnSiteHeadCountResourceIT {
             .andExpect(jsonPath("$.orgIndexCode").value(DEFAULT_ORG_INDEX_CODE))
             .andExpect(jsonPath("$.orgGroupName").value(DEFAULT_ORG_GROUP_NAME))
             .andExpect(jsonPath("$.orgName").value(DEFAULT_ORG_NAME))
-            .andExpect(jsonPath("$.orgGroupIndexCode").value(DEFAULT_ORG_GROUP_INDEX_CODE))
+            .andExpect(jsonPath("$.personType").value(DEFAULT_PERSON_TYPE.toString()))
             .andExpect(jsonPath("$.orgCount").value(DEFAULT_ORG_COUNT))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -390,64 +437,35 @@ class OnSiteHeadCountResourceIT {
 
     @Test
     @Transactional
-    void getAllOnSiteHeadCountsByOrgGroupIndexCodeIsEqualToSomething() throws Exception {
+    void getAllOnSiteHeadCountsByPersonTypeIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
 
-        // Get all the onSiteHeadCountList where orgGroupIndexCode equals to
+        // Get all the onSiteHeadCountList where personType equals to
+        defaultOnSiteHeadCountFiltering("personType.equals=" + DEFAULT_PERSON_TYPE, "personType.equals=" + UPDATED_PERSON_TYPE);
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByPersonTypeIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where personType in
         defaultOnSiteHeadCountFiltering(
-            "orgGroupIndexCode.equals=" + DEFAULT_ORG_GROUP_INDEX_CODE,
-            "orgGroupIndexCode.equals=" + UPDATED_ORG_GROUP_INDEX_CODE
+            "personType.in=" + DEFAULT_PERSON_TYPE + "," + UPDATED_PERSON_TYPE,
+            "personType.in=" + UPDATED_PERSON_TYPE
         );
     }
 
     @Test
     @Transactional
-    void getAllOnSiteHeadCountsByOrgGroupIndexCodeIsInShouldWork() throws Exception {
+    void getAllOnSiteHeadCountsByPersonTypeIsNullOrNotNull() throws Exception {
         // Initialize the database
         insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
 
-        // Get all the onSiteHeadCountList where orgGroupIndexCode in
-        defaultOnSiteHeadCountFiltering(
-            "orgGroupIndexCode.in=" + DEFAULT_ORG_GROUP_INDEX_CODE + "," + UPDATED_ORG_GROUP_INDEX_CODE,
-            "orgGroupIndexCode.in=" + UPDATED_ORG_GROUP_INDEX_CODE
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllOnSiteHeadCountsByOrgGroupIndexCodeIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
-
-        // Get all the onSiteHeadCountList where orgGroupIndexCode is not null
-        defaultOnSiteHeadCountFiltering("orgGroupIndexCode.specified=true", "orgGroupIndexCode.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOnSiteHeadCountsByOrgGroupIndexCodeContainsSomething() throws Exception {
-        // Initialize the database
-        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
-
-        // Get all the onSiteHeadCountList where orgGroupIndexCode contains
-        defaultOnSiteHeadCountFiltering(
-            "orgGroupIndexCode.contains=" + DEFAULT_ORG_GROUP_INDEX_CODE,
-            "orgGroupIndexCode.contains=" + UPDATED_ORG_GROUP_INDEX_CODE
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllOnSiteHeadCountsByOrgGroupIndexCodeNotContainsSomething() throws Exception {
-        // Initialize the database
-        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
-
-        // Get all the onSiteHeadCountList where orgGroupIndexCode does not contain
-        defaultOnSiteHeadCountFiltering(
-            "orgGroupIndexCode.doesNotContain=" + UPDATED_ORG_GROUP_INDEX_CODE,
-            "orgGroupIndexCode.doesNotContain=" + DEFAULT_ORG_GROUP_INDEX_CODE
-        );
+        // Get all the onSiteHeadCountList where personType is not null
+        defaultOnSiteHeadCountFiltering("personType.specified=true", "personType.specified=false");
     }
 
     @Test
@@ -573,6 +591,190 @@ class OnSiteHeadCountResourceIT {
         defaultOnSiteHeadCountFiltering("memo.doesNotContain=" + UPDATED_MEMO, "memo.doesNotContain=" + DEFAULT_MEMO);
     }
 
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdBy equals to
+        defaultOnSiteHeadCountFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdBy in
+        defaultOnSiteHeadCountFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdBy is not null
+        defaultOnSiteHeadCountFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdBy contains
+        defaultOnSiteHeadCountFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdBy does not contain
+        defaultOnSiteHeadCountFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdDate equals to
+        defaultOnSiteHeadCountFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdDate in
+        defaultOnSiteHeadCountFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where createdDate is not null
+        defaultOnSiteHeadCountFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedBy equals to
+        defaultOnSiteHeadCountFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedBy in
+        defaultOnSiteHeadCountFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedBy is not null
+        defaultOnSiteHeadCountFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedBy contains
+        defaultOnSiteHeadCountFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedBy does not contain
+        defaultOnSiteHeadCountFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedDate equals to
+        defaultOnSiteHeadCountFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedDate in
+        defaultOnSiteHeadCountFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOnSiteHeadCountsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOnSiteHeadCount = onSiteHeadCountRepository.saveAndFlush(onSiteHeadCount);
+
+        // Get all the onSiteHeadCountList where lastModifiedDate is not null
+        defaultOnSiteHeadCountFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultOnSiteHeadCountFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultOnSiteHeadCountShouldBeFound(shouldBeFound);
         defaultOnSiteHeadCountShouldNotBeFound(shouldNotBeFound);
@@ -590,9 +792,13 @@ class OnSiteHeadCountResourceIT {
             .andExpect(jsonPath("$.[*].orgIndexCode").value(hasItem(DEFAULT_ORG_INDEX_CODE)))
             .andExpect(jsonPath("$.[*].orgGroupName").value(hasItem(DEFAULT_ORG_GROUP_NAME)))
             .andExpect(jsonPath("$.[*].orgName").value(hasItem(DEFAULT_ORG_NAME)))
-            .andExpect(jsonPath("$.[*].orgGroupIndexCode").value(hasItem(DEFAULT_ORG_GROUP_INDEX_CODE)))
+            .andExpect(jsonPath("$.[*].personType").value(hasItem(DEFAULT_PERSON_TYPE.toString())))
             .andExpect(jsonPath("$.[*].orgCount").value(hasItem(DEFAULT_ORG_COUNT)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restOnSiteHeadCountMockMvc
@@ -644,9 +850,13 @@ class OnSiteHeadCountResourceIT {
             .orgIndexCode(UPDATED_ORG_INDEX_CODE)
             .orgGroupName(UPDATED_ORG_GROUP_NAME)
             .orgName(UPDATED_ORG_NAME)
-            .orgGroupIndexCode(UPDATED_ORG_GROUP_INDEX_CODE)
+            .personType(UPDATED_PERSON_TYPE)
             .orgCount(UPDATED_ORG_COUNT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         OnSiteHeadCountDTO onSiteHeadCountDTO = onSiteHeadCountMapper.toDto(updatedOnSiteHeadCount);
 
         restOnSiteHeadCountMockMvc
@@ -738,9 +948,11 @@ class OnSiteHeadCountResourceIT {
 
         partialUpdatedOnSiteHeadCount
             .orgName(UPDATED_ORG_NAME)
-            .orgGroupIndexCode(UPDATED_ORG_GROUP_INDEX_CODE)
+            .personType(UPDATED_PERSON_TYPE)
             .orgCount(UPDATED_ORG_COUNT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restOnSiteHeadCountMockMvc
             .perform(
@@ -775,9 +987,13 @@ class OnSiteHeadCountResourceIT {
             .orgIndexCode(UPDATED_ORG_INDEX_CODE)
             .orgGroupName(UPDATED_ORG_GROUP_NAME)
             .orgName(UPDATED_ORG_NAME)
-            .orgGroupIndexCode(UPDATED_ORG_GROUP_INDEX_CODE)
+            .personType(UPDATED_PERSON_TYPE)
             .orgCount(UPDATED_ORG_COUNT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOnSiteHeadCountMockMvc
             .perform(

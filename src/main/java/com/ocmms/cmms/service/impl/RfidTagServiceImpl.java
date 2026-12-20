@@ -43,6 +43,7 @@ public class RfidTagServiceImpl implements RfidTagService {
     public RfidTagDTO update(RfidTagDTO rfidTagDTO) {
         LOG.debug("Request to update RfidTag : {}", rfidTagDTO);
         RfidTag rfidTag = rfidTagMapper.toEntity(rfidTagDTO);
+        rfidTag.setIsPersisted();
         rfidTag = rfidTagRepository.save(rfidTag);
         return rfidTagMapper.toDto(rfidTag);
     }

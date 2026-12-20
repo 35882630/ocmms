@@ -94,6 +94,18 @@ class ProjectSummaryResourceIT {
     private static final ZonedDateTime UPDATED_REPORTED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1796202572775L), ZoneOffset.UTC);
     private static final ZonedDateTime SMALLER_REPORTED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/project-summaries";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -144,7 +156,11 @@ class ProjectSummaryResourceIT {
             .lessonsLearned(DEFAULT_LESSONS_LEARNED)
             .nextSteps(DEFAULT_NEXT_STEPS)
             .finalCost(DEFAULT_FINAL_COST)
-            .reportedAt(DEFAULT_REPORTED_AT);
+            .reportedAt(DEFAULT_REPORTED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -187,7 +203,11 @@ class ProjectSummaryResourceIT {
             .lessonsLearned(UPDATED_LESSONS_LEARNED)
             .nextSteps(UPDATED_NEXT_STEPS)
             .finalCost(UPDATED_FINAL_COST)
-            .reportedAt(UPDATED_REPORTED_AT);
+            .reportedAt(UPDATED_REPORTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -357,7 +377,11 @@ class ProjectSummaryResourceIT {
             .andExpect(jsonPath("$.[*].lessonsLearned").value(hasItem(DEFAULT_LESSONS_LEARNED)))
             .andExpect(jsonPath("$.[*].nextSteps").value(hasItem(DEFAULT_NEXT_STEPS)))
             .andExpect(jsonPath("$.[*].finalCost").value(hasItem(sameNumber(DEFAULT_FINAL_COST))))
-            .andExpect(jsonPath("$.[*].reportedAt").value(hasItem(sameInstant(DEFAULT_REPORTED_AT))));
+            .andExpect(jsonPath("$.[*].reportedAt").value(hasItem(sameInstant(DEFAULT_REPORTED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -400,7 +424,11 @@ class ProjectSummaryResourceIT {
             .andExpect(jsonPath("$.lessonsLearned").value(DEFAULT_LESSONS_LEARNED))
             .andExpect(jsonPath("$.nextSteps").value(DEFAULT_NEXT_STEPS))
             .andExpect(jsonPath("$.finalCost").value(sameNumber(DEFAULT_FINAL_COST)))
-            .andExpect(jsonPath("$.reportedAt").value(sameInstant(DEFAULT_REPORTED_AT)));
+            .andExpect(jsonPath("$.reportedAt").value(sameInstant(DEFAULT_REPORTED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -861,6 +889,190 @@ class ProjectSummaryResourceIT {
 
     @Test
     @Transactional
+    void getAllProjectSummariesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdBy equals to
+        defaultProjectSummaryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdBy in
+        defaultProjectSummaryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdBy is not null
+        defaultProjectSummaryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdBy contains
+        defaultProjectSummaryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdBy does not contain
+        defaultProjectSummaryFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdDate equals to
+        defaultProjectSummaryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdDate in
+        defaultProjectSummaryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where createdDate is not null
+        defaultProjectSummaryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedBy equals to
+        defaultProjectSummaryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedBy in
+        defaultProjectSummaryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedBy is not null
+        defaultProjectSummaryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedBy contains
+        defaultProjectSummaryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedBy does not contain
+        defaultProjectSummaryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedDate equals to
+        defaultProjectSummaryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedDate in
+        defaultProjectSummaryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectSummariesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectSummary = projectSummaryRepository.saveAndFlush(projectSummary);
+
+        // Get all the projectSummaryList where lastModifiedDate is not null
+        defaultProjectSummaryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProjectSummariesByProjectIsEqualToSomething() throws Exception {
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -928,7 +1140,11 @@ class ProjectSummaryResourceIT {
             .andExpect(jsonPath("$.[*].lessonsLearned").value(hasItem(DEFAULT_LESSONS_LEARNED)))
             .andExpect(jsonPath("$.[*].nextSteps").value(hasItem(DEFAULT_NEXT_STEPS)))
             .andExpect(jsonPath("$.[*].finalCost").value(hasItem(sameNumber(DEFAULT_FINAL_COST))))
-            .andExpect(jsonPath("$.[*].reportedAt").value(hasItem(sameInstant(DEFAULT_REPORTED_AT))));
+            .andExpect(jsonPath("$.[*].reportedAt").value(hasItem(sameInstant(DEFAULT_REPORTED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProjectSummaryMockMvc
@@ -988,7 +1204,11 @@ class ProjectSummaryResourceIT {
             .lessonsLearned(UPDATED_LESSONS_LEARNED)
             .nextSteps(UPDATED_NEXT_STEPS)
             .finalCost(UPDATED_FINAL_COST)
-            .reportedAt(UPDATED_REPORTED_AT);
+            .reportedAt(UPDATED_REPORTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProjectSummaryDTO projectSummaryDTO = projectSummaryMapper.toDto(updatedProjectSummary);
 
         restProjectSummaryMockMvc
@@ -1086,7 +1306,9 @@ class ProjectSummaryResourceIT {
             .completedMilestones(UPDATED_COMPLETED_MILESTONES)
             .risksAndIssues(UPDATED_RISKS_AND_ISSUES)
             .lessonsLearned(UPDATED_LESSONS_LEARNED)
-            .reportedAt(UPDATED_REPORTED_AT);
+            .reportedAt(UPDATED_REPORTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restProjectSummaryMockMvc
             .perform(
@@ -1129,7 +1351,11 @@ class ProjectSummaryResourceIT {
             .lessonsLearned(UPDATED_LESSONS_LEARNED)
             .nextSteps(UPDATED_NEXT_STEPS)
             .finalCost(UPDATED_FINAL_COST)
-            .reportedAt(UPDATED_REPORTED_AT);
+            .reportedAt(UPDATED_REPORTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectSummaryMockMvc
             .perform(

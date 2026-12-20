@@ -32,6 +32,8 @@ export default defineComponent({
         const res = await safetyOperationDayService().find(safetyOperationDayId);
         res.startDay = new Date(res.startDay);
         res.endDay = new Date(res.endDay);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         safetyOperationDay.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -50,6 +52,10 @@ export default defineComponent({
       days: {},
       endDay: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, safetyOperationDay as any);
     v$.value.$validate();

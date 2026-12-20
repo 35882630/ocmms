@@ -69,7 +69,9 @@ public class RfidReaderTerminalAsserts {
                     .as("check lastHeartbeatAt")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getLastHeartbeatAt())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

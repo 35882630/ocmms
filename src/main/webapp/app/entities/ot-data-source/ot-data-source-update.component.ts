@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import OtDeviceService from '@/entities/ot-device/ot-device.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOtDataSource, OtDataSource } from '@/shared/model/ot-data-source.model';
 import { type IOtDevice } from '@/shared/model/ot-device.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveOtDataSource = async otDataSourceId => {
       try {
         const res = await otDataSourceService().find(otDataSourceId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         otDataSource.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -60,6 +62,10 @@ export default defineComponent({
       name: {},
       connectionString: {},
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       otDevice: {},
     };
     const v$ = useVuelidate(validationRules, otDataSource as any);
@@ -74,6 +80,7 @@ export default defineComponent({
       currentLanguage,
       otDevices,
       v$,
+      ...useDateFormat({ entityRef: otDataSource }),
       t$,
     };
   },

@@ -41,6 +41,7 @@ public class DoorAccessEventServiceImpl implements DoorAccessEventService {
     public DoorAccessEventDTO update(DoorAccessEventDTO doorAccessEventDTO) {
         LOG.debug("Request to update DoorAccessEvent : {}", doorAccessEventDTO);
         DoorAccessEvent doorAccessEvent = doorAccessEventMapper.toEntity(doorAccessEventDTO);
+        doorAccessEvent.setIsPersisted();
         doorAccessEvent = doorAccessEventRepository.save(doorAccessEvent);
         return doorAccessEventMapper.toDto(doorAccessEvent);
     }

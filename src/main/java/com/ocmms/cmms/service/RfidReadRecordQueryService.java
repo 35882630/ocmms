@@ -99,6 +99,10 @@ public class RfidReadRecordQueryService extends QueryService<RfidReadRecord> {
                     buildStringSpecification(criteria.getProcessingMessage(), RfidReadRecord_.processingMessage),
                     buildSpecification(criteria.getTrackingStatusSnapshot(), RfidReadRecord_.trackingStatusSnapshot),
                     buildStringSpecification(criteria.getLocationNameAtRead(), RfidReadRecord_.locationNameAtRead),
+                    buildStringSpecification(criteria.getCreatedBy(), RfidReadRecord_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), RfidReadRecord_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), RfidReadRecord_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), RfidReadRecord_.lastModifiedDate),
                     buildSpecification(criteria.getRfidTagId(), root -> root.join(RfidReadRecord_.rfidTag, JoinType.LEFT).get(RfidTag_.id)),
                     buildSpecification(criteria.getFunctionalLocationAtReadId(), root ->
                         root.join(RfidReadRecord_.functionalLocationAtRead, JoinType.LEFT).get(FunctionalLocation_.id)

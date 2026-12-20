@@ -69,6 +69,18 @@ class WorkPermitApprovalResourceIT {
     private static final ZonedDateTime DEFAULT_DECIDED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
     private static final ZonedDateTime UPDATED_DECIDED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1796202572775L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-permit-approvals";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -113,7 +125,11 @@ class WorkPermitApprovalResourceIT {
             .status(DEFAULT_STATUS)
             .comment(DEFAULT_COMMENT)
             .assignedAt(DEFAULT_ASSIGNED_AT)
-            .decidedAt(DEFAULT_DECIDED_AT);
+            .decidedAt(DEFAULT_DECIDED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -150,7 +166,11 @@ class WorkPermitApprovalResourceIT {
             .status(UPDATED_STATUS)
             .comment(UPDATED_COMMENT)
             .assignedAt(UPDATED_ASSIGNED_AT)
-            .decidedAt(UPDATED_DECIDED_AT);
+            .decidedAt(UPDATED_DECIDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -317,7 +337,11 @@ class WorkPermitApprovalResourceIT {
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].comment").value(hasItem(DEFAULT_COMMENT)))
             .andExpect(jsonPath("$.[*].assignedAt").value(hasItem(sameInstant(DEFAULT_ASSIGNED_AT))))
-            .andExpect(jsonPath("$.[*].decidedAt").value(hasItem(sameInstant(DEFAULT_DECIDED_AT))));
+            .andExpect(jsonPath("$.[*].decidedAt").value(hasItem(sameInstant(DEFAULT_DECIDED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -354,7 +378,11 @@ class WorkPermitApprovalResourceIT {
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
             .andExpect(jsonPath("$.comment").value(DEFAULT_COMMENT))
             .andExpect(jsonPath("$.assignedAt").value(sameInstant(DEFAULT_ASSIGNED_AT)))
-            .andExpect(jsonPath("$.decidedAt").value(sameInstant(DEFAULT_DECIDED_AT)));
+            .andExpect(jsonPath("$.decidedAt").value(sameInstant(DEFAULT_DECIDED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -382,7 +410,11 @@ class WorkPermitApprovalResourceIT {
             .status(UPDATED_STATUS)
             .comment(UPDATED_COMMENT)
             .assignedAt(UPDATED_ASSIGNED_AT)
-            .decidedAt(UPDATED_DECIDED_AT);
+            .decidedAt(UPDATED_DECIDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkPermitApprovalDTO workPermitApprovalDTO = workPermitApprovalMapper.toDto(updatedWorkPermitApproval);
 
         restWorkPermitApprovalMockMvc
@@ -472,7 +504,11 @@ class WorkPermitApprovalResourceIT {
         WorkPermitApproval partialUpdatedWorkPermitApproval = new WorkPermitApproval();
         partialUpdatedWorkPermitApproval.setId(workPermitApproval.getId());
 
-        partialUpdatedWorkPermitApproval.decidedAt(UPDATED_DECIDED_AT);
+        partialUpdatedWorkPermitApproval
+            .decidedAt(UPDATED_DECIDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkPermitApprovalMockMvc
             .perform(
@@ -509,7 +545,11 @@ class WorkPermitApprovalResourceIT {
             .status(UPDATED_STATUS)
             .comment(UPDATED_COMMENT)
             .assignedAt(UPDATED_ASSIGNED_AT)
-            .decidedAt(UPDATED_DECIDED_AT);
+            .decidedAt(UPDATED_DECIDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkPermitApprovalMockMvc
             .perform(

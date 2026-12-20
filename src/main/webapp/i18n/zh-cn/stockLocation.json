@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "stockLocation": {
+      "home": {
+        "title": "Stock Locations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Stock Location",
+        "createOrEditLabel": "创建或编辑 Stock Location",
+        "notFound": "No Stock Locations found"
+      },
+      "created": "Stock Location { param } 创建成功",
+      "updated": "Stock Location { param } 更新成功",
+      "deleted": "Stock Location { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Stock Location { id } 吗？"
+      },
+      "detail": {
+        "title": "Stock Location"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "warehouse": "Warehouse"
+    }
+  }
+}

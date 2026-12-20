@@ -84,6 +84,10 @@ public class OtDataSourceQueryService extends QueryService<OtDataSource> {
                     buildStringSpecification(criteria.getName(), OtDataSource_.name),
                     buildStringSpecification(criteria.getConnectionString(), OtDataSource_.connectionString),
                     buildStringSpecification(criteria.getDescription(), OtDataSource_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), OtDataSource_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OtDataSource_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OtDataSource_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OtDataSource_.lastModifiedDate),
                     buildSpecification(criteria.getOtDeviceId(), root -> root.join(OtDataSource_.otDevice, JoinType.LEFT).get(OtDevice_.id))
                 )
             );

@@ -26,12 +26,17 @@
       "instocked": "Instocked",
       "unitPrice": "Unit Price",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "requester": "Requester",
       "materialInventory": "Material Inventory",
       "currency": "Currency",
       "purchaseRequestPriority": "Purchase Request Priority",
       "purchaseRequestCategory": "Purchase Request Category",
-      "supplier": "Supplier"
+      "supplier": "Supplier",
+      "materialInstock": "Material Instock"
     }
   }
 }

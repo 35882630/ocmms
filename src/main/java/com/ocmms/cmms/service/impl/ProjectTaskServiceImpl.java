@@ -43,6 +43,7 @@ public class ProjectTaskServiceImpl implements ProjectTaskService {
     public ProjectTaskDTO update(ProjectTaskDTO projectTaskDTO) {
         LOG.debug("Request to update ProjectTask : {}", projectTaskDTO);
         ProjectTask projectTask = projectTaskMapper.toEntity(projectTaskDTO);
+        projectTask.setIsPersisted();
         projectTask = projectTaskRepository.save(projectTask);
         return projectTaskMapper.toDto(projectTask);
     }

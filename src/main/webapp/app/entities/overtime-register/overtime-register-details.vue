@@ -103,6 +103,30 @@
             <span>{{ overtimeRegister.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.overtimeRegister.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ overtimeRegister.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overtimeRegister.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="overtimeRegister.createdDate">{{ formatDateLong(overtimeRegister.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overtimeRegister.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ overtimeRegister.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overtimeRegister.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="overtimeRegister.lastModifiedDate">{{ formatDateLong(overtimeRegister.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.overtimeRegister.requester') }}</span>
           </dt>
           <dd>

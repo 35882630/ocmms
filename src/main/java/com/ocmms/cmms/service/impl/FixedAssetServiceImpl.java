@@ -43,6 +43,7 @@ public class FixedAssetServiceImpl implements FixedAssetService {
     public FixedAssetDTO update(FixedAssetDTO fixedAssetDTO) {
         LOG.debug("Request to update FixedAsset : {}", fixedAssetDTO);
         FixedAsset fixedAsset = fixedAssetMapper.toEntity(fixedAssetDTO);
+        fixedAsset.setIsPersisted();
         fixedAsset = fixedAssetRepository.save(fixedAsset);
         return fixedAssetMapper.toDto(fixedAsset);
     }

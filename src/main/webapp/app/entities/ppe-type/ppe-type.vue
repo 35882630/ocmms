@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.ppeType.active') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="active"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.ppeType.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.ppeType.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.ppeType.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.ppeType.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -70,6 +86,10 @@
             <td>{{ ppeType.description }}</td>
             <td>{{ ppeType.standard }}</td>
             <td>{{ ppeType.active }}</td>
+            <td>{{ ppeType.createdBy }}</td>
+            <td>{{ formatDateShort(ppeType.createdDate) || '' }}</td>
+            <td>{{ ppeType.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(ppeType.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'PpeTypeView', params: { ppeTypeId: ppeType.id } }" custom v-slot="{ navigate }">

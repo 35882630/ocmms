@@ -41,6 +41,8 @@ export default defineComponent({
       try {
         const res = await productGradeService().find(productGradeId);
         res.dataRecordTime = new Date(res.dataRecordTime);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         productGrade.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -72,6 +74,10 @@ export default defineComponent({
       dataRecordTime: {},
       resultValue: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       uom: {},
       dashboardSubTopic: {},
     };

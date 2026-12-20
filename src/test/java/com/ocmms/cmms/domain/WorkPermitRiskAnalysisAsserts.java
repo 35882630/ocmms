@@ -71,7 +71,9 @@ public class WorkPermitRiskAnalysisAsserts {
                     .as("check reviewedAt")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getReviewedAt())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -29,6 +29,10 @@
       "budgetBaseline": "Budget Baseline",
       "approvedAt": "Approved At",
       "changeSummary": "Change Summary",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "project": "Project",
       "approvedBy": "Approved By"
     }

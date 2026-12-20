@@ -69,7 +69,9 @@ public class ProjectPlanAsserts {
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getApprovedAt())
             )
-            .satisfies(a -> assertThat(a.getChangeSummary()).as("check changeSummary").isEqualTo(expected.getChangeSummary()));
+            .satisfies(a -> assertThat(a.getChangeSummary()).as("check changeSummary").isEqualTo(expected.getChangeSummary()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

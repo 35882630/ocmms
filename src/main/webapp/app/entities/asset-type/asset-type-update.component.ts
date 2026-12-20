@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { AssetType, type IAssetType } from '@/shared/model/asset-type.model';
 
 import AssetTypeService from './asset-type.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveAssetType = async assetTypeId => {
       try {
         const res = await assetTypeService().find(assetTypeId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         assetType.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -45,6 +47,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, assetType as any);
     v$.value.$validate();
@@ -57,6 +63,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: assetType }),
       t$,
     };
   },

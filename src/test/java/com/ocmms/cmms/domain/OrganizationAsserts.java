@@ -48,11 +48,17 @@ public class OrganizationAsserts {
         assertThat(actual)
             .as("Verify Organization relevant properties")
             .satisfies(a -> assertThat(a.getCode()).as("check code").isEqualTo(expected.getCode()))
-            .satisfies(a -> assertThat(a.getDescription()).as("check description").isEqualTo(expected.getDescription()))
+            .satisfies(a -> assertThat(a.getOrgName()).as("check orgName").isEqualTo(expected.getOrgName()))
             .satisfies(a -> assertThat(a.getAddress()).as("check address").isEqualTo(expected.getAddress()))
             .satisfies(a -> assertThat(a.getPhone()).as("check phone").isEqualTo(expected.getPhone()))
             .satisfies(a -> assertThat(a.getMail()).as("check mail").isEqualTo(expected.getMail()))
-            .satisfies(a -> assertThat(a.getDisabled()).as("check disabled").isEqualTo(expected.getDisabled()));
+            .satisfies(a -> assertThat(a.getIsSubOrg()).as("check isSubOrg").isEqualTo(expected.getIsSubOrg()))
+            .satisfies(a -> assertThat(a.getDisabled()).as("check disabled").isEqualTo(expected.getDisabled()))
+            .satisfies(a -> assertThat(a.getOrganizationLevel()).as("check organizationLevel").isEqualTo(expected.getOrganizationLevel()))
+            .satisfies(a -> assertThat(a.getOrganizationType()).as("check organizationType").isEqualTo(expected.getOrganizationType()))
+            .satisfies(a -> assertThat(a.getRoot()).as("check root").isEqualTo(expected.getRoot()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**
@@ -62,6 +68,10 @@ public class OrganizationAsserts {
      * @param actual the actual entity
      */
     public static void assertOrganizationUpdatableRelationshipsEquals(Organization expected, Organization actual) {
-        // empty method
+        assertThat(actual)
+            .as("Verify Organization relationships")
+            .satisfies(a ->
+                assertThat(a.getParentOrganization()).as("check parentOrganization").isEqualTo(expected.getParentOrganization())
+            );
     }
 }

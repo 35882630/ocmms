@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IDashboardChartType } from '@/shared/model/dashboard-chart-type.model';
 
 import DashboardChartTypeService from './dashboard-chart-type.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'DashboardChartType',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const dashboardChartTypeService = inject('dashboardChartTypeService', () => new DashboardChartTypeService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveDashboardChartTypes,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

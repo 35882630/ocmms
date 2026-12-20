@@ -28,6 +28,10 @@
       "groundBearingChecked": "Ground Bearing Checked",
       "exclusionZoneEstablished": "Exclusion Zone Established",
       "signalPersonName": "Signal Person Name",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

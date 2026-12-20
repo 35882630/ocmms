@@ -19,8 +19,10 @@
       "fieldType": "String"
     },
     {
-      "fieldName": "orgGroupIndexCode",
-      "fieldType": "String"
+      "fieldName": "personType",
+      "fieldType": "PersonType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "FTE,CONTRACTOR,VISITOR"
     },
     {
       "fieldName": "orgCount",
@@ -29,6 +31,22 @@
     {
       "fieldName": "memo",
       "fieldType": "String"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,

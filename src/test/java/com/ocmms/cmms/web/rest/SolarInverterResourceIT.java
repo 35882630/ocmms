@@ -94,6 +94,18 @@ class SolarInverterResourceIT {
     );
     private static final ZonedDateTime SMALLER_LAST_COMMUNICATION_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-inverters";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -143,7 +155,11 @@ class SolarInverterResourceIT {
             .mpptCount(DEFAULT_MPPT_COUNT)
             .commissionedAt(DEFAULT_COMMISSIONED_AT)
             .status(DEFAULT_STATUS)
-            .lastCommunicationAt(DEFAULT_LAST_COMMUNICATION_AT);
+            .lastCommunicationAt(DEFAULT_LAST_COMMUNICATION_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         SolarPowerStation solarPowerStation;
         if (TestUtil.findAll(em, SolarPowerStation.class).isEmpty()) {
@@ -175,7 +191,11 @@ class SolarInverterResourceIT {
             .mpptCount(UPDATED_MPPT_COUNT)
             .commissionedAt(UPDATED_COMMISSIONED_AT)
             .status(UPDATED_STATUS)
-            .lastCommunicationAt(UPDATED_LAST_COMMUNICATION_AT);
+            .lastCommunicationAt(UPDATED_LAST_COMMUNICATION_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         SolarPowerStation solarPowerStation;
         if (TestUtil.findAll(em, SolarPowerStation.class).isEmpty()) {
@@ -317,7 +337,11 @@ class SolarInverterResourceIT {
             .andExpect(jsonPath("$.[*].mpptCount").value(hasItem(DEFAULT_MPPT_COUNT)))
             .andExpect(jsonPath("$.[*].commissionedAt").value(hasItem(DEFAULT_COMMISSIONED_AT.toString())))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].lastCommunicationAt").value(hasItem(sameInstant(DEFAULT_LAST_COMMUNICATION_AT))));
+            .andExpect(jsonPath("$.[*].lastCommunicationAt").value(hasItem(sameInstant(DEFAULT_LAST_COMMUNICATION_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -359,7 +383,11 @@ class SolarInverterResourceIT {
             .andExpect(jsonPath("$.mpptCount").value(DEFAULT_MPPT_COUNT))
             .andExpect(jsonPath("$.commissionedAt").value(DEFAULT_COMMISSIONED_AT.toString()))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
-            .andExpect(jsonPath("$.lastCommunicationAt").value(sameInstant(DEFAULT_LAST_COMMUNICATION_AT)));
+            .andExpect(jsonPath("$.lastCommunicationAt").value(sameInstant(DEFAULT_LAST_COMMUNICATION_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1143,6 +1171,190 @@ class SolarInverterResourceIT {
 
     @Test
     @Transactional
+    void getAllSolarInvertersByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdBy equals to
+        defaultSolarInverterFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdBy in
+        defaultSolarInverterFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdBy is not null
+        defaultSolarInverterFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdBy contains
+        defaultSolarInverterFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdBy does not contain
+        defaultSolarInverterFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdDate equals to
+        defaultSolarInverterFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdDate in
+        defaultSolarInverterFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where createdDate is not null
+        defaultSolarInverterFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedBy equals to
+        defaultSolarInverterFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedBy in
+        defaultSolarInverterFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedBy is not null
+        defaultSolarInverterFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedBy contains
+        defaultSolarInverterFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedBy does not contain
+        defaultSolarInverterFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedDate equals to
+        defaultSolarInverterFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedDate in
+        defaultSolarInverterFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarInvertersByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarInverter = solarInverterRepository.saveAndFlush(solarInverter);
+
+        // Get all the solarInverterList where lastModifiedDate is not null
+        defaultSolarInverterFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllSolarInvertersByStationIsEqualToSomething() throws Exception {
         SolarPowerStation station;
         if (TestUtil.findAll(em, SolarPowerStation.class).isEmpty()) {
@@ -1187,7 +1399,11 @@ class SolarInverterResourceIT {
             .andExpect(jsonPath("$.[*].mpptCount").value(hasItem(DEFAULT_MPPT_COUNT)))
             .andExpect(jsonPath("$.[*].commissionedAt").value(hasItem(DEFAULT_COMMISSIONED_AT.toString())))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].lastCommunicationAt").value(hasItem(sameInstant(DEFAULT_LAST_COMMUNICATION_AT))));
+            .andExpect(jsonPath("$.[*].lastCommunicationAt").value(hasItem(sameInstant(DEFAULT_LAST_COMMUNICATION_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restSolarInverterMockMvc
@@ -1246,7 +1462,11 @@ class SolarInverterResourceIT {
             .mpptCount(UPDATED_MPPT_COUNT)
             .commissionedAt(UPDATED_COMMISSIONED_AT)
             .status(UPDATED_STATUS)
-            .lastCommunicationAt(UPDATED_LAST_COMMUNICATION_AT);
+            .lastCommunicationAt(UPDATED_LAST_COMMUNICATION_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarInverterDTO solarInverterDTO = solarInverterMapper.toDto(updatedSolarInverter);
 
         restSolarInverterMockMvc
@@ -1340,7 +1560,10 @@ class SolarInverterResourceIT {
             .manufacturer(UPDATED_MANUFACTURER)
             .model(UPDATED_MODEL)
             .ratedEfficiencyPct(UPDATED_RATED_EFFICIENCY_PCT)
-            .mpptCount(UPDATED_MPPT_COUNT);
+            .mpptCount(UPDATED_MPPT_COUNT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarInverterMockMvc
             .perform(
@@ -1382,7 +1605,11 @@ class SolarInverterResourceIT {
             .mpptCount(UPDATED_MPPT_COUNT)
             .commissionedAt(UPDATED_COMMISSIONED_AT)
             .status(UPDATED_STATUS)
-            .lastCommunicationAt(UPDATED_LAST_COMMUNICATION_AT);
+            .lastCommunicationAt(UPDATED_LAST_COMMUNICATION_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarInverterMockMvc
             .perform(

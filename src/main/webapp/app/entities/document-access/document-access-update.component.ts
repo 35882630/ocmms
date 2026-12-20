@@ -43,6 +43,8 @@ export default defineComponent({
       try {
         const res = await documentAccessService().find(documentAccessId);
         res.grantedAt = new Date(res.grantedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         documentAccess.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -77,6 +79,10 @@ export default defineComponent({
       grantedAt: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       document: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

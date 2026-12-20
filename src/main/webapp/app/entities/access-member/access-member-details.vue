@@ -42,6 +42,30 @@
           <dd>
             <span v-if="accessMember.lastEventTime">{{ formatDateLong(accessMember.lastEventTime) }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.accessMember.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ accessMember.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.accessMember.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="accessMember.createdDate">{{ formatDateLong(accessMember.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.accessMember.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ accessMember.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.accessMember.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="accessMember.lastModifiedDate">{{ formatDateLong(accessMember.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

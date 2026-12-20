@@ -66,7 +66,9 @@ public class FixedAssetAsserts {
             .satisfies(a -> assertThat(a.getLocation()).as("check location").isEqualTo(expected.getLocation()))
             .satisfies(a -> assertThat(a.getRoom()).as("check room").isEqualTo(expected.getRoom()))
             .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
-            .satisfies(a -> assertThat(a.getDisposedDate()).as("check disposedDate").isEqualTo(expected.getDisposedDate()));
+            .satisfies(a -> assertThat(a.getDisposedDate()).as("check disposedDate").isEqualTo(expected.getDisposedDate()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -31,6 +31,10 @@
       "approvedBudget": "Approved Budget",
       "forecastCost": "Forecast Cost",
       "actualCost": "Actual Cost",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "manager": "Manager",
       "sponsor": "Sponsor",
       "customer": "Customer"

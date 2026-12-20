@@ -43,6 +43,7 @@ public class ShiftAssignmentServiceImpl implements ShiftAssignmentService {
     public ShiftAssignmentDTO update(ShiftAssignmentDTO shiftAssignmentDTO) {
         LOG.debug("Request to update ShiftAssignment : {}", shiftAssignmentDTO);
         ShiftAssignment shiftAssignment = shiftAssignmentMapper.toEntity(shiftAssignmentDTO);
+        shiftAssignment.setIsPersisted();
         shiftAssignment = shiftAssignmentRepository.save(shiftAssignment);
         return shiftAssignmentMapper.toDto(shiftAssignment);
     }

@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { ConfinedSpacePermit, type IConfinedSpacePermit } from '@/shared/model/confined-space-permit.model';
 import { type IWorkPermit } from '@/shared/model/work-permit.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveConfinedSpacePermit = async confinedSpacePermitId => {
       try {
         const res = await confinedSpacePermitService().find(confinedSpacePermitId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         confinedSpacePermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -81,6 +83,10 @@ export default defineComponent({
       isolationVerified: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -97,6 +103,7 @@ export default defineComponent({
       currentLanguage,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: confinedSpacePermit }),
       t$,
     };
   },

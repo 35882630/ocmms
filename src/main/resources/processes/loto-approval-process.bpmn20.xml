@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:flowable="http://flowable.org/bpmn"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  targetNamespace="http://example.com/approval">
+
+  <process id="lotoApprovalProcess" name="LOTO审核流程" isExecutable="true">
+
+    <startEvent id="start" />
+
+    <sequenceFlow sourceRef="start" targetRef="devSubmit" />
+
+    <!-- 第一步：开发人员提交 -->
+    <userTask id="devSubmit" name="开发人员提交"
+      flowable:assignee="${initiator}" />
+
+    <sequenceFlow sourceRef="devSubmit" targetRef="reviewTask" />
+
+    <!-- 第二步：审核组任意一人审核（或签） -->
+    <userTask id="reviewTask" name="审核组审核"
+      flowable:candidateGroups="LotoReviewGroup" />
+
+    <sequenceFlow sourceRef="reviewTask" targetRef="reviewGateway" />
+
+    <exclusiveGateway id="reviewGateway" name="审核结果" default="reviewRejectFlow" />
+
+    <sequenceFlow id="reviewPassFlow" sourceRef="reviewGateway" targetRef="approvalTask">
+      <conditionExpression xsi:type="tFormalExpression">
+        ${approvalResult == 'APPROVE'}
+      </conditionExpression>
+    </sequenceFlow>
+
+    <!-- 审核驳回：回到开发人员提交 -->
+    <sequenceFlow id="reviewRejectFlow" sourceRef="reviewGateway" targetRef="devSubmit" />
+
+    <!-- 第三步：审批组任意一人审批（或签） -->
+    <userTask id="approvalTask" name="审批组审批"
+      flowable:candidateGroups="LotoApprovalGroup" />
+
+    <sequenceFlow sourceRef="approvalTask" targetRef="approvalGateway" />
+
+    <exclusiveGateway id="approvalGateway" name="审批结果" default="approvalRejectFlow" />
+
+    <sequenceFlow id="approvalPassFlow" sourceRef="approvalGateway" targetRef="end">
+      <conditionExpression xsi:type="tFormalExpression">
+        ${approvalResult == 'APPROVE'}
+      </conditionExpression>
+    </sequenceFlow>
+
+    <!-- 审批驳回：回到开发人员提交 -->
+    <sequenceFlow id="approvalRejectFlow" sourceRef="approvalGateway" targetRef="devSubmit" />
+
+    <endEvent id="end" />
+
+  </process>
+</definitions>

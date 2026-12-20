@@ -22,6 +22,10 @@
       "verified": "Verified",
       "verificationNote": "Verification Note",
       "verifiedAt": "Verified At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit",
       "ppeType": "Ppe Type",
       "verifiedBy": "Verified By"

@@ -24,6 +24,10 @@
       "comment": "Comment",
       "assignedAt": "Assigned At",
       "decidedAt": "Decided At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit",
       "reviewer": "Reviewer",
       "actionBy": "Action By"

@@ -53,6 +53,18 @@
             <column name="version" type="bigint">
                 <constraints nullable="true" />
             </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
             <column name="developed_by_id" type="bigint">
                 <constraints nullable="true" />
             </column>
@@ -70,6 +82,8 @@
         <dropDefaultValue tableName="loto_label_information" columnName="developed_date" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="loto_label_information" columnName="reviewed_date" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="loto_label_information" columnName="released_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="loto_label_information" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="loto_label_information" columnName="last_modified_date" columnDataType="${datetimeType}"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
@@ -103,6 +117,10 @@
             <column name="process_comment" type="string"/>
             <column name="released_date" type="date"/>
             <column name="version" type="numeric"/>
+            <column name="created_by" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="last_modified_date" type="date"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>

@@ -15,7 +15,7 @@ import org.mapstruct.*;
 public interface ProductLabelTemplateMapper extends EntityMapper<ProductLabelTemplateDTO, ProductLabelTemplate> {
     @Mapping(target = "developedBy", source = "developedBy", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "approvedBy", source = "approvedBy", qualifiedByName = "organizationMemberFullName")
-    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationDescription")
+    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationOrgName")
     ProductLabelTemplateDTO toDto(ProductLabelTemplate s);
 
     @Named("organizationMemberFullName")
@@ -24,9 +24,9 @@ public interface ProductLabelTemplateMapper extends EntityMapper<ProductLabelTem
     @Mapping(target = "fullName", source = "fullName")
     OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 }

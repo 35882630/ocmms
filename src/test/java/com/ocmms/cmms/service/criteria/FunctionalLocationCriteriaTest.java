@@ -76,12 +76,17 @@ class FunctionalLocationCriteriaTest {
         functionalLocationCriteria.tag();
         functionalLocationCriteria.description();
         functionalLocationCriteria.memo();
+        functionalLocationCriteria.createdBy();
+        functionalLocationCriteria.createdDate();
+        functionalLocationCriteria.lastModifiedBy();
+        functionalLocationCriteria.lastModifiedDate();
         functionalLocationCriteria.abcIndicatorId();
         functionalLocationCriteria.organizationId();
         functionalLocationCriteria.plantSectionId();
         functionalLocationCriteria.plantLocationId();
         functionalLocationCriteria.ownerId();
         functionalLocationCriteria.parentLocationId();
+        functionalLocationCriteria.workTaskId();
         functionalLocationCriteria.distinct();
     }
 
@@ -93,12 +98,17 @@ class FunctionalLocationCriteriaTest {
                 condition.apply(criteria.getTag()) &&
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getAbcIndicatorId()) &&
                 condition.apply(criteria.getOrganizationId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getPlantLocationId()) &&
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getParentLocationId()) &&
+                condition.apply(criteria.getWorkTaskId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -115,12 +125,17 @@ class FunctionalLocationCriteriaTest {
                 condition.apply(criteria.getTag(), copy.getTag()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getAbcIndicatorId(), copy.getAbcIndicatorId()) &&
                 condition.apply(criteria.getOrganizationId(), copy.getOrganizationId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getPlantLocationId(), copy.getPlantLocationId()) &&
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getParentLocationId(), copy.getParentLocationId()) &&
+                condition.apply(criteria.getWorkTaskId(), copy.getWorkTaskId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

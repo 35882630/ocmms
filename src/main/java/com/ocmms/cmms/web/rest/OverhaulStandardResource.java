@@ -88,6 +88,7 @@ public class OverhaulStandardResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        overhaulStandard.setIsPersisted();
         overhaulStandard = overhaulStandardRepository.save(overhaulStandard);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, overhaulStandard.getId().toString()))
@@ -137,6 +138,10 @@ public class OverhaulStandardResource {
                 updateIfPresent(existingOverhaulStandard::setValidTo, overhaulStandard.getValidTo());
                 updateIfPresent(existingOverhaulStandard::setApprovedAt, overhaulStandard.getApprovedAt());
                 updateIfPresent(existingOverhaulStandard::setNotes, overhaulStandard.getNotes());
+                updateIfPresent(existingOverhaulStandard::setCreatedBy, overhaulStandard.getCreatedBy());
+                updateIfPresent(existingOverhaulStandard::setCreatedDate, overhaulStandard.getCreatedDate());
+                updateIfPresent(existingOverhaulStandard::setLastModifiedBy, overhaulStandard.getLastModifiedBy());
+                updateIfPresent(existingOverhaulStandard::setLastModifiedDate, overhaulStandard.getLastModifiedDate());
 
                 return existingOverhaulStandard;
             })

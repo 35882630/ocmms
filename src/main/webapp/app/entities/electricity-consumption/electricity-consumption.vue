@@ -72,6 +72,22 @@
               <span>{{ t$('ocmmsApp.electricityConsumption.recordQuality') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="recordQuality"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.electricityConsumption.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.electricityConsumption.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.electricityConsumption.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.electricityConsumption.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('meter.meterCode')">
               <span>{{ t$('ocmmsApp.electricityConsumption.meter') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="meter.meterCode"></jhi-sort-indicator>
@@ -112,6 +128,10 @@
             <td>{{ electricityConsumption.currentReading }}</td>
             <td>{{ electricityConsumption.consumptionKwh }}</td>
             <td>{{ t$('ocmmsApp.ConsumptionRecordQuality.' + electricityConsumption.recordQuality) }}</td>
+            <td>{{ electricityConsumption.createdBy }}</td>
+            <td>{{ formatDateShort(electricityConsumption.createdDate) || '' }}</td>
+            <td>{{ electricityConsumption.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(electricityConsumption.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="electricityConsumption.meter">
                 <router-link :to="{ name: 'UtilityMeterView', params: { utilityMeterId: electricityConsumption.meter.id } }">{{

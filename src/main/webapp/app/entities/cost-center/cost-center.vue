@@ -40,9 +40,25 @@
               <span>{{ t$('ocmmsApp.costCenter.description') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="description"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('organization.description')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.costCenter.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.costCenter.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.costCenter.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.costCenter.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('organization.orgName')">
               <span>{{ t$('ocmmsApp.costCenter.organization') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -54,10 +70,14 @@
             </td>
             <td>{{ costCenter.code }}</td>
             <td>{{ costCenter.description }}</td>
+            <td>{{ costCenter.createdBy }}</td>
+            <td>{{ formatDateShort(costCenter.createdDate) || '' }}</td>
+            <td>{{ costCenter.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(costCenter.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="costCenter.organization">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: costCenter.organization.id } }">{{
-                  costCenter.organization.description
+                  costCenter.organization.orgName
                 }}</router-link>
               </div>
             </td>

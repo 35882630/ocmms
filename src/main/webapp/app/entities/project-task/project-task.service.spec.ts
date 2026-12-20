@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import axios from 'axios';
 import dayjs from 'dayjs';
 
-import { DATE_FORMAT } from '@/shared/composables/date-format';
+import { DATE_FORMAT, DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { ProjectTask } from '@/shared/model/project-task.model';
 
 import ProjectTaskService from './project-task.service';
@@ -55,6 +55,10 @@ describe('Service Tests', () => {
         0,
         0,
         0,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -67,6 +71,8 @@ describe('Service Tests', () => {
           baselineFinish: dayjs(currentDate).format(DATE_FORMAT),
           actualStart: dayjs(currentDate).format(DATE_FORMAT),
           actualFinish: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -95,6 +101,8 @@ describe('Service Tests', () => {
           baselineFinish: dayjs(currentDate).format(DATE_FORMAT),
           actualStart: dayjs(currentDate).format(DATE_FORMAT),
           actualFinish: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -104,6 +112,8 @@ describe('Service Tests', () => {
           baselineFinish: currentDate,
           actualStart: currentDate,
           actualFinish: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
 
@@ -145,6 +155,10 @@ describe('Service Tests', () => {
           actualHours: 1,
           plannedCost: 1,
           actualCost: 1,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
@@ -155,6 +169,8 @@ describe('Service Tests', () => {
           baselineFinish: currentDate,
           actualStart: currentDate,
           actualFinish: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
@@ -187,6 +203,8 @@ describe('Service Tests', () => {
           baselineFinish: dayjs(currentDate).format(DATE_FORMAT),
           actualStart: dayjs(currentDate).format(DATE_FORMAT),
           actualCost: 1,
+          createdBy: 'BBBBBB',
+          lastModifiedBy: 'BBBBBB',
           ...new ProjectTask(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
@@ -198,6 +216,8 @@ describe('Service Tests', () => {
           baselineFinish: currentDate,
           actualStart: currentDate,
           actualFinish: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
@@ -239,6 +259,10 @@ describe('Service Tests', () => {
           actualHours: 1,
           plannedCost: 1,
           actualCost: 1,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -248,6 +272,8 @@ describe('Service Tests', () => {
           baselineFinish: currentDate,
           actualStart: currentDate,
           actualFinish: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.get.mockResolvedValue([returnedFromService]);

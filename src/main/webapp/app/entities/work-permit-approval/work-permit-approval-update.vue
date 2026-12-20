@@ -125,6 +125,66 @@
             </div>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="work-permit-approval-createdBy">{{ t$('ocmmsApp.workPermitApproval.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="work-permit-approval-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-permit-approval-createdDate">{{
+              t$('ocmmsApp.workPermitApproval.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="work-permit-approval-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-permit-approval-lastModifiedBy">{{
+              t$('ocmmsApp.workPermitApproval.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="work-permit-approval-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-permit-approval-lastModifiedDate">{{
+              t$('ocmmsApp.workPermitApproval.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="work-permit-approval-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="work-permit-approval">{{ t$('ocmmsApp.workPermitApproval.workPermit') }}</label>
             <select
               class="form-select"

@@ -83,6 +83,10 @@ class ProjectPlanCriteriaTest {
         projectPlanCriteria.budgetBaseline();
         projectPlanCriteria.approvedAt();
         projectPlanCriteria.changeSummary();
+        projectPlanCriteria.createdBy();
+        projectPlanCriteria.createdDate();
+        projectPlanCriteria.lastModifiedBy();
+        projectPlanCriteria.lastModifiedDate();
         projectPlanCriteria.projectId();
         projectPlanCriteria.approvedById();
         projectPlanCriteria.distinct();
@@ -103,6 +107,10 @@ class ProjectPlanCriteriaTest {
                 condition.apply(criteria.getBudgetBaseline()) &&
                 condition.apply(criteria.getApprovedAt()) &&
                 condition.apply(criteria.getChangeSummary()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectId()) &&
                 condition.apply(criteria.getApprovedById()) &&
                 condition.apply(criteria.getDistinct()),
@@ -125,6 +133,10 @@ class ProjectPlanCriteriaTest {
                 condition.apply(criteria.getBudgetBaseline(), copy.getBudgetBaseline()) &&
                 condition.apply(criteria.getApprovedAt(), copy.getApprovedAt()) &&
                 condition.apply(criteria.getChangeSummary(), copy.getChangeSummary()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectId(), copy.getProjectId()) &&
                 condition.apply(criteria.getApprovedById(), copy.getApprovedById()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

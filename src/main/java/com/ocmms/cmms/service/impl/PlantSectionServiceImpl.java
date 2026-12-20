@@ -43,6 +43,7 @@ public class PlantSectionServiceImpl implements PlantSectionService {
     public PlantSectionDTO update(PlantSectionDTO plantSectionDTO) {
         LOG.debug("Request to update PlantSection : {}", plantSectionDTO);
         PlantSection plantSection = plantSectionMapper.toEntity(plantSectionDTO);
+        plantSection.setIsPersisted();
         plantSection = plantSectionRepository.save(plantSection);
         return plantSectionMapper.toDto(plantSection);
     }

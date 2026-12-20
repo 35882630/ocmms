@@ -29,6 +29,10 @@
       "singleValue": "Single Value",
       "capacity": "Capacity",
       "dataType": "Data Type",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "dataSource": "Data Source"
     }
   }

@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.alarmCode') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="alarmCode"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('dcArray.arrayCode')">
               <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.dcArray') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="dcArray.arrayCode"></jhi-sort-indicator>
@@ -77,6 +93,10 @@
             <td>{{ solarDcArrayRealtimeData.powerKw }}</td>
             <td>{{ solarDcArrayRealtimeData.normalizedOutputPct }}</td>
             <td>{{ solarDcArrayRealtimeData.alarmCode }}</td>
+            <td>{{ solarDcArrayRealtimeData.createdBy }}</td>
+            <td>{{ formatDateShort(solarDcArrayRealtimeData.createdDate) || '' }}</td>
+            <td>{{ solarDcArrayRealtimeData.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(solarDcArrayRealtimeData.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="solarDcArrayRealtimeData.dcArray">
                 <router-link :to="{ name: 'SolarDcArrayView', params: { solarDcArrayId: solarDcArrayRealtimeData.dcArray.id } }">{{

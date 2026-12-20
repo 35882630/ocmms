@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.artemisConfiguration.enabled') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="enabled"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.artemisConfiguration.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.artemisConfiguration.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.artemisConfiguration.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.artemisConfiguration.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -72,6 +88,10 @@
             <td>{{ artemisConfiguration.appSecret }}</td>
             <td>{{ artemisConfiguration.pageSize }}</td>
             <td>{{ artemisConfiguration.enabled }}</td>
+            <td>{{ artemisConfiguration.createdBy }}</td>
+            <td>{{ formatDateShort(artemisConfiguration.createdDate) || '' }}</td>
+            <td>{{ artemisConfiguration.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(artemisConfiguration.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

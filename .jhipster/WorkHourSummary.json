@@ -58,6 +58,22 @@
       "fieldName": "calculatedAt",
       "fieldType": "ZonedDateTime",
       "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -65,7 +81,7 @@
   "pagination": "pagination",
   "relationships": [
     {
-      "otherEntityField": "personnelId",
+      "otherEntityField": "fullName",
       "otherEntityName": "organizationMember",
       "relationshipName": "member",
       "relationshipSide": "left",

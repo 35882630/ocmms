@@ -67,6 +67,30 @@
             <span>{{ inspectionStandardItem.mandatory }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandardItem.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ inspectionStandardItem.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandardItem.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="inspectionStandardItem.createdDate">{{ formatDateLong(inspectionStandardItem.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandardItem.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ inspectionStandardItem.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandardItem.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="inspectionStandardItem.lastModifiedDate">{{ formatDateLong(inspectionStandardItem.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.inspectionStandardItem.standard') }}</span>
           </dt>
           <dd>

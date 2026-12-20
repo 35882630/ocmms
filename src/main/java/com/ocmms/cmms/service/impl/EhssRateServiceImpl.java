@@ -43,6 +43,7 @@ public class EhssRateServiceImpl implements EhssRateService {
     public EhssRateDTO update(EhssRateDTO ehssRateDTO) {
         LOG.debug("Request to update EhssRate : {}", ehssRateDTO);
         EhssRate ehssRate = ehssRateMapper.toEntity(ehssRateDTO);
+        ehssRate.setIsPersisted();
         ehssRate = ehssRateRepository.save(ehssRate);
         return ehssRateMapper.toDto(ehssRate);
     }

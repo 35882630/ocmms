@@ -14,7 +14,7 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface OrganizationMemberMapper extends EntityMapper<OrganizationMemberDTO, OrganizationMember> {
     @Mapping(target = "user", source = "user", qualifiedByName = "userLogin")
-    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationDescription")
+    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationOrgName")
     OrganizationMemberDTO toDto(OrganizationMember s);
 
     @Named("userLogin")
@@ -23,9 +23,9 @@ public interface OrganizationMemberMapper extends EntityMapper<OrganizationMembe
     @Mapping(target = "login", source = "login")
     UserDTO toDtoUserLogin(User user);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 }

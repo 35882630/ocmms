@@ -49,6 +49,30 @@
             <span>{{ excavationPermit.permitToDigObtained }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.excavationPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ excavationPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.excavationPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="excavationPermit.createdDate">{{ formatDateLong(excavationPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.excavationPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ excavationPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.excavationPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="excavationPermit.lastModifiedDate">{{ formatDateLong(excavationPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.excavationPermit.workPermit') }}</span>
           </dt>
           <dd>

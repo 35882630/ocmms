@@ -11,34 +11,6 @@
             <input type="text" class="form-control" id="id" name="id" v-model="materialInventory.id" readonly />
           </div>
           <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-totalInstocked">{{
-              t$('ocmmsApp.materialInventory.totalInstocked')
-            }}</label>
-            <input
-              type="number"
-              class="form-control"
-              name="totalInstocked"
-              id="material-inventory-totalInstocked"
-              data-cy="totalInstocked"
-              :class="{ valid: !v$.totalInstocked.$invalid, invalid: v$.totalInstocked.$invalid }"
-              v-model.number="v$.totalInstocked.$model"
-            />
-          </div>
-          <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-currentStock">{{
-              t$('ocmmsApp.materialInventory.currentStock')
-            }}</label>
-            <input
-              type="number"
-              class="form-control"
-              name="currentStock"
-              id="material-inventory-currentStock"
-              data-cy="currentStock"
-              :class="{ valid: !v$.currentStock.$invalid, invalid: v$.currentStock.$invalid }"
-              v-model.number="v$.currentStock.$model"
-            />
-          </div>
-          <div class="mb-3">
             <label class="form-control-label" for="material-inventory-availableStock">{{
               t$('ocmmsApp.materialInventory.availableStock')
             }}</label>
@@ -50,30 +22,6 @@
               data-cy="availableStock"
               :class="{ valid: !v$.availableStock.$invalid, invalid: v$.availableStock.$invalid }"
               v-model.number="v$.availableStock.$model"
-            />
-          </div>
-          <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-minStock">{{ t$('ocmmsApp.materialInventory.minStock') }}</label>
-            <input
-              type="number"
-              class="form-control"
-              name="minStock"
-              id="material-inventory-minStock"
-              data-cy="minStock"
-              :class="{ valid: !v$.minStock.$invalid, invalid: v$.minStock.$invalid }"
-              v-model.number="v$.minStock.$model"
-            />
-          </div>
-          <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-maxStock">{{ t$('ocmmsApp.materialInventory.maxStock') }}</label>
-            <input
-              type="number"
-              class="form-control"
-              name="maxStock"
-              id="material-inventory-maxStock"
-              data-cy="maxStock"
-              :class="{ valid: !v$.maxStock.$invalid, invalid: v$.maxStock.$invalid }"
-              v-model.number="v$.maxStock.$model"
             />
           </div>
           <div class="mb-3">
@@ -211,34 +159,6 @@
             />
           </div>
           <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-totalOutstocked">{{
-              t$('ocmmsApp.materialInventory.totalOutstocked')
-            }}</label>
-            <input
-              type="number"
-              class="form-control"
-              name="totalOutstocked"
-              id="material-inventory-totalOutstocked"
-              data-cy="totalOutstocked"
-              :class="{ valid: !v$.totalOutstocked.$invalid, invalid: v$.totalOutstocked.$invalid }"
-              v-model.number="v$.totalOutstocked.$model"
-            />
-          </div>
-          <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-avgUnitPrice">{{
-              t$('ocmmsApp.materialInventory.avgUnitPrice')
-            }}</label>
-            <input
-              type="number"
-              class="form-control"
-              name="avgUnitPrice"
-              id="material-inventory-avgUnitPrice"
-              data-cy="avgUnitPrice"
-              :class="{ valid: !v$.avgUnitPrice.$invalid, invalid: v$.avgUnitPrice.$invalid }"
-              v-model.number="v$.avgUnitPrice.$model"
-            />
-          </div>
-          <div class="mb-3">
             <label class="form-control-label" for="material-inventory-safetyStock">{{
               t$('ocmmsApp.materialInventory.safetyStock')
             }}</label>
@@ -253,32 +173,86 @@
             />
           </div>
           <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-onOrderQuantity">{{
-              t$('ocmmsApp.materialInventory.onOrderQuantity')
+            <label class="form-control-label" for="material-inventory-materialStatus">{{
+              t$('ocmmsApp.materialInventory.materialStatus')
             }}</label>
+            <select
+              class="form-select"
+              name="materialStatus"
+              :class="{ valid: !v$.materialStatus.$invalid, invalid: v$.materialStatus.$invalid }"
+              v-model="v$.materialStatus.$model"
+              id="material-inventory-materialStatus"
+              data-cy="materialStatus"
+            >
+              <option
+                v-for="materialStatus in materialStatusValues"
+                :key="materialStatus"
+                :value="materialStatus"
+                :label="t$('ocmmsApp.MaterialStatus.' + materialStatus)"
+              >
+                {{ materialStatus }}
+              </option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="material-inventory-createdBy">{{ t$('ocmmsApp.materialInventory.createdBy') }}</label>
             <input
-              type="number"
+              type="text"
               class="form-control"
-              name="onOrderQuantity"
-              id="material-inventory-onOrderQuantity"
-              data-cy="onOrderQuantity"
-              :class="{ valid: !v$.onOrderQuantity.$invalid, invalid: v$.onOrderQuantity.$invalid }"
-              v-model.number="v$.onOrderQuantity.$model"
+              name="createdBy"
+              id="material-inventory-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
             />
           </div>
           <div class="mb-3">
-            <label class="form-control-label" for="material-inventory-toOrderQuantity">{{
-              t$('ocmmsApp.materialInventory.toOrderQuantity')
+            <label class="form-control-label" for="material-inventory-createdDate">{{
+              t$('ocmmsApp.materialInventory.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="material-inventory-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="material-inventory-lastModifiedBy">{{
+              t$('ocmmsApp.materialInventory.lastModifiedBy')
             }}</label>
             <input
-              type="number"
+              type="text"
               class="form-control"
-              name="toOrderQuantity"
-              id="material-inventory-toOrderQuantity"
-              data-cy="toOrderQuantity"
-              :class="{ valid: !v$.toOrderQuantity.$invalid, invalid: v$.toOrderQuantity.$invalid }"
-              v-model.number="v$.toOrderQuantity.$model"
+              name="lastModifiedBy"
+              id="material-inventory-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
             />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="material-inventory-lastModifiedDate">{{
+              t$('ocmmsApp.materialInventory.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="material-inventory-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
           </div>
           <div class="mb-3">
             <label class="form-control-label" for="material-inventory">{{ t$('ocmmsApp.materialInventory.owner') }}</label>
@@ -362,7 +336,7 @@
                 v-for="materialTypeOption in materialTypes"
                 :key="materialTypeOption.id"
               >
-                {{ materialTypeOption.code }}
+                {{ materialTypeOption.description }}
               </option>
             </select>
           </div>
@@ -385,7 +359,7 @@
                 v-for="materialDisciplineOption in materialDisciplines"
                 :key="materialDisciplineOption.id"
               >
-                {{ materialDisciplineOption.code }}
+                {{ materialDisciplineOption.description }}
               </option>
             </select>
           </div>
@@ -408,7 +382,7 @@
                 v-for="materialCategoryOption in materialCategories"
                 :key="materialCategoryOption.id"
               >
-                {{ materialCategoryOption.code }}
+                {{ materialCategoryOption.description }}
               </option>
             </select>
           </div>
@@ -431,7 +405,7 @@
                 v-for="instockTypeOption in instockTypes"
                 :key="instockTypeOption.id"
               >
-                {{ instockTypeOption.code }}
+                {{ instockTypeOption.description }}
               </option>
             </select>
           </div>

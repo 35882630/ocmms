@@ -46,6 +46,7 @@ public class ProjectExecutionRecordServiceImpl implements ProjectExecutionRecord
     public ProjectExecutionRecordDTO update(ProjectExecutionRecordDTO projectExecutionRecordDTO) {
         LOG.debug("Request to update ProjectExecutionRecord : {}", projectExecutionRecordDTO);
         ProjectExecutionRecord projectExecutionRecord = projectExecutionRecordMapper.toEntity(projectExecutionRecordDTO);
+        projectExecutionRecord.setIsPersisted();
         projectExecutionRecord = projectExecutionRecordRepository.save(projectExecutionRecord);
         return projectExecutionRecordMapper.toDto(projectExecutionRecord);
     }

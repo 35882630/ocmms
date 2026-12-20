@@ -55,6 +55,30 @@
             <span>{{ reportTemplate.subReportEntityName }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.reportTemplate.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ reportTemplate.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.reportTemplate.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="reportTemplate.createdDate">{{ formatDateLong(reportTemplate.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.reportTemplate.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ reportTemplate.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.reportTemplate.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="reportTemplate.lastModifiedDate">{{ formatDateLong(reportTemplate.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.reportTemplate.mailTemplate') }}</span>
           </dt>
           <dd>

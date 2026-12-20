@@ -22,7 +22,9 @@ public class DocumentVersionTestSamples {
             .contentType("contentType1")
             .sizeBytes(1L)
             .sha256("sha2561")
-            .changeSummary("changeSummary1");
+            .changeSummary("changeSummary1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static DocumentVersion getDocumentVersionSample2() {
@@ -36,7 +38,9 @@ public class DocumentVersionTestSamples {
             .contentType("contentType2")
             .sizeBytes(2L)
             .sha256("sha2562")
-            .changeSummary("changeSummary2");
+            .changeSummary("changeSummary2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static DocumentVersion getDocumentVersionRandomSampleGenerator() {
@@ -50,6 +54,8 @@ public class DocumentVersionTestSamples {
             .contentType(UUID.randomUUID().toString())
             .sizeBytes(longCount.incrementAndGet())
             .sha256(UUID.randomUUID().toString())
-            .changeSummary(UUID.randomUUID().toString());
+            .changeSummary(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

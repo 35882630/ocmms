@@ -65,6 +65,18 @@ class OutputPerManHourResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/output-per-man-hours";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -103,7 +115,14 @@ class OutputPerManHourResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static OutputPerManHour createEntity() {
-        return new OutputPerManHour().dataRecordTime(DEFAULT_DATA_RECORD_TIME).resultValue(DEFAULT_RESULT_VALUE).memo(DEFAULT_MEMO);
+        return new OutputPerManHour()
+            .dataRecordTime(DEFAULT_DATA_RECORD_TIME)
+            .resultValue(DEFAULT_RESULT_VALUE)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -113,7 +132,14 @@ class OutputPerManHourResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static OutputPerManHour createUpdatedEntity() {
-        return new OutputPerManHour().dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        return new OutputPerManHour()
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -185,7 +211,11 @@ class OutputPerManHourResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(outputPerManHour.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -219,7 +249,11 @@ class OutputPerManHourResourceIT {
             .andExpect(jsonPath("$.id").value(outputPerManHour.getId().intValue()))
             .andExpect(jsonPath("$.dataRecordTime").value(sameInstant(DEFAULT_DATA_RECORD_TIME)))
             .andExpect(jsonPath("$.resultValue").value(sameNumber(DEFAULT_RESULT_VALUE)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -459,6 +493,193 @@ class OutputPerManHourResourceIT {
 
     @Test
     @Transactional
+    void getAllOutputPerManHoursByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdBy equals to
+        defaultOutputPerManHourFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdBy in
+        defaultOutputPerManHourFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdBy is not null
+        defaultOutputPerManHourFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdBy contains
+        defaultOutputPerManHourFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdBy does not contain
+        defaultOutputPerManHourFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdDate equals to
+        defaultOutputPerManHourFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdDate in
+        defaultOutputPerManHourFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where createdDate is not null
+        defaultOutputPerManHourFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedBy equals to
+        defaultOutputPerManHourFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedBy in
+        defaultOutputPerManHourFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedBy is not null
+        defaultOutputPerManHourFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedBy contains
+        defaultOutputPerManHourFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedBy does not contain
+        defaultOutputPerManHourFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedDate equals to
+        defaultOutputPerManHourFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedDate in
+        defaultOutputPerManHourFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOutputPerManHoursByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOutputPerManHour = outputPerManHourRepository.saveAndFlush(outputPerManHour);
+
+        // Get all the outputPerManHourList where lastModifiedDate is not null
+        defaultOutputPerManHourFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllOutputPerManHoursByUomIsEqualToSomething() throws Exception {
         UnitOfMeasure uom;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -517,7 +738,11 @@ class OutputPerManHourResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(outputPerManHour.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restOutputPerManHourMockMvc
@@ -565,7 +790,14 @@ class OutputPerManHourResourceIT {
         OutputPerManHour updatedOutputPerManHour = outputPerManHourRepository.findById(outputPerManHour.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedOutputPerManHour are not directly saved in db
         em.detach(updatedOutputPerManHour);
-        updatedOutputPerManHour.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        updatedOutputPerManHour
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         OutputPerManHourDTO outputPerManHourDTO = outputPerManHourMapper.toDto(updatedOutputPerManHour);
 
         restOutputPerManHourMockMvc
@@ -655,7 +887,12 @@ class OutputPerManHourResourceIT {
         OutputPerManHour partialUpdatedOutputPerManHour = new OutputPerManHour();
         partialUpdatedOutputPerManHour.setId(outputPerManHour.getId());
 
-        partialUpdatedOutputPerManHour.memo(UPDATED_MEMO);
+        partialUpdatedOutputPerManHour
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOutputPerManHourMockMvc
             .perform(
@@ -686,7 +923,14 @@ class OutputPerManHourResourceIT {
         OutputPerManHour partialUpdatedOutputPerManHour = new OutputPerManHour();
         partialUpdatedOutputPerManHour.setId(outputPerManHour.getId());
 
-        partialUpdatedOutputPerManHour.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        partialUpdatedOutputPerManHour
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOutputPerManHourMockMvc
             .perform(

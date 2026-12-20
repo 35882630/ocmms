@@ -85,6 +85,10 @@ public class EquipmentTypeQueryService extends QueryService<EquipmentType> {
                     buildStringSpecification(criteria.getDescription(), EquipmentType_.description),
                     buildSpecification(criteria.getRoot(), EquipmentType_.root),
                     buildStringSpecification(criteria.getMemo(), EquipmentType_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), EquipmentType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), EquipmentType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), EquipmentType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), EquipmentType_.lastModifiedDate),
                     buildSpecification(criteria.getParentEquipmentTypeId(), root ->
                         root.join(EquipmentType_.parentEquipmentType, JoinType.LEFT).get(EquipmentType_.id)
                     )

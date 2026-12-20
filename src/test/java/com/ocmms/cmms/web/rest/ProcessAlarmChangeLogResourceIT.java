@@ -17,6 +17,7 @@ import com.ocmms.cmms.service.ProcessAlarmChangeLogService;
 import com.ocmms.cmms.service.dto.ProcessAlarmChangeLogDTO;
 import com.ocmms.cmms.service.mapper.ProcessAlarmChangeLogMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
@@ -65,6 +66,18 @@ class ProcessAlarmChangeLogResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/process-alarm-change-logs";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -109,7 +122,11 @@ class ProcessAlarmChangeLogResourceIT {
             .newValue(DEFAULT_NEW_VALUE)
             .changeReason(DEFAULT_CHANGE_REASON)
             .changeDate(DEFAULT_CHANGE_DATE)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -125,7 +142,11 @@ class ProcessAlarmChangeLogResourceIT {
             .newValue(UPDATED_NEW_VALUE)
             .changeReason(UPDATED_CHANGE_REASON)
             .changeDate(UPDATED_CHANGE_DATE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -205,7 +226,11 @@ class ProcessAlarmChangeLogResourceIT {
             .andExpect(jsonPath("$.[*].newValue").value(hasItem(DEFAULT_NEW_VALUE)))
             .andExpect(jsonPath("$.[*].changeReason").value(hasItem(DEFAULT_CHANGE_REASON)))
             .andExpect(jsonPath("$.[*].changeDate").value(hasItem(DEFAULT_CHANGE_DATE.toString())))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -242,7 +267,11 @@ class ProcessAlarmChangeLogResourceIT {
             .andExpect(jsonPath("$.newValue").value(DEFAULT_NEW_VALUE))
             .andExpect(jsonPath("$.changeReason").value(DEFAULT_CHANGE_REASON))
             .andExpect(jsonPath("$.changeDate").value(DEFAULT_CHANGE_DATE.toString()))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -633,6 +662,193 @@ class ProcessAlarmChangeLogResourceIT {
 
     @Test
     @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdBy equals to
+        defaultProcessAlarmChangeLogFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdBy in
+        defaultProcessAlarmChangeLogFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdBy is not null
+        defaultProcessAlarmChangeLogFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdBy contains
+        defaultProcessAlarmChangeLogFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdBy does not contain
+        defaultProcessAlarmChangeLogFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdDate equals to
+        defaultProcessAlarmChangeLogFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdDate in
+        defaultProcessAlarmChangeLogFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where createdDate is not null
+        defaultProcessAlarmChangeLogFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedBy equals to
+        defaultProcessAlarmChangeLogFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedBy in
+        defaultProcessAlarmChangeLogFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedBy is not null
+        defaultProcessAlarmChangeLogFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedBy contains
+        defaultProcessAlarmChangeLogFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedBy does not contain
+        defaultProcessAlarmChangeLogFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedDate equals to
+        defaultProcessAlarmChangeLogFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedDate in
+        defaultProcessAlarmChangeLogFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmChangeLogsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmChangeLog = processAlarmChangeLogRepository.saveAndFlush(processAlarmChangeLog);
+
+        // Get all the processAlarmChangeLogList where lastModifiedDate is not null
+        defaultProcessAlarmChangeLogFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProcessAlarmChangeLogsByReleasedByIsEqualToSomething() throws Exception {
         OrganizationMember releasedBy;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -738,7 +954,11 @@ class ProcessAlarmChangeLogResourceIT {
             .andExpect(jsonPath("$.[*].newValue").value(hasItem(DEFAULT_NEW_VALUE)))
             .andExpect(jsonPath("$.[*].changeReason").value(hasItem(DEFAULT_CHANGE_REASON)))
             .andExpect(jsonPath("$.[*].changeDate").value(hasItem(DEFAULT_CHANGE_DATE.toString())))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProcessAlarmChangeLogMockMvc
@@ -794,7 +1014,11 @@ class ProcessAlarmChangeLogResourceIT {
             .newValue(UPDATED_NEW_VALUE)
             .changeReason(UPDATED_CHANGE_REASON)
             .changeDate(UPDATED_CHANGE_DATE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProcessAlarmChangeLogDTO processAlarmChangeLogDTO = processAlarmChangeLogMapper.toDto(updatedProcessAlarmChangeLog);
 
         restProcessAlarmChangeLogMockMvc
@@ -884,7 +1108,7 @@ class ProcessAlarmChangeLogResourceIT {
         ProcessAlarmChangeLog partialUpdatedProcessAlarmChangeLog = new ProcessAlarmChangeLog();
         partialUpdatedProcessAlarmChangeLog.setId(processAlarmChangeLog.getId());
 
-        partialUpdatedProcessAlarmChangeLog.changedAttribute(UPDATED_CHANGED_ATTRIBUTE);
+        partialUpdatedProcessAlarmChangeLog.changedAttribute(UPDATED_CHANGED_ATTRIBUTE).createdBy(UPDATED_CREATED_BY);
 
         restProcessAlarmChangeLogMockMvc
             .perform(
@@ -921,7 +1145,11 @@ class ProcessAlarmChangeLogResourceIT {
             .newValue(UPDATED_NEW_VALUE)
             .changeReason(UPDATED_CHANGE_REASON)
             .changeDate(UPDATED_CHANGE_DATE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProcessAlarmChangeLogMockMvc
             .perform(

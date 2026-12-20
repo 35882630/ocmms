@@ -64,6 +64,18 @@ class WorkPermitPpeResourceIT {
     private static final ZonedDateTime UPDATED_VERIFIED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1796202572775L), ZoneOffset.UTC);
     private static final ZonedDateTime SMALLER_VERIFIED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-permit-ppes";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -106,7 +118,11 @@ class WorkPermitPpeResourceIT {
             .quantityRequired(DEFAULT_QUANTITY_REQUIRED)
             .verified(DEFAULT_VERIFIED)
             .verificationNote(DEFAULT_VERIFICATION_NOTE)
-            .verifiedAt(DEFAULT_VERIFIED_AT);
+            .verifiedAt(DEFAULT_VERIFIED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -141,7 +157,11 @@ class WorkPermitPpeResourceIT {
             .quantityRequired(UPDATED_QUANTITY_REQUIRED)
             .verified(UPDATED_VERIFIED)
             .verificationNote(UPDATED_VERIFICATION_NOTE)
-            .verifiedAt(UPDATED_VERIFIED_AT);
+            .verifiedAt(UPDATED_VERIFIED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -269,7 +289,11 @@ class WorkPermitPpeResourceIT {
             .andExpect(jsonPath("$.[*].quantityRequired").value(hasItem(DEFAULT_QUANTITY_REQUIRED)))
             .andExpect(jsonPath("$.[*].verified").value(hasItem(DEFAULT_VERIFIED)))
             .andExpect(jsonPath("$.[*].verificationNote").value(hasItem(DEFAULT_VERIFICATION_NOTE)))
-            .andExpect(jsonPath("$.[*].verifiedAt").value(hasItem(sameInstant(DEFAULT_VERIFIED_AT))));
+            .andExpect(jsonPath("$.[*].verifiedAt").value(hasItem(sameInstant(DEFAULT_VERIFIED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -304,7 +328,11 @@ class WorkPermitPpeResourceIT {
             .andExpect(jsonPath("$.quantityRequired").value(DEFAULT_QUANTITY_REQUIRED))
             .andExpect(jsonPath("$.verified").value(DEFAULT_VERIFIED))
             .andExpect(jsonPath("$.verificationNote").value(DEFAULT_VERIFICATION_NOTE))
-            .andExpect(jsonPath("$.verifiedAt").value(sameInstant(DEFAULT_VERIFIED_AT)));
+            .andExpect(jsonPath("$.verifiedAt").value(sameInstant(DEFAULT_VERIFIED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -583,6 +611,190 @@ class WorkPermitPpeResourceIT {
 
     @Test
     @Transactional
+    void getAllWorkPermitPpesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdBy equals to
+        defaultWorkPermitPpeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdBy in
+        defaultWorkPermitPpeFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdBy is not null
+        defaultWorkPermitPpeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdBy contains
+        defaultWorkPermitPpeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdBy does not contain
+        defaultWorkPermitPpeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdDate equals to
+        defaultWorkPermitPpeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdDate in
+        defaultWorkPermitPpeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where createdDate is not null
+        defaultWorkPermitPpeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedBy equals to
+        defaultWorkPermitPpeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedBy in
+        defaultWorkPermitPpeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedBy is not null
+        defaultWorkPermitPpeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedBy contains
+        defaultWorkPermitPpeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedBy does not contain
+        defaultWorkPermitPpeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedDate equals to
+        defaultWorkPermitPpeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedDate in
+        defaultWorkPermitPpeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkPermitPpesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkPermitPpe = workPermitPpeRepository.saveAndFlush(workPermitPpe);
+
+        // Get all the workPermitPpeList where lastModifiedDate is not null
+        defaultWorkPermitPpeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWorkPermitPpesByWorkPermitIsEqualToSomething() throws Exception {
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -664,7 +876,11 @@ class WorkPermitPpeResourceIT {
             .andExpect(jsonPath("$.[*].quantityRequired").value(hasItem(DEFAULT_QUANTITY_REQUIRED)))
             .andExpect(jsonPath("$.[*].verified").value(hasItem(DEFAULT_VERIFIED)))
             .andExpect(jsonPath("$.[*].verificationNote").value(hasItem(DEFAULT_VERIFICATION_NOTE)))
-            .andExpect(jsonPath("$.[*].verifiedAt").value(hasItem(sameInstant(DEFAULT_VERIFIED_AT))));
+            .andExpect(jsonPath("$.[*].verifiedAt").value(hasItem(sameInstant(DEFAULT_VERIFIED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkPermitPpeMockMvc
@@ -716,7 +932,11 @@ class WorkPermitPpeResourceIT {
             .quantityRequired(UPDATED_QUANTITY_REQUIRED)
             .verified(UPDATED_VERIFIED)
             .verificationNote(UPDATED_VERIFICATION_NOTE)
-            .verifiedAt(UPDATED_VERIFIED_AT);
+            .verifiedAt(UPDATED_VERIFIED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkPermitPpeDTO workPermitPpeDTO = workPermitPpeMapper.toDto(updatedWorkPermitPpe);
 
         restWorkPermitPpeMockMvc
@@ -806,7 +1026,10 @@ class WorkPermitPpeResourceIT {
         WorkPermitPpe partialUpdatedWorkPermitPpe = new WorkPermitPpe();
         partialUpdatedWorkPermitPpe.setId(workPermitPpe.getId());
 
-        partialUpdatedWorkPermitPpe.quantityRequired(UPDATED_QUANTITY_REQUIRED);
+        partialUpdatedWorkPermitPpe
+            .quantityRequired(UPDATED_QUANTITY_REQUIRED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restWorkPermitPpeMockMvc
             .perform(
@@ -841,7 +1064,11 @@ class WorkPermitPpeResourceIT {
             .quantityRequired(UPDATED_QUANTITY_REQUIRED)
             .verified(UPDATED_VERIFIED)
             .verificationNote(UPDATED_VERIFICATION_NOTE)
-            .verifiedAt(UPDATED_VERIFIED_AT);
+            .verifiedAt(UPDATED_VERIFIED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkPermitPpeMockMvc
             .perform(

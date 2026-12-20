@@ -68,6 +68,22 @@
               <span>{{ t$('ocmmsApp.hotWorkPermit.fireBlanketUsed') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="fireBlanketUsed"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.hotWorkPermit.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.hotWorkPermit.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.hotWorkPermit.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.hotWorkPermit.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.hotWorkPermit.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -90,6 +106,10 @@
             <td>{{ hotWorkPermit.gasTestRequired }}</td>
             <td>{{ hotWorkPermit.gasTestResult }}</td>
             <td>{{ hotWorkPermit.fireBlanketUsed }}</td>
+            <td>{{ hotWorkPermit.createdBy }}</td>
+            <td>{{ formatDateShort(hotWorkPermit.createdDate) || '' }}</td>
+            <td>{{ hotWorkPermit.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(hotWorkPermit.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="hotWorkPermit.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: hotWorkPermit.workPermit.id } }">{{

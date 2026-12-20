@@ -5,6 +5,10 @@ export interface IUnspscCode {
   englishDescription?: string | null;
   memo?: string | null;
   root?: boolean | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class UnspscCode implements IUnspscCode {
@@ -15,6 +19,10 @@ export class UnspscCode implements IUnspscCode {
     public englishDescription?: string | null,
     public memo?: string | null,
     public root?: boolean | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {
     this.root = this.root ?? false;
   }

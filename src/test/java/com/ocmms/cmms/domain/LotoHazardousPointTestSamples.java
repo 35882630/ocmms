@@ -19,7 +19,9 @@ public class LotoHazardousPointTestSamples {
             .verification("verification1")
             .energyDimension("energyDimension1")
             .energyRelease("energyRelease1")
-            .version(1L);
+            .version(1L)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static LotoHazardousPoint getLotoHazardousPointSample2() {
@@ -32,7 +34,9 @@ public class LotoHazardousPointTestSamples {
             .verification("verification2")
             .energyDimension("energyDimension2")
             .energyRelease("energyRelease2")
-            .version(2L);
+            .version(2L)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static LotoHazardousPoint getLotoHazardousPointRandomSampleGenerator() {
@@ -45,6 +49,8 @@ public class LotoHazardousPointTestSamples {
             .verification(UUID.randomUUID().toString())
             .energyDimension(UUID.randomUUID().toString())
             .energyRelease(UUID.randomUUID().toString())
-            .version(longCount.incrementAndGet());
+            .version(longCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

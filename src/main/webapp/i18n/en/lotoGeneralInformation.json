@@ -25,7 +25,11 @@
       "shutdown": "Shutdown",
       "title": "Title",
       "execution": "Execution",
-      "pointReminder": "Point Reminder"
+      "pointReminder": "Point Reminder",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

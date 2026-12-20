@@ -88,6 +88,14 @@ public class DashboardSubTopicCriteria implements Serializable, Criteria {
 
     private ChartTypeFilter chartType;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter dashboardTopicId;
 
     private LongFilter ownerId;
@@ -113,6 +121,10 @@ public class DashboardSubTopicCriteria implements Serializable, Criteria {
         this.serviceClass = other.optionalServiceClass().map(StringFilter::copy).orElse(null);
         this.periodType = other.optionalPeriodType().map(PeriodTypeFilter::copy).orElse(null);
         this.chartType = other.optionalChartType().map(ChartTypeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.dashboardTopicId = other.optionalDashboardTopicId().map(LongFilter::copy).orElse(null);
         this.ownerId = other.optionalOwnerId().map(LongFilter::copy).orElse(null);
         this.otTagNameId = other.optionalOtTagNameId().map(LongFilter::copy).orElse(null);
@@ -390,6 +402,82 @@ public class DashboardSubTopicCriteria implements Serializable, Criteria {
         this.chartType = chartType;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getDashboardTopicId() {
         return dashboardTopicId;
     }
@@ -490,6 +578,10 @@ public class DashboardSubTopicCriteria implements Serializable, Criteria {
             Objects.equals(serviceClass, that.serviceClass) &&
             Objects.equals(periodType, that.periodType) &&
             Objects.equals(chartType, that.chartType) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(dashboardTopicId, that.dashboardTopicId) &&
             Objects.equals(ownerId, that.ownerId) &&
             Objects.equals(otTagNameId, that.otTagNameId) &&
@@ -514,6 +606,10 @@ public class DashboardSubTopicCriteria implements Serializable, Criteria {
             serviceClass,
             periodType,
             chartType,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             dashboardTopicId,
             ownerId,
             otTagNameId,
@@ -539,6 +635,10 @@ public class DashboardSubTopicCriteria implements Serializable, Criteria {
             optionalServiceClass().map(f -> "serviceClass=" + f + ", ").orElse("") +
             optionalPeriodType().map(f -> "periodType=" + f + ", ").orElse("") +
             optionalChartType().map(f -> "chartType=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalDashboardTopicId().map(f -> "dashboardTopicId=" + f + ", ").orElse("") +
             optionalOwnerId().map(f -> "ownerId=" + f + ", ").orElse("") +
             optionalOtTagNameId().map(f -> "otTagNameId=" + f + ", ").orElse("") +

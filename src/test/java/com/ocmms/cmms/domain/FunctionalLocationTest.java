@@ -7,9 +7,12 @@ import static com.ocmms.cmms.domain.OrganizationMemberTestSamples.*;
 import static com.ocmms.cmms.domain.OrganizationTestSamples.*;
 import static com.ocmms.cmms.domain.PlantLocationTestSamples.*;
 import static com.ocmms.cmms.domain.PlantSectionTestSamples.*;
+import static com.ocmms.cmms.domain.WorkTaskTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ocmms.cmms.web.rest.TestUtil;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class FunctionalLocationTest {
@@ -98,5 +101,27 @@ class FunctionalLocationTest {
 
         functionalLocation.parentLocation(null);
         assertThat(functionalLocation.getParentLocation()).isNull();
+    }
+
+    @Test
+    void workTaskTest() {
+        FunctionalLocation functionalLocation = getFunctionalLocationRandomSampleGenerator();
+        WorkTask workTaskBack = getWorkTaskRandomSampleGenerator();
+
+        functionalLocation.addWorkTask(workTaskBack);
+        assertThat(functionalLocation.getWorkTasks()).containsOnly(workTaskBack);
+        assertThat(workTaskBack.getFunctionalLocations()).containsOnly(functionalLocation);
+
+        functionalLocation.removeWorkTask(workTaskBack);
+        assertThat(functionalLocation.getWorkTasks()).doesNotContain(workTaskBack);
+        assertThat(workTaskBack.getFunctionalLocations()).doesNotContain(functionalLocation);
+
+        functionalLocation.workTasks(new HashSet<>(Set.of(workTaskBack)));
+        assertThat(functionalLocation.getWorkTasks()).containsOnly(workTaskBack);
+        assertThat(workTaskBack.getFunctionalLocations()).containsOnly(functionalLocation);
+
+        functionalLocation.setWorkTasks(new HashSet<>());
+        assertThat(functionalLocation.getWorkTasks()).doesNotContain(workTaskBack);
+        assertThat(workTaskBack.getFunctionalLocations()).doesNotContain(functionalLocation);
     }
 }

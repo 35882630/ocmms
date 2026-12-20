@@ -36,9 +36,9 @@
               <span>{{ t$('ocmmsApp.organization.code') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="code"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('description')">
-              <span>{{ t$('ocmmsApp.organization.description') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="description"></jhi-sort-indicator>
+            <th scope="col" @click="changeOrder('orgName')">
+              <span>{{ t$('ocmmsApp.organization.orgName') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="orgName"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('address')">
               <span>{{ t$('ocmmsApp.organization.address') }}</span>
@@ -52,9 +52,49 @@
               <span>{{ t$('ocmmsApp.organization.mail') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="mail"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('isSubOrg')">
+              <span>{{ t$('ocmmsApp.organization.isSubOrg') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="isSubOrg"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('disabled')">
               <span>{{ t$('ocmmsApp.organization.disabled') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="disabled"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('organizationLevel')">
+              <span>{{ t$('ocmmsApp.organization.organizationLevel') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organizationLevel"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('organizationType')">
+              <span>{{ t$('ocmmsApp.organization.organizationType') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organizationType"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('root')">
+              <span>{{ t$('ocmmsApp.organization.root') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="root"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.organization.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.organization.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.organization.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.organization.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('parentOrganization.orgName')">
+              <span>{{ t$('ocmmsApp.organization.parentOrganization') }}</span>
+              <jhi-sort-indicator
+                :current-order="propOrder"
+                :reverse="reverse"
+                field-name="parentOrganization.orgName"
+              ></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -67,11 +107,26 @@
               }}</router-link>
             </td>
             <td>{{ organization.code }}</td>
-            <td>{{ organization.description }}</td>
+            <td>{{ organization.orgName }}</td>
             <td>{{ organization.address }}</td>
             <td>{{ organization.phone }}</td>
             <td>{{ organization.mail }}</td>
+            <td>{{ organization.isSubOrg }}</td>
             <td>{{ organization.disabled }}</td>
+            <td>{{ t$('ocmmsApp.OrganizationLevel.' + organization.organizationLevel) }}</td>
+            <td>{{ t$('ocmmsApp.OrganizationType.' + organization.organizationType) }}</td>
+            <td>{{ organization.root }}</td>
+            <td>{{ organization.createdBy }}</td>
+            <td>{{ formatDateShort(organization.createdDate) || '' }}</td>
+            <td>{{ organization.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(organization.lastModifiedDate) || '' }}</td>
+            <td>
+              <div v-if="organization.parentOrganization">
+                <router-link :to="{ name: 'OrganizationView', params: { organizationId: organization.parentOrganization.id } }">{{
+                  organization.parentOrganization.orgName
+                }}</router-link>
+              </div>
+            </td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: organization.id } }" custom v-slot="{ navigate }">

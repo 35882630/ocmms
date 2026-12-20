@@ -21,6 +21,10 @@
       "name": "Name",
       "connectionString": "Connection String",
       "description": "Description",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "otDevice": "Ot Device"
     }
   }

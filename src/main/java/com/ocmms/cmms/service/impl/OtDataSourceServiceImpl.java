@@ -43,6 +43,7 @@ public class OtDataSourceServiceImpl implements OtDataSourceService {
     public OtDataSourceDTO update(OtDataSourceDTO otDataSourceDTO) {
         LOG.debug("Request to update OtDataSource : {}", otDataSourceDTO);
         OtDataSource otDataSource = otDataSourceMapper.toEntity(otDataSourceDTO);
+        otDataSource.setIsPersisted();
         otDataSource = otDataSourceRepository.save(otDataSource);
         return otDataSourceMapper.toDto(otDataSource);
     }

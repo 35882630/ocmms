@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IArtemisConfiguration } from '@/shared/model/artemis-configuration.model';
 
 import ArtemisConfigurationService from './artemis-configuration.service';
@@ -10,6 +11,7 @@ import ArtemisConfigurationService from './artemis-configuration.service';
 export default defineComponent({
   name: 'ArtemisConfigurationDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const artemisConfigurationService = inject('artemisConfigurationService', () => new ArtemisConfigurationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       artemisConfiguration,
 
       previousState,

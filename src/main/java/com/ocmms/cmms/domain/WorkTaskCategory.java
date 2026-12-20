@@ -4,10 +4,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A WorkTaskCategory.
@@ -15,8 +17,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "work_task_category")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class WorkTaskCategory implements Serializable {
+public class WorkTaskCategory extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -32,17 +35,36 @@ public class WorkTaskCategory implements Serializable {
     @Column(name = "description")
     private String description;
 
+    @Column(name = "show_in_dropdown")
+    private Boolean showInDropdown;
+
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
+
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "workTaskCategorieses")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(
         value = {
             "observationHazardous",
-            "functionalLocation",
-            "equipment",
             "workTaskPriority",
             "owner",
             "observationStatus",
             "approver",
+            "functionalLocations",
+            "equipments",
             "workTaskCategorieses",
         },
         allowSetters = true
@@ -88,6 +110,89 @@ public class WorkTaskCategory implements Serializable {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Boolean getShowInDropdown() {
+        return this.showInDropdown;
+    }
+
+    public WorkTaskCategory showInDropdown(Boolean showInDropdown) {
+        this.setShowInDropdown(showInDropdown);
+        return this;
+    }
+
+    public void setShowInDropdown(Boolean showInDropdown) {
+        this.showInDropdown = showInDropdown;
+    }
+
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public WorkTaskCategory createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public WorkTaskCategory createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public WorkTaskCategory lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public WorkTaskCategory lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public WorkTaskCategory setIsPersisted() {
+        this.isPersisted = true;
+        return this;
     }
 
     public Set<WorkTask> getWorkTasks() {
@@ -147,6 +252,11 @@ public class WorkTaskCategory implements Serializable {
             "id=" + getId() +
             ", code='" + getCode() + "'" +
             ", description='" + getDescription() + "'" +
+            ", showInDropdown='" + getShowInDropdown() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

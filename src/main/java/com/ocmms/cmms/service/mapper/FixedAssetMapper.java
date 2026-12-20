@@ -21,31 +21,31 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring")
 public interface FixedAssetMapper extends EntityMapper<FixedAssetDTO, FixedAsset> {
-    @Mapping(target = "assetStatus", source = "assetStatus", qualifiedByName = "assetStatusCode")
-    @Mapping(target = "assetType", source = "assetType", qualifiedByName = "assetTypeCode")
-    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationDescription")
+    @Mapping(target = "assetStatus", source = "assetStatus", qualifiedByName = "assetStatusDescription")
+    @Mapping(target = "assetType", source = "assetType", qualifiedByName = "assetTypeDescription")
+    @Mapping(target = "organization", source = "organization", qualifiedByName = "organizationOrgName")
     @Mapping(target = "focalPoint", source = "focalPoint", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "capitalizedCurrency", source = "capitalizedCurrency", qualifiedByName = "currencyCode")
-    @Mapping(target = "costCenter", source = "costCenter", qualifiedByName = "costCenterCode")
+    @Mapping(target = "costCenter", source = "costCenter", qualifiedByName = "costCenterDescription")
     FixedAssetDTO toDto(FixedAsset s);
 
-    @Named("assetStatusCode")
-    @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    AssetStatusDTO toDtoAssetStatusCode(AssetStatus assetStatus);
-
-    @Named("assetTypeCode")
-    @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    AssetTypeDTO toDtoAssetTypeCode(AssetType assetType);
-
-    @Named("organizationDescription")
+    @Named("assetStatusDescription")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    AssetStatusDTO toDtoAssetStatusDescription(AssetStatus assetStatus);
+
+    @Named("assetTypeDescription")
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "id", source = "id")
+    @Mapping(target = "description", source = "description")
+    AssetTypeDTO toDtoAssetTypeDescription(AssetType assetType);
+
+    @Named("organizationOrgName")
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "id", source = "id")
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 
     @Named("organizationMemberFullName")
     @BeanMapping(ignoreByDefault = true)
@@ -59,9 +59,9 @@ public interface FixedAssetMapper extends EntityMapper<FixedAssetDTO, FixedAsset
     @Mapping(target = "code", source = "code")
     CurrencyDTO toDtoCurrencyCode(Currency currency);
 
-    @Named("costCenterCode")
+    @Named("costCenterDescription")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    CostCenterDTO toDtoCostCenterCode(CostCenter costCenter);
+    @Mapping(target = "description", source = "description")
+    CostCenterDTO toDtoCostCenterDescription(CostCenter costCenter);
 }

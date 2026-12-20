@@ -16,6 +16,10 @@ export interface IProjectPlan {
   budgetBaseline?: number | null;
   approvedAt?: Date | null;
   changeSummary?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   project?: IProject;
   approvedBy?: IOrganizationMember | null;
 }
@@ -34,6 +38,10 @@ export class ProjectPlan implements IProjectPlan {
     public budgetBaseline?: number | null,
     public approvedAt?: Date | null,
     public changeSummary?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public project?: IProject,
     public approvedBy?: IOrganizationMember | null,
   ) {}

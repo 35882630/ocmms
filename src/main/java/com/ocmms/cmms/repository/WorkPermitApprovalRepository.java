@@ -3,6 +3,7 @@ package com.ocmms.cmms.repository;
 import com.ocmms.cmms.domain.WorkPermitApproval;
 import java.util.List;
 import java.util.Optional;
+import org.javers.spring.annotation.JaversSpringDataAuditable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -13,7 +14,14 @@ import org.springframework.stereotype.Repository;
  * Spring Data JPA repository for the WorkPermitApproval entity.
  */
 @Repository
+@JaversSpringDataAuditable
 public interface WorkPermitApprovalRepository extends JpaRepository<WorkPermitApproval, Long> {
+    Page<WorkPermitApproval> findAllByReviewer_User_LoginAndStatus(
+        @Param("login") String login,
+        @Param("status") com.ocmms.cmms.domain.enumeration.PermitApprovalStatus status,
+        Pageable pageable
+    );
+
     default Optional<WorkPermitApproval> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

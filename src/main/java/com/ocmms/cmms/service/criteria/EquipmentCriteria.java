@@ -54,6 +54,14 @@ public class EquipmentCriteria implements Serializable, Criteria {
 
     private LocalDateFilter disposedDate;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter manufacturerId;
 
     private LongFilter plantSectionId;
@@ -80,6 +88,8 @@ public class EquipmentCriteria implements Serializable, Criteria {
 
     private LongFilter materialInventoryId;
 
+    private LongFilter workTaskId;
+
     private Boolean distinct;
 
     public EquipmentCriteria() {}
@@ -100,6 +110,10 @@ public class EquipmentCriteria implements Serializable, Criteria {
         this.warrantyStartDate = other.optionalWarrantyStartDate().map(LocalDateFilter::copy).orElse(null);
         this.warrantyEndDate = other.optionalWarrantyEndDate().map(LocalDateFilter::copy).orElse(null);
         this.disposedDate = other.optionalDisposedDate().map(LocalDateFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.manufacturerId = other.optionalManufacturerId().map(LongFilter::copy).orElse(null);
         this.plantSectionId = other.optionalPlantSectionId().map(LongFilter::copy).orElse(null);
         this.equipmentCategoryId = other.optionalEquipmentCategoryId().map(LongFilter::copy).orElse(null);
@@ -113,6 +127,7 @@ public class EquipmentCriteria implements Serializable, Criteria {
         this.ownerId = other.optionalOwnerId().map(LongFilter::copy).orElse(null);
         this.fixedAssetId = other.optionalFixedAssetId().map(LongFilter::copy).orElse(null);
         this.materialInventoryId = other.optionalMaterialInventoryId().map(LongFilter::copy).orElse(null);
+        this.workTaskId = other.optionalWorkTaskId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -406,6 +421,82 @@ public class EquipmentCriteria implements Serializable, Criteria {
         this.disposedDate = disposedDate;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getManufacturerId() {
         return manufacturerId;
     }
@@ -653,6 +744,25 @@ public class EquipmentCriteria implements Serializable, Criteria {
         this.materialInventoryId = materialInventoryId;
     }
 
+    public LongFilter getWorkTaskId() {
+        return workTaskId;
+    }
+
+    public Optional<LongFilter> optionalWorkTaskId() {
+        return Optional.ofNullable(workTaskId);
+    }
+
+    public LongFilter workTaskId() {
+        if (workTaskId == null) {
+            setWorkTaskId(new LongFilter());
+        }
+        return workTaskId;
+    }
+
+    public void setWorkTaskId(LongFilter workTaskId) {
+        this.workTaskId = workTaskId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -697,6 +807,10 @@ public class EquipmentCriteria implements Serializable, Criteria {
             Objects.equals(warrantyStartDate, that.warrantyStartDate) &&
             Objects.equals(warrantyEndDate, that.warrantyEndDate) &&
             Objects.equals(disposedDate, that.disposedDate) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(manufacturerId, that.manufacturerId) &&
             Objects.equals(plantSectionId, that.plantSectionId) &&
             Objects.equals(equipmentCategoryId, that.equipmentCategoryId) &&
@@ -710,6 +824,7 @@ public class EquipmentCriteria implements Serializable, Criteria {
             Objects.equals(ownerId, that.ownerId) &&
             Objects.equals(fixedAssetId, that.fixedAssetId) &&
             Objects.equals(materialInventoryId, that.materialInventoryId) &&
+            Objects.equals(workTaskId, that.workTaskId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -732,6 +847,10 @@ public class EquipmentCriteria implements Serializable, Criteria {
             warrantyStartDate,
             warrantyEndDate,
             disposedDate,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             manufacturerId,
             plantSectionId,
             equipmentCategoryId,
@@ -745,6 +864,7 @@ public class EquipmentCriteria implements Serializable, Criteria {
             ownerId,
             fixedAssetId,
             materialInventoryId,
+            workTaskId,
             distinct
         );
     }
@@ -768,6 +888,10 @@ public class EquipmentCriteria implements Serializable, Criteria {
             optionalWarrantyStartDate().map(f -> "warrantyStartDate=" + f + ", ").orElse("") +
             optionalWarrantyEndDate().map(f -> "warrantyEndDate=" + f + ", ").orElse("") +
             optionalDisposedDate().map(f -> "disposedDate=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalManufacturerId().map(f -> "manufacturerId=" + f + ", ").orElse("") +
             optionalPlantSectionId().map(f -> "plantSectionId=" + f + ", ").orElse("") +
             optionalEquipmentCategoryId().map(f -> "equipmentCategoryId=" + f + ", ").orElse("") +
@@ -781,6 +905,7 @@ public class EquipmentCriteria implements Serializable, Criteria {
             optionalOwnerId().map(f -> "ownerId=" + f + ", ").orElse("") +
             optionalFixedAssetId().map(f -> "fixedAssetId=" + f + ", ").orElse("") +
             optionalMaterialInventoryId().map(f -> "materialInventoryId=" + f + ", ").orElse("") +
+            optionalWorkTaskId().map(f -> "workTaskId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

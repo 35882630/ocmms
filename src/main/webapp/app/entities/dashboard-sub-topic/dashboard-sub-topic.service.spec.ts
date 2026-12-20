@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import axios from 'axios';
+import dayjs from 'dayjs';
 
+import { DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { DashboardSubTopic } from '@/shared/model/dashboard-sub-topic.model';
 
 import DashboardSubTopicService from './dashboard-sub-topic.service';
@@ -27,9 +29,11 @@ describe('Service Tests', () => {
   describe('DashboardSubTopic Service', () => {
     let service: DashboardSubTopicService;
     let elemDefault;
+    let currentDate: Date;
 
     beforeEach(() => {
       service = new DashboardSubTopicService();
+      currentDate = new Date();
       elemDefault = new DashboardSubTopic(
         123,
         'AAAAAAA',
@@ -45,12 +49,20 @@ describe('Service Tests', () => {
         'AAAAAAA',
         'LATEST',
         'LINE',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { ...elemDefault };
+        const returnedFromService = {
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -69,8 +81,13 @@ describe('Service Tests', () => {
       });
 
       it('should create a DashboardSubTopic', async () => {
-        const returnedFromService = { id: 123, ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -104,10 +121,14 @@ describe('Service Tests', () => {
           serviceClass: 'BBBBBB',
           periodType: 'BBBBBB',
           chartType: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -136,11 +157,13 @@ describe('Service Tests', () => {
           enabled: true,
           serviceClass: 'BBBBBB',
           chartType: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
           ...new DashboardSubTopic(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -174,9 +197,13 @@ describe('Service Tests', () => {
           serviceClass: 'BBBBBB',
           periodType: 'BBBBBB',
           chartType: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

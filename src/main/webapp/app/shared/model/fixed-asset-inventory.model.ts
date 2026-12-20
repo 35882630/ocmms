@@ -18,6 +18,10 @@ export interface IFixedAssetInventory {
   closedAt?: Date | null;
   includeDisposedAssets?: boolean;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   coordinator?: IOrganizationMember | null;
   approvedBy?: IOrganizationMember | null;
 }
@@ -39,6 +43,10 @@ export class FixedAssetInventory implements IFixedAssetInventory {
     public closedAt?: Date | null,
     public includeDisposedAssets?: boolean,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public coordinator?: IOrganizationMember | null,
     public approvedBy?: IOrganizationMember | null,
   ) {

@@ -34,7 +34,25 @@ describe('Service Tests', () => {
     beforeEach(() => {
       service = new WorkHourSummaryService();
       currentDate = new Date();
-      elemDefault = new WorkHourSummary(123, 'DAY', currentDate, currentDate, 0, 0, 0, 0, 0, 0, 0, 0, currentDate);
+      elemDefault = new WorkHourSummary(
+        123,
+        'DAY',
+        currentDate,
+        currentDate,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+      );
     });
 
     describe('Service methods', () => {
@@ -43,6 +61,8 @@ describe('Service Tests', () => {
           periodStart: dayjs(currentDate).format(DATE_FORMAT),
           periodEnd: dayjs(currentDate).format(DATE_FORMAT),
           calculatedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -68,9 +88,18 @@ describe('Service Tests', () => {
           periodStart: dayjs(currentDate).format(DATE_FORMAT),
           periodEnd: dayjs(currentDate).format(DATE_FORMAT),
           calculatedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { periodStart: currentDate, periodEnd: currentDate, calculatedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          calculatedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -103,10 +132,21 @@ describe('Service Tests', () => {
           absenceHours: 1,
           lateCount: 1,
           calculatedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { periodStart: currentDate, periodEnd: currentDate, calculatedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          calculatedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -133,11 +173,21 @@ describe('Service Tests', () => {
           approvedOvertimeHours: 1,
           absenceHours: 1,
           lateCount: 1,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...new WorkHourSummary(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { periodStart: currentDate, periodEnd: currentDate, calculatedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          calculatedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -170,9 +220,20 @@ describe('Service Tests', () => {
           absenceHours: 1,
           lateCount: 1,
           calculatedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { periodStart: currentDate, periodEnd: currentDate, calculatedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          calculatedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

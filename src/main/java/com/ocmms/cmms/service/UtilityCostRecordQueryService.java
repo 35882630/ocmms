@@ -98,6 +98,10 @@ public class UtilityCostRecordQueryService extends QueryService<UtilityCostRecor
                     buildStringSpecification(criteria.getInvoiceNumber(), UtilityCostRecord_.invoiceNumber),
                     buildRangeSpecification(criteria.getRecordedAt(), UtilityCostRecord_.recordedAt),
                     buildStringSpecification(criteria.getMemo(), UtilityCostRecord_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), UtilityCostRecord_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), UtilityCostRecord_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), UtilityCostRecord_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), UtilityCostRecord_.lastModifiedDate),
                     buildSpecification(criteria.getMeterId(), root ->
                         root.join(UtilityCostRecord_.meter, JoinType.LEFT).get(UtilityMeter_.id)
                     ),

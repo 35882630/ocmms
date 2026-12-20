@@ -46,6 +46,7 @@ public class LowTemperatureWorkPermitServiceImpl implements LowTemperatureWorkPe
     public LowTemperatureWorkPermitDTO update(LowTemperatureWorkPermitDTO lowTemperatureWorkPermitDTO) {
         LOG.debug("Request to update LowTemperatureWorkPermit : {}", lowTemperatureWorkPermitDTO);
         LowTemperatureWorkPermit lowTemperatureWorkPermit = lowTemperatureWorkPermitMapper.toEntity(lowTemperatureWorkPermitDTO);
+        lowTemperatureWorkPermit.setIsPersisted();
         lowTemperatureWorkPermit = lowTemperatureWorkPermitRepository.save(lowTemperatureWorkPermit);
         return lowTemperatureWorkPermitMapper.toDto(lowTemperatureWorkPermit);
     }

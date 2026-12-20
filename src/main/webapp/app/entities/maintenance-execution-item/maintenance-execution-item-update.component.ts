@@ -9,7 +9,7 @@ import MaintenanceExecutionService from '@/entities/maintenance-execution/mainte
 import MaintenanceStandardItemService from '@/entities/maintenance-standard-item/maintenance-standard-item.service';
 import OverhaulStandardStepService from '@/entities/overhaul-standard-step/overhaul-standard-step.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { MaintenanceResultStatus } from '@/shared/model/enumerations/maintenance-result-status.model';
 import { type IInspectionStandardItem } from '@/shared/model/inspection-standard-item.model';
@@ -55,6 +55,8 @@ export default defineComponent({
     const retrieveMaintenanceExecutionItem = async maintenanceExecutionItemId => {
       try {
         const res = await maintenanceExecutionItemService().find(maintenanceExecutionItemId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         maintenanceExecutionItem.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -110,6 +112,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       notes: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       execution: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -134,6 +140,7 @@ export default defineComponent({
       overhaulStandardSteps,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: maintenanceExecutionItem }),
       t$,
     };
   },

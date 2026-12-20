@@ -21,7 +21,7 @@ import org.mapstruct.*;
 public interface ProjectResourceAllocationMapper extends EntityMapper<ProjectResourceAllocationDTO, ProjectResourceAllocation> {
     @Mapping(target = "project", source = "project", qualifiedByName = "projectProjectCode")
     @Mapping(target = "projectTask", source = "projectTask", qualifiedByName = "projectTaskTaskCode")
-    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberPersonnelId")
+    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "equipment", source = "equipment", qualifiedByName = "equipmentTag")
     @Mapping(target = "materialInventory", source = "materialInventory", qualifiedByName = "materialInventoryCode")
     ProjectResourceAllocationDTO toDto(ProjectResourceAllocation s);
@@ -38,11 +38,11 @@ public interface ProjectResourceAllocationMapper extends EntityMapper<ProjectRes
     @Mapping(target = "taskCode", source = "taskCode")
     ProjectTaskDTO toDtoProjectTaskTaskCode(ProjectTask projectTask);
 
-    @Named("organizationMemberPersonnelId")
+    @Named("organizationMemberFullName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "personnelId", source = "personnelId")
-    OrganizationMemberDTO toDtoOrganizationMemberPersonnelId(OrganizationMember organizationMember);
+    @Mapping(target = "fullName", source = "fullName")
+    OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 
     @Named("equipmentTag")
     @BeanMapping(ignoreByDefault = true)

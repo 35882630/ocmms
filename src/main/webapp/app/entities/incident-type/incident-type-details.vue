@@ -18,6 +18,30 @@
           <dd>
             <span>{{ incidentType.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.incidentType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ incidentType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.incidentType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="incidentType.createdDate">{{ formatDateLong(incidentType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.incidentType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ incidentType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.incidentType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="incidentType.lastModifiedDate">{{ formatDateLong(incidentType.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

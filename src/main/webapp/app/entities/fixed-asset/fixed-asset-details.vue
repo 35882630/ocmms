@@ -91,12 +91,36 @@
             <span>{{ fixedAsset.disposedDate }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.fixedAsset.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ fixedAsset.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.fixedAsset.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="fixedAsset.createdDate">{{ formatDateLong(fixedAsset.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.fixedAsset.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ fixedAsset.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.fixedAsset.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="fixedAsset.lastModifiedDate">{{ formatDateLong(fixedAsset.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.fixedAsset.assetStatus') }}</span>
           </dt>
           <dd>
             <div v-if="fixedAsset.assetStatus">
               <router-link :to="{ name: 'AssetStatusView', params: { assetStatusId: fixedAsset.assetStatus.id } }">{{
-                fixedAsset.assetStatus.code
+                fixedAsset.assetStatus.description
               }}</router-link>
             </div>
           </dd>
@@ -106,7 +130,7 @@
           <dd>
             <div v-if="fixedAsset.assetType">
               <router-link :to="{ name: 'AssetTypeView', params: { assetTypeId: fixedAsset.assetType.id } }">{{
-                fixedAsset.assetType.code
+                fixedAsset.assetType.description
               }}</router-link>
             </div>
           </dd>
@@ -116,7 +140,7 @@
           <dd>
             <div v-if="fixedAsset.organization">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: fixedAsset.organization.id } }">{{
-                fixedAsset.organization.description
+                fixedAsset.organization.orgName
               }}</router-link>
             </div>
           </dd>
@@ -146,7 +170,7 @@
           <dd>
             <div v-if="fixedAsset.costCenter">
               <router-link :to="{ name: 'CostCenterView', params: { costCenterId: fixedAsset.costCenter.id } }">{{
-                fixedAsset.costCenter.code
+                fixedAsset.costCenter.description
               }}</router-link>
             </div>
           </dd>

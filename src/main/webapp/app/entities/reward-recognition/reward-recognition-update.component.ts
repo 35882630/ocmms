@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import OrganizationService from '@/entities/organization/organization.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IRewardRecognition, RewardRecognition } from '@/shared/model/reward-recognition.model';
@@ -40,6 +40,8 @@ export default defineComponent({
     const retrieveRewardRecognition = async rewardRecognitionId => {
       try {
         const res = await rewardRecognitionService().find(rewardRecognitionId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         rewardRecognition.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -73,6 +75,10 @@ export default defineComponent({
       avatar: {},
       enabled: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       member: {},
       release: {},
     };
@@ -89,6 +95,7 @@ export default defineComponent({
       organizationMembers,
       organizations,
       v$,
+      ...useDateFormat({ entityRef: rewardRecognition }),
       t$,
     };
   },

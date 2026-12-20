@@ -43,6 +43,7 @@ public class QualityIssueServiceImpl implements QualityIssueService {
     public QualityIssueDTO update(QualityIssueDTO qualityIssueDTO) {
         LOG.debug("Request to update QualityIssue : {}", qualityIssueDTO);
         QualityIssue qualityIssue = qualityIssueMapper.toEntity(qualityIssueDTO);
+        qualityIssue.setIsPersisted();
         qualityIssue = qualityIssueRepository.save(qualityIssue);
         return qualityIssueMapper.toDto(qualityIssue);
     }

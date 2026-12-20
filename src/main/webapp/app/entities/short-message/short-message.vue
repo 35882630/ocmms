@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.shortMessage.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.shortMessage.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.shortMessage.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.shortMessage.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.shortMessage.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('submitter.fullName')">
               <span>{{ t$('ocmmsApp.shortMessage.submitter') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="submitter.fullName"></jhi-sort-indicator>
@@ -80,6 +96,10 @@
             <td>{{ formatDateShort(shortMessage.startDay) || '' }}</td>
             <td>{{ formatDateShort(shortMessage.endDate) || '' }}</td>
             <td>{{ shortMessage.memo }}</td>
+            <td>{{ shortMessage.createdBy }}</td>
+            <td>{{ formatDateShort(shortMessage.createdDate) || '' }}</td>
+            <td>{{ shortMessage.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(shortMessage.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="shortMessage.submitter">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: shortMessage.submitter.id } }">{{

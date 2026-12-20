@@ -54,6 +54,30 @@
           <dd>
             <span>{{ workShift.active }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workShift.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workShift.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workShift.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workShift.createdDate">{{ formatDateLong(workShift.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workShift.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workShift.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workShift.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workShift.lastModifiedDate">{{ formatDateLong(workShift.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

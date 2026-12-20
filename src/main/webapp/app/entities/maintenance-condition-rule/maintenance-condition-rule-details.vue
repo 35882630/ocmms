@@ -61,6 +61,30 @@
             <span>{{ maintenanceConditionRule.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.maintenanceConditionRule.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceConditionRule.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceConditionRule.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceConditionRule.createdDate">{{ formatDateLong(maintenanceConditionRule.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceConditionRule.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceConditionRule.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceConditionRule.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceConditionRule.lastModifiedDate">{{ formatDateLong(maintenanceConditionRule.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.maintenanceConditionRule.standard') }}</span>
           </dt>
           <dd>

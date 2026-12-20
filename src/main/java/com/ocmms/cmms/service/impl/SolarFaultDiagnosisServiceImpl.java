@@ -46,6 +46,7 @@ public class SolarFaultDiagnosisServiceImpl implements SolarFaultDiagnosisServic
     public SolarFaultDiagnosisDTO update(SolarFaultDiagnosisDTO solarFaultDiagnosisDTO) {
         LOG.debug("Request to update SolarFaultDiagnosis : {}", solarFaultDiagnosisDTO);
         SolarFaultDiagnosis solarFaultDiagnosis = solarFaultDiagnosisMapper.toEntity(solarFaultDiagnosisDTO);
+        solarFaultDiagnosis.setIsPersisted();
         solarFaultDiagnosis = solarFaultDiagnosisRepository.save(solarFaultDiagnosis);
         return solarFaultDiagnosisMapper.toDto(solarFaultDiagnosis);
     }

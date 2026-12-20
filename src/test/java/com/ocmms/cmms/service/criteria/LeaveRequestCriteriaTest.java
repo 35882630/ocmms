@@ -84,6 +84,10 @@ class LeaveRequestCriteriaTest {
         leaveRequestCriteria.status();
         leaveRequestCriteria.submittedAt();
         leaveRequestCriteria.decisionComment();
+        leaveRequestCriteria.createdBy();
+        leaveRequestCriteria.createdDate();
+        leaveRequestCriteria.lastModifiedBy();
+        leaveRequestCriteria.lastModifiedDate();
         leaveRequestCriteria.requestorId();
         leaveRequestCriteria.approverId();
         leaveRequestCriteria.distinct();
@@ -105,6 +109,10 @@ class LeaveRequestCriteriaTest {
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getSubmittedAt()) &&
                 condition.apply(criteria.getDecisionComment()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getRequestorId()) &&
                 condition.apply(criteria.getApproverId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -131,6 +139,10 @@ class LeaveRequestCriteriaTest {
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getSubmittedAt(), copy.getSubmittedAt()) &&
                 condition.apply(criteria.getDecisionComment(), copy.getDecisionComment()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getRequestorId(), copy.getRequestorId()) &&
                 condition.apply(criteria.getApproverId(), copy.getApproverId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

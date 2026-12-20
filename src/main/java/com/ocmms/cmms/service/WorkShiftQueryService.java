@@ -81,7 +81,11 @@ public class WorkShiftQueryService extends QueryService<WorkShift> {
                     buildRangeSpecification(criteria.getEndTime(), WorkShift_.endTime),
                     buildRangeSpecification(criteria.getBreakMinutes(), WorkShift_.breakMinutes),
                     buildSpecification(criteria.getCrossesMidnight(), WorkShift_.crossesMidnight),
-                    buildSpecification(criteria.getActive(), WorkShift_.active)
+                    buildSpecification(criteria.getActive(), WorkShift_.active),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkShift_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkShift_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkShift_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkShift_.lastModifiedDate)
                 )
             );
         }

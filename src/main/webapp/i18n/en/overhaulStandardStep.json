@@ -25,6 +25,10 @@
       "acceptanceCriteria": "Acceptance Criteria",
       "mandatory": "Mandatory",
       "estimatedDurationHours": "Estimated Duration Hours",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "standard": "Standard"
     }
   }

@@ -60,7 +60,9 @@ public class EquipmentAsserts {
             .satisfies(a -> assertThat(a.getRegulatory()).as("check regulatory").isEqualTo(expected.getRegulatory()))
             .satisfies(a -> assertThat(a.getWarrantyStartDate()).as("check warrantyStartDate").isEqualTo(expected.getWarrantyStartDate()))
             .satisfies(a -> assertThat(a.getWarrantyEndDate()).as("check warrantyEndDate").isEqualTo(expected.getWarrantyEndDate()))
-            .satisfies(a -> assertThat(a.getDisposedDate()).as("check disposedDate").isEqualTo(expected.getDisposedDate()));
+            .satisfies(a -> assertThat(a.getDisposedDate()).as("check disposedDate").isEqualTo(expected.getDisposedDate()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**
@@ -86,6 +88,7 @@ public class EquipmentAsserts {
             .satisfies(a -> assertThat(a.getEquipmentStatus()).as("check equipmentStatus").isEqualTo(expected.getEquipmentStatus()))
             .satisfies(a -> assertThat(a.getOwner()).as("check owner").isEqualTo(expected.getOwner()))
             .satisfies(a -> assertThat(a.getFixedAsset()).as("check fixedAsset").isEqualTo(expected.getFixedAsset()))
-            .satisfies(a -> assertThat(a.getMaterialInventory()).as("check materialInventory").isEqualTo(expected.getMaterialInventory()));
+            .satisfies(a -> assertThat(a.getMaterialInventory()).as("check materialInventory").isEqualTo(expected.getMaterialInventory()))
+            .satisfies(a -> assertThat(a.getWorkTasks()).as("check workTasks").isEqualTo(expected.getWorkTasks()));
     }
 }

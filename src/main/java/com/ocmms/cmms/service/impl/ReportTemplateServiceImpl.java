@@ -43,6 +43,7 @@ public class ReportTemplateServiceImpl implements ReportTemplateService {
     public ReportTemplateDTO update(ReportTemplateDTO reportTemplateDTO) {
         LOG.debug("Request to update ReportTemplate : {}", reportTemplateDTO);
         ReportTemplate reportTemplate = reportTemplateMapper.toEntity(reportTemplateDTO);
+        reportTemplate.setIsPersisted();
         reportTemplate = reportTemplateRepository.save(reportTemplate);
         return reportTemplateMapper.toDto(reportTemplate);
     }

@@ -79,7 +79,11 @@ public class UnitOfMeasureQueryService extends QueryService<UnitOfMeasure> {
                     buildStringSpecification(criteria.getSystem(), UnitOfMeasure_.system),
                     buildStringSpecification(criteria.getType(), UnitOfMeasure_.type),
                     buildStringSpecification(criteria.getDescription(), UnitOfMeasure_.description),
-                    buildStringSpecification(criteria.getMeasurement(), UnitOfMeasure_.measurement)
+                    buildStringSpecification(criteria.getMeasurement(), UnitOfMeasure_.measurement),
+                    buildStringSpecification(criteria.getCreatedBy(), UnitOfMeasure_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), UnitOfMeasure_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), UnitOfMeasure_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), UnitOfMeasure_.lastModifiedDate)
                 )
             );
         }

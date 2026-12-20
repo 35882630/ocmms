@@ -48,6 +48,22 @@
               <span>{{ t$('ocmmsApp.reportDefine.entityName') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="entityName"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.reportDefine.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.reportDefine.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.reportDefine.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.reportDefine.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -62,6 +78,10 @@
             <td>{{ reportDefine.parameters }}</td>
             <td>{{ reportDefine.title }}</td>
             <td>{{ reportDefine.entityName }}</td>
+            <td>{{ reportDefine.createdBy }}</td>
+            <td>{{ formatDateShort(reportDefine.createdDate) || '' }}</td>
+            <td>{{ reportDefine.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(reportDefine.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'ReportDefineView', params: { reportDefineId: reportDefine.id } }" custom v-slot="{ navigate }">

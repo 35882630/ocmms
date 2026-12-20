@@ -91,11 +91,7 @@ public class MaterialInventoryQueryService extends QueryService<MaterialInventor
                 Specification.allOf(
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), MaterialInventory_.id),
-                    buildRangeSpecification(criteria.getTotalInstocked(), MaterialInventory_.totalInstocked),
-                    buildRangeSpecification(criteria.getCurrentStock(), MaterialInventory_.currentStock),
                     buildRangeSpecification(criteria.getAvailableStock(), MaterialInventory_.availableStock),
-                    buildRangeSpecification(criteria.getMinStock(), MaterialInventory_.minStock),
-                    buildRangeSpecification(criteria.getMaxStock(), MaterialInventory_.maxStock),
                     buildRangeSpecification(criteria.getReorderStock(), MaterialInventory_.reorderStock),
                     buildRangeSpecification(criteria.getShelfLifeDay(), MaterialInventory_.shelfLifeDay),
                     buildSpecification(criteria.getUseLife(), MaterialInventory_.useLife),
@@ -106,11 +102,12 @@ public class MaterialInventoryQueryService extends QueryService<MaterialInventor
                     buildStringSpecification(criteria.getLongDescription(), MaterialInventory_.longDescription),
                     buildSpecification(criteria.getHazardousMaterial(), MaterialInventory_.hazardousMaterial),
                     buildStringSpecification(criteria.getInstockRequirement(), MaterialInventory_.instockRequirement),
-                    buildRangeSpecification(criteria.getTotalOutstocked(), MaterialInventory_.totalOutstocked),
-                    buildRangeSpecification(criteria.getAvgUnitPrice(), MaterialInventory_.avgUnitPrice),
                     buildRangeSpecification(criteria.getSafetyStock(), MaterialInventory_.safetyStock),
-                    buildRangeSpecification(criteria.getOnOrderQuantity(), MaterialInventory_.onOrderQuantity),
-                    buildRangeSpecification(criteria.getToOrderQuantity(), MaterialInventory_.toOrderQuantity),
+                    buildSpecification(criteria.getMaterialStatus(), MaterialInventory_.materialStatus),
+                    buildStringSpecification(criteria.getCreatedBy(), MaterialInventory_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), MaterialInventory_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), MaterialInventory_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), MaterialInventory_.lastModifiedDate),
                     buildSpecification(criteria.getOwnerId(), root ->
                         root.join(MaterialInventory_.owner, JoinType.LEFT).get(OrganizationMember_.id)
                     ),
@@ -134,6 +131,9 @@ public class MaterialInventoryQueryService extends QueryService<MaterialInventor
                     ),
                     buildSpecification(criteria.getUnspscCodeId(), root ->
                         root.join(MaterialInventory_.unspscCode, JoinType.LEFT).get(UnspscCode_.id)
+                    ),
+                    buildSpecification(criteria.getMaterialInstockId(), root ->
+                        root.join(MaterialInventory_.materialInstocks, JoinType.LEFT).get(MaterialInstock_.id)
                     )
                 )
             );

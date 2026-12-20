@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.PermitApprovalStage;
 import com.ocmms.cmms.domain.enumeration.PermitApprovalStatus;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -30,6 +31,14 @@ public class WorkPermitApprovalDTO implements Serializable {
     private ZonedDateTime assignedAt;
 
     private ZonedDateTime decidedAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private WorkPermitDTO workPermit;
@@ -95,6 +104,38 @@ public class WorkPermitApprovalDTO implements Serializable {
         this.decidedAt = decidedAt;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public WorkPermitDTO getWorkPermit() {
         return workPermit;
     }
@@ -151,6 +192,10 @@ public class WorkPermitApprovalDTO implements Serializable {
             ", comment='" + getComment() + "'" +
             ", assignedAt='" + getAssignedAt() + "'" +
             ", decidedAt='" + getDecidedAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", workPermit=" + getWorkPermit() +
             ", reviewer=" + getReviewer() +
             ", actionBy=" + getActionBy() +

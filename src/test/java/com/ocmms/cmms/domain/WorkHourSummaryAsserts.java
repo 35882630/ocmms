@@ -100,7 +100,9 @@ public class WorkHourSummaryAsserts {
                     .as("check calculatedAt")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getCalculatedAt())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

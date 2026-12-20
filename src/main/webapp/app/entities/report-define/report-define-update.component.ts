@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import ReportTemplateService from '@/entities/report-template/report-template.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IReportDefine, ReportDefine } from '@/shared/model/report-define.model';
 import { type IReportTemplate } from '@/shared/model/report-template.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveReportDefine = async reportDefineId => {
       try {
         const res = await reportDefineService().find(reportDefineId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         reportDefine.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -61,6 +63,10 @@ export default defineComponent({
       parameters: {},
       title: {},
       entityName: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       reportTemplates: {},
     };
     const v$ = useVuelidate(validationRules, reportDefine as any);
@@ -75,6 +81,7 @@ export default defineComponent({
       currentLanguage,
       reportTemplates,
       v$,
+      ...useDateFormat({ entityRef: reportDefine }),
       t$,
     };
   },

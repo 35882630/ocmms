@@ -76,6 +76,22 @@
               <span>{{ t$('ocmmsApp.otTagConfiguration.dataType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="dataType"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.otTagConfiguration.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.otTagConfiguration.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.otTagConfiguration.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.otTagConfiguration.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('dataSource.name')">
               <span>{{ t$('ocmmsApp.otTagConfiguration.dataSource') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="dataSource.name"></jhi-sort-indicator>
@@ -101,6 +117,10 @@
             <td>{{ otTagConfiguration.singleValue }}</td>
             <td>{{ otTagConfiguration.capacity }}</td>
             <td>{{ otTagConfiguration.dataType }}</td>
+            <td>{{ otTagConfiguration.createdBy }}</td>
+            <td>{{ formatDateShort(otTagConfiguration.createdDate) || '' }}</td>
+            <td>{{ otTagConfiguration.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(otTagConfiguration.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="otTagConfiguration.dataSource">
                 <router-link :to="{ name: 'OtDataSourceView', params: { otDataSourceId: otTagConfiguration.dataSource.id } }">{{

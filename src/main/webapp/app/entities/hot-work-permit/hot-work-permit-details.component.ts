@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IHotWorkPermit } from '@/shared/model/hot-work-permit.model';
 
 import HotWorkPermitService from './hot-work-permit.service';
@@ -10,6 +11,7 @@ import HotWorkPermitService from './hot-work-permit.service';
 export default defineComponent({
   name: 'HotWorkPermitDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const hotWorkPermitService = inject('hotWorkPermitService', () => new HotWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       hotWorkPermit,
 
       previousState,

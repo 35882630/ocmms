@@ -19,7 +19,9 @@ public class LotoGeneralInformationTestSamples {
             .shutdown("shutdown1")
             .title("title1")
             .execution("execution1")
-            .pointReminder("pointReminder1");
+            .pointReminder("pointReminder1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static LotoGeneralInformation getLotoGeneralInformationSample2() {
@@ -32,7 +34,9 @@ public class LotoGeneralInformationTestSamples {
             .shutdown("shutdown2")
             .title("title2")
             .execution("execution2")
-            .pointReminder("pointReminder2");
+            .pointReminder("pointReminder2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static LotoGeneralInformation getLotoGeneralInformationRandomSampleGenerator() {
@@ -45,6 +49,8 @@ public class LotoGeneralInformationTestSamples {
             .shutdown(UUID.randomUUID().toString())
             .title(UUID.randomUUID().toString())
             .execution(UUID.randomUUID().toString())
-            .pointReminder(UUID.randomUUID().toString());
+            .pointReminder(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

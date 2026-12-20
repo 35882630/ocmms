@@ -3,6 +3,7 @@ package com.ocmms.cmms.repository;
 import com.ocmms.cmms.domain.FixedAssetInventory;
 import java.util.List;
 import java.util.Optional;
+import org.javers.spring.annotation.JaversSpringDataAuditable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -13,7 +14,10 @@ import org.springframework.stereotype.Repository;
  * Spring Data JPA repository for the FixedAssetInventory entity.
  */
 @Repository
-public interface FixedAssetInventoryRepository extends JpaRepository<FixedAssetInventory, Long> {
+@JaversSpringDataAuditable
+public interface FixedAssetInventoryRepository
+    extends JpaRepository<FixedAssetInventory, Long>, JpaSpecificationExecutor<FixedAssetInventory>
+{
     default Optional<FixedAssetInventory> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

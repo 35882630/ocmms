@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "languageTranslation": {
+      "home": {
+        "title": "Language Translations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Language Translation",
+        "createOrEditLabel": "Create or edit a Language Translation",
+        "notFound": "No Language Translations found"
+      },
+      "created": "A new Language Translation is created with identifier { param }",
+      "updated": "A Language Translation is updated with identifier { param }",
+      "deleted": "A Language Translation is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Language Translation { id }?"
+      },
+      "detail": {
+        "title": "Language Translation"
+      },
+      "id": "ID",
+      "ket": "Ket",
+      "key": "Key",
+      "zh": "Zh",
+      "en": "En",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

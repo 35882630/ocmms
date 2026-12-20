@@ -56,7 +56,9 @@ public class ReportTemplateAsserts {
             .satisfies(a -> assertThat(a.getSubReport()).as("check subReport").isEqualTo(expected.getSubReport()))
             .satisfies(a ->
                 assertThat(a.getSubReportEntityName()).as("check subReportEntityName").isEqualTo(expected.getSubReportEntityName())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

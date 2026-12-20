@@ -43,6 +43,7 @@ public class WorkHourSummaryServiceImpl implements WorkHourSummaryService {
     public WorkHourSummaryDTO update(WorkHourSummaryDTO workHourSummaryDTO) {
         LOG.debug("Request to update WorkHourSummary : {}", workHourSummaryDTO);
         WorkHourSummary workHourSummary = workHourSummaryMapper.toEntity(workHourSummaryDTO);
+        workHourSummary.setIsPersisted();
         workHourSummary = workHourSummaryRepository.save(workHourSummary);
         return workHourSummaryMapper.toDto(workHourSummary);
     }

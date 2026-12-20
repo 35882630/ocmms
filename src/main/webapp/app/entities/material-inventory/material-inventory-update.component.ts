@@ -13,7 +13,7 @@ import OrganizationMemberService from '@/entities/organization-member/organizati
 import UnitOfMeasureService from '@/entities/unit-of-measure/unit-of-measure.service';
 import UnspscCodeService from '@/entities/unspsc-code/unspsc-code.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IAbcIndicator } from '@/shared/model/abc-indicator.model';
 import { type IMaterialDiscipline } from '@/shared/model/material-discipline.model';
 import { type IMaterialType } from '@/shared/model/material-type.model';
@@ -25,6 +25,7 @@ import { type IUnspscCode } from '@/shared/model/unspsc-code.model';
 import { type IMaterialInventory, MaterialInventory } from '@/shared/model/material-inventory.model';
 
 import MaterialInventoryService from './material-inventory.service';
+import { MaterialStatus } from '@/shared/model/enumerations/material-status.model';
 
 export default defineComponent({
   name: 'MaterialInventoryUpdate',
@@ -65,6 +66,7 @@ export default defineComponent({
     const unspscCodeService = inject('unspscCodeService', () => new UnspscCodeService());
 
     const unspscCodes: Ref<IUnspscCode[]> = ref([]);
+    const materialStatusValues: Ref<string[]> = ref(Object.keys(MaterialStatus));
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'en'), true);
 
@@ -76,6 +78,8 @@ export default defineComponent({
     const retrieveMaterialInventory = async materialInventoryId => {
       try {
         const res = await materialInventoryService().find(materialInventoryId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         materialInventory.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -134,11 +138,7 @@ export default defineComponent({
     const { t: t$ } = useI18n();
     const validations = useValidation();
     const validationRules = {
-      totalInstocked: {},
-      currentStock: {},
       availableStock: {},
-      minStock: {},
-      maxStock: {},
       reorderStock: {},
       shelfLifeDay: {},
       useLife: {},
@@ -149,11 +149,12 @@ export default defineComponent({
       longDescription: {},
       hazardousMaterial: {},
       instockRequirement: {},
-      totalOutstocked: {},
-      avgUnitPrice: {},
       safetyStock: {},
-      onOrderQuantity: {},
-      toOrderQuantity: {},
+      materialStatus: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       owner: {},
       abcIndicator: {},
       unitOfMeasure: {},
@@ -162,6 +163,7 @@ export default defineComponent({
       materialCategory: {},
       instockType: {},
       unspscCode: {},
+      materialInstocks: {},
     };
     const v$ = useVuelidate(validationRules, materialInventory as any);
     v$.value.$validate();
@@ -171,6 +173,7 @@ export default defineComponent({
       alertService,
       materialInventory,
       previousState,
+      materialStatusValues,
       isSaving,
       currentLanguage,
       organizationMembers,
@@ -182,6 +185,7 @@ export default defineComponent({
       instockTypes,
       unspscCodes,
       v$,
+      ...useDateFormat({ entityRef: materialInventory }),
       t$,
     };
   },

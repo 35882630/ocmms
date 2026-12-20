@@ -81,7 +81,11 @@ public class SpecialEquipmentQueryService extends QueryService<SpecialEquipment>
                     buildStringSpecification(criteria.getBuildUnitName(), SpecialEquipment_.buildUnitName),
                     buildStringSpecification(criteria.getBuildUnitUnitCode(), SpecialEquipment_.buildUnitUnitCode),
                     buildStringSpecification(criteria.getUnitName(), SpecialEquipment_.unitName),
-                    buildRangeSpecification(criteria.getDesUseDate(), SpecialEquipment_.desUseDate)
+                    buildRangeSpecification(criteria.getDesUseDate(), SpecialEquipment_.desUseDate),
+                    buildStringSpecification(criteria.getCreatedBy(), SpecialEquipment_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), SpecialEquipment_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), SpecialEquipment_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), SpecialEquipment_.lastModifiedDate)
                 )
             );
         }

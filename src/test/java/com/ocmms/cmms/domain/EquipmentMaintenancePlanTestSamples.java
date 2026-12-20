@@ -12,11 +12,23 @@ public class EquipmentMaintenancePlanTestSamples {
     private static final AtomicInteger intCount = new AtomicInteger(random.nextInt() + 2 * Short.MAX_VALUE);
 
     public static EquipmentMaintenancePlan getEquipmentMaintenancePlanSample1() {
-        return new EquipmentMaintenancePlan().id(1L).planCode("planCode1").title("title1").recurrenceValue(1);
+        return new EquipmentMaintenancePlan()
+            .id(1L)
+            .planCode("planCode1")
+            .title("title1")
+            .recurrenceValue(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static EquipmentMaintenancePlan getEquipmentMaintenancePlanSample2() {
-        return new EquipmentMaintenancePlan().id(2L).planCode("planCode2").title("title2").recurrenceValue(2);
+        return new EquipmentMaintenancePlan()
+            .id(2L)
+            .planCode("planCode2")
+            .title("title2")
+            .recurrenceValue(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static EquipmentMaintenancePlan getEquipmentMaintenancePlanRandomSampleGenerator() {
@@ -24,6 +36,8 @@ public class EquipmentMaintenancePlanTestSamples {
             .id(longCount.incrementAndGet())
             .planCode(UUID.randomUUID().toString())
             .title(UUID.randomUUID().toString())
-            .recurrenceValue(intCount.incrementAndGet());
+            .recurrenceValue(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

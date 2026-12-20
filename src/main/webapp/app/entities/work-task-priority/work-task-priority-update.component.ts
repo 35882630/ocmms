@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IWorkTaskPriority, WorkTaskPriority } from '@/shared/model/work-task-priority.model';
 
 import WorkTaskPriorityService from './work-task-priority.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveWorkTaskPriority = async workTaskPriorityId => {
       try {
         const res = await workTaskPriorityService().find(workTaskPriorityId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workTaskPriority.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -45,6 +47,10 @@ export default defineComponent({
       schedule: {},
       complete: {},
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, workTaskPriority as any);
     v$.value.$validate();
@@ -57,6 +63,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: workTaskPriority }),
       t$,
     };
   },

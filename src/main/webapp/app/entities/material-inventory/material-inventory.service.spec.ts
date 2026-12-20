@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import axios from 'axios';
+import dayjs from 'dayjs';
 
+import { DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { MaterialInventory } from '@/shared/model/material-inventory.model';
 
 import MaterialInventoryService from './material-inventory.service';
@@ -27,18 +29,16 @@ describe('Service Tests', () => {
   describe('MaterialInventory Service', () => {
     let service: MaterialInventoryService;
     let elemDefault;
+    let currentDate: Date;
 
     beforeEach(() => {
       service = new MaterialInventoryService();
+      currentDate = new Date();
       elemDefault = new MaterialInventory(
         123,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
         false,
         'AAAAAAA',
         'AAAAAAA',
@@ -48,16 +48,21 @@ describe('Service Tests', () => {
         false,
         'AAAAAAA',
         0,
-        0,
-        0,
-        0,
-        0,
+        'ACTIVE',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { ...elemDefault };
+        const returnedFromService = {
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -76,8 +81,13 @@ describe('Service Tests', () => {
       });
 
       it('should create a MaterialInventory', async () => {
-        const returnedFromService = { id: 123, ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -98,11 +108,7 @@ describe('Service Tests', () => {
 
       it('should update a MaterialInventory', async () => {
         const returnedFromService = {
-          totalInstocked: 1,
-          currentStock: 1,
           availableStock: 1,
-          minStock: 1,
-          maxStock: 1,
           reorderStock: 1,
           shelfLifeDay: 1,
           useLife: true,
@@ -113,15 +119,16 @@ describe('Service Tests', () => {
           longDescription: 'BBBBBB',
           hazardousMaterial: true,
           instockRequirement: 'BBBBBB',
-          totalOutstocked: 1,
-          avgUnitPrice: 1,
           safetyStock: 1,
-          onOrderQuantity: 1,
-          toOrderQuantity: 1,
+          materialStatus: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -142,22 +149,20 @@ describe('Service Tests', () => {
 
       it('should partial update a MaterialInventory', async () => {
         const patchObject = {
-          totalInstocked: 1,
-          currentStock: 1,
           availableStock: 1,
-          maxStock: 1,
           reorderStock: 1,
           shelfLifeDay: 1,
-          useLife: true,
           code: 'BBBBBB',
-          totalOutstocked: 1,
-          onOrderQuantity: 1,
-          toOrderQuantity: 1,
+          name: 'BBBBBB',
+          criticalPart: true,
+          shortDescription: 'BBBBBB',
+          longDescription: 'BBBBBB',
+          lastModifiedBy: 'BBBBBB',
           ...new MaterialInventory(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -178,11 +183,7 @@ describe('Service Tests', () => {
 
       it('should return a list of MaterialInventory', async () => {
         const returnedFromService = {
-          totalInstocked: 1,
-          currentStock: 1,
           availableStock: 1,
-          minStock: 1,
-          maxStock: 1,
           reorderStock: 1,
           shelfLifeDay: 1,
           useLife: true,
@@ -193,14 +194,15 @@ describe('Service Tests', () => {
           longDescription: 'BBBBBB',
           hazardousMaterial: true,
           instockRequirement: 'BBBBBB',
-          totalOutstocked: 1,
-          avgUnitPrice: 1,
           safetyStock: 1,
-          onOrderQuantity: 1,
-          toOrderQuantity: 1,
+          materialStatus: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

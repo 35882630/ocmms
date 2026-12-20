@@ -57,6 +57,8 @@ export default defineComponent({
         res.periodStart = new Date(res.periodStart);
         res.periodEnd = new Date(res.periodEnd);
         res.recordedAt = new Date(res.recordedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         productionRecord.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -118,6 +120,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       productionShiftSchedule: {},
       plantSection: {
         required: validations.required(t$('entity.validation.required').toString()),

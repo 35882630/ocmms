@@ -5,6 +5,10 @@ export interface ISpecialEquipment {
   buildUnitUnitCode?: string | null;
   unitName?: string | null;
   desUseDate?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class SpecialEquipment implements ISpecialEquipment {
@@ -15,5 +19,9 @@ export class SpecialEquipment implements ISpecialEquipment {
     public buildUnitUnitCode?: string | null,
     public unitName?: string | null,
     public desUseDate?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

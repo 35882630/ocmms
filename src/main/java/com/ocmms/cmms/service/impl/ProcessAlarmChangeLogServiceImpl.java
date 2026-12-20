@@ -46,6 +46,7 @@ public class ProcessAlarmChangeLogServiceImpl implements ProcessAlarmChangeLogSe
     public ProcessAlarmChangeLogDTO update(ProcessAlarmChangeLogDTO processAlarmChangeLogDTO) {
         LOG.debug("Request to update ProcessAlarmChangeLog : {}", processAlarmChangeLogDTO);
         ProcessAlarmChangeLog processAlarmChangeLog = processAlarmChangeLogMapper.toEntity(processAlarmChangeLogDTO);
+        processAlarmChangeLog.setIsPersisted();
         processAlarmChangeLog = processAlarmChangeLogRepository.save(processAlarmChangeLog);
         return processAlarmChangeLogMapper.toDto(processAlarmChangeLog);
     }

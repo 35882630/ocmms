@@ -22,12 +22,17 @@
       "tag": "Tag",
       "description": "Description",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "abcIndicator": "Abc Indicator",
       "organization": "Organization",
       "plantSection": "Plant Section",
       "plantLocation": "Plant Location",
       "owner": "Owner",
-      "parentLocation": "Parent Location"
+      "parentLocation": "Parent Location",
+      "workTask": "Work Task"
     }
   }
 }

@@ -32,6 +32,10 @@
       "closedAt": "Closed At",
       "includeDisposedAssets": "Include Disposed Assets",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "coordinator": "Coordinator",
       "approvedBy": "Approved By"
     }

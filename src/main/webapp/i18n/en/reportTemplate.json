@@ -26,6 +26,10 @@
       "title": "Title",
       "subReport": "Sub Report",
       "subReportEntityName": "Sub Report Entity Name",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "mailTemplate": "Mail Template",
       "reportDefine": "Report Define"
     }

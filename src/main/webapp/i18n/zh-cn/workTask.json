@@ -23,13 +23,17 @@
       "memo": "Memo",
       "plannedCompletionDate": "Planned Completion Date",
       "actualCompletionDate": "Actual Completion Date",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "observationHazardous": "Observation Hazardous",
-      "functionalLocation": "Functional Location",
-      "equipment": "Equipment",
       "workTaskPriority": "Work Task Priority",
       "owner": "Owner",
       "observationStatus": "Observation Status",
       "approver": "Approver",
+      "functionalLocation": "Functional Location",
+      "equipment": "Equipment",
       "workTaskCategories": "Work Task Categories"
     }
   }

@@ -1,0 +1,35 @@
+{
+  "ocmmsApp": {
+    "materialStockLine": {
+      "home": {
+        "title": "Material Stock Lines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Stock Line",
+        "createOrEditLabel": "Create or edit a Material Stock Line",
+        "notFound": "No Material Stock Lines found"
+      },
+      "created": "A new Material Stock Line is created with identifier { param }",
+      "updated": "A Material Stock Line is updated with identifier { param }",
+      "deleted": "A Material Stock Line is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Stock Line { id }?"
+      },
+      "detail": {
+        "title": "Material Stock Line"
+      },
+      "id": "ID",
+      "quantity": "Quantity",
+      "snapshotQuantity": "Snapshot Quantity",
+      "snapshotRevision": "Snapshot Revision",
+      "postedDelta": "Posted Delta",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "document": "Document",
+      "material": "Material",
+      "location": "Location",
+      "procurement": "Procurement"
+    }
+  }
+}

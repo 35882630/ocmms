@@ -44,6 +44,22 @@
               <span>{{ t$('ocmmsApp.outputPerManHour.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.outputPerManHour.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.outputPerManHour.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.outputPerManHour.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.outputPerManHour.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('uom.measurement')">
               <span>{{ t$('ocmmsApp.outputPerManHour.uom') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="uom.measurement"></jhi-sort-indicator>
@@ -69,6 +85,10 @@
             <td>{{ formatDateShort(outputPerManHour.dataRecordTime) || '' }}</td>
             <td>{{ outputPerManHour.resultValue }}</td>
             <td>{{ outputPerManHour.memo }}</td>
+            <td>{{ outputPerManHour.createdBy }}</td>
+            <td>{{ formatDateShort(outputPerManHour.createdDate) || '' }}</td>
+            <td>{{ outputPerManHour.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(outputPerManHour.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="outputPerManHour.uom">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: outputPerManHour.uom.id } }">{{

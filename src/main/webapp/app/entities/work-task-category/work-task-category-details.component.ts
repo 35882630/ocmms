@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IWorkTaskCategory } from '@/shared/model/work-task-category.model';
 
 import WorkTaskCategoryService from './work-task-category.service';
@@ -10,6 +11,7 @@ import WorkTaskCategoryService from './work-task-category.service';
 export default defineComponent({
   name: 'WorkTaskCategoryDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const workTaskCategoryService = inject('workTaskCategoryService', () => new WorkTaskCategoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       workTaskCategory,
 
       previousState,

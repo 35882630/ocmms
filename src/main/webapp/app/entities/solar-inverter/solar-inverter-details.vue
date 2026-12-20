@@ -73,6 +73,30 @@
             <span v-if="solarInverter.lastCommunicationAt">{{ formatDateLong(solarInverter.lastCommunicationAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.solarInverter.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarInverter.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarInverter.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarInverter.createdDate">{{ formatDateLong(solarInverter.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarInverter.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarInverter.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarInverter.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarInverter.lastModifiedDate">{{ formatDateLong(solarInverter.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.solarInverter.station') }}</span>
           </dt>
           <dd>

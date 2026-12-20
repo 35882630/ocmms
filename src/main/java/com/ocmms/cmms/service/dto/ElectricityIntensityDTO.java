@@ -2,6 +2,7 @@ package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -26,6 +27,14 @@ public class ElectricityIntensityDTO implements Serializable {
     private BigDecimal consumptionKwh;
 
     private BigDecimal productionQuantity;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private PlantSectionDTO plantSection;
 
@@ -97,6 +106,38 @@ public class ElectricityIntensityDTO implements Serializable {
         this.productionQuantity = productionQuantity;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public PlantSectionDTO getPlantSection() {
         return plantSection;
     }
@@ -154,6 +195,10 @@ public class ElectricityIntensityDTO implements Serializable {
             ", periodEnd='" + getPeriodEnd() + "'" +
             ", consumptionKwh=" + getConsumptionKwh() +
             ", productionQuantity=" + getProductionQuantity() +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", plantSection=" + getPlantSection() +
             ", uom=" + getUom() +
             ", dashboardSubTopic=" + getDashboardSubTopic() +

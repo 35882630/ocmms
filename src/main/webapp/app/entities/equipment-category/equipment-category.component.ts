@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IEquipmentCategory } from '@/shared/model/equipment-category.model';
 
 import EquipmentCategoryService from './equipment-category.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'EquipmentCategory',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const equipmentCategoryService = inject('equipmentCategoryService', () => new EquipmentCategoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveEquipmentCategorys,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

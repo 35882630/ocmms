@@ -23,6 +23,7 @@ import com.ocmms.cmms.service.dto.FixedAssetDTO;
 import com.ocmms.cmms.service.mapper.FixedAssetMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
@@ -99,6 +100,18 @@ class FixedAssetResourceIT {
     private static final LocalDate UPDATED_DISPOSED_DATE = LocalDate.parse("2026-12-02");
     private static final LocalDate SMALLER_DISPOSED_DATE = LocalDate.ofEpochDay(-1L);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/fixed-assets";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -151,7 +164,11 @@ class FixedAssetResourceIT {
             .location(DEFAULT_LOCATION)
             .room(DEFAULT_ROOM)
             .memo(DEFAULT_MEMO)
-            .disposedDate(DEFAULT_DISPOSED_DATE);
+            .disposedDate(DEFAULT_DISPOSED_DATE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -175,7 +192,11 @@ class FixedAssetResourceIT {
             .location(UPDATED_LOCATION)
             .room(UPDATED_ROOM)
             .memo(UPDATED_MEMO)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -275,7 +296,11 @@ class FixedAssetResourceIT {
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].room").value(hasItem(DEFAULT_ROOM)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -320,7 +345,11 @@ class FixedAssetResourceIT {
             .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
             .andExpect(jsonPath("$.room").value(DEFAULT_ROOM))
             .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
-            .andExpect(jsonPath("$.disposedDate").value(DEFAULT_DISPOSED_DATE.toString()));
+            .andExpect(jsonPath("$.disposedDate").value(DEFAULT_DISPOSED_DATE.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1242,6 +1271,187 @@ class FixedAssetResourceIT {
 
     @Test
     @Transactional
+    void getAllFixedAssetsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdBy equals to
+        defaultFixedAssetFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdBy in
+        defaultFixedAssetFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdBy is not null
+        defaultFixedAssetFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdBy contains
+        defaultFixedAssetFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdBy does not contain
+        defaultFixedAssetFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdDate equals to
+        defaultFixedAssetFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdDate in
+        defaultFixedAssetFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where createdDate is not null
+        defaultFixedAssetFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedBy equals to
+        defaultFixedAssetFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedBy in
+        defaultFixedAssetFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedBy is not null
+        defaultFixedAssetFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedBy contains
+        defaultFixedAssetFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedBy does not contain
+        defaultFixedAssetFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedDate equals to
+        defaultFixedAssetFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedDate in
+        defaultFixedAssetFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFixedAssetsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFixedAsset = fixedAssetRepository.saveAndFlush(fixedAsset);
+
+        // Get all the fixedAssetList where lastModifiedDate is not null
+        defaultFixedAssetFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllFixedAssetsByAssetStatusIsEqualToSomething() throws Exception {
         AssetStatus assetStatus;
         if (TestUtil.findAll(em, AssetStatus.class).isEmpty()) {
@@ -1399,7 +1609,11 @@ class FixedAssetResourceIT {
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].room").value(hasItem(DEFAULT_ROOM)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restFixedAssetMockMvc
@@ -1461,7 +1675,11 @@ class FixedAssetResourceIT {
             .location(UPDATED_LOCATION)
             .room(UPDATED_ROOM)
             .memo(UPDATED_MEMO)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         FixedAssetDTO fixedAssetDTO = fixedAssetMapper.toDto(updatedFixedAsset);
 
         restFixedAssetMockMvc
@@ -1559,7 +1777,9 @@ class FixedAssetResourceIT {
             .contract(UPDATED_CONTRACT)
             .department(UPDATED_DEPARTMENT)
             .location(UPDATED_LOCATION)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restFixedAssetMockMvc
             .perform(
@@ -1604,7 +1824,11 @@ class FixedAssetResourceIT {
             .location(UPDATED_LOCATION)
             .room(UPDATED_ROOM)
             .memo(UPDATED_MEMO)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restFixedAssetMockMvc
             .perform(

@@ -95,6 +95,10 @@ public class DocumentChangeQueryService extends QueryService<DocumentChange> {
                     buildRangeSpecification(criteria.getCurrentVersionNumber(), DocumentChange_.currentVersionNumber),
                     buildStringSpecification(criteria.getPreviousContentHash(), DocumentChange_.previousContentHash),
                     buildStringSpecification(criteria.getCurrentContentHash(), DocumentChange_.currentContentHash),
+                    buildStringSpecification(criteria.getCreatedBy(), DocumentChange_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DocumentChange_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DocumentChange_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DocumentChange_.lastModifiedDate),
                     buildSpecification(criteria.getDocumentId(), root ->
                         root.join(DocumentChange_.document, JoinType.LEFT).get(Document_.id)
                     ),

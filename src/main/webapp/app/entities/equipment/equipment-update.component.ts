@@ -25,14 +25,16 @@ import OrganizationService from '@/entities/organization/organization.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import PlantSectionService from '@/entities/plant-section/plant-section.service';
 import RegulatoryTypeService from '@/entities/regulatory-type/regulatory-type.service';
+import WorkTaskService from '@/entities/work-task/work-task.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IEquipmentCategory } from '@/shared/model/equipment-category.model';
 import { type IEquipmentType } from '@/shared/model/equipment-type.model';
 import { Equipment, type IEquipment } from '@/shared/model/equipment.model';
 import { type IMaterialInventory } from '@/shared/model/material-inventory.model';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IPlantSection } from '@/shared/model/plant-section.model';
+import { type IWorkTask } from '@/shared/model/work-task.model';
 
 import EquipmentService from './equipment.service';
 
@@ -95,6 +97,10 @@ export default defineComponent({
     const materialInventoryService = inject('materialInventoryService', () => new MaterialInventoryService());
 
     const materialInventories: Ref<IMaterialInventory[]> = ref([]);
+
+    const workTaskService = inject('workTaskService', () => new WorkTaskService());
+
+    const workTasks: Ref<IWorkTask[]> = ref([]);
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'en'), true);
 
@@ -106,6 +112,8 @@ export default defineComponent({
     const retrieveEquipment = async equipmentId => {
       try {
         const res = await equipmentService().find(equipmentId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         equipment.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -182,6 +190,11 @@ export default defineComponent({
         .then(res => {
           materialInventories.value = res.data;
         });
+      workTaskService()
+        .retrieve()
+        .then(res => {
+          workTasks.value = res.data;
+        });
     };
 
     initRelationships();
@@ -203,6 +216,10 @@ export default defineComponent({
       warrantyStartDate: {},
       warrantyEndDate: {},
       disposedDate: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       manufacturer: {},
       plantSection: {},
       equipmentCategory: {},
@@ -216,6 +233,7 @@ export default defineComponent({
       owner: {},
       fixedAsset: {},
       materialInventory: {},
+      workTasks: {},
     };
     const v$ = useVuelidate(validationRules, equipment as any);
     v$.value.$validate();
@@ -240,11 +258,15 @@ export default defineComponent({
       organizationMembers,
       fixedAssets,
       materialInventories,
+      workTasks,
       v$,
+      ...useDateFormat({ entityRef: equipment }),
       t$,
     };
   },
-  created(): void {},
+  created(): void {
+    this.equipment.workTasks = [];
+  },
   methods: {
     save(): void {
       this.isSaving = true;
@@ -273,6 +295,13 @@ export default defineComponent({
             this.alertService.showHttpError(error.response);
           });
       }
+    },
+
+    getSelected(selectedVals, option, pkField = 'id'): any {
+      if (selectedVals) {
+        return selectedVals.find(value => option[pkField] === value[pkField]) ?? option;
+      }
+      return option;
     },
   },
 });

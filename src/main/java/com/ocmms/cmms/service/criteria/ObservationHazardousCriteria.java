@@ -126,6 +126,14 @@ public class ObservationHazardousCriteria implements Serializable, Criteria {
 
     private ObservationStatusFilter status;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter submitterId;
 
     private LongFilter ownerId;
@@ -156,6 +164,10 @@ public class ObservationHazardousCriteria implements Serializable, Criteria {
         this.category = other.optionalCategory().map(IncidentCategoryFilter::copy).orElse(null);
         this.type = other.optionalType().map(IncidentTypeFilter::copy).orElse(null);
         this.status = other.optionalStatus().map(ObservationStatusFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.submitterId = other.optionalSubmitterId().map(LongFilter::copy).orElse(null);
         this.ownerId = other.optionalOwnerId().map(LongFilter::copy).orElse(null);
         this.functionalLocationId = other.optionalFunctionalLocationId().map(LongFilter::copy).orElse(null);
@@ -454,6 +466,82 @@ public class ObservationHazardousCriteria implements Serializable, Criteria {
         this.status = status;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getSubmitterId() {
         return submitterId;
     }
@@ -593,6 +681,10 @@ public class ObservationHazardousCriteria implements Serializable, Criteria {
             Objects.equals(category, that.category) &&
             Objects.equals(type, that.type) &&
             Objects.equals(status, that.status) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(submitterId, that.submitterId) &&
             Objects.equals(ownerId, that.ownerId) &&
             Objects.equals(functionalLocationId, that.functionalLocationId) &&
@@ -620,6 +712,10 @@ public class ObservationHazardousCriteria implements Serializable, Criteria {
             category,
             type,
             status,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             submitterId,
             ownerId,
             functionalLocationId,
@@ -648,6 +744,10 @@ public class ObservationHazardousCriteria implements Serializable, Criteria {
             optionalCategory().map(f -> "category=" + f + ", ").orElse("") +
             optionalType().map(f -> "type=" + f + ", ").orElse("") +
             optionalStatus().map(f -> "status=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalSubmitterId().map(f -> "submitterId=" + f + ", ").orElse("") +
             optionalOwnerId().map(f -> "ownerId=" + f + ", ").orElse("") +
             optionalFunctionalLocationId().map(f -> "functionalLocationId=" + f + ", ").orElse("") +

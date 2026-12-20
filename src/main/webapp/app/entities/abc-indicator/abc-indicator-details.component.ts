@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IAbcIndicator } from '@/shared/model/abc-indicator.model';
 
 import AbcIndicatorService from './abc-indicator.service';
@@ -10,6 +11,7 @@ import AbcIndicatorService from './abc-indicator.service';
 export default defineComponent({
   name: 'AbcIndicatorDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const abcIndicatorService = inject('abcIndicatorService', () => new AbcIndicatorService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       abcIndicator,
 
       previousState,

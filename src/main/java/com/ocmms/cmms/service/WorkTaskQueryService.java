@@ -72,8 +72,6 @@ public class WorkTaskQueryService extends QueryService<WorkTask> {
         specification = specification.and((root, query, builder) -> {
             if (Long.class != query.getResultType()) {
                 root.fetch(WorkTask_.observationHazardous, JoinType.LEFT);
-                root.fetch(WorkTask_.functionalLocation, JoinType.LEFT);
-                root.fetch(WorkTask_.equipment, JoinType.LEFT);
                 root.fetch(WorkTask_.workTaskPriority, JoinType.LEFT);
                 root.fetch(WorkTask_.owner, JoinType.LEFT);
                 root.fetch(WorkTask_.observationStatus, JoinType.LEFT);
@@ -92,13 +90,13 @@ public class WorkTaskQueryService extends QueryService<WorkTask> {
                     buildStringSpecification(criteria.getMemo(), WorkTask_.memo),
                     buildRangeSpecification(criteria.getPlannedCompletionDate(), WorkTask_.plannedCompletionDate),
                     buildRangeSpecification(criteria.getActualCompletionDate(), WorkTask_.actualCompletionDate),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkTask_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkTask_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkTask_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkTask_.lastModifiedDate),
                     buildSpecification(criteria.getObservationHazardousId(), root ->
                         root.join(WorkTask_.observationHazardous, JoinType.LEFT).get(ObservationHazardous_.id)
                     ),
-                    buildSpecification(criteria.getFunctionalLocationId(), root ->
-                        root.join(WorkTask_.functionalLocation, JoinType.LEFT).get(FunctionalLocation_.id)
-                    ),
-                    buildSpecification(criteria.getEquipmentId(), root -> root.join(WorkTask_.equipment, JoinType.LEFT).get(Equipment_.id)),
                     buildSpecification(criteria.getWorkTaskPriorityId(), root ->
                         root.join(WorkTask_.workTaskPriority, JoinType.LEFT).get(WorkTaskPriority_.id)
                     ),
@@ -110,6 +108,12 @@ public class WorkTaskQueryService extends QueryService<WorkTask> {
                     ),
                     buildSpecification(criteria.getApproverId(), root ->
                         root.join(WorkTask_.approver, JoinType.LEFT).get(OrganizationMember_.id)
+                    ),
+                    buildSpecification(criteria.getFunctionalLocationId(), root ->
+                        root.join(WorkTask_.functionalLocations, JoinType.LEFT).get(FunctionalLocation_.id)
+                    ),
+                    buildSpecification(criteria.getEquipmentId(), root ->
+                        root.join(WorkTask_.equipments, JoinType.LEFT).get(Equipment_.id)
                     ),
                     buildSpecification(criteria.getWorkTaskCategoriesId(), root ->
                         root.join(WorkTask_.workTaskCategorieses, JoinType.LEFT).get(WorkTaskCategory_.id)

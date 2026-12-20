@@ -43,6 +43,7 @@ public class SolarPanelModelServiceImpl implements SolarPanelModelService {
     public SolarPanelModelDTO update(SolarPanelModelDTO solarPanelModelDTO) {
         LOG.debug("Request to update SolarPanelModel : {}", solarPanelModelDTO);
         SolarPanelModel solarPanelModel = solarPanelModelMapper.toEntity(solarPanelModelDTO);
+        solarPanelModel.setIsPersisted();
         solarPanelModel = solarPanelModelRepository.save(solarPanelModel);
         return solarPanelModelMapper.toDto(solarPanelModel);
     }

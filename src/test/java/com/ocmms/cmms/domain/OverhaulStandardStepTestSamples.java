@@ -12,11 +12,23 @@ public class OverhaulStandardStepTestSamples {
     private static final AtomicInteger intCount = new AtomicInteger(random.nextInt() + 2 * Short.MAX_VALUE);
 
     public static OverhaulStandardStep getOverhaulStandardStepSample1() {
-        return new OverhaulStandardStep().id(1L).stepCode("stepCode1").sequenceNumber(1).name("name1");
+        return new OverhaulStandardStep()
+            .id(1L)
+            .stepCode("stepCode1")
+            .sequenceNumber(1)
+            .name("name1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static OverhaulStandardStep getOverhaulStandardStepSample2() {
-        return new OverhaulStandardStep().id(2L).stepCode("stepCode2").sequenceNumber(2).name("name2");
+        return new OverhaulStandardStep()
+            .id(2L)
+            .stepCode("stepCode2")
+            .sequenceNumber(2)
+            .name("name2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static OverhaulStandardStep getOverhaulStandardStepRandomSampleGenerator() {
@@ -24,6 +36,8 @@ public class OverhaulStandardStepTestSamples {
             .id(longCount.incrementAndGet())
             .stepCode(UUID.randomUUID().toString())
             .sequenceNumber(intCount.incrementAndGet())
-            .name(UUID.randomUUID().toString());
+            .name(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

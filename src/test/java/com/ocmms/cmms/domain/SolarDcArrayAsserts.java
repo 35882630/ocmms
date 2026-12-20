@@ -71,7 +71,9 @@ public class SolarDcArrayAsserts {
             )
             .satisfies(a -> assertThat(a.getValidFrom()).as("check validFrom").isEqualTo(expected.getValidFrom()))
             .satisfies(a -> assertThat(a.getValidTo()).as("check validTo").isEqualTo(expected.getValidTo()))
-            .satisfies(a -> assertThat(a.getActive()).as("check active").isEqualTo(expected.getActive()));
+            .satisfies(a -> assertThat(a.getActive()).as("check active").isEqualTo(expected.getActive()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

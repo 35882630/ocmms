@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IMaintenanceConditionRule } from '@/shared/model/maintenance-condition-rule.model';
 
@@ -11,6 +12,7 @@ import MaintenanceConditionRuleService from './maintenance-condition-rule.servic
 export default defineComponent({
   name: 'MaintenanceConditionRuleDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const maintenanceConditionRuleService = inject('maintenanceConditionRuleService', () => new MaintenanceConditionRuleService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -36,6 +38,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       maintenanceConditionRule,
 
       ...dataUtils,

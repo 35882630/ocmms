@@ -22,7 +22,11 @@
       "chineseDescription": "Chinese Description",
       "englishDescription": "English Description",
       "memo": "Memo",
-      "root": "Root"
+      "root": "Root",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

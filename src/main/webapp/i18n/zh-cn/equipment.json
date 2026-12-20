@@ -32,6 +32,10 @@
       "warrantyStartDate": "Warranty Start Date",
       "warrantyEndDate": "Warranty End Date",
       "disposedDate": "Disposed Date",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "manufacturer": "Manufacturer",
       "plantSection": "Plant Section",
       "equipmentCategory": "Equipment Category",
@@ -44,7 +48,8 @@
       "equipmentStatus": "Equipment Status",
       "owner": "Owner",
       "fixedAsset": "Fixed Asset",
-      "materialInventory": "Material Inventory"
+      "materialInventory": "Material Inventory",
+      "workTask": "Work Task"
     }
   }
 }

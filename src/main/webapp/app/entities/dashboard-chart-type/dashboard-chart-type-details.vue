@@ -18,6 +18,30 @@
           <dd>
             <span>{{ dashboardChartType.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardChartType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ dashboardChartType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardChartType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="dashboardChartType.createdDate">{{ formatDateLong(dashboardChartType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardChartType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ dashboardChartType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardChartType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="dashboardChartType.lastModifiedDate">{{ formatDateLong(dashboardChartType.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

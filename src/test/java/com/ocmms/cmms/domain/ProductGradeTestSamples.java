@@ -10,14 +10,18 @@ public class ProductGradeTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static ProductGrade getProductGradeSample1() {
-        return new ProductGrade().id(1L).memo("memo1");
+        return new ProductGrade().id(1L).memo("memo1").createdBy("createdBy1").lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProductGrade getProductGradeSample2() {
-        return new ProductGrade().id(2L).memo("memo2");
+        return new ProductGrade().id(2L).memo("memo2").createdBy("createdBy2").lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProductGrade getProductGradeRandomSampleGenerator() {
-        return new ProductGrade().id(longCount.incrementAndGet()).memo(UUID.randomUUID().toString());
+        return new ProductGrade()
+            .id(longCount.incrementAndGet())
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

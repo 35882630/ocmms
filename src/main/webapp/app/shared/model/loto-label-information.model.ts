@@ -17,6 +17,10 @@ export interface ILotoLabelInformation {
   processComment?: string | null;
   releasedDate?: Date | null;
   version?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   developedBy?: IOrganizationMember | null;
   reviewedBy?: IOrganizationMember | null;
   releasedBy?: IOrganizationMember | null;
@@ -40,6 +44,10 @@ export class LotoLabelInformation implements ILotoLabelInformation {
     public processComment?: string | null,
     public releasedDate?: Date | null,
     public version?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public developedBy?: IOrganizationMember | null,
     public reviewedBy?: IOrganizationMember | null,
     public releasedBy?: IOrganizationMember | null,

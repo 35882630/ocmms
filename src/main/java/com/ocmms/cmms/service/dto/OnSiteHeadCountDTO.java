@@ -1,6 +1,9 @@
 package com.ocmms.cmms.service.dto;
 
+import com.ocmms.cmms.domain.enumeration.PersonType;
+import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.Objects;
 
 /**
@@ -17,11 +20,20 @@ public class OnSiteHeadCountDTO implements Serializable {
 
     private String orgName;
 
-    private String orgGroupIndexCode;
+    @NotNull
+    private PersonType personType;
 
     private Integer orgCount;
 
     private String memo;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     public Long getId() {
         return id;
@@ -55,12 +67,12 @@ public class OnSiteHeadCountDTO implements Serializable {
         this.orgName = orgName;
     }
 
-    public String getOrgGroupIndexCode() {
-        return orgGroupIndexCode;
+    public PersonType getPersonType() {
+        return personType;
     }
 
-    public void setOrgGroupIndexCode(String orgGroupIndexCode) {
-        this.orgGroupIndexCode = orgGroupIndexCode;
+    public void setPersonType(PersonType personType) {
+        this.personType = personType;
     }
 
     public Integer getOrgCount() {
@@ -77,6 +89,38 @@ public class OnSiteHeadCountDTO implements Serializable {
 
     public void setMemo(String memo) {
         this.memo = memo;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     @Override
@@ -108,9 +152,13 @@ public class OnSiteHeadCountDTO implements Serializable {
             ", orgIndexCode='" + getOrgIndexCode() + "'" +
             ", orgGroupName='" + getOrgGroupName() + "'" +
             ", orgName='" + getOrgName() + "'" +
-            ", orgGroupIndexCode='" + getOrgGroupIndexCode() + "'" +
+            ", personType='" + getPersonType() + "'" +
             ", orgCount=" + getOrgCount() +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

@@ -103,6 +103,18 @@ class RfidReadRecordResourceIT {
     private static final String DEFAULT_LOCATION_NAME_AT_READ = "AAAAAAAAAA";
     private static final String UPDATED_LOCATION_NAME_AT_READ = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/rfid-read-records";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -154,7 +166,11 @@ class RfidReadRecordResourceIT {
             .processingStatus(DEFAULT_PROCESSING_STATUS)
             .processingMessage(DEFAULT_PROCESSING_MESSAGE)
             .trackingStatusSnapshot(DEFAULT_TRACKING_STATUS_SNAPSHOT)
-            .locationNameAtRead(DEFAULT_LOCATION_NAME_AT_READ);
+            .locationNameAtRead(DEFAULT_LOCATION_NAME_AT_READ)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         RfidReaderTerminal rfidReaderTerminal;
         if (TestUtil.findAll(em, RfidReaderTerminal.class).isEmpty()) {
@@ -188,7 +204,11 @@ class RfidReadRecordResourceIT {
             .processingStatus(UPDATED_PROCESSING_STATUS)
             .processingMessage(UPDATED_PROCESSING_MESSAGE)
             .trackingStatusSnapshot(UPDATED_TRACKING_STATUS_SNAPSHOT)
-            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ);
+            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         RfidReaderTerminal rfidReaderTerminal;
         if (TestUtil.findAll(em, RfidReaderTerminal.class).isEmpty()) {
@@ -366,7 +386,11 @@ class RfidReadRecordResourceIT {
             .andExpect(jsonPath("$.[*].processingStatus").value(hasItem(DEFAULT_PROCESSING_STATUS.toString())))
             .andExpect(jsonPath("$.[*].processingMessage").value(hasItem(DEFAULT_PROCESSING_MESSAGE)))
             .andExpect(jsonPath("$.[*].trackingStatusSnapshot").value(hasItem(DEFAULT_TRACKING_STATUS_SNAPSHOT.toString())))
-            .andExpect(jsonPath("$.[*].locationNameAtRead").value(hasItem(DEFAULT_LOCATION_NAME_AT_READ)));
+            .andExpect(jsonPath("$.[*].locationNameAtRead").value(hasItem(DEFAULT_LOCATION_NAME_AT_READ)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -410,7 +434,11 @@ class RfidReadRecordResourceIT {
             .andExpect(jsonPath("$.processingStatus").value(DEFAULT_PROCESSING_STATUS.toString()))
             .andExpect(jsonPath("$.processingMessage").value(DEFAULT_PROCESSING_MESSAGE))
             .andExpect(jsonPath("$.trackingStatusSnapshot").value(DEFAULT_TRACKING_STATUS_SNAPSHOT.toString()))
-            .andExpect(jsonPath("$.locationNameAtRead").value(DEFAULT_LOCATION_NAME_AT_READ));
+            .andExpect(jsonPath("$.locationNameAtRead").value(DEFAULT_LOCATION_NAME_AT_READ))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1175,6 +1203,190 @@ class RfidReadRecordResourceIT {
 
     @Test
     @Transactional
+    void getAllRfidReadRecordsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdBy equals to
+        defaultRfidReadRecordFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdBy in
+        defaultRfidReadRecordFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdBy is not null
+        defaultRfidReadRecordFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdBy contains
+        defaultRfidReadRecordFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdBy does not contain
+        defaultRfidReadRecordFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdDate equals to
+        defaultRfidReadRecordFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdDate in
+        defaultRfidReadRecordFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where createdDate is not null
+        defaultRfidReadRecordFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedBy equals to
+        defaultRfidReadRecordFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedBy in
+        defaultRfidReadRecordFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedBy is not null
+        defaultRfidReadRecordFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedBy contains
+        defaultRfidReadRecordFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedBy does not contain
+        defaultRfidReadRecordFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedDate equals to
+        defaultRfidReadRecordFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedDate in
+        defaultRfidReadRecordFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidReadRecordsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidReadRecord = rfidReadRecordRepository.saveAndFlush(rfidReadRecord);
+
+        // Get all the rfidReadRecordList where lastModifiedDate is not null
+        defaultRfidReadRecordFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllRfidReadRecordsByRfidTagIsEqualToSomething() throws Exception {
         RfidTag rfidTag;
         if (TestUtil.findAll(em, RfidTag.class).isEmpty()) {
@@ -1353,7 +1565,11 @@ class RfidReadRecordResourceIT {
             .andExpect(jsonPath("$.[*].processingStatus").value(hasItem(DEFAULT_PROCESSING_STATUS.toString())))
             .andExpect(jsonPath("$.[*].processingMessage").value(hasItem(DEFAULT_PROCESSING_MESSAGE)))
             .andExpect(jsonPath("$.[*].trackingStatusSnapshot").value(hasItem(DEFAULT_TRACKING_STATUS_SNAPSHOT.toString())))
-            .andExpect(jsonPath("$.[*].locationNameAtRead").value(hasItem(DEFAULT_LOCATION_NAME_AT_READ)));
+            .andExpect(jsonPath("$.[*].locationNameAtRead").value(hasItem(DEFAULT_LOCATION_NAME_AT_READ)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restRfidReadRecordMockMvc
@@ -1414,7 +1630,11 @@ class RfidReadRecordResourceIT {
             .processingStatus(UPDATED_PROCESSING_STATUS)
             .processingMessage(UPDATED_PROCESSING_MESSAGE)
             .trackingStatusSnapshot(UPDATED_TRACKING_STATUS_SNAPSHOT)
-            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ);
+            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         RfidReadRecordDTO rfidReadRecordDTO = rfidReadRecordMapper.toDto(updatedRfidReadRecord);
 
         restRfidReadRecordMockMvc
@@ -1510,7 +1730,8 @@ class RfidReadRecordResourceIT {
             .readAt(UPDATED_READ_AT)
             .signalStrength(UPDATED_SIGNAL_STRENGTH)
             .rawPayload(UPDATED_RAW_PAYLOAD)
-            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ);
+            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restRfidReadRecordMockMvc
             .perform(
@@ -1554,7 +1775,11 @@ class RfidReadRecordResourceIT {
             .processingStatus(UPDATED_PROCESSING_STATUS)
             .processingMessage(UPDATED_PROCESSING_MESSAGE)
             .trackingStatusSnapshot(UPDATED_TRACKING_STATUS_SNAPSHOT)
-            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ);
+            .locationNameAtRead(UPDATED_LOCATION_NAME_AT_READ)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRfidReadRecordMockMvc
             .perform(

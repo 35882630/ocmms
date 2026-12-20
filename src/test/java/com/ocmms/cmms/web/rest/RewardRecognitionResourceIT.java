@@ -17,6 +17,7 @@ import com.ocmms.cmms.service.RewardRecognitionService;
 import com.ocmms.cmms.service.dto.RewardRecognitionDTO;
 import com.ocmms.cmms.service.mapper.RewardRecognitionMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -59,6 +60,18 @@ class RewardRecognitionResourceIT {
 
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/reward-recognitions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -103,7 +116,11 @@ class RewardRecognitionResourceIT {
             .department(DEFAULT_DEPARTMENT)
             .avatar(DEFAULT_AVATAR)
             .enabled(DEFAULT_ENABLED)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -118,7 +135,11 @@ class RewardRecognitionResourceIT {
             .department(UPDATED_DEPARTMENT)
             .avatar(UPDATED_AVATAR)
             .enabled(UPDATED_ENABLED)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -192,7 +213,11 @@ class RewardRecognitionResourceIT {
             .andExpect(jsonPath("$.[*].department").value(hasItem(DEFAULT_DEPARTMENT)))
             .andExpect(jsonPath("$.[*].avatar").value(hasItem(DEFAULT_AVATAR)))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -228,7 +253,11 @@ class RewardRecognitionResourceIT {
             .andExpect(jsonPath("$.department").value(DEFAULT_DEPARTMENT))
             .andExpect(jsonPath("$.avatar").value(DEFAULT_AVATAR))
             .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -490,6 +519,193 @@ class RewardRecognitionResourceIT {
 
     @Test
     @Transactional
+    void getAllRewardRecognitionsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdBy equals to
+        defaultRewardRecognitionFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdBy in
+        defaultRewardRecognitionFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdBy is not null
+        defaultRewardRecognitionFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdBy contains
+        defaultRewardRecognitionFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdBy does not contain
+        defaultRewardRecognitionFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdDate equals to
+        defaultRewardRecognitionFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdDate in
+        defaultRewardRecognitionFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where createdDate is not null
+        defaultRewardRecognitionFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedBy equals to
+        defaultRewardRecognitionFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedBy in
+        defaultRewardRecognitionFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedBy is not null
+        defaultRewardRecognitionFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedBy contains
+        defaultRewardRecognitionFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedBy does not contain
+        defaultRewardRecognitionFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedDate equals to
+        defaultRewardRecognitionFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedDate in
+        defaultRewardRecognitionFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRewardRecognitionsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRewardRecognition = rewardRecognitionRepository.saveAndFlush(rewardRecognition);
+
+        // Get all the rewardRecognitionList where lastModifiedDate is not null
+        defaultRewardRecognitionFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllRewardRecognitionsByMemberIsEqualToSomething() throws Exception {
         OrganizationMember member;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -550,7 +766,11 @@ class RewardRecognitionResourceIT {
             .andExpect(jsonPath("$.[*].department").value(hasItem(DEFAULT_DEPARTMENT)))
             .andExpect(jsonPath("$.[*].avatar").value(hasItem(DEFAULT_AVATAR)))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restRewardRecognitionMockMvc
@@ -603,7 +823,11 @@ class RewardRecognitionResourceIT {
             .department(UPDATED_DEPARTMENT)
             .avatar(UPDATED_AVATAR)
             .enabled(UPDATED_ENABLED)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         RewardRecognitionDTO rewardRecognitionDTO = rewardRecognitionMapper.toDto(updatedRewardRecognition);
 
         restRewardRecognitionMockMvc
@@ -693,7 +917,7 @@ class RewardRecognitionResourceIT {
         RewardRecognition partialUpdatedRewardRecognition = new RewardRecognition();
         partialUpdatedRewardRecognition.setId(rewardRecognition.getId());
 
-        partialUpdatedRewardRecognition.memo(UPDATED_MEMO);
+        partialUpdatedRewardRecognition.memo(UPDATED_MEMO).createdDate(UPDATED_CREATED_DATE);
 
         restRewardRecognitionMockMvc
             .perform(
@@ -729,7 +953,11 @@ class RewardRecognitionResourceIT {
             .department(UPDATED_DEPARTMENT)
             .avatar(UPDATED_AVATAR)
             .enabled(UPDATED_ENABLED)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRewardRecognitionMockMvc
             .perform(

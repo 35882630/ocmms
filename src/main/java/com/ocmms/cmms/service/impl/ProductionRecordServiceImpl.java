@@ -46,6 +46,7 @@ public class ProductionRecordServiceImpl implements ProductionRecordService {
     public ProductionRecordDTO update(ProductionRecordDTO productionRecordDTO) {
         LOG.debug("Request to update ProductionRecord : {}", productionRecordDTO);
         ProductionRecord productionRecord = productionRecordMapper.toEntity(productionRecordDTO);
+        productionRecord.setIsPersisted();
         productionRecord = productionRecordRepository.save(productionRecord);
         return productionRecordMapper.toDto(productionRecord);
     }

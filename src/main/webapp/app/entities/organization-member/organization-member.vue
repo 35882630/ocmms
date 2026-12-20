@@ -32,13 +32,13 @@
               <span>{{ t$('global.field.id') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="id"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('personId')">
+              <span>{{ t$('ocmmsApp.organizationMember.personId') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="personId"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('department')">
               <span>{{ t$('ocmmsApp.organizationMember.department') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="department"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('personnelId')">
-              <span>{{ t$('ocmmsApp.organizationMember.personnelId') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="personnelId"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('fullName')">
               <span>{{ t$('ocmmsApp.organizationMember.fullName') }}</span>
@@ -64,13 +64,29 @@
               <span>{{ t$('ocmmsApp.organizationMember.memberType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memberType"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.organizationMember.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.organizationMember.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.organizationMember.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.organizationMember.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('user.login')">
               <span>{{ t$('ocmmsApp.organizationMember.user') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="user.login"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('organization.description')">
+            <th scope="col" @click="changeOrder('organization.orgName')">
               <span>{{ t$('ocmmsApp.organizationMember.organization') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -82,21 +98,25 @@
                 organizationMember.id
               }}</router-link>
             </td>
+            <td>{{ organizationMember.personId }}</td>
             <td>{{ organizationMember.department }}</td>
-            <td>{{ organizationMember.personnelId }}</td>
             <td>{{ organizationMember.fullName }}</td>
             <td>{{ organizationMember.phone }}</td>
             <td>{{ formatDateShort(organizationMember.enrollmentDate) || '' }}</td>
             <td>{{ formatDateShort(organizationMember.resignationDate) || '' }}</td>
             <td>{{ organizationMember.memo }}</td>
             <td>{{ t$('ocmmsApp.MemberType.' + organizationMember.memberType) }}</td>
+            <td>{{ organizationMember.createdBy }}</td>
+            <td>{{ formatDateShort(organizationMember.createdDate) || '' }}</td>
+            <td>{{ organizationMember.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(organizationMember.lastModifiedDate) || '' }}</td>
             <td>
               {{ organizationMember.user ? organizationMember.user.login : '' }}
             </td>
             <td>
               <div v-if="organizationMember.organization">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: organizationMember.organization.id } }">{{
-                  organizationMember.organization.description
+                  organizationMember.organization.orgName
                 }}</router-link>
               </div>
             </td>

@@ -78,6 +78,10 @@ class DashboardTopicCriteriaTest {
         dashboardTopicCriteria.topic();
         dashboardTopicCriteria.enabled();
         dashboardTopicCriteria.cronExpression();
+        dashboardTopicCriteria.createdBy();
+        dashboardTopicCriteria.createdDate();
+        dashboardTopicCriteria.lastModifiedBy();
+        dashboardTopicCriteria.lastModifiedDate();
         dashboardTopicCriteria.distinct();
     }
 
@@ -91,6 +95,10 @@ class DashboardTopicCriteriaTest {
                 condition.apply(criteria.getTopic()) &&
                 condition.apply(criteria.getEnabled()) &&
                 condition.apply(criteria.getCronExpression()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -109,6 +117,10 @@ class DashboardTopicCriteriaTest {
                 condition.apply(criteria.getTopic(), copy.getTopic()) &&
                 condition.apply(criteria.getEnabled(), copy.getEnabled()) &&
                 condition.apply(criteria.getCronExpression(), copy.getCronExpression()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

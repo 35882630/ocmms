@@ -19,6 +19,7 @@ import com.ocmms.cmms.service.dto.ProcessAlarmDefinitionDTO;
 import com.ocmms.cmms.service.mapper.ProcessAlarmDefinitionMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -100,6 +101,18 @@ class ProcessAlarmDefinitionResourceIT {
     private static final String DEFAULT_ALARM_ACTION = "AAAAAAAAAA";
     private static final String UPDATED_ALARM_ACTION = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/process-alarm-definitions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -153,7 +166,11 @@ class ProcessAlarmDefinitionResourceIT {
             .interlockAction(DEFAULT_INTERLOCK_ACTION)
             .recommendAction(DEFAULT_RECOMMEND_ACTION)
             .memo(DEFAULT_MEMO)
-            .alarmAction(DEFAULT_ALARM_ACTION);
+            .alarmAction(DEFAULT_ALARM_ACTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -178,7 +195,11 @@ class ProcessAlarmDefinitionResourceIT {
             .interlockAction(UPDATED_INTERLOCK_ACTION)
             .recommendAction(UPDATED_RECOMMEND_ACTION)
             .memo(UPDATED_MEMO)
-            .alarmAction(UPDATED_ALARM_ACTION);
+            .alarmAction(UPDATED_ALARM_ACTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -267,7 +288,11 @@ class ProcessAlarmDefinitionResourceIT {
             .andExpect(jsonPath("$.[*].interlockAction").value(hasItem(DEFAULT_INTERLOCK_ACTION)))
             .andExpect(jsonPath("$.[*].recommendAction").value(hasItem(DEFAULT_RECOMMEND_ACTION)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].alarmAction").value(hasItem(DEFAULT_ALARM_ACTION)));
+            .andExpect(jsonPath("$.[*].alarmAction").value(hasItem(DEFAULT_ALARM_ACTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -313,7 +338,11 @@ class ProcessAlarmDefinitionResourceIT {
             .andExpect(jsonPath("$.interlockAction").value(DEFAULT_INTERLOCK_ACTION))
             .andExpect(jsonPath("$.recommendAction").value(DEFAULT_RECOMMEND_ACTION))
             .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
-            .andExpect(jsonPath("$.alarmAction").value(DEFAULT_ALARM_ACTION));
+            .andExpect(jsonPath("$.alarmAction").value(DEFAULT_ALARM_ACTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1357,6 +1386,193 @@ class ProcessAlarmDefinitionResourceIT {
 
     @Test
     @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdBy equals to
+        defaultProcessAlarmDefinitionFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdBy in
+        defaultProcessAlarmDefinitionFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdBy is not null
+        defaultProcessAlarmDefinitionFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdBy contains
+        defaultProcessAlarmDefinitionFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdBy does not contain
+        defaultProcessAlarmDefinitionFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdDate equals to
+        defaultProcessAlarmDefinitionFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdDate in
+        defaultProcessAlarmDefinitionFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where createdDate is not null
+        defaultProcessAlarmDefinitionFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedBy equals to
+        defaultProcessAlarmDefinitionFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedBy in
+        defaultProcessAlarmDefinitionFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedBy is not null
+        defaultProcessAlarmDefinitionFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedBy contains
+        defaultProcessAlarmDefinitionFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedBy does not contain
+        defaultProcessAlarmDefinitionFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedDate equals to
+        defaultProcessAlarmDefinitionFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedDate in
+        defaultProcessAlarmDefinitionFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProcessAlarmDefinitionsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProcessAlarmDefinition = processAlarmDefinitionRepository.saveAndFlush(processAlarmDefinition);
+
+        // Get all the processAlarmDefinitionList where lastModifiedDate is not null
+        defaultProcessAlarmDefinitionFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProcessAlarmDefinitionsByOtDeviceIsEqualToSomething() throws Exception {
         OtDevice otDevice;
         if (TestUtil.findAll(em, OtDevice.class).isEmpty()) {
@@ -1427,7 +1643,11 @@ class ProcessAlarmDefinitionResourceIT {
             .andExpect(jsonPath("$.[*].interlockAction").value(hasItem(DEFAULT_INTERLOCK_ACTION)))
             .andExpect(jsonPath("$.[*].recommendAction").value(hasItem(DEFAULT_RECOMMEND_ACTION)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].alarmAction").value(hasItem(DEFAULT_ALARM_ACTION)));
+            .andExpect(jsonPath("$.[*].alarmAction").value(hasItem(DEFAULT_ALARM_ACTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProcessAlarmDefinitionMockMvc
@@ -1492,7 +1712,11 @@ class ProcessAlarmDefinitionResourceIT {
             .interlockAction(UPDATED_INTERLOCK_ACTION)
             .recommendAction(UPDATED_RECOMMEND_ACTION)
             .memo(UPDATED_MEMO)
-            .alarmAction(UPDATED_ALARM_ACTION);
+            .alarmAction(UPDATED_ALARM_ACTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProcessAlarmDefinitionDTO processAlarmDefinitionDTO = processAlarmDefinitionMapper.toDto(updatedProcessAlarmDefinition);
 
         restProcessAlarmDefinitionMockMvc
@@ -1589,7 +1813,9 @@ class ProcessAlarmDefinitionResourceIT {
             .onDelay(UPDATED_ON_DELAY)
             .alarmGroup(UPDATED_ALARM_GROUP)
             .interlockAction(UPDATED_INTERLOCK_ACTION)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProcessAlarmDefinitionMockMvc
             .perform(
@@ -1635,7 +1861,11 @@ class ProcessAlarmDefinitionResourceIT {
             .interlockAction(UPDATED_INTERLOCK_ACTION)
             .recommendAction(UPDATED_RECOMMEND_ACTION)
             .memo(UPDATED_MEMO)
-            .alarmAction(UPDATED_ALARM_ACTION);
+            .alarmAction(UPDATED_ALARM_ACTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProcessAlarmDefinitionMockMvc
             .perform(

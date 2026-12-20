@@ -86,6 +86,14 @@ public class LeaveRequestCriteria implements Serializable, Criteria {
 
     private StringFilter decisionComment;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter requestorId;
 
     private LongFilter approverId;
@@ -108,6 +116,10 @@ public class LeaveRequestCriteria implements Serializable, Criteria {
         this.status = other.optionalStatus().map(LeaveRequestStatusFilter::copy).orElse(null);
         this.submittedAt = other.optionalSubmittedAt().map(ZonedDateTimeFilter::copy).orElse(null);
         this.decisionComment = other.optionalDecisionComment().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.requestorId = other.optionalRequestorId().map(LongFilter::copy).orElse(null);
         this.approverId = other.optionalApproverId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -365,6 +377,82 @@ public class LeaveRequestCriteria implements Serializable, Criteria {
         this.decisionComment = decisionComment;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getRequestorId() {
         return requestorId;
     }
@@ -445,6 +533,10 @@ public class LeaveRequestCriteria implements Serializable, Criteria {
             Objects.equals(status, that.status) &&
             Objects.equals(submittedAt, that.submittedAt) &&
             Objects.equals(decisionComment, that.decisionComment) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(requestorId, that.requestorId) &&
             Objects.equals(approverId, that.approverId) &&
             Objects.equals(distinct, that.distinct)
@@ -467,6 +559,10 @@ public class LeaveRequestCriteria implements Serializable, Criteria {
             status,
             submittedAt,
             decisionComment,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             requestorId,
             approverId,
             distinct
@@ -490,6 +586,10 @@ public class LeaveRequestCriteria implements Serializable, Criteria {
             optionalStatus().map(f -> "status=" + f + ", ").orElse("") +
             optionalSubmittedAt().map(f -> "submittedAt=" + f + ", ").orElse("") +
             optionalDecisionComment().map(f -> "decisionComment=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalRequestorId().map(f -> "requestorId=" + f + ", ").orElse("") +
             optionalApproverId().map(f -> "approverId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

@@ -44,6 +44,22 @@
               <span>{{ t$('ocmmsApp.totalFinishedGoods.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.totalFinishedGoods.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.totalFinishedGoods.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.totalFinishedGoods.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.totalFinishedGoods.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('uom.measurement')">
               <span>{{ t$('ocmmsApp.totalFinishedGoods.uom') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="uom.measurement"></jhi-sort-indicator>
@@ -69,6 +85,10 @@
             <td>{{ formatDateShort(totalFinishedGoods.dataRecordTime) || '' }}</td>
             <td>{{ totalFinishedGoods.resultValue }}</td>
             <td>{{ totalFinishedGoods.memo }}</td>
+            <td>{{ totalFinishedGoods.createdBy }}</td>
+            <td>{{ formatDateShort(totalFinishedGoods.createdDate) || '' }}</td>
+            <td>{{ totalFinishedGoods.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(totalFinishedGoods.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="totalFinishedGoods.uom">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: totalFinishedGoods.uom.id } }">{{

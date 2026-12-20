@@ -43,6 +43,8 @@ export default defineComponent({
       try {
         const res = await shiftAssignmentService().find(shiftAssignmentId);
         res.assignedAt = new Date(res.assignedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         shiftAssignment.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -82,6 +84,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       schedule: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

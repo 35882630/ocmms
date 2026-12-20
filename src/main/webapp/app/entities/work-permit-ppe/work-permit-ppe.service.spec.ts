@@ -34,12 +34,17 @@ describe('Service Tests', () => {
     beforeEach(() => {
       service = new WorkPermitPpeService();
       currentDate = new Date();
-      elemDefault = new WorkPermitPpe(123, 0, false, 'AAAAAAA', currentDate);
+      elemDefault = new WorkPermitPpe(123, 0, false, 'AAAAAAA', currentDate, 'AAAAAAA', currentDate, 'AAAAAAA', currentDate);
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { verifiedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        const returnedFromService = {
+          verifiedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -58,8 +63,14 @@ describe('Service Tests', () => {
       });
 
       it('should create a WorkPermitPpe', async () => {
-        const returnedFromService = { id: 123, verifiedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
-        const expected = { verifiedAt: currentDate, ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          verifiedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { verifiedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -84,10 +95,14 @@ describe('Service Tests', () => {
           verified: true,
           verificationNote: 'BBBBBB',
           verifiedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { verifiedAt: currentDate, ...returnedFromService };
+        const expected = { verifiedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -107,10 +122,14 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a WorkPermitPpe', async () => {
-        const patchObject = { ...new WorkPermitPpe() };
+        const patchObject = {
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...new WorkPermitPpe(),
+        };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { verifiedAt: currentDate, ...returnedFromService };
+        const expected = { verifiedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -135,9 +154,13 @@ describe('Service Tests', () => {
           verified: true,
           verificationNote: 'BBBBBB',
           verifiedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { verifiedAt: currentDate, ...returnedFromService };
+        const expected = { verifiedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

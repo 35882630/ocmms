@@ -21,6 +21,10 @@
       "dataRecordTime": "Data Record Time",
       "resultValue": "Result Value",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "uom": "Uom",
       "dashboardSubTopic": "Dashboard Sub Topic"
     }

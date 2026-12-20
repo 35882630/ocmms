@@ -92,6 +92,10 @@ public class UtilityMeterQueryService extends QueryService<UtilityMeter> {
                     buildRangeSpecification(criteria.getInstallationDate(), UtilityMeter_.installationDate),
                     buildSpecification(criteria.getActive(), UtilityMeter_.active),
                     buildRangeSpecification(criteria.getLastReadingAt(), UtilityMeter_.lastReadingAt),
+                    buildStringSpecification(criteria.getCreatedBy(), UtilityMeter_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), UtilityMeter_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), UtilityMeter_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), UtilityMeter_.lastModifiedDate),
                     buildSpecification(criteria.getUnitId(), root -> root.join(UtilityMeter_.unit, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getPlantSectionId(), root ->
                         root.join(UtilityMeter_.plantSection, JoinType.LEFT).get(PlantSection_.id)

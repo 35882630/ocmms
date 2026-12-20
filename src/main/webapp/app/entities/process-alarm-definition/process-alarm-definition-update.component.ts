@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import EquipmentService from '@/entities/equipment/equipment.service';
 import OtDeviceService from '@/entities/ot-device/ot-device.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IEquipment } from '@/shared/model/equipment.model';
 import { type IOtDevice } from '@/shared/model/ot-device.model';
 import { type IProcessAlarmDefinition, ProcessAlarmDefinition } from '@/shared/model/process-alarm-definition.model';
@@ -40,6 +40,8 @@ export default defineComponent({
     const retrieveProcessAlarmDefinition = async processAlarmDefinitionId => {
       try {
         const res = await processAlarmDefinitionService().find(processAlarmDefinitionId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         processAlarmDefinition.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -83,6 +85,10 @@ export default defineComponent({
       recommendAction: {},
       memo: {},
       alarmAction: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       otDevice: {},
       equipment: {},
     };
@@ -99,6 +105,7 @@ export default defineComponent({
       otDevices,
       equipments,
       v$,
+      ...useDateFormat({ entityRef: processAlarmDefinition }),
       t$,
     };
   },

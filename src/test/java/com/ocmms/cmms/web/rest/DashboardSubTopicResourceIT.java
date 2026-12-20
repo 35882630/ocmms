@@ -20,6 +20,7 @@ import com.ocmms.cmms.service.DashboardSubTopicService;
 import com.ocmms.cmms.service.dto.DashboardSubTopicDTO;
 import com.ocmms.cmms.service.mapper.DashboardSubTopicMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -89,6 +90,18 @@ class DashboardSubTopicResourceIT {
     private static final ChartType DEFAULT_CHART_TYPE = ChartType.LINE;
     private static final ChartType UPDATED_CHART_TYPE = ChartType.BAR;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/dashboard-sub-topics";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -140,7 +153,11 @@ class DashboardSubTopicResourceIT {
             .enabled(DEFAULT_ENABLED)
             .serviceClass(DEFAULT_SERVICE_CLASS)
             .periodType(DEFAULT_PERIOD_TYPE)
-            .chartType(DEFAULT_CHART_TYPE);
+            .chartType(DEFAULT_CHART_TYPE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -163,7 +180,11 @@ class DashboardSubTopicResourceIT {
             .enabled(UPDATED_ENABLED)
             .serviceClass(UPDATED_SERVICE_CLASS)
             .periodType(UPDATED_PERIOD_TYPE)
-            .chartType(UPDATED_CHART_TYPE);
+            .chartType(UPDATED_CHART_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -245,7 +266,11 @@ class DashboardSubTopicResourceIT {
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
             .andExpect(jsonPath("$.[*].serviceClass").value(hasItem(DEFAULT_SERVICE_CLASS)))
             .andExpect(jsonPath("$.[*].periodType").value(hasItem(DEFAULT_PERIOD_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].chartType").value(hasItem(DEFAULT_CHART_TYPE.toString())));
+            .andExpect(jsonPath("$.[*].chartType").value(hasItem(DEFAULT_CHART_TYPE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -289,7 +314,11 @@ class DashboardSubTopicResourceIT {
             .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
             .andExpect(jsonPath("$.serviceClass").value(DEFAULT_SERVICE_CLASS))
             .andExpect(jsonPath("$.periodType").value(DEFAULT_PERIOD_TYPE.toString()))
-            .andExpect(jsonPath("$.chartType").value(DEFAULT_CHART_TYPE.toString()));
+            .andExpect(jsonPath("$.chartType").value(DEFAULT_CHART_TYPE.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -981,6 +1010,193 @@ class DashboardSubTopicResourceIT {
 
     @Test
     @Transactional
+    void getAllDashboardSubTopicsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdBy equals to
+        defaultDashboardSubTopicFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdBy in
+        defaultDashboardSubTopicFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdBy is not null
+        defaultDashboardSubTopicFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdBy contains
+        defaultDashboardSubTopicFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdBy does not contain
+        defaultDashboardSubTopicFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdDate equals to
+        defaultDashboardSubTopicFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdDate in
+        defaultDashboardSubTopicFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where createdDate is not null
+        defaultDashboardSubTopicFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedBy equals to
+        defaultDashboardSubTopicFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedBy in
+        defaultDashboardSubTopicFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedBy is not null
+        defaultDashboardSubTopicFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedBy contains
+        defaultDashboardSubTopicFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedBy does not contain
+        defaultDashboardSubTopicFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedDate equals to
+        defaultDashboardSubTopicFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedDate in
+        defaultDashboardSubTopicFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardSubTopicsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardSubTopic = dashboardSubTopicRepository.saveAndFlush(dashboardSubTopic);
+
+        // Get all the dashboardSubTopicList where lastModifiedDate is not null
+        defaultDashboardSubTopicFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllDashboardSubTopicsByDashboardTopicIsEqualToSomething() throws Exception {
         DashboardTopic dashboardTopic;
         if (TestUtil.findAll(em, DashboardTopic.class).isEmpty()) {
@@ -1071,7 +1287,11 @@ class DashboardSubTopicResourceIT {
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
             .andExpect(jsonPath("$.[*].serviceClass").value(hasItem(DEFAULT_SERVICE_CLASS)))
             .andExpect(jsonPath("$.[*].periodType").value(hasItem(DEFAULT_PERIOD_TYPE.toString())))
-            .andExpect(jsonPath("$.[*].chartType").value(hasItem(DEFAULT_CHART_TYPE.toString())));
+            .andExpect(jsonPath("$.[*].chartType").value(hasItem(DEFAULT_CHART_TYPE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restDashboardSubTopicMockMvc
@@ -1132,7 +1352,11 @@ class DashboardSubTopicResourceIT {
             .enabled(UPDATED_ENABLED)
             .serviceClass(UPDATED_SERVICE_CLASS)
             .periodType(UPDATED_PERIOD_TYPE)
-            .chartType(UPDATED_CHART_TYPE);
+            .chartType(UPDATED_CHART_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DashboardSubTopicDTO dashboardSubTopicDTO = dashboardSubTopicMapper.toDto(updatedDashboardSubTopic);
 
         restDashboardSubTopicMockMvc
@@ -1230,7 +1454,9 @@ class DashboardSubTopicResourceIT {
             .legend(UPDATED_LEGEND)
             .enabled(UPDATED_ENABLED)
             .serviceClass(UPDATED_SERVICE_CLASS)
-            .chartType(UPDATED_CHART_TYPE);
+            .chartType(UPDATED_CHART_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDashboardSubTopicMockMvc
             .perform(
@@ -1274,7 +1500,11 @@ class DashboardSubTopicResourceIT {
             .enabled(UPDATED_ENABLED)
             .serviceClass(UPDATED_SERVICE_CLASS)
             .periodType(UPDATED_PERIOD_TYPE)
-            .chartType(UPDATED_CHART_TYPE);
+            .chartType(UPDATED_CHART_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDashboardSubTopicMockMvc
             .perform(

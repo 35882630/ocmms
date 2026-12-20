@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ILiftingWorkPermit } from '@/shared/model/lifting-work-permit.model';
 
 import LiftingWorkPermitService from './lifting-work-permit.service';
@@ -10,6 +11,7 @@ import LiftingWorkPermitService from './lifting-work-permit.service';
 export default defineComponent({
   name: 'LiftingWorkPermitDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const liftingWorkPermitService = inject('liftingWorkPermitService', () => new LiftingWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       liftingWorkPermit,
 
       previousState,

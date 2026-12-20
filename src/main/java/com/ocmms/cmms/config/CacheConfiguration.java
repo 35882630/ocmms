@@ -191,6 +191,27 @@ public class CacheConfiguration {
             createCache(cm, com.ocmms.cmms.domain.MaintenanceExecutionItem.class.getName());
             createCache(cm, com.ocmms.cmms.domain.FixedAssetInventory.class.getName());
             createCache(cm, com.ocmms.cmms.domain.FixedAssetInventoryItem.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.Organization.class.getName() + ".childOrganizationses");
+            createCache(cm, com.ocmms.cmms.domain.FunctionalLocation.class.getName() + ".workTasks");
+            createCache(cm, com.ocmms.cmms.domain.MaterialInventory.class.getName() + ".materialInstocks");
+            createCache(cm, com.ocmms.cmms.domain.ProcurementInformation.class.getName() + ".materialInstocks");
+            createCache(cm, com.ocmms.cmms.domain.Equipment.class.getName() + ".workTasks");
+            createCache(cm, com.ocmms.cmms.domain.WorkTask.class.getName() + ".functionalLocations");
+            createCache(cm, com.ocmms.cmms.domain.WorkTask.class.getName() + ".equipments");
+            createCache(cm, com.ocmms.cmms.domain.MaterialStockBalance.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialStockDocument.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialStockLine.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialStockReconciliation.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.StockLocation.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.DashboardCarousel.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MenuItem.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MenuItem.class.getName() + ".menuItemses");
+            createCache(cm, com.ocmms.cmms.domain.TableColumn.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.LanguageTranslation.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialInstock.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialOutstock.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialInventoryCount.class.getName());
+            createCache(cm, com.ocmms.cmms.domain.MaterialInventoryCountItem.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

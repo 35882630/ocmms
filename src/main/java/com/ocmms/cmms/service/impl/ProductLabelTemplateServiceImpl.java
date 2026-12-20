@@ -46,6 +46,7 @@ public class ProductLabelTemplateServiceImpl implements ProductLabelTemplateServ
     public ProductLabelTemplateDTO update(ProductLabelTemplateDTO productLabelTemplateDTO) {
         LOG.debug("Request to update ProductLabelTemplate : {}", productLabelTemplateDTO);
         ProductLabelTemplate productLabelTemplate = productLabelTemplateMapper.toEntity(productLabelTemplateDTO);
+        productLabelTemplate.setIsPersisted();
         productLabelTemplate = productLabelTemplateRepository.save(productLabelTemplate);
         return productLabelTemplateMapper.toDto(productLabelTemplate);
     }

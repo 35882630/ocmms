@@ -80,7 +80,11 @@ public class WorkTaskPriorityQueryService extends QueryService<WorkTaskPriority>
                     buildStringSpecification(criteria.getPriority(), WorkTaskPriority_.priority),
                     buildStringSpecification(criteria.getSchedule(), WorkTaskPriority_.schedule),
                     buildStringSpecification(criteria.getComplete(), WorkTaskPriority_.complete),
-                    buildStringSpecification(criteria.getDescription(), WorkTaskPriority_.description)
+                    buildStringSpecification(criteria.getDescription(), WorkTaskPriority_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkTaskPriority_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkTaskPriority_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkTaskPriority_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkTaskPriority_.lastModifiedDate)
                 )
             );
         }

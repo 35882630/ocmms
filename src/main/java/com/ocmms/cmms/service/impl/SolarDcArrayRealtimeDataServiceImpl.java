@@ -46,6 +46,7 @@ public class SolarDcArrayRealtimeDataServiceImpl implements SolarDcArrayRealtime
     public SolarDcArrayRealtimeDataDTO update(SolarDcArrayRealtimeDataDTO solarDcArrayRealtimeDataDTO) {
         LOG.debug("Request to update SolarDcArrayRealtimeData : {}", solarDcArrayRealtimeDataDTO);
         SolarDcArrayRealtimeData solarDcArrayRealtimeData = solarDcArrayRealtimeDataMapper.toEntity(solarDcArrayRealtimeDataDTO);
+        solarDcArrayRealtimeData.setIsPersisted();
         solarDcArrayRealtimeData = solarDcArrayRealtimeDataRepository.save(solarDcArrayRealtimeData);
         return solarDcArrayRealtimeDataMapper.toDto(solarDcArrayRealtimeData);
     }

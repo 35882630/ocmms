@@ -93,6 +93,10 @@ public class ElectricityIntensityQueryService extends QueryService<ElectricityIn
                     buildRangeSpecification(criteria.getPeriodEnd(), ElectricityIntensity_.periodEnd),
                     buildRangeSpecification(criteria.getConsumptionKwh(), ElectricityIntensity_.consumptionKwh),
                     buildRangeSpecification(criteria.getProductionQuantity(), ElectricityIntensity_.productionQuantity),
+                    buildStringSpecification(criteria.getCreatedBy(), ElectricityIntensity_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ElectricityIntensity_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ElectricityIntensity_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ElectricityIntensity_.lastModifiedDate),
                     buildSpecification(criteria.getPlantSectionId(), root ->
                         root.join(ElectricityIntensity_.plantSection, JoinType.LEFT).get(PlantSection_.id)
                     ),

@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { AccessControlDoor, type IAccessControlDoor } from '@/shared/model/access-control-door.model';
 import { DoorFunctionType } from '@/shared/model/enumerations/door-function-type.model';
 
@@ -30,6 +30,8 @@ export default defineComponent({
     const retrieveAccessControlDoor = async accessControlDoorId => {
       try {
         const res = await accessControlDoorService().find(accessControlDoorId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         accessControlDoor.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -49,6 +51,10 @@ export default defineComponent({
       description: {},
       functionType: {},
       inAndOutType: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, accessControlDoor as any);
     v$.value.$validate();
@@ -62,6 +68,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: accessControlDoor }),
       t$,
     };
   },

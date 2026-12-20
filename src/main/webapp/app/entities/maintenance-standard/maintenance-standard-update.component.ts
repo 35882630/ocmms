@@ -36,6 +36,8 @@ export default defineComponent({
       try {
         const res = await maintenanceStandardService().find(maintenanceStandardId);
         res.approvedAt = new Date(res.approvedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         maintenanceStandard.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -75,6 +77,10 @@ export default defineComponent({
       validTo: {},
       approvedAt: {},
       notes: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, maintenanceStandard as any);
     v$.value.$validate();

@@ -66,6 +66,14 @@ public class DocumentVersionCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter createdAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter documentId;
 
     private LongFilter uploadedById;
@@ -87,6 +95,10 @@ public class DocumentVersionCriteria implements Serializable, Criteria {
         this.sha256 = other.optionalSha256().map(StringFilter::copy).orElse(null);
         this.changeSummary = other.optionalChangeSummary().map(StringFilter::copy).orElse(null);
         this.createdAt = other.optionalCreatedAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.documentId = other.optionalDocumentId().map(LongFilter::copy).orElse(null);
         this.uploadedById = other.optionalUploadedById().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -325,6 +337,82 @@ public class DocumentVersionCriteria implements Serializable, Criteria {
         this.createdAt = createdAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getDocumentId() {
         return documentId;
     }
@@ -404,6 +492,10 @@ public class DocumentVersionCriteria implements Serializable, Criteria {
             Objects.equals(sha256, that.sha256) &&
             Objects.equals(changeSummary, that.changeSummary) &&
             Objects.equals(createdAt, that.createdAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(documentId, that.documentId) &&
             Objects.equals(uploadedById, that.uploadedById) &&
             Objects.equals(distinct, that.distinct)
@@ -425,6 +517,10 @@ public class DocumentVersionCriteria implements Serializable, Criteria {
             sha256,
             changeSummary,
             createdAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             documentId,
             uploadedById,
             distinct
@@ -447,6 +543,10 @@ public class DocumentVersionCriteria implements Serializable, Criteria {
             optionalSha256().map(f -> "sha256=" + f + ", ").orElse("") +
             optionalChangeSummary().map(f -> "changeSummary=" + f + ", ").orElse("") +
             optionalCreatedAt().map(f -> "createdAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalDocumentId().map(f -> "documentId=" + f + ", ").orElse("") +
             optionalUploadedById().map(f -> "uploadedById=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

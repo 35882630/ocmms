@@ -24,6 +24,30 @@
           <dd>
             <span>{{ materialCategory.memo }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialCategory.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ materialCategory.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialCategory.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="materialCategory.createdDate">{{ formatDateLong(materialCategory.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialCategory.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ materialCategory.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.materialCategory.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="materialCategory.lastModifiedDate">{{ formatDateLong(materialCategory.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

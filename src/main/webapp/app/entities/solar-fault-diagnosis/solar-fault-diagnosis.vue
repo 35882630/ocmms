@@ -100,6 +100,22 @@
               <span>{{ t$('ocmmsApp.solarFaultDiagnosis.evidence') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="evidence"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.solarFaultDiagnosis.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.solarFaultDiagnosis.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.solarFaultDiagnosis.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.solarFaultDiagnosis.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('inverter.inverterCode')">
               <span>{{ t$('ocmmsApp.solarFaultDiagnosis.inverter') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inverter.inverterCode"></jhi-sort-indicator>
@@ -133,6 +149,10 @@
             <td>{{ solarFaultDiagnosis.summary }}</td>
             <td>{{ solarFaultDiagnosis.recommendation }}</td>
             <td>{{ solarFaultDiagnosis.evidence }}</td>
+            <td>{{ solarFaultDiagnosis.createdBy }}</td>
+            <td>{{ formatDateShort(solarFaultDiagnosis.createdDate) || '' }}</td>
+            <td>{{ solarFaultDiagnosis.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(solarFaultDiagnosis.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="solarFaultDiagnosis.inverter">
                 <router-link :to="{ name: 'SolarInverterView', params: { solarInverterId: solarFaultDiagnosis.inverter.id } }">{{

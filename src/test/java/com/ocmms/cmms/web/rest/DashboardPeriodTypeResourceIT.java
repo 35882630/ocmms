@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.DashboardPeriodTypeRepository;
 import com.ocmms.cmms.service.dto.DashboardPeriodTypeDTO;
 import com.ocmms.cmms.service.mapper.DashboardPeriodTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class DashboardPeriodTypeResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/dashboard-period-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class DashboardPeriodTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static DashboardPeriodType createEntity() {
-        return new DashboardPeriodType().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new DashboardPeriodType()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class DashboardPeriodTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static DashboardPeriodType createUpdatedEntity() {
-        return new DashboardPeriodType().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new DashboardPeriodType()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -156,7 +181,11 @@ class DashboardPeriodTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(dashboardPeriodType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -172,7 +201,11 @@ class DashboardPeriodTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(dashboardPeriodType.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -296,6 +329,193 @@ class DashboardPeriodTypeResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdBy equals to
+        defaultDashboardPeriodTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdBy in
+        defaultDashboardPeriodTypeFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdBy is not null
+        defaultDashboardPeriodTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdBy contains
+        defaultDashboardPeriodTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdBy does not contain
+        defaultDashboardPeriodTypeFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdDate equals to
+        defaultDashboardPeriodTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdDate in
+        defaultDashboardPeriodTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where createdDate is not null
+        defaultDashboardPeriodTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedBy equals to
+        defaultDashboardPeriodTypeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedBy in
+        defaultDashboardPeriodTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedBy is not null
+        defaultDashboardPeriodTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedBy contains
+        defaultDashboardPeriodTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedBy does not contain
+        defaultDashboardPeriodTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedDate equals to
+        defaultDashboardPeriodTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedDate in
+        defaultDashboardPeriodTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardPeriodTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardPeriodType = dashboardPeriodTypeRepository.saveAndFlush(dashboardPeriodType);
+
+        // Get all the dashboardPeriodTypeList where lastModifiedDate is not null
+        defaultDashboardPeriodTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultDashboardPeriodTypeFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultDashboardPeriodTypeShouldBeFound(shouldBeFound);
         defaultDashboardPeriodTypeShouldNotBeFound(shouldNotBeFound);
@@ -311,7 +531,11 @@ class DashboardPeriodTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(dashboardPeriodType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restDashboardPeriodTypeMockMvc
@@ -359,7 +583,13 @@ class DashboardPeriodTypeResourceIT {
         DashboardPeriodType updatedDashboardPeriodType = dashboardPeriodTypeRepository.findById(dashboardPeriodType.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedDashboardPeriodType are not directly saved in db
         em.detach(updatedDashboardPeriodType);
-        updatedDashboardPeriodType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedDashboardPeriodType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DashboardPeriodTypeDTO dashboardPeriodTypeDTO = dashboardPeriodTypeMapper.toDto(updatedDashboardPeriodType);
 
         restDashboardPeriodTypeMockMvc
@@ -449,7 +679,12 @@ class DashboardPeriodTypeResourceIT {
         DashboardPeriodType partialUpdatedDashboardPeriodType = new DashboardPeriodType();
         partialUpdatedDashboardPeriodType.setId(dashboardPeriodType.getId());
 
-        partialUpdatedDashboardPeriodType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedDashboardPeriodType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDashboardPeriodTypeMockMvc
             .perform(
@@ -480,7 +715,13 @@ class DashboardPeriodTypeResourceIT {
         DashboardPeriodType partialUpdatedDashboardPeriodType = new DashboardPeriodType();
         partialUpdatedDashboardPeriodType.setId(dashboardPeriodType.getId());
 
-        partialUpdatedDashboardPeriodType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedDashboardPeriodType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDashboardPeriodTypeMockMvc
             .perform(

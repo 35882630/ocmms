@@ -65,6 +65,18 @@ class ProductItemResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/product-items";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -103,7 +115,14 @@ class ProductItemResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ProductItem createEntity() {
-        return new ProductItem().dataRecordTime(DEFAULT_DATA_RECORD_TIME).resultValue(DEFAULT_RESULT_VALUE).memo(DEFAULT_MEMO);
+        return new ProductItem()
+            .dataRecordTime(DEFAULT_DATA_RECORD_TIME)
+            .resultValue(DEFAULT_RESULT_VALUE)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -113,7 +132,14 @@ class ProductItemResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ProductItem createUpdatedEntity() {
-        return new ProductItem().dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        return new ProductItem()
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -185,7 +211,11 @@ class ProductItemResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productItem.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -219,7 +249,11 @@ class ProductItemResourceIT {
             .andExpect(jsonPath("$.id").value(productItem.getId().intValue()))
             .andExpect(jsonPath("$.dataRecordTime").value(sameInstant(DEFAULT_DATA_RECORD_TIME)))
             .andExpect(jsonPath("$.resultValue").value(sameNumber(DEFAULT_RESULT_VALUE)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -456,6 +490,187 @@ class ProductItemResourceIT {
 
     @Test
     @Transactional
+    void getAllProductItemsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdBy equals to
+        defaultProductItemFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdBy in
+        defaultProductItemFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdBy is not null
+        defaultProductItemFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdBy contains
+        defaultProductItemFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdBy does not contain
+        defaultProductItemFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdDate equals to
+        defaultProductItemFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdDate in
+        defaultProductItemFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where createdDate is not null
+        defaultProductItemFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedBy equals to
+        defaultProductItemFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedBy in
+        defaultProductItemFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedBy is not null
+        defaultProductItemFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedBy contains
+        defaultProductItemFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedBy does not contain
+        defaultProductItemFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedDate equals to
+        defaultProductItemFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedDate in
+        defaultProductItemFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductItemsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductItem = productItemRepository.saveAndFlush(productItem);
+
+        // Get all the productItemList where lastModifiedDate is not null
+        defaultProductItemFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProductItemsByUomIsEqualToSomething() throws Exception {
         UnitOfMeasure uom;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -514,7 +729,11 @@ class ProductItemResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productItem.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProductItemMockMvc
@@ -562,7 +781,14 @@ class ProductItemResourceIT {
         ProductItem updatedProductItem = productItemRepository.findById(productItem.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedProductItem are not directly saved in db
         em.detach(updatedProductItem);
-        updatedProductItem.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        updatedProductItem
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProductItemDTO productItemDTO = productItemMapper.toDto(updatedProductItem);
 
         restProductItemMockMvc
@@ -652,7 +878,7 @@ class ProductItemResourceIT {
         ProductItem partialUpdatedProductItem = new ProductItem();
         partialUpdatedProductItem.setId(productItem.getId());
 
-        partialUpdatedProductItem.dataRecordTime(UPDATED_DATA_RECORD_TIME);
+        partialUpdatedProductItem.dataRecordTime(UPDATED_DATA_RECORD_TIME).createdBy(UPDATED_CREATED_BY);
 
         restProductItemMockMvc
             .perform(
@@ -683,7 +909,14 @@ class ProductItemResourceIT {
         ProductItem partialUpdatedProductItem = new ProductItem();
         partialUpdatedProductItem.setId(productItem.getId());
 
-        partialUpdatedProductItem.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        partialUpdatedProductItem
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductItemMockMvc
             .perform(

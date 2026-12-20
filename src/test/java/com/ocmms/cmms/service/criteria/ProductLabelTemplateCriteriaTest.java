@@ -78,6 +78,10 @@ class ProductLabelTemplateCriteriaTest {
         productLabelTemplateCriteria.labelDesc();
         productLabelTemplateCriteria.code();
         productLabelTemplateCriteria.memo();
+        productLabelTemplateCriteria.createdBy();
+        productLabelTemplateCriteria.createdDate();
+        productLabelTemplateCriteria.lastModifiedBy();
+        productLabelTemplateCriteria.lastModifiedDate();
         productLabelTemplateCriteria.developedById();
         productLabelTemplateCriteria.approvedById();
         productLabelTemplateCriteria.organizationId();
@@ -94,6 +98,10 @@ class ProductLabelTemplateCriteriaTest {
                 condition.apply(criteria.getLabelDesc()) &&
                 condition.apply(criteria.getCode()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDevelopedById()) &&
                 condition.apply(criteria.getApprovedById()) &&
                 condition.apply(criteria.getOrganizationId()) &&
@@ -115,6 +123,10 @@ class ProductLabelTemplateCriteriaTest {
                 condition.apply(criteria.getLabelDesc(), copy.getLabelDesc()) &&
                 condition.apply(criteria.getCode(), copy.getCode()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDevelopedById(), copy.getDevelopedById()) &&
                 condition.apply(criteria.getApprovedById(), copy.getApprovedById()) &&
                 condition.apply(criteria.getOrganizationId(), copy.getOrganizationId()) &&

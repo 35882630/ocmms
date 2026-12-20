@@ -73,6 +73,30 @@
             <span>{{ projectPlan.changeSummary }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.projectPlan.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectPlan.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectPlan.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectPlan.createdDate">{{ formatDateLong(projectPlan.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectPlan.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectPlan.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectPlan.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectPlan.lastModifiedDate">{{ formatDateLong(projectPlan.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.projectPlan.project') }}</span>
           </dt>
           <dd>

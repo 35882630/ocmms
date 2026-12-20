@@ -77,6 +77,10 @@ class RewardRecognitionCriteriaTest {
         rewardRecognitionCriteria.avatar();
         rewardRecognitionCriteria.enabled();
         rewardRecognitionCriteria.memo();
+        rewardRecognitionCriteria.createdBy();
+        rewardRecognitionCriteria.createdDate();
+        rewardRecognitionCriteria.lastModifiedBy();
+        rewardRecognitionCriteria.lastModifiedDate();
         rewardRecognitionCriteria.memberId();
         rewardRecognitionCriteria.releaseId();
         rewardRecognitionCriteria.distinct();
@@ -91,6 +95,10 @@ class RewardRecognitionCriteriaTest {
                 condition.apply(criteria.getAvatar()) &&
                 condition.apply(criteria.getEnabled()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMemberId()) &&
                 condition.apply(criteria.getReleaseId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -110,6 +118,10 @@ class RewardRecognitionCriteriaTest {
                 condition.apply(criteria.getAvatar(), copy.getAvatar()) &&
                 condition.apply(criteria.getEnabled(), copy.getEnabled()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMemberId(), copy.getMemberId()) &&
                 condition.apply(criteria.getReleaseId(), copy.getReleaseId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

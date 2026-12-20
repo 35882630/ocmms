@@ -93,6 +93,10 @@ public class WaterConsumptionQueryService extends QueryService<WaterConsumption>
                     buildRangeSpecification(criteria.getConsumptionM3(), WaterConsumption_.consumptionM3),
                     buildSpecification(criteria.getRecordQuality(), WaterConsumption_.recordQuality),
                     buildStringSpecification(criteria.getMemo(), WaterConsumption_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), WaterConsumption_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WaterConsumption_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WaterConsumption_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WaterConsumption_.lastModifiedDate),
                     buildSpecification(criteria.getMeterId(), root ->
                         root.join(WaterConsumption_.meter, JoinType.LEFT).get(UtilityMeter_.id)
                     ),

@@ -55,6 +55,30 @@
             <span v-if="projectExecutionRecord.recordedAt">{{ formatDateLong(projectExecutionRecord.recordedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.projectExecutionRecord.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectExecutionRecord.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectExecutionRecord.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectExecutionRecord.createdDate">{{ formatDateLong(projectExecutionRecord.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectExecutionRecord.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectExecutionRecord.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectExecutionRecord.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectExecutionRecord.lastModifiedDate">{{ formatDateLong(projectExecutionRecord.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.projectExecutionRecord.projectTask') }}</span>
           </dt>
           <dd>

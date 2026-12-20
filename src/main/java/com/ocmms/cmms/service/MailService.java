@@ -29,7 +29,7 @@ public class MailService {
 
     private static final String USER = "user";
 
-    private static final String BASE_URL = "baseUrl";
+    private static final String BASE_URL = "http://127.0.0.1:8080/";
 
     private final JHipsterProperties jHipsterProperties;
 

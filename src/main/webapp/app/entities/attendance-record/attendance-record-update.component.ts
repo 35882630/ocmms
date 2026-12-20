@@ -58,6 +58,8 @@ export default defineComponent({
         const res = await attendanceRecordService().find(attendanceRecordId);
         res.checkInAt = new Date(res.checkInAt);
         res.checkOutAt = new Date(res.checkOutAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         attendanceRecord.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -116,6 +118,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       correctionReason: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       member: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

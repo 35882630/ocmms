@@ -43,6 +43,7 @@ public class OnStreamFactorServiceImpl implements OnStreamFactorService {
     public OnStreamFactorDTO update(OnStreamFactorDTO onStreamFactorDTO) {
         LOG.debug("Request to update OnStreamFactor : {}", onStreamFactorDTO);
         OnStreamFactor onStreamFactor = onStreamFactorMapper.toEntity(onStreamFactorDTO);
+        onStreamFactor.setIsPersisted();
         onStreamFactor = onStreamFactorRepository.save(onStreamFactor);
         return onStreamFactorMapper.toDto(onStreamFactor);
     }

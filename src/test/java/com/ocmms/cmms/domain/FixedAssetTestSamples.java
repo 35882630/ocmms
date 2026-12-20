@@ -23,7 +23,9 @@ public class FixedAssetTestSamples {
             .department("department1")
             .location("location1")
             .room("room1")
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static FixedAsset getFixedAssetSample2() {
@@ -38,7 +40,9 @@ public class FixedAssetTestSamples {
             .department("department2")
             .location("location2")
             .room("room2")
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static FixedAsset getFixedAssetRandomSampleGenerator() {
@@ -53,6 +57,8 @@ public class FixedAssetTestSamples {
             .department(UUID.randomUUID().toString())
             .location(UUID.randomUUID().toString())
             .room(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

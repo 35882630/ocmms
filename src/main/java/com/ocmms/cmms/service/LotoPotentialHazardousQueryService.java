@@ -78,7 +78,11 @@ public class LotoPotentialHazardousQueryService extends QueryService<LotoPotenti
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), LotoPotentialHazardous_.id),
                     buildStringSpecification(criteria.getCode(), LotoPotentialHazardous_.code),
-                    buildStringSpecification(criteria.getDescription(), LotoPotentialHazardous_.description)
+                    buildStringSpecification(criteria.getDescription(), LotoPotentialHazardous_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), LotoPotentialHazardous_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), LotoPotentialHazardous_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), LotoPotentialHazardous_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), LotoPotentialHazardous_.lastModifiedDate)
                 )
             );
         }

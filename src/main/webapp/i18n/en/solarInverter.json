@@ -29,6 +29,10 @@
       "commissionedAt": "Commissioned At",
       "status": "Status",
       "lastCommunicationAt": "Last Communication At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "station": "Station"
     }
   }

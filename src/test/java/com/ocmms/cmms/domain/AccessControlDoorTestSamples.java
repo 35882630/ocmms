@@ -16,7 +16,9 @@ public class AccessControlDoorTestSamples {
             .doorName("doorName1")
             .memo("memo1")
             .description("description1")
-            .inAndOutType("inAndOutType1");
+            .inAndOutType("inAndOutType1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static AccessControlDoor getAccessControlDoorSample2() {
@@ -26,7 +28,9 @@ public class AccessControlDoorTestSamples {
             .doorName("doorName2")
             .memo("memo2")
             .description("description2")
-            .inAndOutType("inAndOutType2");
+            .inAndOutType("inAndOutType2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static AccessControlDoor getAccessControlDoorRandomSampleGenerator() {
@@ -36,6 +40,8 @@ public class AccessControlDoorTestSamples {
             .doorName(UUID.randomUUID().toString())
             .memo(UUID.randomUUID().toString())
             .description(UUID.randomUUID().toString())
-            .inAndOutType(UUID.randomUUID().toString());
+            .inAndOutType(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

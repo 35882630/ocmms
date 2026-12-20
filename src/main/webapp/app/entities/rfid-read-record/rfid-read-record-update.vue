@@ -228,6 +228,64 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="rfid-read-record-createdBy">{{ t$('ocmmsApp.rfidReadRecord.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="rfid-read-record-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="rfid-read-record-createdDate">{{ t$('ocmmsApp.rfidReadRecord.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="rfid-read-record-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="rfid-read-record-lastModifiedBy">{{
+              t$('ocmmsApp.rfidReadRecord.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="rfid-read-record-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="rfid-read-record-lastModifiedDate">{{
+              t$('ocmmsApp.rfidReadRecord.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="rfid-read-record-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="rfid-read-record">{{ t$('ocmmsApp.rfidReadRecord.rfidTag') }}</label>
             <select class="form-select" id="rfid-read-record-rfidTag" data-cy="rfidTag" name="rfidTag" v-model="rfidReadRecord.rfidTag">
               <option :value="null"></option>

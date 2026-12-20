@@ -13,6 +13,10 @@ export interface IOverhaulStandard {
   validTo?: Date | null;
   approvedAt?: Date | null;
   notes?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class OverhaulStandard implements IOverhaulStandard {
@@ -30,5 +34,9 @@ export class OverhaulStandard implements IOverhaulStandard {
     public validTo?: Date | null,
     public approvedAt?: Date | null,
     public notes?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

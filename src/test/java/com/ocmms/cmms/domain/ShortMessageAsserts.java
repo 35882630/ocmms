@@ -57,7 +57,9 @@ public class ShortMessageAsserts {
             .satisfies(a ->
                 assertThat(a.getEndDate()).as("check endDate").usingComparator(zonedDateTimeSameInstant).isEqualTo(expected.getEndDate())
             )
-            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()));
+            .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

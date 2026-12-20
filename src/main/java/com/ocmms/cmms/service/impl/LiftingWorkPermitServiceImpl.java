@@ -46,6 +46,7 @@ public class LiftingWorkPermitServiceImpl implements LiftingWorkPermitService {
     public LiftingWorkPermitDTO update(LiftingWorkPermitDTO liftingWorkPermitDTO) {
         LOG.debug("Request to update LiftingWorkPermit : {}", liftingWorkPermitDTO);
         LiftingWorkPermit liftingWorkPermit = liftingWorkPermitMapper.toEntity(liftingWorkPermitDTO);
+        liftingWorkPermit.setIsPersisted();
         liftingWorkPermit = liftingWorkPermitRepository.save(liftingWorkPermit);
         return liftingWorkPermitMapper.toDto(liftingWorkPermit);
     }

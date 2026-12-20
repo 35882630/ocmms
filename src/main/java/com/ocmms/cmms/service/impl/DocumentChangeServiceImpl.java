@@ -43,6 +43,7 @@ public class DocumentChangeServiceImpl implements DocumentChangeService {
     public DocumentChangeDTO update(DocumentChangeDTO documentChangeDTO) {
         LOG.debug("Request to update DocumentChange : {}", documentChangeDTO);
         DocumentChange documentChange = documentChangeMapper.toEntity(documentChangeDTO);
+        documentChange.setIsPersisted();
         documentChange = documentChangeRepository.save(documentChange);
         return documentChangeMapper.toDto(documentChange);
     }

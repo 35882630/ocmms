@@ -46,6 +46,7 @@ public class SolarGenerationHistoryServiceImpl implements SolarGenerationHistory
     public SolarGenerationHistoryDTO update(SolarGenerationHistoryDTO solarGenerationHistoryDTO) {
         LOG.debug("Request to update SolarGenerationHistory : {}", solarGenerationHistoryDTO);
         SolarGenerationHistory solarGenerationHistory = solarGenerationHistoryMapper.toEntity(solarGenerationHistoryDTO);
+        solarGenerationHistory.setIsPersisted();
         solarGenerationHistory = solarGenerationHistoryRepository.save(solarGenerationHistory);
         return solarGenerationHistoryMapper.toDto(solarGenerationHistory);
     }

@@ -3,6 +3,7 @@ package com.ocmms.cmms.service.dto;
 import com.ocmms.cmms.domain.enumeration.AccessPermission;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -19,6 +20,14 @@ public class DocumentAccessDTO implements Serializable {
 
     @NotNull
     private ZonedDateTime grantedAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private DocumentDTO document;
@@ -50,6 +59,38 @@ public class DocumentAccessDTO implements Serializable {
 
     public void setGrantedAt(ZonedDateTime grantedAt) {
         this.grantedAt = grantedAt;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public DocumentDTO getDocument() {
@@ -104,6 +145,10 @@ public class DocumentAccessDTO implements Serializable {
             "id=" + getId() +
             ", permission='" + getPermission() + "'" +
             ", grantedAt='" + getGrantedAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", document=" + getDocument() +
             ", member=" + getMember() +
             ", grantedBy=" + getGrantedBy() +

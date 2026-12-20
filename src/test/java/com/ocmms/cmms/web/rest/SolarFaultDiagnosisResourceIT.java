@@ -111,6 +111,18 @@ class SolarFaultDiagnosisResourceIT {
     private static final String DEFAULT_EVIDENCE = "AAAAAAAAAA";
     private static final String UPDATED_EVIDENCE = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-fault-diagnoses";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -164,7 +176,11 @@ class SolarFaultDiagnosisResourceIT {
             .confidencePct(DEFAULT_CONFIDENCE_PCT)
             .summary(DEFAULT_SUMMARY)
             .recommendation(DEFAULT_RECOMMENDATION)
-            .evidence(DEFAULT_EVIDENCE);
+            .evidence(DEFAULT_EVIDENCE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         SolarInverter solarInverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -200,7 +216,11 @@ class SolarFaultDiagnosisResourceIT {
             .confidencePct(UPDATED_CONFIDENCE_PCT)
             .summary(UPDATED_SUMMARY)
             .recommendation(UPDATED_RECOMMENDATION)
-            .evidence(UPDATED_EVIDENCE);
+            .evidence(UPDATED_EVIDENCE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         SolarInverter solarInverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -383,7 +403,11 @@ class SolarFaultDiagnosisResourceIT {
             .andExpect(jsonPath("$.[*].confidencePct").value(hasItem(sameNumber(DEFAULT_CONFIDENCE_PCT))))
             .andExpect(jsonPath("$.[*].summary").value(hasItem(DEFAULT_SUMMARY)))
             .andExpect(jsonPath("$.[*].recommendation").value(hasItem(DEFAULT_RECOMMENDATION)))
-            .andExpect(jsonPath("$.[*].evidence").value(hasItem(DEFAULT_EVIDENCE)));
+            .andExpect(jsonPath("$.[*].evidence").value(hasItem(DEFAULT_EVIDENCE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -429,7 +453,11 @@ class SolarFaultDiagnosisResourceIT {
             .andExpect(jsonPath("$.confidencePct").value(sameNumber(DEFAULT_CONFIDENCE_PCT)))
             .andExpect(jsonPath("$.summary").value(DEFAULT_SUMMARY))
             .andExpect(jsonPath("$.recommendation").value(DEFAULT_RECOMMENDATION))
-            .andExpect(jsonPath("$.evidence").value(DEFAULT_EVIDENCE));
+            .andExpect(jsonPath("$.evidence").value(DEFAULT_EVIDENCE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1434,6 +1462,193 @@ class SolarFaultDiagnosisResourceIT {
 
     @Test
     @Transactional
+    void getAllSolarFaultDiagnosesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdBy equals to
+        defaultSolarFaultDiagnosisFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdBy in
+        defaultSolarFaultDiagnosisFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdBy is not null
+        defaultSolarFaultDiagnosisFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdBy contains
+        defaultSolarFaultDiagnosisFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdBy does not contain
+        defaultSolarFaultDiagnosisFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdDate equals to
+        defaultSolarFaultDiagnosisFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdDate in
+        defaultSolarFaultDiagnosisFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where createdDate is not null
+        defaultSolarFaultDiagnosisFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedBy equals to
+        defaultSolarFaultDiagnosisFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedBy in
+        defaultSolarFaultDiagnosisFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedBy is not null
+        defaultSolarFaultDiagnosisFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedBy contains
+        defaultSolarFaultDiagnosisFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedBy does not contain
+        defaultSolarFaultDiagnosisFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedDate equals to
+        defaultSolarFaultDiagnosisFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedDate in
+        defaultSolarFaultDiagnosisFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarFaultDiagnosesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarFaultDiagnosis = solarFaultDiagnosisRepository.saveAndFlush(solarFaultDiagnosis);
+
+        // Get all the solarFaultDiagnosisList where lastModifiedDate is not null
+        defaultSolarFaultDiagnosisFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllSolarFaultDiagnosesByInverterIsEqualToSomething() throws Exception {
         SolarInverter inverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -1504,7 +1719,11 @@ class SolarFaultDiagnosisResourceIT {
             .andExpect(jsonPath("$.[*].confidencePct").value(hasItem(sameNumber(DEFAULT_CONFIDENCE_PCT))))
             .andExpect(jsonPath("$.[*].summary").value(hasItem(DEFAULT_SUMMARY)))
             .andExpect(jsonPath("$.[*].recommendation").value(hasItem(DEFAULT_RECOMMENDATION)))
-            .andExpect(jsonPath("$.[*].evidence").value(hasItem(DEFAULT_EVIDENCE)));
+            .andExpect(jsonPath("$.[*].evidence").value(hasItem(DEFAULT_EVIDENCE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restSolarFaultDiagnosisMockMvc
@@ -1567,7 +1786,11 @@ class SolarFaultDiagnosisResourceIT {
             .confidencePct(UPDATED_CONFIDENCE_PCT)
             .summary(UPDATED_SUMMARY)
             .recommendation(UPDATED_RECOMMENDATION)
-            .evidence(UPDATED_EVIDENCE);
+            .evidence(UPDATED_EVIDENCE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarFaultDiagnosisDTO solarFaultDiagnosisDTO = solarFaultDiagnosisMapper.toDto(updatedSolarFaultDiagnosis);
 
         restSolarFaultDiagnosisMockMvc
@@ -1661,7 +1884,8 @@ class SolarFaultDiagnosisResourceIT {
             .detectedAt(UPDATED_DETECTED_AT)
             .resolvedAt(UPDATED_RESOLVED_AT)
             .deviationPct(UPDATED_DEVIATION_PCT)
-            .observedPerformanceRatioPct(UPDATED_OBSERVED_PERFORMANCE_RATIO_PCT);
+            .observedPerformanceRatioPct(UPDATED_OBSERVED_PERFORMANCE_RATIO_PCT)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restSolarFaultDiagnosisMockMvc
             .perform(
@@ -1707,7 +1931,11 @@ class SolarFaultDiagnosisResourceIT {
             .confidencePct(UPDATED_CONFIDENCE_PCT)
             .summary(UPDATED_SUMMARY)
             .recommendation(UPDATED_RECOMMENDATION)
-            .evidence(UPDATED_EVIDENCE);
+            .evidence(UPDATED_EVIDENCE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarFaultDiagnosisMockMvc
             .perform(

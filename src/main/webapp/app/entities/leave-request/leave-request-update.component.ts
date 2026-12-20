@@ -42,6 +42,8 @@ export default defineComponent({
         res.endDateTime = new Date(res.endDateTime);
         res.approveDateTime = new Date(res.approveDateTime);
         res.submittedAt = new Date(res.submittedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         leaveRequest.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -81,6 +83,10 @@ export default defineComponent({
       },
       submittedAt: {},
       decisionComment: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       requestor: {},
       approver: {},
     };

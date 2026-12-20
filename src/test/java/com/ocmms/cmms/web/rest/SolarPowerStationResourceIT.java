@@ -16,6 +16,7 @@ import com.ocmms.cmms.service.dto.SolarPowerStationDTO;
 import com.ocmms.cmms.service.mapper.SolarPowerStationMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -73,6 +74,18 @@ class SolarPowerStationResourceIT {
     private static final SolarStationStatus DEFAULT_STATUS = SolarStationStatus.ACTIVE;
     private static final SolarStationStatus UPDATED_STATUS = SolarStationStatus.INACTIVE;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-power-stations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -115,7 +128,11 @@ class SolarPowerStationResourceIT {
             .installedDcCapacityKw(DEFAULT_INSTALLED_DC_CAPACITY_KW)
             .commissionedAt(DEFAULT_COMMISSIONED_AT)
             .timezone(DEFAULT_TIMEZONE)
-            .status(DEFAULT_STATUS);
+            .status(DEFAULT_STATUS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -135,7 +152,11 @@ class SolarPowerStationResourceIT {
             .installedDcCapacityKw(UPDATED_INSTALLED_DC_CAPACITY_KW)
             .commissionedAt(UPDATED_COMMISSIONED_AT)
             .timezone(UPDATED_TIMEZONE)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -299,7 +320,11 @@ class SolarPowerStationResourceIT {
             .andExpect(jsonPath("$.[*].installedDcCapacityKw").value(hasItem(sameNumber(DEFAULT_INSTALLED_DC_CAPACITY_KW))))
             .andExpect(jsonPath("$.[*].commissionedAt").value(hasItem(DEFAULT_COMMISSIONED_AT.toString())))
             .andExpect(jsonPath("$.[*].timezone").value(hasItem(DEFAULT_TIMEZONE)))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -323,7 +348,11 @@ class SolarPowerStationResourceIT {
             .andExpect(jsonPath("$.installedDcCapacityKw").value(sameNumber(DEFAULT_INSTALLED_DC_CAPACITY_KW)))
             .andExpect(jsonPath("$.commissionedAt").value(DEFAULT_COMMISSIONED_AT.toString()))
             .andExpect(jsonPath("$.timezone").value(DEFAULT_TIMEZONE))
-            .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()));
+            .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -993,6 +1022,193 @@ class SolarPowerStationResourceIT {
         defaultSolarPowerStationFiltering("status.specified=true", "status.specified=false");
     }
 
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdBy equals to
+        defaultSolarPowerStationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdBy in
+        defaultSolarPowerStationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdBy is not null
+        defaultSolarPowerStationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdBy contains
+        defaultSolarPowerStationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdBy does not contain
+        defaultSolarPowerStationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdDate equals to
+        defaultSolarPowerStationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdDate in
+        defaultSolarPowerStationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where createdDate is not null
+        defaultSolarPowerStationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedBy equals to
+        defaultSolarPowerStationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedBy in
+        defaultSolarPowerStationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedBy is not null
+        defaultSolarPowerStationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedBy contains
+        defaultSolarPowerStationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedBy does not contain
+        defaultSolarPowerStationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedDate equals to
+        defaultSolarPowerStationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedDate in
+        defaultSolarPowerStationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarPowerStationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarPowerStation = solarPowerStationRepository.saveAndFlush(solarPowerStation);
+
+        // Get all the solarPowerStationList where lastModifiedDate is not null
+        defaultSolarPowerStationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultSolarPowerStationFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultSolarPowerStationShouldBeFound(shouldBeFound);
         defaultSolarPowerStationShouldNotBeFound(shouldNotBeFound);
@@ -1016,7 +1232,11 @@ class SolarPowerStationResourceIT {
             .andExpect(jsonPath("$.[*].installedDcCapacityKw").value(hasItem(sameNumber(DEFAULT_INSTALLED_DC_CAPACITY_KW))))
             .andExpect(jsonPath("$.[*].commissionedAt").value(hasItem(DEFAULT_COMMISSIONED_AT.toString())))
             .andExpect(jsonPath("$.[*].timezone").value(hasItem(DEFAULT_TIMEZONE)))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restSolarPowerStationMockMvc
@@ -1074,7 +1294,11 @@ class SolarPowerStationResourceIT {
             .installedDcCapacityKw(UPDATED_INSTALLED_DC_CAPACITY_KW)
             .commissionedAt(UPDATED_COMMISSIONED_AT)
             .timezone(UPDATED_TIMEZONE)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarPowerStationDTO solarPowerStationDTO = solarPowerStationMapper.toDto(updatedSolarPowerStation);
 
         restSolarPowerStationMockMvc
@@ -1168,7 +1392,10 @@ class SolarPowerStationResourceIT {
             .longitude(UPDATED_LONGITUDE)
             .ratedAcCapacityKw(UPDATED_RATED_AC_CAPACITY_KW)
             .installedDcCapacityKw(UPDATED_INSTALLED_DC_CAPACITY_KW)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarPowerStationMockMvc
             .perform(
@@ -1209,7 +1436,11 @@ class SolarPowerStationResourceIT {
             .installedDcCapacityKw(UPDATED_INSTALLED_DC_CAPACITY_KW)
             .commissionedAt(UPDATED_COMMISSIONED_AT)
             .timezone(UPDATED_TIMEZONE)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarPowerStationMockMvc
             .perform(

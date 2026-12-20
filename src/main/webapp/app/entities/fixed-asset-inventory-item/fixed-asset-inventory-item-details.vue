@@ -139,6 +139,30 @@
             <span>{{ fixedAssetInventoryItem.notes }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.fixedAssetInventoryItem.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ fixedAssetInventoryItem.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.fixedAssetInventoryItem.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="fixedAssetInventoryItem.createdDate">{{ formatDateLong(fixedAssetInventoryItem.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.fixedAssetInventoryItem.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ fixedAssetInventoryItem.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.fixedAssetInventoryItem.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="fixedAssetInventoryItem.lastModifiedDate">{{ formatDateLong(fixedAssetInventoryItem.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.fixedAssetInventoryItem.inventory') }}</span>
           </dt>
           <dd>

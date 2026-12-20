@@ -31,12 +31,36 @@
             <span>{{ plantSection.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.plantSection.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ plantSection.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.plantSection.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="plantSection.createdDate">{{ formatDateLong(plantSection.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.plantSection.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ plantSection.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.plantSection.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="plantSection.lastModifiedDate">{{ formatDateLong(plantSection.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.plantSection.organization') }}</span>
           </dt>
           <dd>
             <div v-if="plantSection.organization">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: plantSection.organization.id } }">{{
-                plantSection.organization.description
+                plantSection.organization.orgName
               }}</router-link>
             </div>
           </dd>

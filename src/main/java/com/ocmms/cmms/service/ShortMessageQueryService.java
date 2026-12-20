@@ -88,6 +88,10 @@ public class ShortMessageQueryService extends QueryService<ShortMessage> {
                     buildRangeSpecification(criteria.getStartDay(), ShortMessage_.startDay),
                     buildRangeSpecification(criteria.getEndDate(), ShortMessage_.endDate),
                     buildStringSpecification(criteria.getMemo(), ShortMessage_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ShortMessage_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ShortMessage_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ShortMessage_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ShortMessage_.lastModifiedDate),
                     buildSpecification(criteria.getSubmitterId(), root ->
                         root.join(ShortMessage_.submitter, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

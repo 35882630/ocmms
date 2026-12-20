@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IRadiationWorkPermit } from '@/shared/model/radiation-work-permit.model';
 
 import RadiationWorkPermitService from './radiation-work-permit.service';
@@ -10,6 +11,7 @@ import RadiationWorkPermitService from './radiation-work-permit.service';
 export default defineComponent({
   name: 'RadiationWorkPermitDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const radiationWorkPermitService = inject('radiationWorkPermitService', () => new RadiationWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       radiationWorkPermit,
 
       previousState,

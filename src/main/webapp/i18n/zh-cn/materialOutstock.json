@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "materialOutstock": {
+      "home": {
+        "title": "Material Outstocks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Outstock",
+        "createOrEditLabel": "创建或编辑 Material Outstock",
+        "notFound": "No Material Outstocks found"
+      },
+      "created": "Material Outstock { param } 创建成功",
+      "updated": "Material Outstock { param } 更新成功",
+      "deleted": "Material Outstock { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Outstock { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Outstock"
+      },
+      "id": "ID",
+      "outstockDate": "Outstock Date",
+      "quantity": "Quantity",
+      "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "receiver": "Receiver",
+      "keeper": "Keeper",
+      "workTask": "Work Task",
+      "materialInstock": "Material Instock",
+      "materialInventory": "Material Inventory",
+      "procurementInformation": "Procurement Information"
+    }
+  }
+}

@@ -43,6 +43,7 @@ public class DocumentVersionServiceImpl implements DocumentVersionService {
     public DocumentVersionDTO update(DocumentVersionDTO documentVersionDTO) {
         LOG.debug("Request to update DocumentVersion : {}", documentVersionDTO);
         DocumentVersion documentVersion = documentVersionMapper.toEntity(documentVersionDTO);
+        documentVersion.setIsPersisted();
         documentVersion = documentVersionRepository.save(documentVersion);
         return documentVersionMapper.toDto(documentVersion);
     }

@@ -60,6 +60,30 @@
           <dd>
             <span>{{ otDevice.password }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDevice.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ otDevice.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDevice.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="otDevice.createdDate">{{ formatDateLong(otDevice.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDevice.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ otDevice.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDevice.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="otDevice.lastModifiedDate">{{ formatDateLong(otDevice.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

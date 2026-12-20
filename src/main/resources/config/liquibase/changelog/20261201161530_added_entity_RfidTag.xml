@@ -50,6 +50,18 @@
             <column name="last_event_type" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
             <column name="equipment_id" type="bigint">
                 <constraints nullable="true" />
             </column>
@@ -69,6 +81,8 @@
         </createTable>
         <dropDefaultValue tableName="rfid_tag" columnName="registered_at" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="rfid_tag" columnName="last_seen_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="rfid_tag" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="rfid_tag" columnName="last_modified_date" columnDataType="${datetimeType}"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
@@ -101,6 +115,10 @@
             <column name="last_seen_at" type="date"/>
             <column name="last_signal_strength" type="numeric"/>
             <column name="last_event_type" type="string"/>
+            <column name="created_by" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="last_modified_date" type="date"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>

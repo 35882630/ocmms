@@ -41,6 +41,7 @@ public class DashboardTopicServiceImpl implements DashboardTopicService {
     public DashboardTopicDTO update(DashboardTopicDTO dashboardTopicDTO) {
         LOG.debug("Request to update DashboardTopic : {}", dashboardTopicDTO);
         DashboardTopic dashboardTopic = dashboardTopicMapper.toEntity(dashboardTopicDTO);
+        dashboardTopic.setIsPersisted();
         dashboardTopic = dashboardTopicRepository.save(dashboardTopic);
         return dashboardTopicMapper.toDto(dashboardTopic);
     }

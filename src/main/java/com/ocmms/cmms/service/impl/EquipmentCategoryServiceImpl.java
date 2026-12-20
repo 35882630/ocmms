@@ -44,6 +44,7 @@ public class EquipmentCategoryServiceImpl implements EquipmentCategoryService {
     public EquipmentCategoryDTO update(EquipmentCategoryDTO equipmentCategoryDTO) {
         LOG.debug("Request to update EquipmentCategory : {}", equipmentCategoryDTO);
         EquipmentCategory equipmentCategory = equipmentCategoryMapper.toEntity(equipmentCategoryDTO);
+        equipmentCategory.setIsPersisted();
         equipmentCategory = equipmentCategoryRepository.save(equipmentCategory);
         return equipmentCategoryMapper.toDto(equipmentCategory);
     }

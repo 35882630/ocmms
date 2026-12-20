@@ -83,6 +83,10 @@ public class CostCenterQueryService extends QueryService<CostCenter> {
                     buildRangeSpecification(criteria.getId(), CostCenter_.id),
                     buildStringSpecification(criteria.getCode(), CostCenter_.code),
                     buildStringSpecification(criteria.getDescription(), CostCenter_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), CostCenter_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), CostCenter_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), CostCenter_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), CostCenter_.lastModifiedDate),
                     buildSpecification(criteria.getOrganizationId(), root ->
                         root.join(CostCenter_.organization, JoinType.LEFT).get(Organization_.id)
                     )

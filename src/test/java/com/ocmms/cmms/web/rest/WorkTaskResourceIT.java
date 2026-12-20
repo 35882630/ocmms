@@ -77,6 +77,18 @@ class WorkTaskResourceIT {
     );
     private static final ZonedDateTime SMALLER_ACTUAL_COMPLETION_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-tasks";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -120,7 +132,11 @@ class WorkTaskResourceIT {
             .description(DEFAULT_DESCRIPTION)
             .memo(DEFAULT_MEMO)
             .plannedCompletionDate(DEFAULT_PLANNED_COMPLETION_DATE)
-            .actualCompletionDate(DEFAULT_ACTUAL_COMPLETION_DATE);
+            .actualCompletionDate(DEFAULT_ACTUAL_COMPLETION_DATE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -135,7 +151,11 @@ class WorkTaskResourceIT {
             .description(UPDATED_DESCRIPTION)
             .memo(UPDATED_MEMO)
             .plannedCompletionDate(UPDATED_PLANNED_COMPLETION_DATE)
-            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE);
+            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -209,7 +229,11 @@ class WorkTaskResourceIT {
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
             .andExpect(jsonPath("$.[*].plannedCompletionDate").value(hasItem(sameInstant(DEFAULT_PLANNED_COMPLETION_DATE))))
-            .andExpect(jsonPath("$.[*].actualCompletionDate").value(hasItem(sameInstant(DEFAULT_ACTUAL_COMPLETION_DATE))));
+            .andExpect(jsonPath("$.[*].actualCompletionDate").value(hasItem(sameInstant(DEFAULT_ACTUAL_COMPLETION_DATE))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -245,7 +269,11 @@ class WorkTaskResourceIT {
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
             .andExpect(jsonPath("$.plannedCompletionDate").value(sameInstant(DEFAULT_PLANNED_COMPLETION_DATE)))
-            .andExpect(jsonPath("$.actualCompletionDate").value(sameInstant(DEFAULT_ACTUAL_COMPLETION_DATE)));
+            .andExpect(jsonPath("$.actualCompletionDate").value(sameInstant(DEFAULT_ACTUAL_COMPLETION_DATE)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -597,6 +625,184 @@ class WorkTaskResourceIT {
 
     @Test
     @Transactional
+    void getAllWorkTasksByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdBy equals to
+        defaultWorkTaskFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdBy in
+        defaultWorkTaskFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdBy is not null
+        defaultWorkTaskFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdBy contains
+        defaultWorkTaskFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdBy does not contain
+        defaultWorkTaskFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdDate equals to
+        defaultWorkTaskFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdDate in
+        defaultWorkTaskFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where createdDate is not null
+        defaultWorkTaskFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedBy equals to
+        defaultWorkTaskFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedBy in
+        defaultWorkTaskFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedBy is not null
+        defaultWorkTaskFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedBy contains
+        defaultWorkTaskFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedBy does not contain
+        defaultWorkTaskFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedDate equals to
+        defaultWorkTaskFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedDate in
+        defaultWorkTaskFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkTask = workTaskRepository.saveAndFlush(workTask);
+
+        // Get all the workTaskList where lastModifiedDate is not null
+        defaultWorkTaskFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWorkTasksByObservationHazardousIsEqualToSomething() throws Exception {
         ObservationHazardous observationHazardous;
         if (TestUtil.findAll(em, ObservationHazardous.class).isEmpty()) {
@@ -615,50 +821,6 @@ class WorkTaskResourceIT {
 
         // Get all the workTaskList where observationHazardous equals to (observationHazardousId + 1)
         defaultWorkTaskShouldNotBeFound("observationHazardousId.equals=" + (observationHazardousId + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllWorkTasksByFunctionalLocationIsEqualToSomething() throws Exception {
-        FunctionalLocation functionalLocation;
-        if (TestUtil.findAll(em, FunctionalLocation.class).isEmpty()) {
-            workTaskRepository.saveAndFlush(workTask);
-            functionalLocation = FunctionalLocationResourceIT.createEntity();
-        } else {
-            functionalLocation = TestUtil.findAll(em, FunctionalLocation.class).getFirst();
-        }
-        em.persist(functionalLocation);
-        em.flush();
-        workTask.setFunctionalLocation(functionalLocation);
-        workTaskRepository.saveAndFlush(workTask);
-        Long functionalLocationId = functionalLocation.getId();
-        // Get all the workTaskList where functionalLocation equals to functionalLocationId
-        defaultWorkTaskShouldBeFound("functionalLocationId.equals=" + functionalLocationId);
-
-        // Get all the workTaskList where functionalLocation equals to (functionalLocationId + 1)
-        defaultWorkTaskShouldNotBeFound("functionalLocationId.equals=" + (functionalLocationId + 1));
-    }
-
-    @Test
-    @Transactional
-    void getAllWorkTasksByEquipmentIsEqualToSomething() throws Exception {
-        Equipment equipment;
-        if (TestUtil.findAll(em, Equipment.class).isEmpty()) {
-            workTaskRepository.saveAndFlush(workTask);
-            equipment = EquipmentResourceIT.createEntity();
-        } else {
-            equipment = TestUtil.findAll(em, Equipment.class).getFirst();
-        }
-        em.persist(equipment);
-        em.flush();
-        workTask.setEquipment(equipment);
-        workTaskRepository.saveAndFlush(workTask);
-        Long equipmentId = equipment.getId();
-        // Get all the workTaskList where equipment equals to equipmentId
-        defaultWorkTaskShouldBeFound("equipmentId.equals=" + equipmentId);
-
-        // Get all the workTaskList where equipment equals to (equipmentId + 1)
-        defaultWorkTaskShouldNotBeFound("equipmentId.equals=" + (equipmentId + 1));
     }
 
     @Test
@@ -751,6 +913,50 @@ class WorkTaskResourceIT {
 
     @Test
     @Transactional
+    void getAllWorkTasksByFunctionalLocationIsEqualToSomething() throws Exception {
+        FunctionalLocation functionalLocation;
+        if (TestUtil.findAll(em, FunctionalLocation.class).isEmpty()) {
+            workTaskRepository.saveAndFlush(workTask);
+            functionalLocation = FunctionalLocationResourceIT.createEntity();
+        } else {
+            functionalLocation = TestUtil.findAll(em, FunctionalLocation.class).getFirst();
+        }
+        em.persist(functionalLocation);
+        em.flush();
+        workTask.addFunctionalLocation(functionalLocation);
+        workTaskRepository.saveAndFlush(workTask);
+        Long functionalLocationId = functionalLocation.getId();
+        // Get all the workTaskList where functionalLocation equals to functionalLocationId
+        defaultWorkTaskShouldBeFound("functionalLocationId.equals=" + functionalLocationId);
+
+        // Get all the workTaskList where functionalLocation equals to (functionalLocationId + 1)
+        defaultWorkTaskShouldNotBeFound("functionalLocationId.equals=" + (functionalLocationId + 1));
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkTasksByEquipmentIsEqualToSomething() throws Exception {
+        Equipment equipment;
+        if (TestUtil.findAll(em, Equipment.class).isEmpty()) {
+            workTaskRepository.saveAndFlush(workTask);
+            equipment = EquipmentResourceIT.createEntity();
+        } else {
+            equipment = TestUtil.findAll(em, Equipment.class).getFirst();
+        }
+        em.persist(equipment);
+        em.flush();
+        workTask.addEquipment(equipment);
+        workTaskRepository.saveAndFlush(workTask);
+        Long equipmentId = equipment.getId();
+        // Get all the workTaskList where equipment equals to equipmentId
+        defaultWorkTaskShouldBeFound("equipmentId.equals=" + equipmentId);
+
+        // Get all the workTaskList where equipment equals to (equipmentId + 1)
+        defaultWorkTaskShouldNotBeFound("equipmentId.equals=" + (equipmentId + 1));
+    }
+
+    @Test
+    @Transactional
     void getAllWorkTasksByWorkTaskCategoriesIsEqualToSomething() throws Exception {
         WorkTaskCategory workTaskCategories;
         if (TestUtil.findAll(em, WorkTaskCategory.class).isEmpty()) {
@@ -789,7 +995,11 @@ class WorkTaskResourceIT {
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
             .andExpect(jsonPath("$.[*].plannedCompletionDate").value(hasItem(sameInstant(DEFAULT_PLANNED_COMPLETION_DATE))))
-            .andExpect(jsonPath("$.[*].actualCompletionDate").value(hasItem(sameInstant(DEFAULT_ACTUAL_COMPLETION_DATE))));
+            .andExpect(jsonPath("$.[*].actualCompletionDate").value(hasItem(sameInstant(DEFAULT_ACTUAL_COMPLETION_DATE))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkTaskMockMvc
@@ -842,7 +1052,11 @@ class WorkTaskResourceIT {
             .description(UPDATED_DESCRIPTION)
             .memo(UPDATED_MEMO)
             .plannedCompletionDate(UPDATED_PLANNED_COMPLETION_DATE)
-            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE);
+            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkTaskDTO workTaskDTO = workTaskMapper.toDto(updatedWorkTask);
 
         restWorkTaskMockMvc
@@ -936,7 +1150,9 @@ class WorkTaskResourceIT {
             .description(UPDATED_DESCRIPTION)
             .memo(UPDATED_MEMO)
             .plannedCompletionDate(UPDATED_PLANNED_COMPLETION_DATE)
-            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE);
+            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkTaskMockMvc
             .perform(
@@ -969,7 +1185,11 @@ class WorkTaskResourceIT {
             .description(UPDATED_DESCRIPTION)
             .memo(UPDATED_MEMO)
             .plannedCompletionDate(UPDATED_PLANNED_COMPLETION_DATE)
-            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE);
+            .actualCompletionDate(UPDATED_ACTUAL_COMPLETION_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkTaskMockMvc
             .perform(

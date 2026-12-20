@@ -25,6 +25,30 @@
             <span>{{ effectiveCapability.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.effectiveCapability.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ effectiveCapability.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.effectiveCapability.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="effectiveCapability.createdDate">{{ formatDateLong(effectiveCapability.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.effectiveCapability.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ effectiveCapability.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.effectiveCapability.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="effectiveCapability.lastModifiedDate">{{ formatDateLong(effectiveCapability.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.effectiveCapability.uom') }}</span>
           </dt>
           <dd>

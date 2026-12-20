@@ -55,7 +55,9 @@ public class LotoHazardousPointAsserts {
             .satisfies(a -> assertThat(a.getEnergyDimension()).as("check energyDimension").isEqualTo(expected.getEnergyDimension()))
             .satisfies(a -> assertThat(a.getEnergyRelease()).as("check energyRelease").isEqualTo(expected.getEnergyRelease()))
             .satisfies(a -> assertThat(a.getStatus()).as("check status").isEqualTo(expected.getStatus()))
-            .satisfies(a -> assertThat(a.getVersion()).as("check version").isEqualTo(expected.getVersion()));
+            .satisfies(a -> assertThat(a.getVersion()).as("check version").isEqualTo(expected.getVersion()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

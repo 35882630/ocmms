@@ -78,7 +78,11 @@ public class MaterialDisciplineQueryService extends QueryService<MaterialDiscipl
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), MaterialDiscipline_.id),
                     buildStringSpecification(criteria.getCode(), MaterialDiscipline_.code),
-                    buildStringSpecification(criteria.getDescription(), MaterialDiscipline_.description)
+                    buildStringSpecification(criteria.getDescription(), MaterialDiscipline_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), MaterialDiscipline_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), MaterialDiscipline_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), MaterialDiscipline_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), MaterialDiscipline_.lastModifiedDate)
                 )
             );
         }

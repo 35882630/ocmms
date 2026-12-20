@@ -72,7 +72,9 @@ public class ConfinedSpacePermitAsserts {
             )
             .satisfies(a -> assertThat(a.getAttendantName()).as("check attendantName").isEqualTo(expected.getAttendantName()))
             .satisfies(a -> assertThat(a.getRescuePlan()).as("check rescuePlan").isEqualTo(expected.getRescuePlan()))
-            .satisfies(a -> assertThat(a.getIsolationVerified()).as("check isolationVerified").isEqualTo(expected.getIsolationVerified()));
+            .satisfies(a -> assertThat(a.getIsolationVerified()).as("check isolationVerified").isEqualTo(expected.getIsolationVerified()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

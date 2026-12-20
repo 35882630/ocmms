@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IAccessControlDoor } from '@/shared/model/access-control-door.model';
 
 import AccessControlDoorService from './access-control-door.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'AccessControlDoor',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const accessControlDoorService = inject('accessControlDoorService', () => new AccessControlDoorService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveAccessControlDoors,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

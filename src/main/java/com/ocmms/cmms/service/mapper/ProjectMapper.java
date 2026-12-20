@@ -15,7 +15,7 @@ import org.mapstruct.*;
 public interface ProjectMapper extends EntityMapper<ProjectDTO, Project> {
     @Mapping(target = "manager", source = "manager", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "sponsor", source = "sponsor", qualifiedByName = "organizationMemberFullName")
-    @Mapping(target = "customer", source = "customer", qualifiedByName = "organizationDescription")
+    @Mapping(target = "customer", source = "customer", qualifiedByName = "organizationOrgName")
     ProjectDTO toDto(Project s);
 
     @Named("organizationMemberFullName")
@@ -24,9 +24,9 @@ public interface ProjectMapper extends EntityMapper<ProjectDTO, Project> {
     @Mapping(target = "fullName", source = "fullName")
     OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 }

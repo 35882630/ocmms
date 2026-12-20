@@ -95,6 +95,10 @@ public class OtTagConfigurationQueryService extends QueryService<OtTagConfigurat
                     buildStringSpecification(criteria.getSingleValue(), OtTagConfiguration_.singleValue),
                     buildStringSpecification(criteria.getCapacity(), OtTagConfiguration_.capacity),
                     buildStringSpecification(criteria.getDataType(), OtTagConfiguration_.dataType),
+                    buildStringSpecification(criteria.getCreatedBy(), OtTagConfiguration_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OtTagConfiguration_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OtTagConfiguration_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OtTagConfiguration_.lastModifiedDate),
                     buildSpecification(criteria.getDataSourceId(), root ->
                         root.join(OtTagConfiguration_.dataSource, JoinType.LEFT).get(OtDataSource_.id)
                     )

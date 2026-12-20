@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IElectricalWorkPermit } from '@/shared/model/electrical-work-permit.model';
 
 import ElectricalWorkPermitService from './electrical-work-permit.service';
@@ -10,6 +11,7 @@ import ElectricalWorkPermitService from './electrical-work-permit.service';
 export default defineComponent({
   name: 'ElectricalWorkPermitDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const electricalWorkPermitService = inject('electricalWorkPermitService', () => new ElectricalWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       electricalWorkPermit,
 
       previousState,

@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.WorkAtHeightPermitDTO;
 import com.ocmms.cmms.service.mapper.WorkAtHeightPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -64,6 +65,18 @@ class WorkAtHeightPermitResourceIT {
     private static final String DEFAULT_RESCUE_PLAN = "AAAAAAAAAA";
     private static final String UPDATED_RESCUE_PLAN = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-at-height-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -108,7 +121,11 @@ class WorkAtHeightPermitResourceIT {
             .fallProtectionInspected(DEFAULT_FALL_PROTECTION_INSPECTED)
             .scaffoldUsed(DEFAULT_SCAFFOLD_USED)
             .scaffoldInspectionValid(DEFAULT_SCAFFOLD_INSPECTION_VALID)
-            .rescuePlan(DEFAULT_RESCUE_PLAN);
+            .rescuePlan(DEFAULT_RESCUE_PLAN)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -135,7 +152,11 @@ class WorkAtHeightPermitResourceIT {
             .fallProtectionInspected(UPDATED_FALL_PROTECTION_INSPECTED)
             .scaffoldUsed(UPDATED_SCAFFOLD_USED)
             .scaffoldInspectionValid(UPDATED_SCAFFOLD_INSPECTION_VALID)
-            .rescuePlan(UPDATED_RESCUE_PLAN);
+            .rescuePlan(UPDATED_RESCUE_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -326,7 +347,11 @@ class WorkAtHeightPermitResourceIT {
             .andExpect(jsonPath("$.[*].fallProtectionInspected").value(hasItem(DEFAULT_FALL_PROTECTION_INSPECTED)))
             .andExpect(jsonPath("$.[*].scaffoldUsed").value(hasItem(DEFAULT_SCAFFOLD_USED)))
             .andExpect(jsonPath("$.[*].scaffoldInspectionValid").value(hasItem(DEFAULT_SCAFFOLD_INSPECTION_VALID)))
-            .andExpect(jsonPath("$.[*].rescuePlan").value(hasItem(DEFAULT_RESCUE_PLAN)));
+            .andExpect(jsonPath("$.[*].rescuePlan").value(hasItem(DEFAULT_RESCUE_PLAN)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -363,7 +388,11 @@ class WorkAtHeightPermitResourceIT {
             .andExpect(jsonPath("$.fallProtectionInspected").value(DEFAULT_FALL_PROTECTION_INSPECTED))
             .andExpect(jsonPath("$.scaffoldUsed").value(DEFAULT_SCAFFOLD_USED))
             .andExpect(jsonPath("$.scaffoldInspectionValid").value(DEFAULT_SCAFFOLD_INSPECTION_VALID))
-            .andExpect(jsonPath("$.rescuePlan").value(DEFAULT_RESCUE_PLAN));
+            .andExpect(jsonPath("$.rescuePlan").value(DEFAULT_RESCUE_PLAN))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -391,7 +420,11 @@ class WorkAtHeightPermitResourceIT {
             .fallProtectionInspected(UPDATED_FALL_PROTECTION_INSPECTED)
             .scaffoldUsed(UPDATED_SCAFFOLD_USED)
             .scaffoldInspectionValid(UPDATED_SCAFFOLD_INSPECTION_VALID)
-            .rescuePlan(UPDATED_RESCUE_PLAN);
+            .rescuePlan(UPDATED_RESCUE_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkAtHeightPermitDTO workAtHeightPermitDTO = workAtHeightPermitMapper.toDto(updatedWorkAtHeightPermit);
 
         restWorkAtHeightPermitMockMvc
@@ -481,7 +514,11 @@ class WorkAtHeightPermitResourceIT {
         WorkAtHeightPermit partialUpdatedWorkAtHeightPermit = new WorkAtHeightPermit();
         partialUpdatedWorkAtHeightPermit.setId(workAtHeightPermit.getId());
 
-        partialUpdatedWorkAtHeightPermit.scaffoldUsed(UPDATED_SCAFFOLD_USED).rescuePlan(UPDATED_RESCUE_PLAN);
+        partialUpdatedWorkAtHeightPermit
+            .scaffoldUsed(UPDATED_SCAFFOLD_USED)
+            .rescuePlan(UPDATED_RESCUE_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restWorkAtHeightPermitMockMvc
             .perform(
@@ -518,7 +555,11 @@ class WorkAtHeightPermitResourceIT {
             .fallProtectionInspected(UPDATED_FALL_PROTECTION_INSPECTED)
             .scaffoldUsed(UPDATED_SCAFFOLD_USED)
             .scaffoldInspectionValid(UPDATED_SCAFFOLD_INSPECTION_VALID)
-            .rescuePlan(UPDATED_RESCUE_PLAN);
+            .rescuePlan(UPDATED_RESCUE_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkAtHeightPermitMockMvc
             .perform(

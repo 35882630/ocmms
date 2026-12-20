@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    logicalFilePath="config/liquibase/changelog/20261209082500_material_inventory_long_description.xml"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261209082500-material-inventory-long-description" author="ocmms">
+        <modifyDataType tableName="material_inventory" columnName="long_description" newDataType="text"/>
+    </changeSet>
+</databaseChangeLog>

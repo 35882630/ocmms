@@ -99,6 +99,18 @@ class RfidTagResourceIT {
     private static final RfidEventType DEFAULT_LAST_EVENT_TYPE = RfidEventType.INVENTORY;
     private static final RfidEventType UPDATED_LAST_EVENT_TYPE = RfidEventType.ENTER;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/rfid-tags";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -149,7 +161,11 @@ class RfidTagResourceIT {
             .registeredAt(DEFAULT_REGISTERED_AT)
             .lastSeenAt(DEFAULT_LAST_SEEN_AT)
             .lastSignalStrength(DEFAULT_LAST_SIGNAL_STRENGTH)
-            .lastEventType(DEFAULT_LAST_EVENT_TYPE);
+            .lastEventType(DEFAULT_LAST_EVENT_TYPE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -171,7 +187,11 @@ class RfidTagResourceIT {
             .registeredAt(UPDATED_REGISTERED_AT)
             .lastSeenAt(UPDATED_LAST_SEEN_AT)
             .lastSignalStrength(UPDATED_LAST_SIGNAL_STRENGTH)
-            .lastEventType(UPDATED_LAST_EVENT_TYPE);
+            .lastEventType(UPDATED_LAST_EVENT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -388,7 +408,11 @@ class RfidTagResourceIT {
             .andExpect(jsonPath("$.[*].registeredAt").value(hasItem(sameInstant(DEFAULT_REGISTERED_AT))))
             .andExpect(jsonPath("$.[*].lastSeenAt").value(hasItem(sameInstant(DEFAULT_LAST_SEEN_AT))))
             .andExpect(jsonPath("$.[*].lastSignalStrength").value(hasItem(DEFAULT_LAST_SIGNAL_STRENGTH)))
-            .andExpect(jsonPath("$.[*].lastEventType").value(hasItem(DEFAULT_LAST_EVENT_TYPE.toString())));
+            .andExpect(jsonPath("$.[*].lastEventType").value(hasItem(DEFAULT_LAST_EVENT_TYPE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -431,7 +455,11 @@ class RfidTagResourceIT {
             .andExpect(jsonPath("$.registeredAt").value(sameInstant(DEFAULT_REGISTERED_AT)))
             .andExpect(jsonPath("$.lastSeenAt").value(sameInstant(DEFAULT_LAST_SEEN_AT)))
             .andExpect(jsonPath("$.lastSignalStrength").value(DEFAULT_LAST_SIGNAL_STRENGTH))
-            .andExpect(jsonPath("$.lastEventType").value(DEFAULT_LAST_EVENT_TYPE.toString()));
+            .andExpect(jsonPath("$.lastEventType").value(DEFAULT_LAST_EVENT_TYPE.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1050,6 +1078,184 @@ class RfidTagResourceIT {
 
     @Test
     @Transactional
+    void getAllRfidTagsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdBy equals to
+        defaultRfidTagFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdBy in
+        defaultRfidTagFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdBy is not null
+        defaultRfidTagFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdBy contains
+        defaultRfidTagFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdBy does not contain
+        defaultRfidTagFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdDate equals to
+        defaultRfidTagFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdDate in
+        defaultRfidTagFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where createdDate is not null
+        defaultRfidTagFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedBy equals to
+        defaultRfidTagFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedBy in
+        defaultRfidTagFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedBy is not null
+        defaultRfidTagFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedBy contains
+        defaultRfidTagFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedBy does not contain
+        defaultRfidTagFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedDate equals to
+        defaultRfidTagFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedDate in
+        defaultRfidTagFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllRfidTagsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedRfidTag = rfidTagRepository.saveAndFlush(rfidTag);
+
+        // Get all the rfidTagList where lastModifiedDate is not null
+        defaultRfidTagFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllRfidTagsByEquipmentIsEqualToSomething() throws Exception {
         Equipment equipment;
         if (TestUtil.findAll(em, Equipment.class).isEmpty()) {
@@ -1183,7 +1389,11 @@ class RfidTagResourceIT {
             .andExpect(jsonPath("$.[*].registeredAt").value(hasItem(sameInstant(DEFAULT_REGISTERED_AT))))
             .andExpect(jsonPath("$.[*].lastSeenAt").value(hasItem(sameInstant(DEFAULT_LAST_SEEN_AT))))
             .andExpect(jsonPath("$.[*].lastSignalStrength").value(hasItem(DEFAULT_LAST_SIGNAL_STRENGTH)))
-            .andExpect(jsonPath("$.[*].lastEventType").value(hasItem(DEFAULT_LAST_EVENT_TYPE.toString())));
+            .andExpect(jsonPath("$.[*].lastEventType").value(hasItem(DEFAULT_LAST_EVENT_TYPE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restRfidTagMockMvc
@@ -1243,7 +1453,11 @@ class RfidTagResourceIT {
             .registeredAt(UPDATED_REGISTERED_AT)
             .lastSeenAt(UPDATED_LAST_SEEN_AT)
             .lastSignalStrength(UPDATED_LAST_SIGNAL_STRENGTH)
-            .lastEventType(UPDATED_LAST_EVENT_TYPE);
+            .lastEventType(UPDATED_LAST_EVENT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         RfidTagDTO rfidTagDTO = rfidTagMapper.toDto(updatedRfidTag);
 
         restRfidTagMockMvc
@@ -1337,7 +1551,10 @@ class RfidTagResourceIT {
             .trackingStatus(UPDATED_TRACKING_STATUS)
             .registeredAt(UPDATED_REGISTERED_AT)
             .lastSignalStrength(UPDATED_LAST_SIGNAL_STRENGTH)
-            .lastEventType(UPDATED_LAST_EVENT_TYPE);
+            .lastEventType(UPDATED_LAST_EVENT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRfidTagMockMvc
             .perform(
@@ -1377,7 +1594,11 @@ class RfidTagResourceIT {
             .registeredAt(UPDATED_REGISTERED_AT)
             .lastSeenAt(UPDATED_LAST_SEEN_AT)
             .lastSignalStrength(UPDATED_LAST_SIGNAL_STRENGTH)
-            .lastEventType(UPDATED_LAST_EVENT_TYPE);
+            .lastEventType(UPDATED_LAST_EVENT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRfidTagMockMvc
             .perform(

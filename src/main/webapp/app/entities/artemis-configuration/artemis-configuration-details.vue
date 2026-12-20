@@ -42,6 +42,30 @@
           <dd>
             <span>{{ artemisConfiguration.enabled }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.artemisConfiguration.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ artemisConfiguration.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.artemisConfiguration.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="artemisConfiguration.createdDate">{{ formatDateLong(artemisConfiguration.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.artemisConfiguration.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ artemisConfiguration.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.artemisConfiguration.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="artemisConfiguration.lastModifiedDate">{{ formatDateLong(artemisConfiguration.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

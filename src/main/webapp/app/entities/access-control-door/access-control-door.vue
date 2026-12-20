@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.accessControlDoor.inAndOutType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inAndOutType"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.accessControlDoor.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.accessControlDoor.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.accessControlDoor.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.accessControlDoor.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -72,6 +88,10 @@
             <td>{{ accessControlDoor.description }}</td>
             <td>{{ t$('ocmmsApp.DoorFunctionType.' + accessControlDoor.functionType) }}</td>
             <td>{{ accessControlDoor.inAndOutType }}</td>
+            <td>{{ accessControlDoor.createdBy }}</td>
+            <td>{{ formatDateShort(accessControlDoor.createdDate) || '' }}</td>
+            <td>{{ accessControlDoor.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(accessControlDoor.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

@@ -24,6 +24,30 @@
           <dd>
             <span>{{ warehouse.memo }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.warehouse.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ warehouse.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.warehouse.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="warehouse.createdDate">{{ formatDateLong(warehouse.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.warehouse.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ warehouse.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.warehouse.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="warehouse.lastModifiedDate">{{ formatDateLong(warehouse.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import MailTemplateService from '@/entities/mail-template/mail-template.service';
 import ReportDefineService from '@/entities/report-define/report-define.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IMailTemplate } from '@/shared/model/mail-template.model';
 import { type IReportDefine } from '@/shared/model/report-define.model';
 import { type IReportTemplate, ReportTemplate } from '@/shared/model/report-template.model';
@@ -40,6 +40,8 @@ export default defineComponent({
     const retrieveReportTemplate = async reportTemplateId => {
       try {
         const res = await reportTemplateService().find(reportTemplateId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         reportTemplate.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -76,6 +78,10 @@ export default defineComponent({
       title: {},
       subReport: {},
       subReportEntityName: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       mailTemplates: {},
       reportDefines: {},
     };
@@ -92,6 +98,7 @@ export default defineComponent({
       mailTemplates,
       reportDefines,
       v$,
+      ...useDateFormat({ entityRef: reportTemplate }),
       t$,
     };
   },

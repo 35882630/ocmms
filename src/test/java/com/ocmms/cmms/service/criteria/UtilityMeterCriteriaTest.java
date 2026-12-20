@@ -81,6 +81,10 @@ class UtilityMeterCriteriaTest {
         utilityMeterCriteria.installationDate();
         utilityMeterCriteria.active();
         utilityMeterCriteria.lastReadingAt();
+        utilityMeterCriteria.createdBy();
+        utilityMeterCriteria.createdDate();
+        utilityMeterCriteria.lastModifiedBy();
+        utilityMeterCriteria.lastModifiedDate();
         utilityMeterCriteria.unitId();
         utilityMeterCriteria.plantSectionId();
         utilityMeterCriteria.functionalLocationId();
@@ -100,6 +104,10 @@ class UtilityMeterCriteriaTest {
                 condition.apply(criteria.getInstallationDate()) &&
                 condition.apply(criteria.getActive()) &&
                 condition.apply(criteria.getLastReadingAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getUnitId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getFunctionalLocationId()) &&
@@ -124,6 +132,10 @@ class UtilityMeterCriteriaTest {
                 condition.apply(criteria.getInstallationDate(), copy.getInstallationDate()) &&
                 condition.apply(criteria.getActive(), copy.getActive()) &&
                 condition.apply(criteria.getLastReadingAt(), copy.getLastReadingAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getUnitId(), copy.getUnitId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getFunctionalLocationId(), copy.getFunctionalLocationId()) &&

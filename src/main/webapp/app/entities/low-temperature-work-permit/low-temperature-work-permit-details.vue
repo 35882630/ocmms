@@ -49,6 +49,30 @@
             <span>{{ lowTemperatureWorkPermit.buddyAssigned }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lowTemperatureWorkPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lowTemperatureWorkPermit.createdDate">{{ formatDateLong(lowTemperatureWorkPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lowTemperatureWorkPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lowTemperatureWorkPermit.lastModifiedDate">{{ formatDateLong(lowTemperatureWorkPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.workPermit') }}</span>
           </dt>
           <dd>

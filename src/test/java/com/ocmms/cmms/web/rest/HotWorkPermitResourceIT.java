@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.HotWorkPermitDTO;
 import com.ocmms.cmms.service.mapper.HotWorkPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -70,6 +71,18 @@ class HotWorkPermitResourceIT {
     private static final Boolean DEFAULT_FIRE_BLANKET_USED = false;
     private static final Boolean UPDATED_FIRE_BLANKET_USED = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/hot-work-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -116,7 +129,11 @@ class HotWorkPermitResourceIT {
             .combustibleMaterialsCleared(DEFAULT_COMBUSTIBLE_MATERIALS_CLEARED)
             .gasTestRequired(DEFAULT_GAS_TEST_REQUIRED)
             .gasTestResult(DEFAULT_GAS_TEST_RESULT)
-            .fireBlanketUsed(DEFAULT_FIRE_BLANKET_USED);
+            .fireBlanketUsed(DEFAULT_FIRE_BLANKET_USED)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -145,7 +162,11 @@ class HotWorkPermitResourceIT {
             .combustibleMaterialsCleared(UPDATED_COMBUSTIBLE_MATERIALS_CLEARED)
             .gasTestRequired(UPDATED_GAS_TEST_REQUIRED)
             .gasTestResult(UPDATED_GAS_TEST_RESULT)
-            .fireBlanketUsed(UPDATED_FIRE_BLANKET_USED);
+            .fireBlanketUsed(UPDATED_FIRE_BLANKET_USED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -335,7 +356,11 @@ class HotWorkPermitResourceIT {
             .andExpect(jsonPath("$.[*].combustibleMaterialsCleared").value(hasItem(DEFAULT_COMBUSTIBLE_MATERIALS_CLEARED)))
             .andExpect(jsonPath("$.[*].gasTestRequired").value(hasItem(DEFAULT_GAS_TEST_REQUIRED)))
             .andExpect(jsonPath("$.[*].gasTestResult").value(hasItem(sameNumber(DEFAULT_GAS_TEST_RESULT))))
-            .andExpect(jsonPath("$.[*].fireBlanketUsed").value(hasItem(DEFAULT_FIRE_BLANKET_USED)));
+            .andExpect(jsonPath("$.[*].fireBlanketUsed").value(hasItem(DEFAULT_FIRE_BLANKET_USED)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -374,7 +399,11 @@ class HotWorkPermitResourceIT {
             .andExpect(jsonPath("$.combustibleMaterialsCleared").value(DEFAULT_COMBUSTIBLE_MATERIALS_CLEARED))
             .andExpect(jsonPath("$.gasTestRequired").value(DEFAULT_GAS_TEST_REQUIRED))
             .andExpect(jsonPath("$.gasTestResult").value(sameNumber(DEFAULT_GAS_TEST_RESULT)))
-            .andExpect(jsonPath("$.fireBlanketUsed").value(DEFAULT_FIRE_BLANKET_USED));
+            .andExpect(jsonPath("$.fireBlanketUsed").value(DEFAULT_FIRE_BLANKET_USED))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -404,7 +433,11 @@ class HotWorkPermitResourceIT {
             .combustibleMaterialsCleared(UPDATED_COMBUSTIBLE_MATERIALS_CLEARED)
             .gasTestRequired(UPDATED_GAS_TEST_REQUIRED)
             .gasTestResult(UPDATED_GAS_TEST_RESULT)
-            .fireBlanketUsed(UPDATED_FIRE_BLANKET_USED);
+            .fireBlanketUsed(UPDATED_FIRE_BLANKET_USED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         HotWorkPermitDTO hotWorkPermitDTO = hotWorkPermitMapper.toDto(updatedHotWorkPermit);
 
         restHotWorkPermitMockMvc
@@ -497,7 +530,8 @@ class HotWorkPermitResourceIT {
         partialUpdatedHotWorkPermit
             .activityType(UPDATED_ACTIVITY_TYPE)
             .fireExtinguisherAvailable(UPDATED_FIRE_EXTINGUISHER_AVAILABLE)
-            .gasTestRequired(UPDATED_GAS_TEST_REQUIRED);
+            .gasTestRequired(UPDATED_GAS_TEST_REQUIRED)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restHotWorkPermitMockMvc
             .perform(
@@ -536,7 +570,11 @@ class HotWorkPermitResourceIT {
             .combustibleMaterialsCleared(UPDATED_COMBUSTIBLE_MATERIALS_CLEARED)
             .gasTestRequired(UPDATED_GAS_TEST_REQUIRED)
             .gasTestResult(UPDATED_GAS_TEST_RESULT)
-            .fireBlanketUsed(UPDATED_FIRE_BLANKET_USED);
+            .fireBlanketUsed(UPDATED_FIRE_BLANKET_USED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restHotWorkPermitMockMvc
             .perform(

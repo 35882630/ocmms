@@ -67,7 +67,9 @@ public class ExcavationPermitAsserts {
             )
             .satisfies(a ->
                 assertThat(a.getPermitToDigObtained()).as("check permitToDigObtained").isEqualTo(expected.getPermitToDigObtained())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

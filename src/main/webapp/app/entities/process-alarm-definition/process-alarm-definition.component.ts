@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProcessAlarmDefinition } from '@/shared/model/process-alarm-definition.model';
 
 import ProcessAlarmDefinitionService from './process-alarm-definition.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'ProcessAlarmDefinition',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const processAlarmDefinitionService = inject('processAlarmDefinitionService', () => new ProcessAlarmDefinitionService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveProcessAlarmDefinitions,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

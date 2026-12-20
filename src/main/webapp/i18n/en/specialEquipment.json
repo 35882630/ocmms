@@ -22,7 +22,11 @@
       "buildUnitName": "Build Unit Name",
       "buildUnitUnitCode": "Build Unit Unit Code",
       "unitName": "Unit Name",
-      "desUseDate": "Des Use Date"
+      "desUseDate": "Des Use Date",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

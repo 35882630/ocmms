@@ -84,6 +84,22 @@
               <span>{{ t$('ocmmsApp.lotoLabelInformation.version') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="version"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.lotoLabelInformation.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.lotoLabelInformation.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.lotoLabelInformation.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.lotoLabelInformation.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('developedBy.fullName')">
               <span>{{ t$('ocmmsApp.lotoLabelInformation.developedBy') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="developedBy.fullName"></jhi-sort-indicator>
@@ -127,6 +143,10 @@
             <td>{{ lotoLabelInformation.processComment }}</td>
             <td>{{ formatDateShort(lotoLabelInformation.releasedDate) || '' }}</td>
             <td>{{ lotoLabelInformation.version }}</td>
+            <td>{{ lotoLabelInformation.createdBy }}</td>
+            <td>{{ formatDateShort(lotoLabelInformation.createdDate) || '' }}</td>
+            <td>{{ lotoLabelInformation.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(lotoLabelInformation.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="lotoLabelInformation.developedBy">
                 <router-link

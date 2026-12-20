@@ -67,6 +67,18 @@
             <th scope="col">
               <span>{{ t$('ocmmsApp.overhaulStandard.notes') }}</span>
             </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandard.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandard.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandard.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandard.lastModifiedDate') }}</span>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -89,6 +101,10 @@
             <td>{{ overhaulStandard.validTo }}</td>
             <td>{{ formatDateShort(overhaulStandard.approvedAt) || '' }}</td>
             <td>{{ overhaulStandard.notes }}</td>
+            <td>{{ overhaulStandard.createdBy }}</td>
+            <td>{{ formatDateShort(overhaulStandard.createdDate) || '' }}</td>
+            <td>{{ overhaulStandard.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(overhaulStandard.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

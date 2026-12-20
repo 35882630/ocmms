@@ -95,6 +95,18 @@ class ElectricityConsumptionResourceIT {
     private static final ConsumptionRecordQuality DEFAULT_RECORD_QUALITY = ConsumptionRecordQuality.ACTUAL;
     private static final ConsumptionRecordQuality UPDATED_RECORD_QUALITY = ConsumptionRecordQuality.ESTIMATED;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/electricity-consumptions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -143,7 +155,11 @@ class ElectricityConsumptionResourceIT {
             .previousReading(DEFAULT_PREVIOUS_READING)
             .currentReading(DEFAULT_CURRENT_READING)
             .consumptionKwh(DEFAULT_CONSUMPTION_KWH)
-            .recordQuality(DEFAULT_RECORD_QUALITY);
+            .recordQuality(DEFAULT_RECORD_QUALITY)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -163,7 +179,11 @@ class ElectricityConsumptionResourceIT {
             .previousReading(UPDATED_PREVIOUS_READING)
             .currentReading(UPDATED_CURRENT_READING)
             .consumptionKwh(UPDATED_CONSUMPTION_KWH)
-            .recordQuality(UPDATED_RECORD_QUALITY);
+            .recordQuality(UPDATED_RECORD_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -247,7 +267,11 @@ class ElectricityConsumptionResourceIT {
             .andExpect(jsonPath("$.[*].previousReading").value(hasItem(sameNumber(DEFAULT_PREVIOUS_READING))))
             .andExpect(jsonPath("$.[*].currentReading").value(hasItem(sameNumber(DEFAULT_CURRENT_READING))))
             .andExpect(jsonPath("$.[*].consumptionKwh").value(hasItem(sameNumber(DEFAULT_CONSUMPTION_KWH))))
-            .andExpect(jsonPath("$.[*].recordQuality").value(hasItem(DEFAULT_RECORD_QUALITY.toString())));
+            .andExpect(jsonPath("$.[*].recordQuality").value(hasItem(DEFAULT_RECORD_QUALITY.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -288,7 +312,11 @@ class ElectricityConsumptionResourceIT {
             .andExpect(jsonPath("$.previousReading").value(sameNumber(DEFAULT_PREVIOUS_READING)))
             .andExpect(jsonPath("$.currentReading").value(sameNumber(DEFAULT_CURRENT_READING)))
             .andExpect(jsonPath("$.consumptionKwh").value(sameNumber(DEFAULT_CONSUMPTION_KWH)))
-            .andExpect(jsonPath("$.recordQuality").value(DEFAULT_RECORD_QUALITY.toString()));
+            .andExpect(jsonPath("$.recordQuality").value(DEFAULT_RECORD_QUALITY.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1034,6 +1062,193 @@ class ElectricityConsumptionResourceIT {
 
     @Test
     @Transactional
+    void getAllElectricityConsumptionsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdBy equals to
+        defaultElectricityConsumptionFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdBy in
+        defaultElectricityConsumptionFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdBy is not null
+        defaultElectricityConsumptionFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdBy contains
+        defaultElectricityConsumptionFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdBy does not contain
+        defaultElectricityConsumptionFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdDate equals to
+        defaultElectricityConsumptionFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdDate in
+        defaultElectricityConsumptionFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where createdDate is not null
+        defaultElectricityConsumptionFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedBy equals to
+        defaultElectricityConsumptionFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedBy in
+        defaultElectricityConsumptionFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedBy is not null
+        defaultElectricityConsumptionFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedBy contains
+        defaultElectricityConsumptionFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedBy does not contain
+        defaultElectricityConsumptionFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedDate equals to
+        defaultElectricityConsumptionFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedDate in
+        defaultElectricityConsumptionFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllElectricityConsumptionsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedElectricityConsumption = electricityConsumptionRepository.saveAndFlush(electricityConsumption);
+
+        // Get all the electricityConsumptionList where lastModifiedDate is not null
+        defaultElectricityConsumptionFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllElectricityConsumptionsByMeterIsEqualToSomething() throws Exception {
         UtilityMeter meter;
         if (TestUtil.findAll(em, UtilityMeter.class).isEmpty()) {
@@ -1143,7 +1358,11 @@ class ElectricityConsumptionResourceIT {
             .andExpect(jsonPath("$.[*].previousReading").value(hasItem(sameNumber(DEFAULT_PREVIOUS_READING))))
             .andExpect(jsonPath("$.[*].currentReading").value(hasItem(sameNumber(DEFAULT_CURRENT_READING))))
             .andExpect(jsonPath("$.[*].consumptionKwh").value(hasItem(sameNumber(DEFAULT_CONSUMPTION_KWH))))
-            .andExpect(jsonPath("$.[*].recordQuality").value(hasItem(DEFAULT_RECORD_QUALITY.toString())));
+            .andExpect(jsonPath("$.[*].recordQuality").value(hasItem(DEFAULT_RECORD_QUALITY.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restElectricityConsumptionMockMvc
@@ -1203,7 +1422,11 @@ class ElectricityConsumptionResourceIT {
             .previousReading(UPDATED_PREVIOUS_READING)
             .currentReading(UPDATED_CURRENT_READING)
             .consumptionKwh(UPDATED_CONSUMPTION_KWH)
-            .recordQuality(UPDATED_RECORD_QUALITY);
+            .recordQuality(UPDATED_RECORD_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ElectricityConsumptionDTO electricityConsumptionDTO = electricityConsumptionMapper.toDto(updatedElectricityConsumption);
 
         restElectricityConsumptionMockMvc
@@ -1300,7 +1523,10 @@ class ElectricityConsumptionResourceIT {
             .electricityType(UPDATED_ELECTRICITY_TYPE)
             .periodEnd(UPDATED_PERIOD_END)
             .consumptionKwh(UPDATED_CONSUMPTION_KWH)
-            .recordQuality(UPDATED_RECORD_QUALITY);
+            .recordQuality(UPDATED_RECORD_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restElectricityConsumptionMockMvc
             .perform(
@@ -1341,7 +1567,11 @@ class ElectricityConsumptionResourceIT {
             .previousReading(UPDATED_PREVIOUS_READING)
             .currentReading(UPDATED_CURRENT_READING)
             .consumptionKwh(UPDATED_CONSUMPTION_KWH)
-            .recordQuality(UPDATED_RECORD_QUALITY);
+            .recordQuality(UPDATED_RECORD_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restElectricityConsumptionMockMvc
             .perform(

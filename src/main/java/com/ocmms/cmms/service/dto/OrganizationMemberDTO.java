@@ -2,6 +2,7 @@ package com.ocmms.cmms.service.dto;
 
 import com.ocmms.cmms.domain.enumeration.MemberType;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -13,9 +14,9 @@ public class OrganizationMemberDTO implements Serializable {
 
     private Long id;
 
-    private String department;
+    private String personId;
 
-    private String personnelId;
+    private String department;
 
     private String fullName;
 
@@ -29,6 +30,14 @@ public class OrganizationMemberDTO implements Serializable {
 
     private MemberType memberType;
 
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
+
     private UserDTO user;
 
     private OrganizationDTO organization;
@@ -41,20 +50,20 @@ public class OrganizationMemberDTO implements Serializable {
         this.id = id;
     }
 
+    public String getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(String personId) {
+        this.personId = personId;
+    }
+
     public String getDepartment() {
         return department;
     }
 
     public void setDepartment(String department) {
         this.department = department;
-    }
-
-    public String getPersonnelId() {
-        return personnelId;
-    }
-
-    public void setPersonnelId(String personnelId) {
-        this.personnelId = personnelId;
     }
 
     public String getFullName() {
@@ -105,6 +114,38 @@ public class OrganizationMemberDTO implements Serializable {
         this.memberType = memberType;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public UserDTO getUser() {
         return user;
     }
@@ -147,14 +188,18 @@ public class OrganizationMemberDTO implements Serializable {
     public String toString() {
         return "OrganizationMemberDTO{" +
             "id=" + getId() +
+            ", personId='" + getPersonId() + "'" +
             ", department='" + getDepartment() + "'" +
-            ", personnelId='" + getPersonnelId() + "'" +
             ", fullName='" + getFullName() + "'" +
             ", phone='" + getPhone() + "'" +
             ", enrollmentDate='" + getEnrollmentDate() + "'" +
             ", resignationDate='" + getResignationDate() + "'" +
             ", memo='" + getMemo() + "'" +
             ", memberType='" + getMemberType() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", user=" + getUser() +
             ", organization=" + getOrganization() +
             "}";

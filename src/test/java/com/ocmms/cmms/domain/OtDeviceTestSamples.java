@@ -20,7 +20,9 @@ public class OtDeviceTestSamples {
             .location("location1")
             .subnetMask("subnetMask1")
             .userName("userName1")
-            .password("password1");
+            .password("password1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static OtDevice getOtDeviceSample2() {
@@ -34,7 +36,9 @@ public class OtDeviceTestSamples {
             .location("location2")
             .subnetMask("subnetMask2")
             .userName("userName2")
-            .password("password2");
+            .password("password2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static OtDevice getOtDeviceRandomSampleGenerator() {
@@ -48,6 +52,8 @@ public class OtDeviceTestSamples {
             .location(UUID.randomUUID().toString())
             .subnetMask(UUID.randomUUID().toString())
             .userName(UUID.randomUUID().toString())
-            .password(UUID.randomUUID().toString());
+            .password(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

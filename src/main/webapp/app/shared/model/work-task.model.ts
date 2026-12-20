@@ -13,13 +13,17 @@ export interface IWorkTask {
   memo?: string | null;
   plannedCompletionDate?: Date | null;
   actualCompletionDate?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   observationHazardous?: IObservationHazardous | null;
-  functionalLocation?: IFunctionalLocation | null;
-  equipment?: IEquipment | null;
   workTaskPriority?: IWorkTaskPriority | null;
   owner?: IOrganizationMember | null;
   observationStatus?: IObservationStatus | null;
   approver?: IOrganizationMember | null;
+  functionalLocations?: IFunctionalLocation[] | null;
+  equipments?: IEquipment[] | null;
   workTaskCategorieses?: IWorkTaskCategory[] | null;
 }
 
@@ -31,13 +35,17 @@ export class WorkTask implements IWorkTask {
     public memo?: string | null,
     public plannedCompletionDate?: Date | null,
     public actualCompletionDate?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public observationHazardous?: IObservationHazardous | null,
-    public functionalLocation?: IFunctionalLocation | null,
-    public equipment?: IEquipment | null,
     public workTaskPriority?: IWorkTaskPriority | null,
     public owner?: IOrganizationMember | null,
     public observationStatus?: IObservationStatus | null,
     public approver?: IOrganizationMember | null,
+    public functionalLocations?: IFunctionalLocation[] | null,
+    public equipments?: IEquipment[] | null,
     public workTaskCategorieses?: IWorkTaskCategory[] | null,
   ) {}
 }

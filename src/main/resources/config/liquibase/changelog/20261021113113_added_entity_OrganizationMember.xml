@@ -38,6 +38,18 @@
             <column name="member_type" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
             <column name="user_id" type="bigint">
                 <constraints nullable="true" unique="true" uniqueConstraintName="ux_organization_member__user_id" />
             </column>
@@ -48,6 +60,8 @@
         </createTable>
         <dropDefaultValue tableName="organization_member" columnName="enrollment_date" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="organization_member" columnName="resignation_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="organization_member" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="organization_member" columnName="last_modified_date" columnDataType="${datetimeType}"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
@@ -76,6 +90,10 @@
             <column name="resignation_date" type="date"/>
             <column name="memo" type="string"/>
             <column name="member_type" type="string"/>
+            <column name="created_by" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="last_modified_date" type="date"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>

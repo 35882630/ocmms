@@ -130,6 +130,14 @@ public class OvertimeRegisterCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter requesterId;
 
     private LongFilter approvedById;
@@ -158,6 +166,10 @@ public class OvertimeRegisterCriteria implements Serializable, Criteria {
         this.requestApproveDate = other.optionalRequestApproveDate().map(LocalDateFilter::copy).orElse(null);
         this.confirmApproveDate = other.optionalConfirmApproveDate().map(LocalDateFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.requesterId = other.optionalRequesterId().map(LongFilter::copy).orElse(null);
         this.approvedById = other.optionalApprovedById().map(LongFilter::copy).orElse(null);
         this.confirmedById = other.optionalConfirmedById().map(LongFilter::copy).orElse(null);
@@ -492,6 +504,82 @@ public class OvertimeRegisterCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getRequesterId() {
         return requesterId;
     }
@@ -595,6 +683,10 @@ public class OvertimeRegisterCriteria implements Serializable, Criteria {
             Objects.equals(requestApproveDate, that.requestApproveDate) &&
             Objects.equals(confirmApproveDate, that.confirmApproveDate) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(requesterId, that.requesterId) &&
             Objects.equals(approvedById, that.approvedById) &&
             Objects.equals(confirmedById, that.confirmedById) &&
@@ -622,6 +714,10 @@ public class OvertimeRegisterCriteria implements Serializable, Criteria {
             requestApproveDate,
             confirmApproveDate,
             memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             requesterId,
             approvedById,
             confirmedById,
@@ -650,6 +746,10 @@ public class OvertimeRegisterCriteria implements Serializable, Criteria {
             optionalRequestApproveDate().map(f -> "requestApproveDate=" + f + ", ").orElse("") +
             optionalConfirmApproveDate().map(f -> "confirmApproveDate=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalRequesterId().map(f -> "requesterId=" + f + ", ").orElse("") +
             optionalApprovedById().map(f -> "approvedById=" + f + ", ").orElse("") +
             optionalConfirmedById().map(f -> "confirmedById=" + f + ", ").orElse("") +

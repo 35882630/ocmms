@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "materialStockDocument": {
+      "home": {
+        "title": "Material Stock Documents",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Stock Document",
+        "createOrEditLabel": "Create or edit a Material Stock Document",
+        "notFound": "No Material Stock Documents found"
+      },
+      "created": "A new Material Stock Document is created with identifier { param }",
+      "updated": "A Material Stock Document is updated with identifier { param }",
+      "deleted": "A Material Stock Document is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Stock Document { id }?"
+      },
+      "detail": {
+        "title": "Material Stock Document"
+      },
+      "id": "ID",
+      "kind": "Kind",
+      "status": "Status",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "originalDocument": "Original Document",
+      "materialStockDocument": "Material Stock Document"
+    }
+  }
+}

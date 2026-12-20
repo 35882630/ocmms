@@ -18,6 +18,30 @@
           <dd>
             <span>{{ purchaseRequestCategory.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.purchaseRequestCategory.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ purchaseRequestCategory.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.purchaseRequestCategory.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="purchaseRequestCategory.createdDate">{{ formatDateLong(purchaseRequestCategory.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.purchaseRequestCategory.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ purchaseRequestCategory.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.purchaseRequestCategory.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="purchaseRequestCategory.lastModifiedDate">{{ formatDateLong(purchaseRequestCategory.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

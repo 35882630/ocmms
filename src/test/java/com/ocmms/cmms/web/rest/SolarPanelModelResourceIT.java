@@ -15,6 +15,7 @@ import com.ocmms.cmms.service.dto.SolarPanelModelDTO;
 import com.ocmms.cmms.service.mapper.SolarPanelModelMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -69,6 +70,18 @@ class SolarPanelModelResourceIT {
     private static final Integer DEFAULT_WARRANTY_YEARS = 1;
     private static final Integer UPDATED_WARRANTY_YEARS = 2;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-panel-models";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -112,7 +125,11 @@ class SolarPanelModelResourceIT {
             .maxPowerVoltageV(DEFAULT_MAX_POWER_VOLTAGE_V)
             .maxPowerCurrentA(DEFAULT_MAX_POWER_CURRENT_A)
             .powerTemperatureCoefficientPctPerC(DEFAULT_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C)
-            .warrantyYears(DEFAULT_WARRANTY_YEARS);
+            .warrantyYears(DEFAULT_WARRANTY_YEARS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -133,7 +150,11 @@ class SolarPanelModelResourceIT {
             .maxPowerVoltageV(UPDATED_MAX_POWER_VOLTAGE_V)
             .maxPowerCurrentA(UPDATED_MAX_POWER_CURRENT_A)
             .powerTemperatureCoefficientPctPerC(UPDATED_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C)
-            .warrantyYears(UPDATED_WARRANTY_YEARS);
+            .warrantyYears(UPDATED_WARRANTY_YEARS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -268,7 +289,11 @@ class SolarPanelModelResourceIT {
                     hasItem(sameNumber(DEFAULT_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C))
                 )
             )
-            .andExpect(jsonPath("$.[*].warrantyYears").value(hasItem(DEFAULT_WARRANTY_YEARS)));
+            .andExpect(jsonPath("$.[*].warrantyYears").value(hasItem(DEFAULT_WARRANTY_YEARS)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -293,7 +318,11 @@ class SolarPanelModelResourceIT {
             .andExpect(jsonPath("$.maxPowerVoltageV").value(sameNumber(DEFAULT_MAX_POWER_VOLTAGE_V)))
             .andExpect(jsonPath("$.maxPowerCurrentA").value(sameNumber(DEFAULT_MAX_POWER_CURRENT_A)))
             .andExpect(jsonPath("$.powerTemperatureCoefficientPctPerC").value(sameNumber(DEFAULT_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C)))
-            .andExpect(jsonPath("$.warrantyYears").value(DEFAULT_WARRANTY_YEARS));
+            .andExpect(jsonPath("$.warrantyYears").value(DEFAULT_WARRANTY_YEARS))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -326,7 +355,11 @@ class SolarPanelModelResourceIT {
             .maxPowerVoltageV(UPDATED_MAX_POWER_VOLTAGE_V)
             .maxPowerCurrentA(UPDATED_MAX_POWER_CURRENT_A)
             .powerTemperatureCoefficientPctPerC(UPDATED_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C)
-            .warrantyYears(UPDATED_WARRANTY_YEARS);
+            .warrantyYears(UPDATED_WARRANTY_YEARS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarPanelModelDTO solarPanelModelDTO = solarPanelModelMapper.toDto(updatedSolarPanelModel);
 
         restSolarPanelModelMockMvc
@@ -422,7 +455,8 @@ class SolarPanelModelResourceIT {
             .openCircuitVoltageV(UPDATED_OPEN_CIRCUIT_VOLTAGE_V)
             .shortCircuitCurrentA(UPDATED_SHORT_CIRCUIT_CURRENT_A)
             .maxPowerVoltageV(UPDATED_MAX_POWER_VOLTAGE_V)
-            .powerTemperatureCoefficientPctPerC(UPDATED_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C);
+            .powerTemperatureCoefficientPctPerC(UPDATED_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restSolarPanelModelMockMvc
             .perform(
@@ -464,7 +498,11 @@ class SolarPanelModelResourceIT {
             .maxPowerVoltageV(UPDATED_MAX_POWER_VOLTAGE_V)
             .maxPowerCurrentA(UPDATED_MAX_POWER_CURRENT_A)
             .powerTemperatureCoefficientPctPerC(UPDATED_POWER_TEMPERATURE_COEFFICIENT_PCT_PER_C)
-            .warrantyYears(UPDATED_WARRANTY_YEARS);
+            .warrantyYears(UPDATED_WARRANTY_YEARS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarPanelModelMockMvc
             .perform(

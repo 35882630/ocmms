@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.MaterialCategoryRepository;
 import com.ocmms.cmms.service.dto.MaterialCategoryDTO;
 import com.ocmms.cmms.service.mapper.MaterialCategoryMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -42,6 +43,18 @@ class MaterialCategoryResourceIT {
 
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/material-categories";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -75,7 +88,14 @@ class MaterialCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static MaterialCategory createEntity() {
-        return new MaterialCategory().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION).memo(DEFAULT_MEMO);
+        return new MaterialCategory()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -85,7 +105,14 @@ class MaterialCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static MaterialCategory createUpdatedEntity() {
-        return new MaterialCategory().code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        return new MaterialCategory()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -157,7 +184,11 @@ class MaterialCategoryResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -174,7 +205,11 @@ class MaterialCategoryResourceIT {
             .andExpect(jsonPath("$.id").value(materialCategory.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -348,6 +383,193 @@ class MaterialCategoryResourceIT {
         defaultMaterialCategoryFiltering("memo.doesNotContain=" + UPDATED_MEMO, "memo.doesNotContain=" + DEFAULT_MEMO);
     }
 
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdBy equals to
+        defaultMaterialCategoryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdBy in
+        defaultMaterialCategoryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdBy is not null
+        defaultMaterialCategoryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdBy contains
+        defaultMaterialCategoryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdBy does not contain
+        defaultMaterialCategoryFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdDate equals to
+        defaultMaterialCategoryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdDate in
+        defaultMaterialCategoryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where createdDate is not null
+        defaultMaterialCategoryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedBy equals to
+        defaultMaterialCategoryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedBy in
+        defaultMaterialCategoryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedBy is not null
+        defaultMaterialCategoryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedBy contains
+        defaultMaterialCategoryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedBy does not contain
+        defaultMaterialCategoryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedDate equals to
+        defaultMaterialCategoryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedDate in
+        defaultMaterialCategoryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialCategoriesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialCategory = materialCategoryRepository.saveAndFlush(materialCategory);
+
+        // Get all the materialCategoryList where lastModifiedDate is not null
+        defaultMaterialCategoryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultMaterialCategoryFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultMaterialCategoryShouldBeFound(shouldBeFound);
         defaultMaterialCategoryShouldNotBeFound(shouldNotBeFound);
@@ -364,7 +586,11 @@ class MaterialCategoryResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restMaterialCategoryMockMvc
@@ -412,7 +638,14 @@ class MaterialCategoryResourceIT {
         MaterialCategory updatedMaterialCategory = materialCategoryRepository.findById(materialCategory.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedMaterialCategory are not directly saved in db
         em.detach(updatedMaterialCategory);
-        updatedMaterialCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        updatedMaterialCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         MaterialCategoryDTO materialCategoryDTO = materialCategoryMapper.toDto(updatedMaterialCategory);
 
         restMaterialCategoryMockMvc
@@ -502,7 +735,7 @@ class MaterialCategoryResourceIT {
         MaterialCategory partialUpdatedMaterialCategory = new MaterialCategory();
         partialUpdatedMaterialCategory.setId(materialCategory.getId());
 
-        partialUpdatedMaterialCategory.code(UPDATED_CODE);
+        partialUpdatedMaterialCategory.code(UPDATED_CODE).createdBy(UPDATED_CREATED_BY);
 
         restMaterialCategoryMockMvc
             .perform(
@@ -533,7 +766,14 @@ class MaterialCategoryResourceIT {
         MaterialCategory partialUpdatedMaterialCategory = new MaterialCategory();
         partialUpdatedMaterialCategory.setId(materialCategory.getId());
 
-        partialUpdatedMaterialCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        partialUpdatedMaterialCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaterialCategoryMockMvc
             .perform(

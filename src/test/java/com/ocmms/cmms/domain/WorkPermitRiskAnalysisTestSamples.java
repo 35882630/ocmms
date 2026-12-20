@@ -18,7 +18,9 @@ public class WorkPermitRiskAnalysisTestSamples {
             .hazard("hazard1")
             .potentialConsequence("potentialConsequence1")
             .controlMeasures("controlMeasures1")
-            .responsiblePerson("responsiblePerson1");
+            .responsiblePerson("responsiblePerson1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static WorkPermitRiskAnalysis getWorkPermitRiskAnalysisSample2() {
@@ -28,7 +30,9 @@ public class WorkPermitRiskAnalysisTestSamples {
             .hazard("hazard2")
             .potentialConsequence("potentialConsequence2")
             .controlMeasures("controlMeasures2")
-            .responsiblePerson("responsiblePerson2");
+            .responsiblePerson("responsiblePerson2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static WorkPermitRiskAnalysis getWorkPermitRiskAnalysisRandomSampleGenerator() {
@@ -38,6 +42,8 @@ public class WorkPermitRiskAnalysisTestSamples {
             .hazard(UUID.randomUUID().toString())
             .potentialConsequence(UUID.randomUUID().toString())
             .controlMeasures(UUID.randomUUID().toString())
-            .responsiblePerson(UUID.randomUUID().toString());
+            .responsiblePerson(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

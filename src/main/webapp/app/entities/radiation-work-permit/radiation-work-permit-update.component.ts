@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { RadiationType } from '@/shared/model/enumerations/radiation-type.model';
 import { type IRadiationWorkPermit, RadiationWorkPermit } from '@/shared/model/radiation-work-permit.model';
 import { type IWorkPermit } from '@/shared/model/work-permit.model';
@@ -36,6 +36,8 @@ export default defineComponent({
     const retrieveRadiationWorkPermit = async radiationWorkPermitId => {
       try {
         const res = await radiationWorkPermitService().find(radiationWorkPermitId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         radiationWorkPermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -86,6 +88,10 @@ export default defineComponent({
       emergencyPlan: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -103,6 +109,7 @@ export default defineComponent({
       currentLanguage,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: radiationWorkPermit }),
       t$,
     };
   },

@@ -2,6 +2,7 @@ package com.ocmms.cmms.service.dto;
 
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -22,6 +23,14 @@ public class WorkPermitPpeDTO implements Serializable {
     private String verificationNote;
 
     private ZonedDateTime verifiedAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private WorkPermitDTO workPermit;
@@ -69,6 +78,38 @@ public class WorkPermitPpeDTO implements Serializable {
 
     public void setVerifiedAt(ZonedDateTime verifiedAt) {
         this.verifiedAt = verifiedAt;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public WorkPermitDTO getWorkPermit() {
@@ -125,6 +166,10 @@ public class WorkPermitPpeDTO implements Serializable {
             ", verified='" + getVerified() + "'" +
             ", verificationNote='" + getVerificationNote() + "'" +
             ", verifiedAt='" + getVerifiedAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", workPermit=" + getWorkPermit() +
             ", ppeType=" + getPpeType() +
             ", verifiedBy=" + getVerifiedBy() +

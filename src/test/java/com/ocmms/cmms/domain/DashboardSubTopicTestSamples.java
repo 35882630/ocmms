@@ -23,7 +23,9 @@ public class DashboardSubTopicTestSamples {
             .uom("uom1")
             .format("format1")
             .legend("legend1")
-            .serviceClass("serviceClass1");
+            .serviceClass("serviceClass1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static DashboardSubTopic getDashboardSubTopicSample2() {
@@ -38,7 +40,9 @@ public class DashboardSubTopicTestSamples {
             .uom("uom2")
             .format("format2")
             .legend("legend2")
-            .serviceClass("serviceClass2");
+            .serviceClass("serviceClass2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static DashboardSubTopic getDashboardSubTopicRandomSampleGenerator() {
@@ -53,6 +57,8 @@ public class DashboardSubTopicTestSamples {
             .uom(UUID.randomUUID().toString())
             .format(UUID.randomUUID().toString())
             .legend(UUID.randomUUID().toString())
-            .serviceClass(UUID.randomUUID().toString());
+            .serviceClass(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -60,6 +60,22 @@
               <span>{{ t$('ocmmsApp.electricalWorkPermit.arcFlashPpeAvailable') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="arcFlashPpeAvailable"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.electricalWorkPermit.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.electricalWorkPermit.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.electricalWorkPermit.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.electricalWorkPermit.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.electricalWorkPermit.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -81,6 +97,10 @@
             <td>{{ electricalWorkPermit.absenceOfVoltageVerified }}</td>
             <td>{{ electricalWorkPermit.groundingApplied }}</td>
             <td>{{ electricalWorkPermit.arcFlashPpeAvailable }}</td>
+            <td>{{ electricalWorkPermit.createdBy }}</td>
+            <td>{{ formatDateShort(electricalWorkPermit.createdDate) || '' }}</td>
+            <td>{{ electricalWorkPermit.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(electricalWorkPermit.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="electricalWorkPermit.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: electricalWorkPermit.workPermit.id } }">{{

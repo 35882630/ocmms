@@ -541,6 +541,60 @@ const FixedAssetInventoryItem = () => import('@/entities/fixed-asset-inventory-i
 const FixedAssetInventoryItemUpdate = () => import('@/entities/fixed-asset-inventory-item/fixed-asset-inventory-item-update.vue');
 const FixedAssetInventoryItemDetails = () => import('@/entities/fixed-asset-inventory-item/fixed-asset-inventory-item-details.vue');
 
+const MaterialStockBalance = () => import('@/entities/material-stock-balance/material-stock-balance.vue');
+const MaterialStockBalanceUpdate = () => import('@/entities/material-stock-balance/material-stock-balance-update.vue');
+const MaterialStockBalanceDetails = () => import('@/entities/material-stock-balance/material-stock-balance-details.vue');
+
+const MaterialStockDocument = () => import('@/entities/material-stock-document/material-stock-document.vue');
+const MaterialStockDocumentUpdate = () => import('@/entities/material-stock-document/material-stock-document-update.vue');
+const MaterialStockDocumentDetails = () => import('@/entities/material-stock-document/material-stock-document-details.vue');
+
+const MaterialStockLine = () => import('@/entities/material-stock-line/material-stock-line.vue');
+const MaterialStockLineUpdate = () => import('@/entities/material-stock-line/material-stock-line-update.vue');
+const MaterialStockLineDetails = () => import('@/entities/material-stock-line/material-stock-line-details.vue');
+
+const MaterialStockReconciliation = () => import('@/entities/material-stock-reconciliation/material-stock-reconciliation.vue');
+const MaterialStockReconciliationUpdate = () => import('@/entities/material-stock-reconciliation/material-stock-reconciliation-update.vue');
+const MaterialStockReconciliationDetails = () =>
+  import('@/entities/material-stock-reconciliation/material-stock-reconciliation-details.vue');
+
+const StockLocation = () => import('@/entities/stock-location/stock-location.vue');
+const StockLocationUpdate = () => import('@/entities/stock-location/stock-location-update.vue');
+const StockLocationDetails = () => import('@/entities/stock-location/stock-location-details.vue');
+
+const DashboardCarousel = () => import('@/entities/dashboard-carousel/dashboard-carousel.vue');
+const DashboardCarouselUpdate = () => import('@/entities/dashboard-carousel/dashboard-carousel-update.vue');
+const DashboardCarouselDetails = () => import('@/entities/dashboard-carousel/dashboard-carousel-details.vue');
+
+const MenuItem = () => import('@/entities/menu-item/menu-item.vue');
+const MenuItemUpdate = () => import('@/entities/menu-item/menu-item-update.vue');
+const MenuItemDetails = () => import('@/entities/menu-item/menu-item-details.vue');
+
+const TableColumn = () => import('@/entities/table-column/table-column.vue');
+const TableColumnUpdate = () => import('@/entities/table-column/table-column-update.vue');
+const TableColumnDetails = () => import('@/entities/table-column/table-column-details.vue');
+
+const LanguageTranslation = () => import('@/entities/language-translation/language-translation.vue');
+const LanguageTranslationUpdate = () => import('@/entities/language-translation/language-translation-update.vue');
+const LanguageTranslationDetails = () => import('@/entities/language-translation/language-translation-details.vue');
+
+const MaterialInstock = () => import('@/entities/material-instock/material-instock.vue');
+const MaterialInstockUpdate = () => import('@/entities/material-instock/material-instock-update.vue');
+const MaterialInstockDetails = () => import('@/entities/material-instock/material-instock-details.vue');
+
+const MaterialOutstock = () => import('@/entities/material-outstock/material-outstock.vue');
+const MaterialOutstockUpdate = () => import('@/entities/material-outstock/material-outstock-update.vue');
+const MaterialOutstockDetails = () => import('@/entities/material-outstock/material-outstock-details.vue');
+
+const MaterialInventoryCount = () => import('@/entities/material-inventory-count/material-inventory-count.vue');
+const MaterialInventoryCountUpdate = () => import('@/entities/material-inventory-count/material-inventory-count-update.vue');
+const MaterialInventoryCountDetails = () => import('@/entities/material-inventory-count/material-inventory-count-details.vue');
+
+const MaterialInventoryCountItem = () => import('@/entities/material-inventory-count-item/material-inventory-count-item.vue');
+const MaterialInventoryCountItemUpdate = () => import('@/entities/material-inventory-count-item/material-inventory-count-item-update.vue');
+const MaterialInventoryCountItemDetails = () =>
+  import('@/entities/material-inventory-count-item/material-inventory-count-item-details.vue');
+
 // jhipster-needle-add-entity-to-router-import - JHipster will import entities to the router here
 
 export default {
@@ -3785,6 +3839,318 @@ export default {
       path: 'fixed-asset-inventory-item/:fixedAssetInventoryItemId/view',
       name: 'FixedAssetInventoryItemView',
       component: FixedAssetInventoryItemDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-balance',
+      name: 'MaterialStockBalance',
+      component: MaterialStockBalance,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-balance/new',
+      name: 'MaterialStockBalanceCreate',
+      component: MaterialStockBalanceUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-balance/:materialStockBalanceId/edit',
+      name: 'MaterialStockBalanceEdit',
+      component: MaterialStockBalanceUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-balance/:materialStockBalanceId/view',
+      name: 'MaterialStockBalanceView',
+      component: MaterialStockBalanceDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-document',
+      name: 'MaterialStockDocument',
+      component: MaterialStockDocument,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-document/new',
+      name: 'MaterialStockDocumentCreate',
+      component: MaterialStockDocumentUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-document/:materialStockDocumentId/edit',
+      name: 'MaterialStockDocumentEdit',
+      component: MaterialStockDocumentUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-document/:materialStockDocumentId/view',
+      name: 'MaterialStockDocumentView',
+      component: MaterialStockDocumentDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-line',
+      name: 'MaterialStockLine',
+      component: MaterialStockLine,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-line/new',
+      name: 'MaterialStockLineCreate',
+      component: MaterialStockLineUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-line/:materialStockLineId/edit',
+      name: 'MaterialStockLineEdit',
+      component: MaterialStockLineUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-line/:materialStockLineId/view',
+      name: 'MaterialStockLineView',
+      component: MaterialStockLineDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-reconciliation',
+      name: 'MaterialStockReconciliation',
+      component: MaterialStockReconciliation,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-reconciliation/new',
+      name: 'MaterialStockReconciliationCreate',
+      component: MaterialStockReconciliationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-reconciliation/:materialStockReconciliationId/edit',
+      name: 'MaterialStockReconciliationEdit',
+      component: MaterialStockReconciliationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-stock-reconciliation/:materialStockReconciliationId/view',
+      name: 'MaterialStockReconciliationView',
+      component: MaterialStockReconciliationDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'stock-location',
+      name: 'StockLocation',
+      component: StockLocation,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'stock-location/new',
+      name: 'StockLocationCreate',
+      component: StockLocationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'stock-location/:stockLocationId/edit',
+      name: 'StockLocationEdit',
+      component: StockLocationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'stock-location/:stockLocationId/view',
+      name: 'StockLocationView',
+      component: StockLocationDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'dashboard-carousel',
+      name: 'DashboardCarousel',
+      component: DashboardCarousel,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'dashboard-carousel/new',
+      name: 'DashboardCarouselCreate',
+      component: DashboardCarouselUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'dashboard-carousel/:dashboardCarouselId/edit',
+      name: 'DashboardCarouselEdit',
+      component: DashboardCarouselUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'dashboard-carousel/:dashboardCarouselId/view',
+      name: 'DashboardCarouselView',
+      component: DashboardCarouselDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'menu-item',
+      name: 'MenuItem',
+      component: MenuItem,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'menu-item/new',
+      name: 'MenuItemCreate',
+      component: MenuItemUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'menu-item/:menuItemId/edit',
+      name: 'MenuItemEdit',
+      component: MenuItemUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'menu-item/:menuItemId/view',
+      name: 'MenuItemView',
+      component: MenuItemDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'table-column',
+      name: 'TableColumn',
+      component: TableColumn,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'table-column/new',
+      name: 'TableColumnCreate',
+      component: TableColumnUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'table-column/:tableColumnId/edit',
+      name: 'TableColumnEdit',
+      component: TableColumnUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'table-column/:tableColumnId/view',
+      name: 'TableColumnView',
+      component: TableColumnDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'language-translation',
+      name: 'LanguageTranslation',
+      component: LanguageTranslation,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'language-translation/new',
+      name: 'LanguageTranslationCreate',
+      component: LanguageTranslationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'language-translation/:languageTranslationId/edit',
+      name: 'LanguageTranslationEdit',
+      component: LanguageTranslationUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'language-translation/:languageTranslationId/view',
+      name: 'LanguageTranslationView',
+      component: LanguageTranslationDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-instock',
+      name: 'MaterialInstock',
+      component: MaterialInstock,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-instock/new',
+      name: 'MaterialInstockCreate',
+      component: MaterialInstockUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-instock/:materialInstockId/edit',
+      name: 'MaterialInstockEdit',
+      component: MaterialInstockUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-instock/:materialInstockId/view',
+      name: 'MaterialInstockView',
+      component: MaterialInstockDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-outstock',
+      name: 'MaterialOutstock',
+      component: MaterialOutstock,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-outstock/new',
+      name: 'MaterialOutstockCreate',
+      component: MaterialOutstockUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-outstock/:materialOutstockId/edit',
+      name: 'MaterialOutstockEdit',
+      component: MaterialOutstockUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-outstock/:materialOutstockId/view',
+      name: 'MaterialOutstockView',
+      component: MaterialOutstockDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count',
+      name: 'MaterialInventoryCount',
+      component: MaterialInventoryCount,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count/new',
+      name: 'MaterialInventoryCountCreate',
+      component: MaterialInventoryCountUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count/:materialInventoryCountId/edit',
+      name: 'MaterialInventoryCountEdit',
+      component: MaterialInventoryCountUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count/:materialInventoryCountId/view',
+      name: 'MaterialInventoryCountView',
+      component: MaterialInventoryCountDetails,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count-item',
+      name: 'MaterialInventoryCountItem',
+      component: MaterialInventoryCountItem,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count-item/new',
+      name: 'MaterialInventoryCountItemCreate',
+      component: MaterialInventoryCountItemUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count-item/:materialInventoryCountItemId/edit',
+      name: 'MaterialInventoryCountItemEdit',
+      component: MaterialInventoryCountItemUpdate,
+      meta: { authorities: [Authority.USER] },
+    },
+    {
+      path: 'material-inventory-count-item/:materialInventoryCountItemId/view',
+      name: 'MaterialInventoryCountItemView',
+      component: MaterialInventoryCountItemDetails,
       meta: { authorities: [Authority.USER] },
     },
     // jhipster-needle-add-entity-to-router - JHipster will add entities to the router here

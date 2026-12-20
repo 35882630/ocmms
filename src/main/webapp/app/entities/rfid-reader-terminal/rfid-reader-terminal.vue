@@ -92,6 +92,22 @@
               <span>{{ t$('ocmmsApp.rfidReaderTerminal.lastHeartbeatAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastHeartbeatAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.rfidReaderTerminal.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.rfidReaderTerminal.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.rfidReaderTerminal.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.rfidReaderTerminal.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('warehouse.code')">
               <span>{{ t$('ocmmsApp.rfidReaderTerminal.warehouse') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="warehouse.code"></jhi-sort-indicator>
@@ -125,6 +141,10 @@
             <td>{{ rfidReaderTerminal.firmwareVersion }}</td>
             <td>{{ rfidReaderTerminal.enabled }}</td>
             <td>{{ formatDateShort(rfidReaderTerminal.lastHeartbeatAt) || '' }}</td>
+            <td>{{ rfidReaderTerminal.createdBy }}</td>
+            <td>{{ formatDateShort(rfidReaderTerminal.createdDate) || '' }}</td>
+            <td>{{ rfidReaderTerminal.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(rfidReaderTerminal.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="rfidReaderTerminal.warehouse">
                 <router-link :to="{ name: 'WarehouseView', params: { warehouseId: rfidReaderTerminal.warehouse.id } }">{{

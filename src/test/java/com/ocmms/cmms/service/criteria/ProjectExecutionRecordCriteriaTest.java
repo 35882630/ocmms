@@ -77,6 +77,10 @@ class ProjectExecutionRecordCriteriaTest {
         projectExecutionRecordCriteria.workedHours();
         projectExecutionRecordCriteria.status();
         projectExecutionRecordCriteria.recordedAt();
+        projectExecutionRecordCriteria.createdBy();
+        projectExecutionRecordCriteria.createdDate();
+        projectExecutionRecordCriteria.lastModifiedBy();
+        projectExecutionRecordCriteria.lastModifiedDate();
         projectExecutionRecordCriteria.projectTaskId();
         projectExecutionRecordCriteria.recordedById();
         projectExecutionRecordCriteria.distinct();
@@ -91,6 +95,10 @@ class ProjectExecutionRecordCriteriaTest {
                 condition.apply(criteria.getWorkedHours()) &&
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getRecordedAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectTaskId()) &&
                 condition.apply(criteria.getRecordedById()) &&
                 condition.apply(criteria.getDistinct()),
@@ -110,6 +118,10 @@ class ProjectExecutionRecordCriteriaTest {
                 condition.apply(criteria.getWorkedHours(), copy.getWorkedHours()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getRecordedAt(), copy.getRecordedAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectTaskId(), copy.getProjectTaskId()) &&
                 condition.apply(criteria.getRecordedById(), copy.getRecordedById()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

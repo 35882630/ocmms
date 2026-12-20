@@ -21,6 +21,10 @@ export interface IFixedAsset {
   room?: string | null;
   memo?: string | null;
   disposedDate?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   assetStatus?: IAssetStatus | null;
   assetType?: IAssetType | null;
   organization?: IOrganization | null;
@@ -46,6 +50,10 @@ export class FixedAsset implements IFixedAsset {
     public room?: string | null,
     public memo?: string | null,
     public disposedDate?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public assetStatus?: IAssetStatus | null,
     public assetType?: IAssetType | null,
     public organization?: IOrganization | null,

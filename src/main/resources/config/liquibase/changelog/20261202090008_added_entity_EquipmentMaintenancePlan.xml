@@ -59,6 +59,18 @@
             <column name="memo" type="${clobType}">
                 <constraints nullable="true" />
             </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_by" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_modified_date" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
             <column name="equipment_id" type="bigint">
                 <constraints nullable="false" />
             </column>
@@ -82,6 +94,8 @@
         <dropDefaultValue tableName="equipment_maintenance_plan" columnName="planned_start" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="equipment_maintenance_plan" columnName="planned_finish" columnDataType="${datetimeType}"/>
         <dropDefaultValue tableName="equipment_maintenance_plan" columnName="triggered_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="equipment_maintenance_plan" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="equipment_maintenance_plan" columnName="last_modified_date" columnDataType="${datetimeType}"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
@@ -117,6 +131,10 @@
             <column name="recurrence_value" type="numeric"/>
             <column name="recurrence_unit" type="string"/>
             <column name="memo" type="clob"/>
+            <column name="created_by" type="string"/>
+            <column name="created_date" type="date"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="last_modified_date" type="date"/>
             <column name="equipment_id" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>

@@ -15,6 +15,10 @@ export interface IDocumentVersion {
   sha256?: string;
   changeSummary?: string | null;
   createdAt?: Date;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   document?: IDocument;
   uploadedBy?: IOrganizationMember;
 }
@@ -33,6 +37,10 @@ export class DocumentVersion implements IDocumentVersion {
     public sha256?: string,
     public changeSummary?: string | null,
     public createdAt?: Date,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public document?: IDocument,
     public uploadedBy?: IOrganizationMember,
   ) {}

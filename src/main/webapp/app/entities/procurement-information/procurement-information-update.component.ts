@@ -11,7 +11,7 @@ import OrganizationMemberService from '@/entities/organization-member/organizati
 import PurchaseRequestCategoryService from '@/entities/purchase-request-category/purchase-request-category.service';
 import PurchaseRequestPriorityService from '@/entities/purchase-request-priority/purchase-request-priority.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type ICurrency } from '@/shared/model/currency.model';
 import { type IMaterialInventory } from '@/shared/model/material-inventory.model';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
@@ -64,6 +64,8 @@ export default defineComponent({
     const retrieveProcurementInformation = async procurementInformationId => {
       try {
         const res = await procurementInformationService().find(procurementInformationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         procurementInformation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -120,12 +122,17 @@ export default defineComponent({
       instocked: {},
       unitPrice: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       requester: {},
       materialInventory: {},
       currency: {},
       purchaseRequestPriority: {},
       purchaseRequestCategory: {},
       supplier: {},
+      materialInstocks: {},
     };
     const v$ = useVuelidate(validationRules, procurementInformation as any);
     v$.value.$validate();
@@ -144,6 +151,7 @@ export default defineComponent({
       purchaseRequestCategories,
       organizations,
       v$,
+      ...useDateFormat({ entityRef: procurementInformation }),
       t$,
     };
   },

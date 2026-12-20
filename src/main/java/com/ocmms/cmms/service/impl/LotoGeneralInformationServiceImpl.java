@@ -44,6 +44,7 @@ public class LotoGeneralInformationServiceImpl implements LotoGeneralInformation
     public LotoGeneralInformationDTO update(LotoGeneralInformationDTO lotoGeneralInformationDTO) {
         LOG.debug("Request to update LotoGeneralInformation : {}", lotoGeneralInformationDTO);
         LotoGeneralInformation lotoGeneralInformation = lotoGeneralInformationMapper.toEntity(lotoGeneralInformationDTO);
+        lotoGeneralInformation.setIsPersisted();
         lotoGeneralInformation = lotoGeneralInformationRepository.save(lotoGeneralInformation);
         return lotoGeneralInformationMapper.toDto(lotoGeneralInformation);
     }

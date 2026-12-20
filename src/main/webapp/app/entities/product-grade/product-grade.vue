@@ -44,6 +44,22 @@
               <span>{{ t$('ocmmsApp.productGrade.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.productGrade.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.productGrade.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.productGrade.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.productGrade.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('uom.measurement')">
               <span>{{ t$('ocmmsApp.productGrade.uom') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="uom.measurement"></jhi-sort-indicator>
@@ -69,6 +85,10 @@
             <td>{{ formatDateShort(productGrade.dataRecordTime) || '' }}</td>
             <td>{{ productGrade.resultValue }}</td>
             <td>{{ productGrade.memo }}</td>
+            <td>{{ productGrade.createdBy }}</td>
+            <td>{{ formatDateShort(productGrade.createdDate) || '' }}</td>
+            <td>{{ productGrade.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(productGrade.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="productGrade.uom">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: productGrade.uom.id } }">{{

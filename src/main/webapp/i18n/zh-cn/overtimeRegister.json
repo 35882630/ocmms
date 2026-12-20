@@ -34,6 +34,10 @@
       "requestApproveDate": "Request Approve Date",
       "confirmApproveDate": "Confirm Approve Date",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "requester": "Requester",
       "approvedBy": "Approved By",
       "confirmedBy": "Confirmed By"

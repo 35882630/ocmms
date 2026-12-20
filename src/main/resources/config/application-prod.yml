@@ -33,7 +33,7 @@ spring:
       enabled: false
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://localhost:3306/OCMMS?useUnicode=true&characterEncoding=utf8&useSSL=false&useLegacyDatetimeCode=false&createDatabaseIfNotExist=true
+    url: jdbc:mysql://localhost:3306/vuecmms?useUnicode=true&characterEncoding=utf8&useSSL=false&useLegacyDatetimeCode=false&createDatabaseIfNotExist=true&serverTimezone=UTC&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true
     hikari:
       poolName: Hikari
       auto-commit: false
@@ -42,12 +42,30 @@ spring:
         prepStmtCacheSize: 250
         prepStmtCacheSqlLimit: 2048
         useServerPrepStmts: true
+    username: cmms
+    password: sabic$
   # Replace by 'prod, faker' to add the faker context and have sample data loaded in production
   liquibase:
     contexts: prod
+    enabled: false
   mail:
-    host: localhost
-    port: 25
+    host: smtp.mxhichina.com
+    port: 465
+    default-encoding: UTF-8
+    username: info@ocmms.com
+    password: cJsM4Fzf3YDhR23W
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            enable: true
+    protocol: smtp
+  messages:
+    encoding: ISO-8859-1
   thymeleaf:
     cache: true
 
@@ -98,6 +116,7 @@ jhipster:
         # Token is valid 24 hours
         token-validity-in-seconds: 86400
         token-validity-in-seconds-for-remember-me: 2592000
+        base64-secret: MDFiNjlkNzEwMjFjMWI4ZDMyZjU4YzVmOTFlZjc5OTI3MDA5NDljZmI3MzZmYThjODc0M2U5Zjg2ZWMyNDkyZjk1NWRjZTAxZTc2Mjg4MmNiZmJiM2M2MmJjOTNmZTI4ZDQxMzQ1ZDFlNzRjNjZhMzFjYzE2NmU1NzZhYzE2N2M=
   mail: # specific JHipster mail property, for standard properties see MailProperties
     base-url: http://my-server-url-to-change # Modify according to your server's URL
   logging:
@@ -117,3 +136,4 @@ jhipster:
 # ===================================================================
 
 # application:
+

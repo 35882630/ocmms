@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOtDevice, OtDevice } from '@/shared/model/ot-device.model';
 
 import OtDeviceService from './ot-device.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveOtDevice = async otDeviceId => {
       try {
         const res = await otDeviceService().find(otDeviceId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         otDevice.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -50,6 +52,10 @@ export default defineComponent({
       subnetMask: {},
       userName: {},
       password: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, otDevice as any);
     v$.value.$validate();
@@ -62,6 +68,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: otDevice }),
       t$,
     };
   },

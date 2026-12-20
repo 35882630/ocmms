@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { Document, type IDocument } from '@/shared/model/document.model';
 import { DocumentNodeType } from '@/shared/model/enumerations/document-node-type.model';
 import { DocumentStatus } from '@/shared/model/enumerations/document-status.model';
@@ -46,6 +46,8 @@ export default defineComponent({
     const retrieveDocument = async documentId => {
       try {
         const res = await documentService().find(documentId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         document.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -101,6 +103,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
         integer: validations.integer(t$('entity.validation.number').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       parent: {},
       owner: {
         required: validations.required(t$('entity.validation.required').toString()),
@@ -124,6 +130,7 @@ export default defineComponent({
       organizationMembers,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: document }),
       t$,
     };
   },

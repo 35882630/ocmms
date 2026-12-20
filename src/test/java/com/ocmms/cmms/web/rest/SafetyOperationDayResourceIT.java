@@ -57,6 +57,18 @@ class SafetyOperationDayResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/safety-operation-days";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -94,7 +106,11 @@ class SafetyOperationDayResourceIT {
             .startDay(DEFAULT_START_DAY)
             .days(DEFAULT_DAYS)
             .endDay(DEFAULT_END_DAY)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -109,7 +125,11 @@ class SafetyOperationDayResourceIT {
             .startDay(UPDATED_START_DAY)
             .days(UPDATED_DAYS)
             .endDay(UPDATED_END_DAY)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -186,7 +206,11 @@ class SafetyOperationDayResourceIT {
             .andExpect(jsonPath("$.[*].startDay").value(hasItem(sameInstant(DEFAULT_START_DAY))))
             .andExpect(jsonPath("$.[*].days").value(hasItem(DEFAULT_DAYS)))
             .andExpect(jsonPath("$.[*].endDay").value(hasItem(sameInstant(DEFAULT_END_DAY))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -205,7 +229,11 @@ class SafetyOperationDayResourceIT {
             .andExpect(jsonPath("$.startDay").value(sameInstant(DEFAULT_START_DAY)))
             .andExpect(jsonPath("$.days").value(DEFAULT_DAYS))
             .andExpect(jsonPath("$.endDay").value(sameInstant(DEFAULT_END_DAY)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -528,6 +556,193 @@ class SafetyOperationDayResourceIT {
         defaultSafetyOperationDayFiltering("memo.doesNotContain=" + UPDATED_MEMO, "memo.doesNotContain=" + DEFAULT_MEMO);
     }
 
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdBy equals to
+        defaultSafetyOperationDayFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdBy in
+        defaultSafetyOperationDayFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdBy is not null
+        defaultSafetyOperationDayFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdBy contains
+        defaultSafetyOperationDayFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdBy does not contain
+        defaultSafetyOperationDayFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdDate equals to
+        defaultSafetyOperationDayFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdDate in
+        defaultSafetyOperationDayFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where createdDate is not null
+        defaultSafetyOperationDayFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedBy equals to
+        defaultSafetyOperationDayFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedBy in
+        defaultSafetyOperationDayFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedBy is not null
+        defaultSafetyOperationDayFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedBy contains
+        defaultSafetyOperationDayFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedBy does not contain
+        defaultSafetyOperationDayFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedDate equals to
+        defaultSafetyOperationDayFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedDate in
+        defaultSafetyOperationDayFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSafetyOperationDaysByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSafetyOperationDay = safetyOperationDayRepository.saveAndFlush(safetyOperationDay);
+
+        // Get all the safetyOperationDayList where lastModifiedDate is not null
+        defaultSafetyOperationDayFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultSafetyOperationDayFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultSafetyOperationDayShouldBeFound(shouldBeFound);
         defaultSafetyOperationDayShouldNotBeFound(shouldNotBeFound);
@@ -546,7 +761,11 @@ class SafetyOperationDayResourceIT {
             .andExpect(jsonPath("$.[*].startDay").value(hasItem(sameInstant(DEFAULT_START_DAY))))
             .andExpect(jsonPath("$.[*].days").value(hasItem(DEFAULT_DAYS)))
             .andExpect(jsonPath("$.[*].endDay").value(hasItem(sameInstant(DEFAULT_END_DAY))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restSafetyOperationDayMockMvc
@@ -599,7 +818,11 @@ class SafetyOperationDayResourceIT {
             .startDay(UPDATED_START_DAY)
             .days(UPDATED_DAYS)
             .endDay(UPDATED_END_DAY)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SafetyOperationDayDTO safetyOperationDayDTO = safetyOperationDayMapper.toDto(updatedSafetyOperationDay);
 
         restSafetyOperationDayMockMvc
@@ -689,7 +912,12 @@ class SafetyOperationDayResourceIT {
         SafetyOperationDay partialUpdatedSafetyOperationDay = new SafetyOperationDay();
         partialUpdatedSafetyOperationDay.setId(safetyOperationDay.getId());
 
-        partialUpdatedSafetyOperationDay.safetyDayType(UPDATED_SAFETY_DAY_TYPE).days(UPDATED_DAYS).memo(UPDATED_MEMO);
+        partialUpdatedSafetyOperationDay
+            .safetyDayType(UPDATED_SAFETY_DAY_TYPE)
+            .days(UPDATED_DAYS)
+            .memo(UPDATED_MEMO)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSafetyOperationDayMockMvc
             .perform(
@@ -725,7 +953,11 @@ class SafetyOperationDayResourceIT {
             .startDay(UPDATED_START_DAY)
             .days(UPDATED_DAYS)
             .endDay(UPDATED_END_DAY)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSafetyOperationDayMockMvc
             .perform(

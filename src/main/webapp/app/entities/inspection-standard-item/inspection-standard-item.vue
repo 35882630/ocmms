@@ -62,6 +62,18 @@
               <span>{{ t$('ocmmsApp.inspectionStandardItem.mandatory') }}</span>
             </th>
             <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandardItem.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandardItem.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandardItem.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandardItem.lastModifiedDate') }}</span>
+            </th>
+            <th scope="col">
               <span>{{ t$('ocmmsApp.inspectionStandardItem.standard') }}</span>
             </th>
             <th scope="col"></th>
@@ -84,6 +96,10 @@
             <td>{{ inspectionStandardItem.upperLimit }}</td>
             <td>{{ inspectionStandardItem.sequenceNumber }}</td>
             <td>{{ inspectionStandardItem.mandatory }}</td>
+            <td>{{ inspectionStandardItem.createdBy }}</td>
+            <td>{{ formatDateShort(inspectionStandardItem.createdDate) || '' }}</td>
+            <td>{{ inspectionStandardItem.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(inspectionStandardItem.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="inspectionStandardItem.standard">
                 <router-link

@@ -16,6 +16,10 @@ export interface IProcessOrder {
   quantity?: number | null;
   trademark?: string | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   unitOfMeasure?: IUnitOfMeasure | null;
   customer?: IOrganization | null;
   productLabelTemplate?: IProductLabelTemplate | null;
@@ -36,6 +40,10 @@ export class ProcessOrder implements IProcessOrder {
     public quantity?: number | null,
     public trademark?: string | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public unitOfMeasure?: IUnitOfMeasure | null,
     public customer?: IOrganization | null,
     public productLabelTemplate?: IProductLabelTemplate | null,

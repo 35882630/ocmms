@@ -81,6 +81,10 @@ class LotoHazardousPointCriteriaTest {
         lotoHazardousPointCriteria.energyRelease();
         lotoHazardousPointCriteria.status();
         lotoHazardousPointCriteria.version();
+        lotoHazardousPointCriteria.createdBy();
+        lotoHazardousPointCriteria.createdDate();
+        lotoHazardousPointCriteria.lastModifiedBy();
+        lotoHazardousPointCriteria.lastModifiedDate();
         lotoHazardousPointCriteria.lotoPotentialHazardousId();
         lotoHazardousPointCriteria.developedById();
         lotoHazardousPointCriteria.reviewedById();
@@ -102,6 +106,10 @@ class LotoHazardousPointCriteriaTest {
                 condition.apply(criteria.getEnergyRelease()) &&
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getVersion()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getLotoPotentialHazardousId()) &&
                 condition.apply(criteria.getDevelopedById()) &&
                 condition.apply(criteria.getReviewedById()) &&
@@ -128,6 +136,10 @@ class LotoHazardousPointCriteriaTest {
                 condition.apply(criteria.getEnergyRelease(), copy.getEnergyRelease()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getVersion(), copy.getVersion()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getLotoPotentialHazardousId(), copy.getLotoPotentialHazardousId()) &&
                 condition.apply(criteria.getDevelopedById(), copy.getDevelopedById()) &&
                 condition.apply(criteria.getReviewedById(), copy.getReviewedById()) &&

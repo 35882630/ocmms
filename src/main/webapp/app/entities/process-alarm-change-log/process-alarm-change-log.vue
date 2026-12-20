@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.processAlarmChangeLog.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.processAlarmChangeLog.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.processAlarmChangeLog.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.processAlarmChangeLog.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.processAlarmChangeLog.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('releasedBy.fullName')">
               <span>{{ t$('ocmmsApp.processAlarmChangeLog.releasedBy') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="releasedBy.fullName"></jhi-sort-indicator>
@@ -92,6 +108,10 @@
             <td>{{ processAlarmChangeLog.changeReason }}</td>
             <td>{{ processAlarmChangeLog.changeDate }}</td>
             <td>{{ processAlarmChangeLog.memo }}</td>
+            <td>{{ processAlarmChangeLog.createdBy }}</td>
+            <td>{{ formatDateShort(processAlarmChangeLog.createdDate) || '' }}</td>
+            <td>{{ processAlarmChangeLog.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(processAlarmChangeLog.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="processAlarmChangeLog.releasedBy">
                 <router-link

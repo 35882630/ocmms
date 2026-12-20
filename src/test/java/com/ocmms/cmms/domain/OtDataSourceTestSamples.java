@@ -10,11 +10,23 @@ public class OtDataSourceTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static OtDataSource getOtDataSourceSample1() {
-        return new OtDataSource().id(1L).name("name1").connectionString("connectionString1").description("description1");
+        return new OtDataSource()
+            .id(1L)
+            .name("name1")
+            .connectionString("connectionString1")
+            .description("description1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static OtDataSource getOtDataSourceSample2() {
-        return new OtDataSource().id(2L).name("name2").connectionString("connectionString2").description("description2");
+        return new OtDataSource()
+            .id(2L)
+            .name("name2")
+            .connectionString("connectionString2")
+            .description("description2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static OtDataSource getOtDataSourceRandomSampleGenerator() {
@@ -22,6 +34,8 @@ public class OtDataSourceTestSamples {
             .id(longCount.incrementAndGet())
             .name(UUID.randomUUID().toString())
             .connectionString(UUID.randomUUID().toString())
-            .description(UUID.randomUUID().toString());
+            .description(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

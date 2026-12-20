@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ISolarPowerStation } from '@/shared/model/solar-power-station.model';
 
 import SolarPowerStationService from './solar-power-station.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'SolarPowerStation',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const solarPowerStationService = inject('solarPowerStationService', () => new SolarPowerStationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveSolarPowerStations,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

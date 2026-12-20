@@ -98,6 +98,18 @@ class AttendanceRecordResourceIT {
     private static final String DEFAULT_CORRECTION_REASON = "AAAAAAAAAA";
     private static final String UPDATED_CORRECTION_REASON = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/attendance-records";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -148,7 +160,11 @@ class AttendanceRecordResourceIT {
             .earlyLeaveMinutes(DEFAULT_EARLY_LEAVE_MINUTES)
             .status(DEFAULT_STATUS)
             .source(DEFAULT_SOURCE)
-            .correctionReason(DEFAULT_CORRECTION_REASON);
+            .correctionReason(DEFAULT_CORRECTION_REASON)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -181,7 +197,11 @@ class AttendanceRecordResourceIT {
             .earlyLeaveMinutes(UPDATED_EARLY_LEAVE_MINUTES)
             .status(UPDATED_STATUS)
             .source(UPDATED_SOURCE)
-            .correctionReason(UPDATED_CORRECTION_REASON);
+            .correctionReason(UPDATED_CORRECTION_REASON)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -341,7 +361,11 @@ class AttendanceRecordResourceIT {
             .andExpect(jsonPath("$.[*].earlyLeaveMinutes").value(hasItem(DEFAULT_EARLY_LEAVE_MINUTES)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].source").value(hasItem(DEFAULT_SOURCE.toString())))
-            .andExpect(jsonPath("$.[*].correctionReason").value(hasItem(DEFAULT_CORRECTION_REASON)));
+            .andExpect(jsonPath("$.[*].correctionReason").value(hasItem(DEFAULT_CORRECTION_REASON)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -384,7 +408,11 @@ class AttendanceRecordResourceIT {
             .andExpect(jsonPath("$.earlyLeaveMinutes").value(DEFAULT_EARLY_LEAVE_MINUTES))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
             .andExpect(jsonPath("$.source").value(DEFAULT_SOURCE.toString()))
-            .andExpect(jsonPath("$.correctionReason").value(DEFAULT_CORRECTION_REASON));
+            .andExpect(jsonPath("$.correctionReason").value(DEFAULT_CORRECTION_REASON))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1247,6 +1275,193 @@ class AttendanceRecordResourceIT {
 
     @Test
     @Transactional
+    void getAllAttendanceRecordsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdBy equals to
+        defaultAttendanceRecordFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdBy in
+        defaultAttendanceRecordFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdBy is not null
+        defaultAttendanceRecordFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdBy contains
+        defaultAttendanceRecordFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdBy does not contain
+        defaultAttendanceRecordFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdDate equals to
+        defaultAttendanceRecordFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdDate in
+        defaultAttendanceRecordFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where createdDate is not null
+        defaultAttendanceRecordFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedBy equals to
+        defaultAttendanceRecordFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedBy in
+        defaultAttendanceRecordFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedBy is not null
+        defaultAttendanceRecordFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedBy contains
+        defaultAttendanceRecordFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedBy does not contain
+        defaultAttendanceRecordFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedDate equals to
+        defaultAttendanceRecordFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedDate in
+        defaultAttendanceRecordFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAttendanceRecordsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAttendanceRecord = attendanceRecordRepository.saveAndFlush(attendanceRecord);
+
+        // Get all the attendanceRecordList where lastModifiedDate is not null
+        defaultAttendanceRecordFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllAttendanceRecordsByMemberIsEqualToSomething() throws Exception {
         OrganizationMember member;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -1380,7 +1595,11 @@ class AttendanceRecordResourceIT {
             .andExpect(jsonPath("$.[*].earlyLeaveMinutes").value(hasItem(DEFAULT_EARLY_LEAVE_MINUTES)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].source").value(hasItem(DEFAULT_SOURCE.toString())))
-            .andExpect(jsonPath("$.[*].correctionReason").value(hasItem(DEFAULT_CORRECTION_REASON)));
+            .andExpect(jsonPath("$.[*].correctionReason").value(hasItem(DEFAULT_CORRECTION_REASON)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restAttendanceRecordMockMvc
@@ -1440,7 +1659,11 @@ class AttendanceRecordResourceIT {
             .earlyLeaveMinutes(UPDATED_EARLY_LEAVE_MINUTES)
             .status(UPDATED_STATUS)
             .source(UPDATED_SOURCE)
-            .correctionReason(UPDATED_CORRECTION_REASON);
+            .correctionReason(UPDATED_CORRECTION_REASON)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         AttendanceRecordDTO attendanceRecordDTO = attendanceRecordMapper.toDto(updatedAttendanceRecord);
 
         restAttendanceRecordMockMvc
@@ -1530,7 +1753,11 @@ class AttendanceRecordResourceIT {
         AttendanceRecord partialUpdatedAttendanceRecord = new AttendanceRecord();
         partialUpdatedAttendanceRecord.setId(attendanceRecord.getId());
 
-        partialUpdatedAttendanceRecord.workDate(UPDATED_WORK_DATE).breakMinutes(UPDATED_BREAK_MINUTES);
+        partialUpdatedAttendanceRecord
+            .workDate(UPDATED_WORK_DATE)
+            .breakMinutes(UPDATED_BREAK_MINUTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restAttendanceRecordMockMvc
             .perform(
@@ -1573,7 +1800,11 @@ class AttendanceRecordResourceIT {
             .earlyLeaveMinutes(UPDATED_EARLY_LEAVE_MINUTES)
             .status(UPDATED_STATUS)
             .source(UPDATED_SOURCE)
-            .correctionReason(UPDATED_CORRECTION_REASON);
+            .correctionReason(UPDATED_CORRECTION_REASON)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAttendanceRecordMockMvc
             .perform(

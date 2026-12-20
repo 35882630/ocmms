@@ -13,7 +13,10 @@ import TranslationService from '@/locale/translation.service';
 import { setupAxiosInterceptors } from '@/shared/config/axios-interceptor';
 import { initFortAwesome, initI18N } from '@/shared/config/config';
 import { initBootstrapVue } from '@/shared/config/config-bootstrap-vue';
+import JhiEntityTable from '@/shared/jhi-entity-table.vue';
 import JhiItemCount from '@/shared/jhi-item-count.vue';
+import JhiReportExportButton from '@/shared/jhi-report-export-button.vue';
+import JhiSearchSelect from '@/shared/jhi-search-select.vue';
 import { AUTHENTICATION_TOKEN_KEY } from '@/shared/jhipster/constants';
 import JhiSortIndicator from '@/shared/sort/jhi-sort-indicator.vue';
 import { useStore, useTranslationStore } from '@/store';
@@ -39,8 +42,12 @@ const app = createApp({
     const translationService = new TranslationService(i18n);
 
     const changeLanguage = async (newLanguage: string) => {
-      if (newLanguage && i18n.locale.value !== newLanguage) {
-        await translationService.refreshTranslation(newLanguage);
+      if (newLanguage) {
+        try {
+          await translationService.refreshTranslation(newLanguage);
+        } catch (error) {
+          console.error('Unable to load translations; using bundled translations if available.', error);
+        }
         translationStore.setCurrentLanguage(newLanguage);
       }
     };
@@ -130,4 +137,13 @@ initFortAwesome(app);
 
 initBootstrapVue(app);
 
-app.component('JhiItemCount', JhiItemCount).component('JhiSortIndicator', JhiSortIndicator).use(router).use(pinia).use(i18n).mount('#app');
+app
+  .component('JhiEntityTable', JhiEntityTable)
+  .component('JhiItemCount', JhiItemCount)
+  .component('JhiReportExportButton', JhiReportExportButton)
+  .component('JhiSearchSelect', JhiSearchSelect)
+  .component('JhiSortIndicator', JhiSortIndicator)
+  .use(router)
+  .use(pinia)
+  .use(i18n)
+  .mount('#app');

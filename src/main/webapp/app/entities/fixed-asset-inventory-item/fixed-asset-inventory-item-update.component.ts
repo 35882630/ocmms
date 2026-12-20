@@ -60,6 +60,8 @@ export default defineComponent({
       try {
         const res = await fixedAssetInventoryItemService().find(fixedAssetInventoryItemId);
         res.countedAt = new Date(res.countedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         fixedAssetInventoryItem.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -129,6 +131,10 @@ export default defineComponent({
       tagVerified: {},
       countedAt: {},
       notes: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       inventory: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

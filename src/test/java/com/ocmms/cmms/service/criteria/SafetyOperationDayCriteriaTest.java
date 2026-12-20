@@ -77,6 +77,10 @@ class SafetyOperationDayCriteriaTest {
         safetyOperationDayCriteria.days();
         safetyOperationDayCriteria.endDay();
         safetyOperationDayCriteria.memo();
+        safetyOperationDayCriteria.createdBy();
+        safetyOperationDayCriteria.createdDate();
+        safetyOperationDayCriteria.lastModifiedBy();
+        safetyOperationDayCriteria.lastModifiedDate();
         safetyOperationDayCriteria.distinct();
     }
 
@@ -89,6 +93,10 @@ class SafetyOperationDayCriteriaTest {
                 condition.apply(criteria.getDays()) &&
                 condition.apply(criteria.getEndDay()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -106,6 +114,10 @@ class SafetyOperationDayCriteriaTest {
                 condition.apply(criteria.getDays(), copy.getDays()) &&
                 condition.apply(criteria.getEndDay(), copy.getEndDay()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

@@ -78,7 +78,11 @@ public class DashboardPeriodTypeQueryService extends QueryService<DashboardPerio
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), DashboardPeriodType_.id),
                     buildStringSpecification(criteria.getCode(), DashboardPeriodType_.code),
-                    buildStringSpecification(criteria.getDescription(), DashboardPeriodType_.description)
+                    buildStringSpecification(criteria.getDescription(), DashboardPeriodType_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), DashboardPeriodType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DashboardPeriodType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DashboardPeriodType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DashboardPeriodType_.lastModifiedDate)
                 )
             );
         }

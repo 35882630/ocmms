@@ -43,6 +43,7 @@ public class EquipmentServiceImpl implements EquipmentService {
     public EquipmentDTO update(EquipmentDTO equipmentDTO) {
         LOG.debug("Request to update Equipment : {}", equipmentDTO);
         Equipment equipment = equipmentMapper.toEntity(equipmentDTO);
+        equipment.setIsPersisted();
         equipment = equipmentRepository.save(equipment);
         return equipmentMapper.toDto(equipment);
     }

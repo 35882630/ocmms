@@ -79,6 +79,30 @@
             <span>{{ t$('ocmmsApp.RfidEventType.' + rfidTag.lastEventType) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.rfidTag.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rfidTag.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidTag.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rfidTag.createdDate">{{ formatDateLong(rfidTag.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidTag.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rfidTag.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidTag.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rfidTag.lastModifiedDate">{{ formatDateLong(rfidTag.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.rfidTag.equipment') }}</span>
           </dt>
           <dd>

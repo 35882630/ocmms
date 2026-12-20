@@ -46,6 +46,7 @@ public class ExcavationPermitServiceImpl implements ExcavationPermitService {
     public ExcavationPermitDTO update(ExcavationPermitDTO excavationPermitDTO) {
         LOG.debug("Request to update ExcavationPermit : {}", excavationPermitDTO);
         ExcavationPermit excavationPermit = excavationPermitMapper.toEntity(excavationPermitDTO);
+        excavationPermit.setIsPersisted();
         excavationPermit = excavationPermitRepository.save(excavationPermit);
         return excavationPermitMapper.toDto(excavationPermit);
     }

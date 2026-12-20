@@ -45,6 +45,8 @@ export default defineComponent({
       try {
         const res = await projectPlanService().find(projectPlanId);
         res.approvedAt = new Date(res.approvedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         projectPlan.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -93,6 +95,10 @@ export default defineComponent({
       budgetBaseline: {},
       approvedAt: {},
       changeSummary: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       project: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

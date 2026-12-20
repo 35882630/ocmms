@@ -10,17 +10,29 @@ public class IncidentSeverityTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static IncidentSeverity getIncidentSeveritySample1() {
-        return new IncidentSeverity().id(1L).code("code1").description("description1");
+        return new IncidentSeverity()
+            .id(1L)
+            .code("code1")
+            .description("description1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static IncidentSeverity getIncidentSeveritySample2() {
-        return new IncidentSeverity().id(2L).code("code2").description("description2");
+        return new IncidentSeverity()
+            .id(2L)
+            .code("code2")
+            .description("description2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static IncidentSeverity getIncidentSeverityRandomSampleGenerator() {
         return new IncidentSeverity()
             .id(longCount.incrementAndGet())
             .code(UUID.randomUUID().toString())
-            .description(UUID.randomUUID().toString());
+            .description(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

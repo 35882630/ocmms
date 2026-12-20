@@ -44,6 +44,7 @@ public class AccessControlDoorServiceImpl implements AccessControlDoorService {
     public AccessControlDoorDTO update(AccessControlDoorDTO accessControlDoorDTO) {
         LOG.debug("Request to update AccessControlDoor : {}", accessControlDoorDTO);
         AccessControlDoor accessControlDoor = accessControlDoorMapper.toEntity(accessControlDoorDTO);
+        accessControlDoor.setIsPersisted();
         accessControlDoor = accessControlDoorRepository.save(accessControlDoor);
         return accessControlDoorMapper.toDto(accessControlDoor);
     }

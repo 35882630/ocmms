@@ -7,16 +7,16 @@
         </h2>
         <dl class="row-md jh-entity-details">
           <dt>
+            <span>{{ t$('ocmmsApp.organizationMember.personId') }}</span>
+          </dt>
+          <dd>
+            <span>{{ organizationMember.personId }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.organizationMember.department') }}</span>
           </dt>
           <dd>
             <span>{{ organizationMember.department }}</span>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.organizationMember.personnelId') }}</span>
-          </dt>
-          <dd>
-            <span>{{ organizationMember.personnelId }}</span>
           </dd>
           <dt>
             <span>{{ t$('ocmmsApp.organizationMember.fullName') }}</span>
@@ -55,6 +55,30 @@
             <span>{{ t$('ocmmsApp.MemberType.' + organizationMember.memberType) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.organizationMember.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ organizationMember.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.organizationMember.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="organizationMember.createdDate">{{ formatDateLong(organizationMember.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.organizationMember.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ organizationMember.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.organizationMember.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="organizationMember.lastModifiedDate">{{ formatDateLong(organizationMember.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.organizationMember.user') }}</span>
           </dt>
           <dd>
@@ -66,7 +90,7 @@
           <dd>
             <div v-if="organizationMember.organization">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: organizationMember.organization.id } }">{{
-                organizationMember.organization.description
+                organizationMember.organization.orgName
               }}</router-link>
             </div>
           </dd>

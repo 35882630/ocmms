@@ -4,9 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A Equipment.
@@ -14,8 +18,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "equipment")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class Equipment implements Serializable {
+public class Equipment extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -67,7 +72,24 @@ public class Equipment implements Serializable {
     @Column(name = "disposed_date")
     private LocalDate disposedDate;
 
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
+
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "parentOrganization", "childOrganizationses" }, allowSetters = true)
     private Organization manufacturer;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -90,7 +112,15 @@ public class Equipment implements Serializable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(
-        value = { "requester", "materialInventory", "currency", "purchaseRequestPriority", "purchaseRequestCategory", "supplier" },
+        value = {
+            "requester",
+            "materialInventory",
+            "currency",
+            "purchaseRequestPriority",
+            "purchaseRequestCategory",
+            "supplier",
+            "materialInstocks",
+        },
         allowSetters = true
     )
     private ProcurementInformation procurementInformation;
@@ -128,10 +158,28 @@ public class Equipment implements Serializable {
             "materialCategory",
             "instockType",
             "unspscCode",
+            "materialInstocks",
         },
         allowSetters = true
     )
     private MaterialInventory materialInventory;
+
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "equipments")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(
+        value = {
+            "observationHazardous",
+            "workTaskPriority",
+            "owner",
+            "observationStatus",
+            "approver",
+            "functionalLocations",
+            "equipments",
+            "workTaskCategorieses",
+        },
+        allowSetters = true
+    )
+    private Set<WorkTask> workTasks = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -330,6 +378,76 @@ public class Equipment implements Serializable {
         this.disposedDate = disposedDate;
     }
 
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public Equipment createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public Equipment createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public Equipment lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public Equipment lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public Equipment setIsPersisted() {
+        this.isPersisted = true;
+        return this;
+    }
+
     public Organization getManufacturer() {
         return this.manufacturer;
     }
@@ -499,6 +617,37 @@ public class Equipment implements Serializable {
         return this;
     }
 
+    public Set<WorkTask> getWorkTasks() {
+        return this.workTasks;
+    }
+
+    public void setWorkTasks(Set<WorkTask> workTasks) {
+        if (this.workTasks != null) {
+            this.workTasks.forEach(i -> i.removeEquipment(this));
+        }
+        if (workTasks != null) {
+            workTasks.forEach(i -> i.addEquipment(this));
+        }
+        this.workTasks = workTasks;
+    }
+
+    public Equipment workTasks(Set<WorkTask> workTasks) {
+        this.setWorkTasks(workTasks);
+        return this;
+    }
+
+    public Equipment addWorkTask(WorkTask workTask) {
+        this.workTasks.add(workTask);
+        workTask.getEquipments().add(this);
+        return this;
+    }
+
+    public Equipment removeWorkTask(WorkTask workTask) {
+        this.workTasks.remove(workTask);
+        workTask.getEquipments().remove(this);
+        return this;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -537,6 +686,10 @@ public class Equipment implements Serializable {
             ", warrantyStartDate='" + getWarrantyStartDate() + "'" +
             ", warrantyEndDate='" + getWarrantyEndDate() + "'" +
             ", disposedDate='" + getDisposedDate() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

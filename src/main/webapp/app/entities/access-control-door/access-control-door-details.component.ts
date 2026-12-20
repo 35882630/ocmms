@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IAccessControlDoor } from '@/shared/model/access-control-door.model';
 
 import AccessControlDoorService from './access-control-door.service';
@@ -10,6 +11,7 @@ import AccessControlDoorService from './access-control-door.service';
 export default defineComponent({
   name: 'AccessControlDoorDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const accessControlDoorService = inject('accessControlDoorService', () => new AccessControlDoorService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       accessControlDoor,
 
       previousState,

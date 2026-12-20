@@ -7,23 +7,7 @@
   "dto": "mapstruct",
   "fields": [
     {
-      "fieldName": "totalInstocked",
-      "fieldType": "BigDecimal"
-    },
-    {
-      "fieldName": "currentStock",
-      "fieldType": "BigDecimal"
-    },
-    {
       "fieldName": "availableStock",
-      "fieldType": "BigDecimal"
-    },
-    {
-      "fieldName": "minStock",
-      "fieldType": "BigDecimal"
-    },
-    {
-      "fieldName": "maxStock",
       "fieldType": "BigDecimal"
     },
     {
@@ -67,24 +51,29 @@
       "fieldType": "String"
     },
     {
-      "fieldName": "totalOutstocked",
-      "fieldType": "BigDecimal"
-    },
-    {
-      "fieldName": "avgUnitPrice",
-      "fieldType": "BigDecimal"
-    },
-    {
       "fieldName": "safetyStock",
       "fieldType": "BigDecimal"
     },
     {
-      "fieldName": "onOrderQuantity",
-      "fieldType": "BigDecimal"
+      "fieldName": "materialStatus",
+      "fieldType": "MaterialStatus",
+      "fieldValues": "ACTIVE,INACTIVE,BLOCKED"
     },
     {
-      "fieldName": "toOrderQuantity",
-      "fieldType": "BigDecimal"
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -113,28 +102,28 @@
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "materialType",
       "relationshipName": "materialType",
       "relationshipSide": "left",
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "materialDiscipline",
       "relationshipName": "materialDiscipline",
       "relationshipSide": "left",
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "materialCategory",
       "relationshipName": "materialCategory",
       "relationshipSide": "left",
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "instockType",
       "relationshipName": "instockType",
       "relationshipSide": "left",

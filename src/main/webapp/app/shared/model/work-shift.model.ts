@@ -9,6 +9,10 @@ export interface IWorkShift {
   breakMinutes?: number;
   crossesMidnight?: boolean;
   active?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class WorkShift implements IWorkShift {
@@ -22,6 +26,10 @@ export class WorkShift implements IWorkShift {
     public breakMinutes?: number,
     public crossesMidnight?: boolean,
     public active?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {
     this.crossesMidnight = this.crossesMidnight ?? false;
     this.active = this.active ?? false;

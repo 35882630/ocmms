@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import MaintenanceStandardService from '@/entities/maintenance-standard/maintenance-standard.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IMaintenanceStandardItem, MaintenanceStandardItem } from '@/shared/model/maintenance-standard-item.model';
 import { type IMaintenanceStandard } from '@/shared/model/maintenance-standard.model';
@@ -35,6 +35,8 @@ export default defineComponent({
     const retrieveMaintenanceStandardItem = async maintenanceStandardItemId => {
       try {
         const res = await maintenanceStandardItemService().find(maintenanceStandardItemId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         maintenanceStandardItem.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -75,6 +77,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       estimatedDurationHours: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       standard: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -92,6 +98,7 @@ export default defineComponent({
       maintenanceStandards,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: maintenanceStandardItem }),
       t$,
     };
   },

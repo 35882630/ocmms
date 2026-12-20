@@ -72,6 +72,22 @@
               <span>{{ t$('ocmmsApp.solarPowerStation.status') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="status"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.solarPowerStation.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.solarPowerStation.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.solarPowerStation.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.solarPowerStation.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -92,6 +108,10 @@
             <td>{{ solarPowerStation.commissionedAt }}</td>
             <td>{{ solarPowerStation.timezone }}</td>
             <td>{{ t$('ocmmsApp.SolarStationStatus.' + solarPowerStation.status) }}</td>
+            <td>{{ solarPowerStation.createdBy }}</td>
+            <td>{{ formatDateShort(solarPowerStation.createdDate) || '' }}</td>
+            <td>{{ solarPowerStation.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(solarPowerStation.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

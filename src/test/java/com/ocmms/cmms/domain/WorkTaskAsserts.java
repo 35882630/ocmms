@@ -62,7 +62,9 @@ public class WorkTaskAsserts {
                     .as("check actualCompletionDate")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getActualCompletionDate())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**
@@ -77,14 +79,14 @@ public class WorkTaskAsserts {
             .satisfies(a ->
                 assertThat(a.getObservationHazardous()).as("check observationHazardous").isEqualTo(expected.getObservationHazardous())
             )
-            .satisfies(a ->
-                assertThat(a.getFunctionalLocation()).as("check functionalLocation").isEqualTo(expected.getFunctionalLocation())
-            )
-            .satisfies(a -> assertThat(a.getEquipment()).as("check equipment").isEqualTo(expected.getEquipment()))
             .satisfies(a -> assertThat(a.getWorkTaskPriority()).as("check workTaskPriority").isEqualTo(expected.getWorkTaskPriority()))
             .satisfies(a -> assertThat(a.getOwner()).as("check owner").isEqualTo(expected.getOwner()))
             .satisfies(a -> assertThat(a.getObservationStatus()).as("check observationStatus").isEqualTo(expected.getObservationStatus()))
             .satisfies(a -> assertThat(a.getApprover()).as("check approver").isEqualTo(expected.getApprover()))
+            .satisfies(a ->
+                assertThat(a.getFunctionalLocations()).as("check functionalLocations").isEqualTo(expected.getFunctionalLocations())
+            )
+            .satisfies(a -> assertThat(a.getEquipments()).as("check equipments").isEqualTo(expected.getEquipments()))
             .satisfies(a ->
                 assertThat(a.getWorkTaskCategorieses()).as("check workTaskCategorieses").isEqualTo(expected.getWorkTaskCategorieses())
             );

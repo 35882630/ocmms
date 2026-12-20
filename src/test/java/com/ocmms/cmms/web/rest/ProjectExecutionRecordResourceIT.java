@@ -81,6 +81,18 @@ class ProjectExecutionRecordResourceIT {
     private static final ZonedDateTime UPDATED_RECORDED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1796202572775L), ZoneOffset.UTC);
     private static final ZonedDateTime SMALLER_RECORDED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/project-execution-records";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -127,7 +139,11 @@ class ProjectExecutionRecordResourceIT {
             .issues(DEFAULT_ISSUES)
             .nextSteps(DEFAULT_NEXT_STEPS)
             .status(DEFAULT_STATUS)
-            .recordedAt(DEFAULT_RECORDED_AT);
+            .recordedAt(DEFAULT_RECORDED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         ProjectTask projectTask;
         if (TestUtil.findAll(em, ProjectTask.class).isEmpty()) {
@@ -166,7 +182,11 @@ class ProjectExecutionRecordResourceIT {
             .issues(UPDATED_ISSUES)
             .nextSteps(UPDATED_NEXT_STEPS)
             .status(UPDATED_STATUS)
-            .recordedAt(UPDATED_RECORDED_AT);
+            .recordedAt(UPDATED_RECORDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         ProjectTask projectTask;
         if (TestUtil.findAll(em, ProjectTask.class).isEmpty()) {
@@ -320,7 +340,11 @@ class ProjectExecutionRecordResourceIT {
             .andExpect(jsonPath("$.[*].issues").value(hasItem(DEFAULT_ISSUES)))
             .andExpect(jsonPath("$.[*].nextSteps").value(hasItem(DEFAULT_NEXT_STEPS)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].recordedAt").value(hasItem(sameInstant(DEFAULT_RECORDED_AT))));
+            .andExpect(jsonPath("$.[*].recordedAt").value(hasItem(sameInstant(DEFAULT_RECORDED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -359,7 +383,11 @@ class ProjectExecutionRecordResourceIT {
             .andExpect(jsonPath("$.issues").value(DEFAULT_ISSUES))
             .andExpect(jsonPath("$.nextSteps").value(DEFAULT_NEXT_STEPS))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
-            .andExpect(jsonPath("$.recordedAt").value(sameInstant(DEFAULT_RECORDED_AT)));
+            .andExpect(jsonPath("$.recordedAt").value(sameInstant(DEFAULT_RECORDED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -749,6 +777,193 @@ class ProjectExecutionRecordResourceIT {
 
     @Test
     @Transactional
+    void getAllProjectExecutionRecordsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdBy equals to
+        defaultProjectExecutionRecordFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdBy in
+        defaultProjectExecutionRecordFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdBy is not null
+        defaultProjectExecutionRecordFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdBy contains
+        defaultProjectExecutionRecordFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdBy does not contain
+        defaultProjectExecutionRecordFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdDate equals to
+        defaultProjectExecutionRecordFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdDate in
+        defaultProjectExecutionRecordFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where createdDate is not null
+        defaultProjectExecutionRecordFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedBy equals to
+        defaultProjectExecutionRecordFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedBy in
+        defaultProjectExecutionRecordFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedBy is not null
+        defaultProjectExecutionRecordFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedBy contains
+        defaultProjectExecutionRecordFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedBy does not contain
+        defaultProjectExecutionRecordFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedDate equals to
+        defaultProjectExecutionRecordFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedDate in
+        defaultProjectExecutionRecordFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectExecutionRecordsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectExecutionRecord = projectExecutionRecordRepository.saveAndFlush(projectExecutionRecord);
+
+        // Get all the projectExecutionRecordList where lastModifiedDate is not null
+        defaultProjectExecutionRecordFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProjectExecutionRecordsByProjectTaskIsEqualToSomething() throws Exception {
         ProjectTask projectTask;
         if (TestUtil.findAll(em, ProjectTask.class).isEmpty()) {
@@ -812,7 +1027,11 @@ class ProjectExecutionRecordResourceIT {
             .andExpect(jsonPath("$.[*].issues").value(hasItem(DEFAULT_ISSUES)))
             .andExpect(jsonPath("$.[*].nextSteps").value(hasItem(DEFAULT_NEXT_STEPS)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].recordedAt").value(hasItem(sameInstant(DEFAULT_RECORDED_AT))));
+            .andExpect(jsonPath("$.[*].recordedAt").value(hasItem(sameInstant(DEFAULT_RECORDED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProjectExecutionRecordMockMvc
@@ -870,7 +1089,11 @@ class ProjectExecutionRecordResourceIT {
             .issues(UPDATED_ISSUES)
             .nextSteps(UPDATED_NEXT_STEPS)
             .status(UPDATED_STATUS)
-            .recordedAt(UPDATED_RECORDED_AT);
+            .recordedAt(UPDATED_RECORDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProjectExecutionRecordDTO projectExecutionRecordDTO = projectExecutionRecordMapper.toDto(updatedProjectExecutionRecord);
 
         restProjectExecutionRecordMockMvc
@@ -960,7 +1183,11 @@ class ProjectExecutionRecordResourceIT {
         ProjectExecutionRecord partialUpdatedProjectExecutionRecord = new ProjectExecutionRecord();
         partialUpdatedProjectExecutionRecord.setId(projectExecutionRecord.getId());
 
-        partialUpdatedProjectExecutionRecord.progressPct(UPDATED_PROGRESS_PCT).completedWork(UPDATED_COMPLETED_WORK).status(UPDATED_STATUS);
+        partialUpdatedProjectExecutionRecord
+            .progressPct(UPDATED_PROGRESS_PCT)
+            .completedWork(UPDATED_COMPLETED_WORK)
+            .status(UPDATED_STATUS)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectExecutionRecordMockMvc
             .perform(
@@ -999,7 +1226,11 @@ class ProjectExecutionRecordResourceIT {
             .issues(UPDATED_ISSUES)
             .nextSteps(UPDATED_NEXT_STEPS)
             .status(UPDATED_STATUS)
-            .recordedAt(UPDATED_RECORDED_AT);
+            .recordedAt(UPDATED_RECORDED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectExecutionRecordMockMvc
             .perform(

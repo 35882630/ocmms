@@ -79,7 +79,11 @@ public class PpeTypeQueryService extends QueryService<PpeType> {
                     buildSpecification(criteria.getCategory(), PpeType_.category),
                     buildStringSpecification(criteria.getDescription(), PpeType_.description),
                     buildStringSpecification(criteria.getStandard(), PpeType_.standard),
-                    buildSpecification(criteria.getActive(), PpeType_.active)
+                    buildSpecification(criteria.getActive(), PpeType_.active),
+                    buildStringSpecification(criteria.getCreatedBy(), PpeType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), PpeType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), PpeType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), PpeType_.lastModifiedDate)
                 )
             );
         }

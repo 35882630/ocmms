@@ -15,6 +15,7 @@ import com.ocmms.cmms.domain.MaintenanceStandardItem;
 import com.ocmms.cmms.repository.MaintenanceStandardItemRepository;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -60,6 +61,18 @@ class MaintenanceStandardItemResourceIT {
     private static final BigDecimal DEFAULT_ESTIMATED_DURATION_HOURS = new BigDecimal(1);
     private static final BigDecimal UPDATED_ESTIMATED_DURATION_HOURS = new BigDecimal(2);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/maintenance-standard-items";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -98,7 +111,11 @@ class MaintenanceStandardItemResourceIT {
             .action(DEFAULT_ACTION)
             .acceptanceCriteria(DEFAULT_ACCEPTANCE_CRITERIA)
             .mandatory(DEFAULT_MANDATORY)
-            .estimatedDurationHours(DEFAULT_ESTIMATED_DURATION_HOURS);
+            .estimatedDurationHours(DEFAULT_ESTIMATED_DURATION_HOURS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         MaintenanceStandard maintenanceStandard;
         if (TestUtil.findAll(em, MaintenanceStandard.class).isEmpty()) {
@@ -125,7 +142,11 @@ class MaintenanceStandardItemResourceIT {
             .action(UPDATED_ACTION)
             .acceptanceCriteria(UPDATED_ACCEPTANCE_CRITERIA)
             .mandatory(UPDATED_MANDATORY)
-            .estimatedDurationHours(UPDATED_ESTIMATED_DURATION_HOURS);
+            .estimatedDurationHours(UPDATED_ESTIMATED_DURATION_HOURS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         MaintenanceStandard maintenanceStandard;
         if (TestUtil.findAll(em, MaintenanceStandard.class).isEmpty()) {
@@ -277,7 +298,11 @@ class MaintenanceStandardItemResourceIT {
             .andExpect(jsonPath("$.[*].action").value(hasItem(DEFAULT_ACTION)))
             .andExpect(jsonPath("$.[*].acceptanceCriteria").value(hasItem(DEFAULT_ACCEPTANCE_CRITERIA)))
             .andExpect(jsonPath("$.[*].mandatory").value(hasItem(DEFAULT_MANDATORY)))
-            .andExpect(jsonPath("$.[*].estimatedDurationHours").value(hasItem(sameNumber(DEFAULT_ESTIMATED_DURATION_HOURS))));
+            .andExpect(jsonPath("$.[*].estimatedDurationHours").value(hasItem(sameNumber(DEFAULT_ESTIMATED_DURATION_HOURS))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -314,7 +339,11 @@ class MaintenanceStandardItemResourceIT {
             .andExpect(jsonPath("$.action").value(DEFAULT_ACTION))
             .andExpect(jsonPath("$.acceptanceCriteria").value(DEFAULT_ACCEPTANCE_CRITERIA))
             .andExpect(jsonPath("$.mandatory").value(DEFAULT_MANDATORY))
-            .andExpect(jsonPath("$.estimatedDurationHours").value(sameNumber(DEFAULT_ESTIMATED_DURATION_HOURS)));
+            .andExpect(jsonPath("$.estimatedDurationHours").value(sameNumber(DEFAULT_ESTIMATED_DURATION_HOURS)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -344,7 +373,11 @@ class MaintenanceStandardItemResourceIT {
             .action(UPDATED_ACTION)
             .acceptanceCriteria(UPDATED_ACCEPTANCE_CRITERIA)
             .mandatory(UPDATED_MANDATORY)
-            .estimatedDurationHours(UPDATED_ESTIMATED_DURATION_HOURS);
+            .estimatedDurationHours(UPDATED_ESTIMATED_DURATION_HOURS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceStandardItemMockMvc
             .perform(
@@ -424,7 +457,12 @@ class MaintenanceStandardItemResourceIT {
         MaintenanceStandardItem partialUpdatedMaintenanceStandardItem = new MaintenanceStandardItem();
         partialUpdatedMaintenanceStandardItem.setId(maintenanceStandardItem.getId());
 
-        partialUpdatedMaintenanceStandardItem.itemCode(UPDATED_ITEM_CODE).mandatory(UPDATED_MANDATORY);
+        partialUpdatedMaintenanceStandardItem
+            .itemCode(UPDATED_ITEM_CODE)
+            .mandatory(UPDATED_MANDATORY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restMaintenanceStandardItemMockMvc
             .perform(
@@ -461,7 +499,11 @@ class MaintenanceStandardItemResourceIT {
             .action(UPDATED_ACTION)
             .acceptanceCriteria(UPDATED_ACCEPTANCE_CRITERIA)
             .mandatory(UPDATED_MANDATORY)
-            .estimatedDurationHours(UPDATED_ESTIMATED_DURATION_HOURS);
+            .estimatedDurationHours(UPDATED_ESTIMATED_DURATION_HOURS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceStandardItemMockMvc
             .perform(

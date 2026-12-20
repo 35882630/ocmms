@@ -50,6 +50,14 @@ public class ProcessOrderCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter unitOfMeasureId;
 
     private LongFilter customerId;
@@ -74,6 +82,10 @@ public class ProcessOrderCriteria implements Serializable, Criteria {
         this.quantity = other.optionalQuantity().map(BigDecimalFilter::copy).orElse(null);
         this.trademark = other.optionalTrademark().map(StringFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.unitOfMeasureId = other.optionalUnitOfMeasureId().map(LongFilter::copy).orElse(null);
         this.customerId = other.optionalCustomerId().map(LongFilter::copy).orElse(null);
         this.productLabelTemplateId = other.optionalProductLabelTemplateId().map(LongFilter::copy).orElse(null);
@@ -332,6 +344,82 @@ public class ProcessOrderCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getUnitOfMeasureId() {
         return unitOfMeasureId;
     }
@@ -431,6 +519,10 @@ public class ProcessOrderCriteria implements Serializable, Criteria {
             Objects.equals(quantity, that.quantity) &&
             Objects.equals(trademark, that.trademark) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(unitOfMeasureId, that.unitOfMeasureId) &&
             Objects.equals(customerId, that.customerId) &&
             Objects.equals(productLabelTemplateId, that.productLabelTemplateId) &&
@@ -454,6 +546,10 @@ public class ProcessOrderCriteria implements Serializable, Criteria {
             quantity,
             trademark,
             memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             unitOfMeasureId,
             customerId,
             productLabelTemplateId,
@@ -478,6 +574,10 @@ public class ProcessOrderCriteria implements Serializable, Criteria {
             optionalQuantity().map(f -> "quantity=" + f + ", ").orElse("") +
             optionalTrademark().map(f -> "trademark=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalUnitOfMeasureId().map(f -> "unitOfMeasureId=" + f + ", ").orElse("") +
             optionalCustomerId().map(f -> "customerId=" + f + ", ").orElse("") +
             optionalProductLabelTemplateId().map(f -> "productLabelTemplateId=" + f + ", ").orElse("") +

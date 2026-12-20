@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IMaterialCategory } from '@/shared/model/material-category.model';
 
 import MaterialCategoryService from './material-category.service';
@@ -10,6 +11,7 @@ import MaterialCategoryService from './material-category.service';
 export default defineComponent({
   name: 'MaterialCategoryDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const materialCategoryService = inject('materialCategoryService', () => new MaterialCategoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       materialCategory,
 
       previousState,

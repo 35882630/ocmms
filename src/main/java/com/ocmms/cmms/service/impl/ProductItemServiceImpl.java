@@ -43,6 +43,7 @@ public class ProductItemServiceImpl implements ProductItemService {
     public ProductItemDTO update(ProductItemDTO productItemDTO) {
         LOG.debug("Request to update ProductItem : {}", productItemDTO);
         ProductItem productItem = productItemMapper.toEntity(productItemDTO);
+        productItem.setIsPersisted();
         productItem = productItemRepository.save(productItem);
         return productItemMapper.toDto(productItem);
     }

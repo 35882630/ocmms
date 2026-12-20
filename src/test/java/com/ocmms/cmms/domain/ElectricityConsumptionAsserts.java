@@ -99,7 +99,9 @@ public class ElectricityConsumptionAsserts {
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getConsumptionKwh())
             )
-            .satisfies(a -> assertThat(a.getRecordQuality()).as("check recordQuality").isEqualTo(expected.getRecordQuality()));
+            .satisfies(a -> assertThat(a.getRecordQuality()).as("check recordQuality").isEqualTo(expected.getRecordQuality()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -44,6 +44,22 @@
               <span>{{ t$('ocmmsApp.customerVoice.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.customerVoice.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.customerVoice.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.customerVoice.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.customerVoice.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('uom.measurement')">
               <span>{{ t$('ocmmsApp.customerVoice.uom') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="uom.measurement"></jhi-sort-indicator>
@@ -69,6 +85,10 @@
             <td>{{ formatDateShort(customerVoice.dataRecordTime) || '' }}</td>
             <td>{{ customerVoice.resultValue }}</td>
             <td>{{ customerVoice.memo }}</td>
+            <td>{{ customerVoice.createdBy }}</td>
+            <td>{{ formatDateShort(customerVoice.createdDate) || '' }}</td>
+            <td>{{ customerVoice.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(customerVoice.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="customerVoice.uom">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: customerVoice.uom.id } }">{{

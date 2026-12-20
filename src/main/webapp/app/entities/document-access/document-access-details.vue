@@ -19,6 +19,30 @@
             <span v-if="documentAccess.grantedAt">{{ formatDateLong(documentAccess.grantedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.documentAccess.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ documentAccess.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentAccess.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="documentAccess.createdDate">{{ formatDateLong(documentAccess.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentAccess.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ documentAccess.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentAccess.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="documentAccess.lastModifiedDate">{{ formatDateLong(documentAccess.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.documentAccess.document') }}</span>
           </dt>
           <dd>

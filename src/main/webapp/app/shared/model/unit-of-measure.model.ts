@@ -6,6 +6,10 @@ export interface IUnitOfMeasure {
   type?: string | null;
   description?: string | null;
   measurement?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class UnitOfMeasure implements IUnitOfMeasure {
@@ -17,5 +21,9 @@ export class UnitOfMeasure implements IUnitOfMeasure {
     public type?: string | null,
     public description?: string | null,
     public measurement?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

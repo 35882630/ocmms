@@ -84,6 +84,22 @@
               <span>{{ t$('ocmmsApp.dashboardSubTopic.chartType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="chartType"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.dashboardSubTopic.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.dashboardSubTopic.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.dashboardSubTopic.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.dashboardSubTopic.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('dashboardTopic.topic')">
               <span>{{ t$('ocmmsApp.dashboardSubTopic.dashboardTopic') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="dashboardTopic.topic"></jhi-sort-indicator>
@@ -119,6 +135,10 @@
             <td>{{ dashboardSubTopic.serviceClass }}</td>
             <td>{{ t$('ocmmsApp.PeriodType.' + dashboardSubTopic.periodType) }}</td>
             <td>{{ t$('ocmmsApp.ChartType.' + dashboardSubTopic.chartType) }}</td>
+            <td>{{ dashboardSubTopic.createdBy }}</td>
+            <td>{{ formatDateShort(dashboardSubTopic.createdDate) || '' }}</td>
+            <td>{{ dashboardSubTopic.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(dashboardSubTopic.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="dashboardSubTopic.dashboardTopic">
                 <router-link :to="{ name: 'DashboardTopicView', params: { dashboardTopicId: dashboardSubTopic.dashboardTopic.id } }">{{

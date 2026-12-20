@@ -1,0 +1,30 @@
+{
+  "ocmmsApp": {
+    "stockLocation": {
+      "home": {
+        "title": "Stock Locations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Stock Location",
+        "createOrEditLabel": "Create or edit a Stock Location",
+        "notFound": "No Stock Locations found"
+      },
+      "created": "A new Stock Location is created with identifier { param }",
+      "updated": "A Stock Location is updated with identifier { param }",
+      "deleted": "A Stock Location is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Stock Location { id }?"
+      },
+      "detail": {
+        "title": "Stock Location"
+      },
+      "id": "ID",
+      "code": "Code",
+      "description": "Description",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "warehouse": "Warehouse"
+    }
+  }
+}

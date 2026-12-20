@@ -98,6 +98,10 @@ public class ProjectCostRecordQueryService extends QueryService<ProjectCostRecor
                     buildStringSpecification(criteria.getDescription(), ProjectCostRecord_.description),
                     buildSpecification(criteria.getStatus(), ProjectCostRecord_.status),
                     buildRangeSpecification(criteria.getRecordedAt(), ProjectCostRecord_.recordedAt),
+                    buildStringSpecification(criteria.getCreatedBy(), ProjectCostRecord_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProjectCostRecord_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProjectCostRecord_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProjectCostRecord_.lastModifiedDate),
                     buildSpecification(criteria.getProjectId(), root ->
                         root.join(ProjectCostRecord_.project, JoinType.LEFT).get(Project_.id)
                     ),

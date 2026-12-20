@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import ProcessAlarmDefinitionService from '@/entities/process-alarm-definition/process-alarm-definition.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
 import { type IProcessAlarmChangeLog, ProcessAlarmChangeLog } from '@/shared/model/process-alarm-change-log.model';
 import { type IProcessAlarmDefinition } from '@/shared/model/process-alarm-definition.model';
@@ -40,6 +40,8 @@ export default defineComponent({
     const retrieveProcessAlarmChangeLog = async processAlarmChangeLogId => {
       try {
         const res = await processAlarmChangeLogService().find(processAlarmChangeLogId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         processAlarmChangeLog.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -74,6 +76,10 @@ export default defineComponent({
       changeReason: {},
       changeDate: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       releasedBy: {},
       reviewedBy: {},
       developedBy: {},
@@ -92,6 +98,7 @@ export default defineComponent({
       organizationMembers,
       processAlarmDefinitions,
       v$,
+      ...useDateFormat({ entityRef: processAlarmChangeLog }),
       t$,
     };
   },

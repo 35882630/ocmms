@@ -100,6 +100,10 @@ public class LotoLabelInformationQueryService extends QueryService<LotoLabelInfo
                     buildStringSpecification(criteria.getProcessComment(), LotoLabelInformation_.processComment),
                     buildRangeSpecification(criteria.getReleasedDate(), LotoLabelInformation_.releasedDate),
                     buildRangeSpecification(criteria.getVersion(), LotoLabelInformation_.version),
+                    buildStringSpecification(criteria.getCreatedBy(), LotoLabelInformation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), LotoLabelInformation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), LotoLabelInformation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), LotoLabelInformation_.lastModifiedDate),
                     buildSpecification(criteria.getDevelopedById(), root ->
                         root.join(LotoLabelInformation_.developedBy, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

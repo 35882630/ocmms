@@ -71,7 +71,9 @@ public class RfidTagAsserts {
             .satisfies(a ->
                 assertThat(a.getLastSignalStrength()).as("check lastSignalStrength").isEqualTo(expected.getLastSignalStrength())
             )
-            .satisfies(a -> assertThat(a.getLastEventType()).as("check lastEventType").isEqualTo(expected.getLastEventType()));
+            .satisfies(a -> assertThat(a.getLastEventType()).as("check lastEventType").isEqualTo(expected.getLastEventType()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

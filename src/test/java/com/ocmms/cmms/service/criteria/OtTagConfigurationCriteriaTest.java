@@ -83,6 +83,10 @@ class OtTagConfigurationCriteriaTest {
         otTagConfigurationCriteria.singleValue();
         otTagConfigurationCriteria.capacity();
         otTagConfigurationCriteria.dataType();
+        otTagConfigurationCriteria.createdBy();
+        otTagConfigurationCriteria.createdDate();
+        otTagConfigurationCriteria.lastModifiedBy();
+        otTagConfigurationCriteria.lastModifiedDate();
         otTagConfigurationCriteria.dataSourceId();
         otTagConfigurationCriteria.distinct();
     }
@@ -102,6 +106,10 @@ class OtTagConfigurationCriteriaTest {
                 condition.apply(criteria.getSingleValue()) &&
                 condition.apply(criteria.getCapacity()) &&
                 condition.apply(criteria.getDataType()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDataSourceId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -126,6 +134,10 @@ class OtTagConfigurationCriteriaTest {
                 condition.apply(criteria.getSingleValue(), copy.getSingleValue()) &&
                 condition.apply(criteria.getCapacity(), copy.getCapacity()) &&
                 condition.apply(criteria.getDataType(), copy.getDataType()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDataSourceId(), copy.getDataSourceId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

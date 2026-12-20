@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261210223000-1" author="copilot">
+        <createTable tableName="dashboard_carousel_item">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="settings_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="item_order" type="int"><constraints nullable="false"/></column>
+            <column name="route" type="varchar(1024)"><constraints nullable="false"/></column>
+            <column name="interval_seconds" type="int"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="dashboard_carousel_item" baseColumnNames="settings_id"
+            referencedTableName="dashboard_carousel_settings" referencedColumnNames="id"
+            constraintName="fk_carousel_item_settings" onDelete="CASCADE"/>
+        <addUniqueConstraint tableName="dashboard_carousel_item" columnNames="settings_id,item_order"
+            constraintName="ux_carousel_item_order"/>
+        <sql>INSERT INTO dashboard_carousel_item (settings_id, item_order, route, interval_seconds) SELECT id, 0, '/plant-dashboard', interval_seconds FROM dashboard_carousel_settings WHERE id = 1</sql>
+        <sql>INSERT INTO dashboard_carousel_item (settings_id, item_order, route, interval_seconds) SELECT id, 1, '/home-display', interval_seconds FROM dashboard_carousel_settings WHERE id = 1</sql>
+        <sql>INSERT INTO dashboard_carousel_item (settings_id, item_order, route, interval_seconds) SELECT id, 2, '/ehss-dashboard', interval_seconds FROM dashboard_carousel_settings WHERE id = 1</sql>
+    </changeSet>
+</databaseChangeLog>

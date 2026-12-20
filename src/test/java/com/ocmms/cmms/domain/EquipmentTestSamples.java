@@ -18,7 +18,9 @@ public class EquipmentTestSamples {
             .serialNumber("serialNumber1")
             .memo("memo1")
             .dimension("dimension1")
-            .grossWeight("grossWeight1");
+            .grossWeight("grossWeight1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static Equipment getEquipmentSample2() {
@@ -30,7 +32,9 @@ public class EquipmentTestSamples {
             .serialNumber("serialNumber2")
             .memo("memo2")
             .dimension("dimension2")
-            .grossWeight("grossWeight2");
+            .grossWeight("grossWeight2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static Equipment getEquipmentRandomSampleGenerator() {
@@ -42,6 +46,8 @@ public class EquipmentTestSamples {
             .serialNumber(UUID.randomUUID().toString())
             .memo(UUID.randomUUID().toString())
             .dimension(UUID.randomUUID().toString())
-            .grossWeight(UUID.randomUUID().toString());
+            .grossWeight(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

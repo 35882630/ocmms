@@ -25,6 +25,30 @@
             <span>{{ qualityIssue.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.qualityIssue.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ qualityIssue.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.qualityIssue.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="qualityIssue.createdDate">{{ formatDateLong(qualityIssue.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.qualityIssue.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ qualityIssue.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.qualityIssue.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="qualityIssue.lastModifiedDate">{{ formatDateLong(qualityIssue.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.qualityIssue.uom') }}</span>
           </dt>
           <dd>

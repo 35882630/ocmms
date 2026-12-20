@@ -73,6 +73,30 @@
             <span>{{ productionRecord.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.productionRecord.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productionRecord.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productionRecord.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productionRecord.createdDate">{{ formatDateLong(productionRecord.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productionRecord.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productionRecord.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productionRecord.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productionRecord.lastModifiedDate">{{ formatDateLong(productionRecord.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.productionRecord.productionShiftSchedule') }}</span>
           </dt>
           <dd>

@@ -91,6 +91,30 @@
             <span>{{ documentChange.afterMetadata }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.documentChange.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ documentChange.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentChange.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="documentChange.createdDate">{{ formatDateLong(documentChange.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentChange.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ documentChange.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentChange.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="documentChange.lastModifiedDate">{{ formatDateLong(documentChange.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.documentChange.document') }}</span>
           </dt>
           <dd>

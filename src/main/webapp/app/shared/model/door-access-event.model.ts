@@ -20,6 +20,10 @@ export interface IDoorAccessEvent {
   receiveTime?: Date | null;
   eventAlarm?: boolean | null;
   inAndOutType?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class DoorAccessEvent implements IDoorAccessEvent {
@@ -45,6 +49,10 @@ export class DoorAccessEvent implements IDoorAccessEvent {
     public receiveTime?: Date | null,
     public eventAlarm?: boolean | null,
     public inAndOutType?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {
     this.alarm = this.alarm ?? false;
     this.eventAlarm = this.eventAlarm ?? false;

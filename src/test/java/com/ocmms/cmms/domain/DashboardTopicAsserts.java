@@ -52,7 +52,9 @@ public class DashboardTopicAsserts {
             .satisfies(a -> assertThat(a.getDescription()).as("check description").isEqualTo(expected.getDescription()))
             .satisfies(a -> assertThat(a.getTopic()).as("check topic").isEqualTo(expected.getTopic()))
             .satisfies(a -> assertThat(a.getEnabled()).as("check enabled").isEqualTo(expected.getEnabled()))
-            .satisfies(a -> assertThat(a.getCronExpression()).as("check cronExpression").isEqualTo(expected.getCronExpression()));
+            .satisfies(a -> assertThat(a.getCronExpression()).as("check cronExpression").isEqualTo(expected.getCronExpression()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

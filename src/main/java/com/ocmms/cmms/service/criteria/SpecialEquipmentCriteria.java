@@ -36,6 +36,14 @@ public class SpecialEquipmentCriteria implements Serializable, Criteria {
 
     private IntegerFilter desUseDate;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private Boolean distinct;
 
     public SpecialEquipmentCriteria() {}
@@ -47,6 +55,10 @@ public class SpecialEquipmentCriteria implements Serializable, Criteria {
         this.buildUnitUnitCode = other.optionalBuildUnitUnitCode().map(StringFilter::copy).orElse(null);
         this.unitName = other.optionalUnitName().map(StringFilter::copy).orElse(null);
         this.desUseDate = other.optionalDesUseDate().map(IntegerFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -169,6 +181,82 @@ public class SpecialEquipmentCriteria implements Serializable, Criteria {
         this.desUseDate = desUseDate;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -204,13 +292,29 @@ public class SpecialEquipmentCriteria implements Serializable, Criteria {
             Objects.equals(buildUnitUnitCode, that.buildUnitUnitCode) &&
             Objects.equals(unitName, that.unitName) &&
             Objects.equals(desUseDate, that.desUseDate) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(distinct, that.distinct)
         );
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, buildDate, buildUnitName, buildUnitUnitCode, unitName, desUseDate, distinct);
+        return Objects.hash(
+            id,
+            buildDate,
+            buildUnitName,
+            buildUnitUnitCode,
+            unitName,
+            desUseDate,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -223,6 +327,10 @@ public class SpecialEquipmentCriteria implements Serializable, Criteria {
             optionalBuildUnitUnitCode().map(f -> "buildUnitUnitCode=" + f + ", ").orElse("") +
             optionalUnitName().map(f -> "unitName=" + f + ", ").orElse("") +
             optionalDesUseDate().map(f -> "desUseDate=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

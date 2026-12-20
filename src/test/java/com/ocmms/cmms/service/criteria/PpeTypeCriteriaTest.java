@@ -78,6 +78,10 @@ class PpeTypeCriteriaTest {
         ppeTypeCriteria.description();
         ppeTypeCriteria.standard();
         ppeTypeCriteria.active();
+        ppeTypeCriteria.createdBy();
+        ppeTypeCriteria.createdDate();
+        ppeTypeCriteria.lastModifiedBy();
+        ppeTypeCriteria.lastModifiedDate();
         ppeTypeCriteria.distinct();
     }
 
@@ -91,6 +95,10 @@ class PpeTypeCriteriaTest {
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getStandard()) &&
                 condition.apply(criteria.getActive()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -106,6 +114,10 @@ class PpeTypeCriteriaTest {
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getStandard(), copy.getStandard()) &&
                 condition.apply(criteria.getActive(), copy.getActive()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

@@ -43,6 +43,7 @@ public class RegulatoryTypeServiceImpl implements RegulatoryTypeService {
     public RegulatoryTypeDTO update(RegulatoryTypeDTO regulatoryTypeDTO) {
         LOG.debug("Request to update RegulatoryType : {}", regulatoryTypeDTO);
         RegulatoryType regulatoryType = regulatoryTypeMapper.toEntity(regulatoryTypeDTO);
+        regulatoryType.setIsPersisted();
         regulatoryType = regulatoryTypeRepository.save(regulatoryType);
         return regulatoryTypeMapper.toDto(regulatoryType);
     }

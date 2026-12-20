@@ -85,6 +85,10 @@ class DashboardSubTopicCriteriaTest {
         dashboardSubTopicCriteria.serviceClass();
         dashboardSubTopicCriteria.periodType();
         dashboardSubTopicCriteria.chartType();
+        dashboardSubTopicCriteria.createdBy();
+        dashboardSubTopicCriteria.createdDate();
+        dashboardSubTopicCriteria.lastModifiedBy();
+        dashboardSubTopicCriteria.lastModifiedDate();
         dashboardSubTopicCriteria.dashboardTopicId();
         dashboardSubTopicCriteria.ownerId();
         dashboardSubTopicCriteria.otTagNameId();
@@ -108,6 +112,10 @@ class DashboardSubTopicCriteriaTest {
                 condition.apply(criteria.getServiceClass()) &&
                 condition.apply(criteria.getPeriodType()) &&
                 condition.apply(criteria.getChartType()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDashboardTopicId()) &&
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getOtTagNameId()) &&
@@ -136,6 +144,10 @@ class DashboardSubTopicCriteriaTest {
                 condition.apply(criteria.getServiceClass(), copy.getServiceClass()) &&
                 condition.apply(criteria.getPeriodType(), copy.getPeriodType()) &&
                 condition.apply(criteria.getChartType(), copy.getChartType()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDashboardTopicId(), copy.getDashboardTopicId()) &&
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getOtTagNameId(), copy.getOtTagNameId()) &&

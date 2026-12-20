@@ -37,6 +37,8 @@ export default defineComponent({
       try {
         const res = await solarInverterService().find(solarInverterId);
         res.lastCommunicationAt = new Date(res.lastCommunicationAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarInverter.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -77,6 +79,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       lastCommunicationAt: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       station: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

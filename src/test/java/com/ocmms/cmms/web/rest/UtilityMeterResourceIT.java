@@ -88,6 +88,18 @@ class UtilityMeterResourceIT {
     );
     private static final ZonedDateTime SMALLER_LAST_READING_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/utility-meters";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -135,7 +147,11 @@ class UtilityMeterResourceIT {
             .multiplier(DEFAULT_MULTIPLIER)
             .installationDate(DEFAULT_INSTALLATION_DATE)
             .active(DEFAULT_ACTIVE)
-            .lastReadingAt(DEFAULT_LAST_READING_AT);
+            .lastReadingAt(DEFAULT_LAST_READING_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         UnitOfMeasure unitOfMeasure;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -165,7 +181,11 @@ class UtilityMeterResourceIT {
             .multiplier(UPDATED_MULTIPLIER)
             .installationDate(UPDATED_INSTALLATION_DATE)
             .active(UPDATED_ACTIVE)
-            .lastReadingAt(UPDATED_LAST_READING_AT);
+            .lastReadingAt(UPDATED_LAST_READING_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         UnitOfMeasure unitOfMeasure;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -356,7 +376,11 @@ class UtilityMeterResourceIT {
             .andExpect(jsonPath("$.[*].multiplier").value(hasItem(sameNumber(DEFAULT_MULTIPLIER))))
             .andExpect(jsonPath("$.[*].installationDate").value(hasItem(DEFAULT_INSTALLATION_DATE.toString())))
             .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)))
-            .andExpect(jsonPath("$.[*].lastReadingAt").value(hasItem(sameInstant(DEFAULT_LAST_READING_AT))));
+            .andExpect(jsonPath("$.[*].lastReadingAt").value(hasItem(sameInstant(DEFAULT_LAST_READING_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -396,7 +420,11 @@ class UtilityMeterResourceIT {
             .andExpect(jsonPath("$.multiplier").value(sameNumber(DEFAULT_MULTIPLIER)))
             .andExpect(jsonPath("$.installationDate").value(DEFAULT_INSTALLATION_DATE.toString()))
             .andExpect(jsonPath("$.active").value(DEFAULT_ACTIVE))
-            .andExpect(jsonPath("$.lastReadingAt").value(sameInstant(DEFAULT_LAST_READING_AT)));
+            .andExpect(jsonPath("$.lastReadingAt").value(sameInstant(DEFAULT_LAST_READING_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -920,6 +948,187 @@ class UtilityMeterResourceIT {
 
     @Test
     @Transactional
+    void getAllUtilityMetersByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdBy equals to
+        defaultUtilityMeterFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdBy in
+        defaultUtilityMeterFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdBy is not null
+        defaultUtilityMeterFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdBy contains
+        defaultUtilityMeterFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdBy does not contain
+        defaultUtilityMeterFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdDate equals to
+        defaultUtilityMeterFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdDate in
+        defaultUtilityMeterFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where createdDate is not null
+        defaultUtilityMeterFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedBy equals to
+        defaultUtilityMeterFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedBy in
+        defaultUtilityMeterFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedBy is not null
+        defaultUtilityMeterFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedBy contains
+        defaultUtilityMeterFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedBy does not contain
+        defaultUtilityMeterFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedDate equals to
+        defaultUtilityMeterFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedDate in
+        defaultUtilityMeterFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUtilityMetersByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUtilityMeter = utilityMeterRepository.saveAndFlush(utilityMeter);
+
+        // Get all the utilityMeterList where lastModifiedDate is not null
+        defaultUtilityMeterFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllUtilityMetersByUnitIsEqualToSomething() throws Exception {
         UnitOfMeasure unit;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -1006,7 +1215,11 @@ class UtilityMeterResourceIT {
             .andExpect(jsonPath("$.[*].multiplier").value(hasItem(sameNumber(DEFAULT_MULTIPLIER))))
             .andExpect(jsonPath("$.[*].installationDate").value(hasItem(DEFAULT_INSTALLATION_DATE.toString())))
             .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE)))
-            .andExpect(jsonPath("$.[*].lastReadingAt").value(hasItem(sameInstant(DEFAULT_LAST_READING_AT))));
+            .andExpect(jsonPath("$.[*].lastReadingAt").value(hasItem(sameInstant(DEFAULT_LAST_READING_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restUtilityMeterMockMvc
@@ -1063,7 +1276,11 @@ class UtilityMeterResourceIT {
             .multiplier(UPDATED_MULTIPLIER)
             .installationDate(UPDATED_INSTALLATION_DATE)
             .active(UPDATED_ACTIVE)
-            .lastReadingAt(UPDATED_LAST_READING_AT);
+            .lastReadingAt(UPDATED_LAST_READING_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         UtilityMeterDTO utilityMeterDTO = utilityMeterMapper.toDto(updatedUtilityMeter);
 
         restUtilityMeterMockMvc
@@ -1197,7 +1414,11 @@ class UtilityMeterResourceIT {
             .multiplier(UPDATED_MULTIPLIER)
             .installationDate(UPDATED_INSTALLATION_DATE)
             .active(UPDATED_ACTIVE)
-            .lastReadingAt(UPDATED_LAST_READING_AT);
+            .lastReadingAt(UPDATED_LAST_READING_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restUtilityMeterMockMvc
             .perform(

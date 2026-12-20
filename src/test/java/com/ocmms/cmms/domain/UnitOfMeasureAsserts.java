@@ -52,7 +52,9 @@ public class UnitOfMeasureAsserts {
             .satisfies(a -> assertThat(a.getSystem()).as("check system").isEqualTo(expected.getSystem()))
             .satisfies(a -> assertThat(a.getType()).as("check type").isEqualTo(expected.getType()))
             .satisfies(a -> assertThat(a.getDescription()).as("check description").isEqualTo(expected.getDescription()))
-            .satisfies(a -> assertThat(a.getMeasurement()).as("check measurement").isEqualTo(expected.getMeasurement()));
+            .satisfies(a -> assertThat(a.getMeasurement()).as("check measurement").isEqualTo(expected.getMeasurement()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

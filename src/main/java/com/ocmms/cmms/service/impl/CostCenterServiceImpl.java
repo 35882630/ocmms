@@ -43,6 +43,7 @@ public class CostCenterServiceImpl implements CostCenterService {
     public CostCenterDTO update(CostCenterDTO costCenterDTO) {
         LOG.debug("Request to update CostCenter : {}", costCenterDTO);
         CostCenter costCenter = costCenterMapper.toEntity(costCenterDTO);
+        costCenter.setIsPersisted();
         costCenter = costCenterRepository.save(costCenter);
         return costCenterMapper.toDto(costCenter);
     }

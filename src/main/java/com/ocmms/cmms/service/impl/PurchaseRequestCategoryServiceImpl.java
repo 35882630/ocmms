@@ -44,6 +44,7 @@ public class PurchaseRequestCategoryServiceImpl implements PurchaseRequestCatego
     public PurchaseRequestCategoryDTO update(PurchaseRequestCategoryDTO purchaseRequestCategoryDTO) {
         LOG.debug("Request to update PurchaseRequestCategory : {}", purchaseRequestCategoryDTO);
         PurchaseRequestCategory purchaseRequestCategory = purchaseRequestCategoryMapper.toEntity(purchaseRequestCategoryDTO);
+        purchaseRequestCategory.setIsPersisted();
         purchaseRequestCategory = purchaseRequestCategoryRepository.save(purchaseRequestCategory);
         return purchaseRequestCategoryMapper.toDto(purchaseRequestCategory);
     }

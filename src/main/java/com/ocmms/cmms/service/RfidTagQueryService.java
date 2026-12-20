@@ -97,6 +97,10 @@ public class RfidTagQueryService extends QueryService<RfidTag> {
                     buildRangeSpecification(criteria.getLastSeenAt(), RfidTag_.lastSeenAt),
                     buildRangeSpecification(criteria.getLastSignalStrength(), RfidTag_.lastSignalStrength),
                     buildSpecification(criteria.getLastEventType(), RfidTag_.lastEventType),
+                    buildStringSpecification(criteria.getCreatedBy(), RfidTag_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), RfidTag_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), RfidTag_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), RfidTag_.lastModifiedDate),
                     buildSpecification(criteria.getEquipmentId(), root -> root.join(RfidTag_.equipment, JoinType.LEFT).get(Equipment_.id)),
                     buildSpecification(criteria.getMaterialInventoryId(), root ->
                         root.join(RfidTag_.materialInventory, JoinType.LEFT).get(MaterialInventory_.id)

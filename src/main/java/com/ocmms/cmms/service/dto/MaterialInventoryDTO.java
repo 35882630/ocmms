@@ -1,7 +1,9 @@
 package com.ocmms.cmms.service.dto;
 
+import com.ocmms.cmms.domain.enumeration.MaterialStatus;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Objects;
 
 /**
@@ -12,15 +14,7 @@ public class MaterialInventoryDTO implements Serializable {
 
     private Long id;
 
-    private BigDecimal totalInstocked;
-
-    private BigDecimal currentStock;
-
     private BigDecimal availableStock;
-
-    private BigDecimal minStock;
-
-    private BigDecimal maxStock;
 
     private BigDecimal reorderStock;
 
@@ -42,15 +36,17 @@ public class MaterialInventoryDTO implements Serializable {
 
     private String instockRequirement;
 
-    private BigDecimal totalOutstocked;
-
-    private BigDecimal avgUnitPrice;
-
     private BigDecimal safetyStock;
 
-    private BigDecimal onOrderQuantity;
+    private MaterialStatus materialStatus;
 
-    private BigDecimal toOrderQuantity;
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private OrganizationMemberDTO owner;
 
@@ -76,44 +72,12 @@ public class MaterialInventoryDTO implements Serializable {
         this.id = id;
     }
 
-    public BigDecimal getTotalInstocked() {
-        return totalInstocked;
-    }
-
-    public void setTotalInstocked(BigDecimal totalInstocked) {
-        this.totalInstocked = totalInstocked;
-    }
-
-    public BigDecimal getCurrentStock() {
-        return currentStock;
-    }
-
-    public void setCurrentStock(BigDecimal currentStock) {
-        this.currentStock = currentStock;
-    }
-
     public BigDecimal getAvailableStock() {
         return availableStock;
     }
 
     public void setAvailableStock(BigDecimal availableStock) {
         this.availableStock = availableStock;
-    }
-
-    public BigDecimal getMinStock() {
-        return minStock;
-    }
-
-    public void setMinStock(BigDecimal minStock) {
-        this.minStock = minStock;
-    }
-
-    public BigDecimal getMaxStock() {
-        return maxStock;
-    }
-
-    public void setMaxStock(BigDecimal maxStock) {
-        this.maxStock = maxStock;
     }
 
     public BigDecimal getReorderStock() {
@@ -196,22 +160,6 @@ public class MaterialInventoryDTO implements Serializable {
         this.instockRequirement = instockRequirement;
     }
 
-    public BigDecimal getTotalOutstocked() {
-        return totalOutstocked;
-    }
-
-    public void setTotalOutstocked(BigDecimal totalOutstocked) {
-        this.totalOutstocked = totalOutstocked;
-    }
-
-    public BigDecimal getAvgUnitPrice() {
-        return avgUnitPrice;
-    }
-
-    public void setAvgUnitPrice(BigDecimal avgUnitPrice) {
-        this.avgUnitPrice = avgUnitPrice;
-    }
-
     public BigDecimal getSafetyStock() {
         return safetyStock;
     }
@@ -220,20 +168,44 @@ public class MaterialInventoryDTO implements Serializable {
         this.safetyStock = safetyStock;
     }
 
-    public BigDecimal getOnOrderQuantity() {
-        return onOrderQuantity;
+    public MaterialStatus getMaterialStatus() {
+        return materialStatus;
     }
 
-    public void setOnOrderQuantity(BigDecimal onOrderQuantity) {
-        this.onOrderQuantity = onOrderQuantity;
+    public void setMaterialStatus(MaterialStatus materialStatus) {
+        this.materialStatus = materialStatus;
     }
 
-    public BigDecimal getToOrderQuantity() {
-        return toOrderQuantity;
+    public String getCreatedBy() {
+        return createdBy;
     }
 
-    public void setToOrderQuantity(BigDecimal toOrderQuantity) {
-        this.toOrderQuantity = toOrderQuantity;
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public OrganizationMemberDTO getOwner() {
@@ -326,11 +298,7 @@ public class MaterialInventoryDTO implements Serializable {
     public String toString() {
         return "MaterialInventoryDTO{" +
             "id=" + getId() +
-            ", totalInstocked=" + getTotalInstocked() +
-            ", currentStock=" + getCurrentStock() +
             ", availableStock=" + getAvailableStock() +
-            ", minStock=" + getMinStock() +
-            ", maxStock=" + getMaxStock() +
             ", reorderStock=" + getReorderStock() +
             ", shelfLifeDay=" + getShelfLifeDay() +
             ", useLife='" + getUseLife() + "'" +
@@ -341,11 +309,12 @@ public class MaterialInventoryDTO implements Serializable {
             ", longDescription='" + getLongDescription() + "'" +
             ", hazardousMaterial='" + getHazardousMaterial() + "'" +
             ", instockRequirement='" + getInstockRequirement() + "'" +
-            ", totalOutstocked=" + getTotalOutstocked() +
-            ", avgUnitPrice=" + getAvgUnitPrice() +
             ", safetyStock=" + getSafetyStock() +
-            ", onOrderQuantity=" + getOnOrderQuantity() +
-            ", toOrderQuantity=" + getToOrderQuantity() +
+            ", materialStatus='" + getMaterialStatus() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", owner=" + getOwner() +
             ", abcIndicator=" + getAbcIndicator() +
             ", unitOfMeasure=" + getUnitOfMeasure() +

@@ -30,6 +30,30 @@
           <dd>
             <span>{{ abcIndicator.indicator }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.abcIndicator.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ abcIndicator.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.abcIndicator.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="abcIndicator.createdDate">{{ formatDateLong(abcIndicator.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.abcIndicator.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ abcIndicator.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.abcIndicator.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="abcIndicator.lastModifiedDate">{{ formatDateLong(abcIndicator.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

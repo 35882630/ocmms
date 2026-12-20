@@ -93,7 +93,11 @@ public class DoorAccessEventQueryService extends QueryService<DoorAccessEvent> {
                     buildSpecification(criteria.getAlarm(), DoorAccessEvent_.alarm),
                     buildRangeSpecification(criteria.getReceiveTime(), DoorAccessEvent_.receiveTime),
                     buildSpecification(criteria.getEventAlarm(), DoorAccessEvent_.eventAlarm),
-                    buildStringSpecification(criteria.getInAndOutType(), DoorAccessEvent_.inAndOutType)
+                    buildStringSpecification(criteria.getInAndOutType(), DoorAccessEvent_.inAndOutType),
+                    buildStringSpecification(criteria.getCreatedBy(), DoorAccessEvent_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DoorAccessEvent_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DoorAccessEvent_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DoorAccessEvent_.lastModifiedDate)
                 )
             );
         }

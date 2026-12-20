@@ -5,6 +5,7 @@ import com.ocmms.cmms.domain.enumeration.UtilityType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.Objects;
@@ -40,6 +41,14 @@ public class UtilityMeterDTO implements Serializable {
     private Boolean active;
 
     private ZonedDateTime lastReadingAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private UnitOfMeasureDTO unit;
@@ -128,6 +137,38 @@ public class UtilityMeterDTO implements Serializable {
         this.lastReadingAt = lastReadingAt;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public UnitOfMeasureDTO getUnit() {
         return unit;
     }
@@ -187,6 +228,10 @@ public class UtilityMeterDTO implements Serializable {
             ", installationDate='" + getInstallationDate() + "'" +
             ", active='" + getActive() + "'" +
             ", lastReadingAt='" + getLastReadingAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", unit=" + getUnit() +
             ", plantSection=" + getPlantSection() +
             ", functionalLocation=" + getFunctionalLocation() +

@@ -25,6 +25,30 @@
             <span>{{ otDataSource.description }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.otDataSource.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ otDataSource.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDataSource.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="otDataSource.createdDate">{{ formatDateLong(otDataSource.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDataSource.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ otDataSource.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.otDataSource.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="otDataSource.lastModifiedDate">{{ formatDateLong(otDataSource.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.otDataSource.otDevice') }}</span>
           </dt>
           <dd>

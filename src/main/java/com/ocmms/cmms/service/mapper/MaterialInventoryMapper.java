@@ -28,10 +28,10 @@ public interface MaterialInventoryMapper extends EntityMapper<MaterialInventoryD
     @Mapping(target = "owner", source = "owner", qualifiedByName = "organizationMemberFullName")
     @Mapping(target = "abcIndicator", source = "abcIndicator", qualifiedByName = "abcIndicatorIndicator")
     @Mapping(target = "unitOfMeasure", source = "unitOfMeasure", qualifiedByName = "unitOfMeasureMeasurement")
-    @Mapping(target = "materialType", source = "materialType", qualifiedByName = "materialTypeCode")
-    @Mapping(target = "materialDiscipline", source = "materialDiscipline", qualifiedByName = "materialDisciplineCode")
-    @Mapping(target = "materialCategory", source = "materialCategory", qualifiedByName = "materialCategoryCode")
-    @Mapping(target = "instockType", source = "instockType", qualifiedByName = "instockTypeCode")
+    @Mapping(target = "materialType", source = "materialType", qualifiedByName = "materialTypeDescription")
+    @Mapping(target = "materialDiscipline", source = "materialDiscipline", qualifiedByName = "materialDisciplineDescription")
+    @Mapping(target = "materialCategory", source = "materialCategory", qualifiedByName = "materialCategoryDescription")
+    @Mapping(target = "instockType", source = "instockType", qualifiedByName = "instockTypeDescription")
     @Mapping(target = "unspscCode", source = "unspscCode", qualifiedByName = "unspscCodeCode")
     MaterialInventoryDTO toDto(MaterialInventory s);
 
@@ -53,29 +53,29 @@ public interface MaterialInventoryMapper extends EntityMapper<MaterialInventoryD
     @Mapping(target = "measurement", source = "measurement")
     UnitOfMeasureDTO toDtoUnitOfMeasureMeasurement(UnitOfMeasure unitOfMeasure);
 
-    @Named("materialTypeCode")
+    @Named("materialTypeDescription")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    MaterialTypeDTO toDtoMaterialTypeCode(MaterialType materialType);
+    @Mapping(target = "description", source = "description")
+    MaterialTypeDTO toDtoMaterialTypeDescription(MaterialType materialType);
 
-    @Named("materialDisciplineCode")
+    @Named("materialDisciplineDescription")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    MaterialDisciplineDTO toDtoMaterialDisciplineCode(MaterialDiscipline materialDiscipline);
+    @Mapping(target = "description", source = "description")
+    MaterialDisciplineDTO toDtoMaterialDisciplineDescription(MaterialDiscipline materialDiscipline);
 
-    @Named("materialCategoryCode")
+    @Named("materialCategoryDescription")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    MaterialCategoryDTO toDtoMaterialCategoryCode(MaterialCategory materialCategory);
+    @Mapping(target = "description", source = "description")
+    MaterialCategoryDTO toDtoMaterialCategoryDescription(MaterialCategory materialCategory);
 
-    @Named("instockTypeCode")
+    @Named("instockTypeDescription")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "code", source = "code")
-    InstockTypeDTO toDtoInstockTypeCode(InstockType instockType);
+    @Mapping(target = "description", source = "description")
+    InstockTypeDTO toDtoInstockTypeDescription(InstockType instockType);
 
     @Named("unspscCodeCode")
     @BeanMapping(ignoreByDefault = true)

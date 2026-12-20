@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.excavationPermit.permitToDigObtained') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="permitToDigObtained"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.excavationPermit.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.excavationPermit.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.excavationPermit.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.excavationPermit.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.excavationPermit.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -85,6 +101,10 @@
             <td>{{ excavationPermit.shoringInstalled }}</td>
             <td>{{ excavationPermit.barricadesInstalled }}</td>
             <td>{{ excavationPermit.permitToDigObtained }}</td>
+            <td>{{ excavationPermit.createdBy }}</td>
+            <td>{{ formatDateShort(excavationPermit.createdDate) || '' }}</td>
+            <td>{{ excavationPermit.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(excavationPermit.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="excavationPermit.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: excavationPermit.workPermit.id } }">{{

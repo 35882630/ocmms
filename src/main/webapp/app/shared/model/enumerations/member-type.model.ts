@@ -1,9 +1,9 @@
 export enum MemberType {
+  CUSTOMER = 'CUSTOMER',
+
+  EMPLOYEE = 'EMPLOYEE',
+
   CONTRACTOR = 'CONTRACTOR',
-
-  FTE = 'FTE',
-
-  OUTSOURCED = 'OUTSOURCED',
 
   SUPPLIER = 'SUPPLIER',
 }

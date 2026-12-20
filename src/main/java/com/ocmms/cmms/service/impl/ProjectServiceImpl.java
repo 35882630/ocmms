@@ -43,6 +43,7 @@ public class ProjectServiceImpl implements ProjectService {
     public ProjectDTO update(ProjectDTO projectDTO) {
         LOG.debug("Request to update Project : {}", projectDTO);
         Project project = projectMapper.toEntity(projectDTO);
+        project.setIsPersisted();
         project = projectRepository.save(project);
         return projectMapper.toDto(project);
     }

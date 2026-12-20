@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { ElectricalWorkPermit, type IElectricalWorkPermit } from '@/shared/model/electrical-work-permit.model';
 import { type IWorkPermit } from '@/shared/model/work-permit.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveElectricalWorkPermit = async electricalWorkPermitId => {
       try {
         const res = await electricalWorkPermitService().find(electricalWorkPermitId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         electricalWorkPermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -78,6 +80,10 @@ export default defineComponent({
       arcFlashPpeAvailable: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -94,6 +100,7 @@ export default defineComponent({
       currentLanguage,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: electricalWorkPermit }),
       t$,
     };
   },

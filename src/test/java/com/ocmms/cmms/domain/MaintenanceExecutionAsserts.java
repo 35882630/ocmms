@@ -80,7 +80,9 @@ public class MaintenanceExecutionAsserts {
             .satisfies(a ->
                 assertThat(a.getFollowUpDescription()).as("check followUpDescription").isEqualTo(expected.getFollowUpDescription())
             )
-            .satisfies(a -> assertThat(a.getSignoffNotes()).as("check signoffNotes").isEqualTo(expected.getSignoffNotes()));
+            .satisfies(a -> assertThat(a.getSignoffNotes()).as("check signoffNotes").isEqualTo(expected.getSignoffNotes()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -19,6 +19,10 @@ export interface IDashboardSubTopic {
   serviceClass?: string | null;
   periodType?: keyof typeof PeriodType | null;
   chartType?: keyof typeof ChartType | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   dashboardTopic?: IDashboardTopic | null;
   owner?: IOrganizationMember | null;
   otTagName?: IOtTagConfiguration | null;
@@ -40,6 +44,10 @@ export class DashboardSubTopic implements IDashboardSubTopic {
     public serviceClass?: string | null,
     public periodType?: keyof typeof PeriodType | null,
     public chartType?: keyof typeof ChartType | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public dashboardTopic?: IDashboardTopic | null,
     public owner?: IOrganizationMember | null,
     public otTagName?: IOtTagConfiguration | null,

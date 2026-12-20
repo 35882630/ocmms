@@ -27,15 +27,15 @@
             </div>
           </div>
           <div class="mb-3">
-            <label class="form-control-label" for="organization-description">{{ t$('ocmmsApp.organization.description') }}</label>
+            <label class="form-control-label" for="organization-orgName">{{ t$('ocmmsApp.organization.orgName') }}</label>
             <input
               type="text"
               class="form-control"
-              name="description"
-              id="organization-description"
-              data-cy="description"
-              :class="{ valid: !v$.description.$invalid, invalid: v$.description.$invalid }"
-              v-model="v$.description.$model"
+              name="orgName"
+              id="organization-orgName"
+              data-cy="orgName"
+              :class="{ valid: !v$.orgName.$invalid, invalid: v$.orgName.$invalid }"
+              v-model="v$.orgName.$model"
             />
           </div>
           <div class="mb-3">
@@ -81,6 +81,18 @@
             <input
               type="checkbox"
               class="form-check-input"
+              name="isSubOrg"
+              id="organization-isSubOrg"
+              data-cy="isSubOrg"
+              :class="{ valid: !v$.isSubOrg.$invalid, invalid: v$.isSubOrg.$invalid }"
+              v-model="v$.isSubOrg.$model"
+            />
+            <label class="form-check-label" for="organization-isSubOrg">{{ t$('ocmmsApp.organization.isSubOrg') }}</label>
+          </div>
+          <div class="mb-3 form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
               name="disabled"
               id="organization-disabled"
               data-cy="disabled"
@@ -88,6 +100,137 @@
               v-model="v$.disabled.$model"
             />
             <label class="form-check-label" for="organization-disabled">{{ t$('ocmmsApp.organization.disabled') }}</label>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-organizationLevel">{{
+              t$('ocmmsApp.organization.organizationLevel')
+            }}</label>
+            <select
+              class="form-select"
+              name="organizationLevel"
+              :class="{ valid: !v$.organizationLevel.$invalid, invalid: v$.organizationLevel.$invalid }"
+              v-model="v$.organizationLevel.$model"
+              id="organization-organizationLevel"
+              data-cy="organizationLevel"
+            >
+              <option
+                v-for="organizationLevel in organizationLevelValues"
+                :key="organizationLevel"
+                :value="organizationLevel"
+                :label="t$('ocmmsApp.OrganizationLevel.' + organizationLevel)"
+              >
+                {{ organizationLevel }}
+              </option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-organizationType">{{ t$('ocmmsApp.organization.organizationType') }}</label>
+            <select
+              class="form-select"
+              name="organizationType"
+              :class="{ valid: !v$.organizationType.$invalid, invalid: v$.organizationType.$invalid }"
+              v-model="v$.organizationType.$model"
+              id="organization-organizationType"
+              data-cy="organizationType"
+            >
+              <option
+                v-for="organizationType in organizationTypeValues"
+                :key="organizationType"
+                :value="organizationType"
+                :label="t$('ocmmsApp.OrganizationType.' + organizationType)"
+              >
+                {{ organizationType }}
+              </option>
+            </select>
+          </div>
+          <div class="mb-3 form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              name="root"
+              id="organization-root"
+              data-cy="root"
+              :class="{ valid: !v$.root.$invalid, invalid: v$.root.$invalid }"
+              v-model="v$.root.$model"
+            />
+            <label class="form-check-label" for="organization-root">{{ t$('ocmmsApp.organization.root') }}</label>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-createdBy">{{ t$('ocmmsApp.organization.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="organization-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-createdDate">{{ t$('ocmmsApp.organization.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="organization-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-lastModifiedBy">{{ t$('ocmmsApp.organization.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="organization-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-lastModifiedDate">{{ t$('ocmmsApp.organization.lastModifiedDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="organization-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization">{{ t$('ocmmsApp.organization.parentOrganization') }}</label>
+            <select
+              class="form-select"
+              id="organization-parentOrganization"
+              data-cy="parentOrganization"
+              name="parentOrganization"
+              v-model="organization.parentOrganization"
+            >
+              <option :value="null"></option>
+              <option
+                :value="
+                  organization.parentOrganization && organizationOption.id === organization.parentOrganization.id
+                    ? organization.parentOrganization
+                    : organizationOption
+                "
+                v-for="organizationOption in organizations"
+                :key="organizationOption.id"
+              >
+                {{ organizationOption.orgName }}
+              </option>
+            </select>
           </div>
         </div>
         <div>

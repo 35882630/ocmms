@@ -121,6 +121,30 @@
             <span>{{ projectTask.actualCost }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.projectTask.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectTask.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectTask.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectTask.createdDate">{{ formatDateLong(projectTask.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectTask.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectTask.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectTask.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectTask.lastModifiedDate">{{ formatDateLong(projectTask.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.projectTask.project') }}</span>
           </dt>
           <dd>

@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.AbcIndicatorRepository;
 import com.ocmms.cmms.service.dto.AbcIndicatorDTO;
 import com.ocmms.cmms.service.mapper.AbcIndicatorMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -45,6 +46,18 @@ class AbcIndicatorResourceIT {
 
     private static final String DEFAULT_INDICATOR = "AAAAAAAAAA";
     private static final String UPDATED_INDICATOR = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/abc-indicators";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -82,7 +95,11 @@ class AbcIndicatorResourceIT {
             .riskLevel(DEFAULT_RISK_LEVEL)
             .description(DEFAULT_DESCRIPTION)
             .status(DEFAULT_STATUS)
-            .indicator(DEFAULT_INDICATOR);
+            .indicator(DEFAULT_INDICATOR)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -96,7 +113,11 @@ class AbcIndicatorResourceIT {
             .riskLevel(UPDATED_RISK_LEVEL)
             .description(UPDATED_DESCRIPTION)
             .status(UPDATED_STATUS)
-            .indicator(UPDATED_INDICATOR);
+            .indicator(UPDATED_INDICATOR)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -169,7 +190,11 @@ class AbcIndicatorResourceIT {
             .andExpect(jsonPath("$.[*].riskLevel").value(hasItem(DEFAULT_RISK_LEVEL)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS)))
-            .andExpect(jsonPath("$.[*].indicator").value(hasItem(DEFAULT_INDICATOR)));
+            .andExpect(jsonPath("$.[*].indicator").value(hasItem(DEFAULT_INDICATOR)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -187,7 +212,11 @@ class AbcIndicatorResourceIT {
             .andExpect(jsonPath("$.riskLevel").value(DEFAULT_RISK_LEVEL))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS))
-            .andExpect(jsonPath("$.indicator").value(DEFAULT_INDICATOR));
+            .andExpect(jsonPath("$.indicator").value(DEFAULT_INDICATOR))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -411,6 +440,187 @@ class AbcIndicatorResourceIT {
         defaultAbcIndicatorFiltering("indicator.doesNotContain=" + UPDATED_INDICATOR, "indicator.doesNotContain=" + DEFAULT_INDICATOR);
     }
 
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdBy equals to
+        defaultAbcIndicatorFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdBy in
+        defaultAbcIndicatorFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdBy is not null
+        defaultAbcIndicatorFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdBy contains
+        defaultAbcIndicatorFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdBy does not contain
+        defaultAbcIndicatorFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdDate equals to
+        defaultAbcIndicatorFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdDate in
+        defaultAbcIndicatorFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where createdDate is not null
+        defaultAbcIndicatorFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedBy equals to
+        defaultAbcIndicatorFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedBy in
+        defaultAbcIndicatorFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedBy is not null
+        defaultAbcIndicatorFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedBy contains
+        defaultAbcIndicatorFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedBy does not contain
+        defaultAbcIndicatorFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedDate equals to
+        defaultAbcIndicatorFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedDate in
+        defaultAbcIndicatorFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAbcIndicatorsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAbcIndicator = abcIndicatorRepository.saveAndFlush(abcIndicator);
+
+        // Get all the abcIndicatorList where lastModifiedDate is not null
+        defaultAbcIndicatorFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultAbcIndicatorFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultAbcIndicatorShouldBeFound(shouldBeFound);
         defaultAbcIndicatorShouldNotBeFound(shouldNotBeFound);
@@ -428,7 +638,11 @@ class AbcIndicatorResourceIT {
             .andExpect(jsonPath("$.[*].riskLevel").value(hasItem(DEFAULT_RISK_LEVEL)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS)))
-            .andExpect(jsonPath("$.[*].indicator").value(hasItem(DEFAULT_INDICATOR)));
+            .andExpect(jsonPath("$.[*].indicator").value(hasItem(DEFAULT_INDICATOR)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restAbcIndicatorMockMvc
@@ -480,7 +694,11 @@ class AbcIndicatorResourceIT {
             .riskLevel(UPDATED_RISK_LEVEL)
             .description(UPDATED_DESCRIPTION)
             .status(UPDATED_STATUS)
-            .indicator(UPDATED_INDICATOR);
+            .indicator(UPDATED_INDICATOR)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         AbcIndicatorDTO abcIndicatorDTO = abcIndicatorMapper.toDto(updatedAbcIndicator);
 
         restAbcIndicatorMockMvc
@@ -570,6 +788,12 @@ class AbcIndicatorResourceIT {
         AbcIndicator partialUpdatedAbcIndicator = new AbcIndicator();
         partialUpdatedAbcIndicator.setId(abcIndicator.getId());
 
+        partialUpdatedAbcIndicator
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
+
         restAbcIndicatorMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedAbcIndicator.getId())
@@ -603,7 +827,11 @@ class AbcIndicatorResourceIT {
             .riskLevel(UPDATED_RISK_LEVEL)
             .description(UPDATED_DESCRIPTION)
             .status(UPDATED_STATUS)
-            .indicator(UPDATED_INDICATOR);
+            .indicator(UPDATED_INDICATOR)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAbcIndicatorMockMvc
             .perform(

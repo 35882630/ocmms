@@ -16,6 +16,7 @@ import com.ocmms.cmms.service.CostCenterService;
 import com.ocmms.cmms.service.dto.CostCenterDTO;
 import com.ocmms.cmms.service.mapper.CostCenterMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -49,6 +50,18 @@ class CostCenterResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/cost-centers";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -88,7 +101,13 @@ class CostCenterResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static CostCenter createEntity() {
-        return new CostCenter().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new CostCenter()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -98,7 +117,13 @@ class CostCenterResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static CostCenter createUpdatedEntity() {
-        return new CostCenter().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new CostCenter()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -186,7 +211,11 @@ class CostCenterResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(costCenter.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -219,7 +248,11 @@ class CostCenterResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(costCenter.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -345,6 +378,187 @@ class CostCenterResourceIT {
 
     @Test
     @Transactional
+    void getAllCostCentersByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdBy equals to
+        defaultCostCenterFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdBy in
+        defaultCostCenterFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdBy is not null
+        defaultCostCenterFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdBy contains
+        defaultCostCenterFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdBy does not contain
+        defaultCostCenterFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdDate equals to
+        defaultCostCenterFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdDate in
+        defaultCostCenterFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where createdDate is not null
+        defaultCostCenterFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedBy equals to
+        defaultCostCenterFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedBy in
+        defaultCostCenterFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedBy is not null
+        defaultCostCenterFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedBy contains
+        defaultCostCenterFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedBy does not contain
+        defaultCostCenterFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedDate equals to
+        defaultCostCenterFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedDate in
+        defaultCostCenterFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCostCentersByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCostCenter = costCenterRepository.saveAndFlush(costCenter);
+
+        // Get all the costCenterList where lastModifiedDate is not null
+        defaultCostCenterFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllCostCentersByOrganizationIsEqualToSomething() throws Exception {
         Organization organization;
         if (TestUtil.findAll(em, Organization.class).isEmpty()) {
@@ -380,7 +594,11 @@ class CostCenterResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(costCenter.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restCostCenterMockMvc
@@ -428,7 +646,13 @@ class CostCenterResourceIT {
         CostCenter updatedCostCenter = costCenterRepository.findById(costCenter.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedCostCenter are not directly saved in db
         em.detach(updatedCostCenter);
-        updatedCostCenter.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedCostCenter
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         CostCenterDTO costCenterDTO = costCenterMapper.toDto(updatedCostCenter);
 
         restCostCenterMockMvc
@@ -518,7 +742,11 @@ class CostCenterResourceIT {
         CostCenter partialUpdatedCostCenter = new CostCenter();
         partialUpdatedCostCenter.setId(costCenter.getId());
 
-        partialUpdatedCostCenter.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedCostCenter
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restCostCenterMockMvc
             .perform(
@@ -549,7 +777,13 @@ class CostCenterResourceIT {
         CostCenter partialUpdatedCostCenter = new CostCenter();
         partialUpdatedCostCenter.setId(costCenter.getId());
 
-        partialUpdatedCostCenter.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedCostCenter
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restCostCenterMockMvc
             .perform(

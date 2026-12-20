@@ -14,7 +14,7 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface ShiftAssignmentMapper extends EntityMapper<ShiftAssignmentDTO, ShiftAssignment> {
     @Mapping(target = "schedule", source = "schedule", qualifiedByName = "productionShiftScheduleScheduleCode")
-    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberPersonnelId")
+    @Mapping(target = "member", source = "member", qualifiedByName = "organizationMemberFullName")
     ShiftAssignmentDTO toDto(ShiftAssignment s);
 
     @Named("productionShiftScheduleScheduleCode")
@@ -23,9 +23,9 @@ public interface ShiftAssignmentMapper extends EntityMapper<ShiftAssignmentDTO, 
     @Mapping(target = "scheduleCode", source = "scheduleCode")
     ProductionShiftScheduleDTO toDtoProductionShiftScheduleScheduleCode(ProductionShiftSchedule productionShiftSchedule);
 
-    @Named("organizationMemberPersonnelId")
+    @Named("organizationMemberFullName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "personnelId", source = "personnelId")
-    OrganizationMemberDTO toDtoOrganizationMemberPersonnelId(OrganizationMember organizationMember);
+    @Mapping(target = "fullName", source = "fullName")
+    OrganizationMemberDTO toDtoOrganizationMemberFullName(OrganizationMember organizationMember);
 }

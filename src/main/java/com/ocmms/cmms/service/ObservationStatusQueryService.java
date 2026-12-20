@@ -78,7 +78,11 @@ public class ObservationStatusQueryService extends QueryService<ObservationStatu
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), ObservationStatus_.id),
                     buildStringSpecification(criteria.getCode(), ObservationStatus_.code),
-                    buildStringSpecification(criteria.getDescription(), ObservationStatus_.description)
+                    buildStringSpecification(criteria.getDescription(), ObservationStatus_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), ObservationStatus_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ObservationStatus_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ObservationStatus_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ObservationStatus_.lastModifiedDate)
                 )
             );
         }

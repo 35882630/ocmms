@@ -1,6 +1,7 @@
 package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.Objects;
 
 /**
@@ -20,6 +21,14 @@ public class EhssCriticalTypeDTO implements Serializable {
     private String riskMatrix;
 
     private String memo;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private EhssCriticalTypeDTO parentCriticalType;
 
@@ -71,6 +80,38 @@ public class EhssCriticalTypeDTO implements Serializable {
         this.memo = memo;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public EhssCriticalTypeDTO getParentCriticalType() {
         return parentCriticalType;
     }
@@ -110,6 +151,10 @@ public class EhssCriticalTypeDTO implements Serializable {
             ", description='" + getDescription() + "'" +
             ", riskMatrix='" + getRiskMatrix() + "'" +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", parentCriticalType=" + getParentCriticalType() +
             "}";
     }

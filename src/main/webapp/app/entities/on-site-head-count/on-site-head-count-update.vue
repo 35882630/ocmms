@@ -51,18 +51,28 @@
             />
           </div>
           <div class="mb-3">
-            <label class="form-control-label" for="on-site-head-count-orgGroupIndexCode">{{
-              t$('ocmmsApp.onSiteHeadCount.orgGroupIndexCode')
-            }}</label>
-            <input
-              type="text"
-              class="form-control"
-              name="orgGroupIndexCode"
-              id="on-site-head-count-orgGroupIndexCode"
-              data-cy="orgGroupIndexCode"
-              :class="{ valid: !v$.orgGroupIndexCode.$invalid, invalid: v$.orgGroupIndexCode.$invalid }"
-              v-model="v$.orgGroupIndexCode.$model"
-            />
+            <label class="form-control-label" for="on-site-head-count-personType">{{ t$('ocmmsApp.onSiteHeadCount.personType') }}</label>
+            <select
+              class="form-select"
+              name="personType"
+              :class="{ valid: !v$.personType.$invalid, invalid: v$.personType.$invalid }"
+              v-model="v$.personType.$model"
+              id="on-site-head-count-personType"
+              data-cy="personType"
+              required
+            >
+              <option
+                v-for="personType in personTypeValues"
+                :key="personType"
+                :value="personType"
+                :label="t$('ocmmsApp.PersonType.' + personType)"
+              >
+                {{ personType }}
+              </option>
+            </select>
+            <div v-if="v$.personType.$anyDirty && v$.personType.$invalid">
+              <small class="form-text text-danger" v-for="error of v$.personType.$errors" :key="error.$uid">{{ error.$message }}</small>
+            </div>
           </div>
           <div class="mb-3">
             <label class="form-control-label" for="on-site-head-count-orgCount">{{ t$('ocmmsApp.onSiteHeadCount.orgCount') }}</label>
@@ -87,6 +97,64 @@
               :class="{ valid: !v$.memo.$invalid, invalid: v$.memo.$invalid }"
               v-model="v$.memo.$model"
             />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-site-head-count-createdBy">{{ t$('ocmmsApp.onSiteHeadCount.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="on-site-head-count-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-site-head-count-createdDate">{{ t$('ocmmsApp.onSiteHeadCount.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="on-site-head-count-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-site-head-count-lastModifiedBy">{{
+              t$('ocmmsApp.onSiteHeadCount.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="on-site-head-count-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-site-head-count-lastModifiedDate">{{
+              t$('ocmmsApp.onSiteHeadCount.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="on-site-head-count-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
           </div>
         </div>
         <div>

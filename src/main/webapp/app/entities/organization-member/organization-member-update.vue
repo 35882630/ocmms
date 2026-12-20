@@ -11,6 +11,18 @@
             <input type="text" class="form-control" id="id" name="id" v-model="organizationMember.id" readonly />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="organization-member-personId">{{ t$('ocmmsApp.organizationMember.personId') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="personId"
+              id="organization-member-personId"
+              data-cy="personId"
+              :class="{ valid: !v$.personId.$invalid, invalid: v$.personId.$invalid }"
+              v-model="v$.personId.$model"
+            />
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="organization-member-department">{{
               t$('ocmmsApp.organizationMember.department')
             }}</label>
@@ -22,20 +34,6 @@
               data-cy="department"
               :class="{ valid: !v$.department.$invalid, invalid: v$.department.$invalid }"
               v-model="v$.department.$model"
-            />
-          </div>
-          <div class="mb-3">
-            <label class="form-control-label" for="organization-member-personnelId">{{
-              t$('ocmmsApp.organizationMember.personnelId')
-            }}</label>
-            <input
-              type="text"
-              class="form-control"
-              name="personnelId"
-              id="organization-member-personnelId"
-              data-cy="personnelId"
-              :class="{ valid: !v$.personnelId.$invalid, invalid: v$.personnelId.$invalid }"
-              v-model="v$.personnelId.$model"
             />
           </div>
           <div class="mb-3">
@@ -131,6 +129,66 @@
             </select>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="organization-member-createdBy">{{ t$('ocmmsApp.organizationMember.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="organization-member-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-member-createdDate">{{
+              t$('ocmmsApp.organizationMember.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="organization-member-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-member-lastModifiedBy">{{
+              t$('ocmmsApp.organizationMember.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="organization-member-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="organization-member-lastModifiedDate">{{
+              t$('ocmmsApp.organizationMember.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="organization-member-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="organization-member">{{ t$('ocmmsApp.organizationMember.user') }}</label>
             <select class="form-select" id="organization-member-user" data-cy="user" name="user" v-model="organizationMember.user">
               <option :value="null"></option>
@@ -162,7 +220,7 @@
                 v-for="organizationOption in organizations"
                 :key="organizationOption.id"
               >
-                {{ organizationOption.description }}
+                {{ organizationOption.orgName }}
               </option>
             </select>
           </div>

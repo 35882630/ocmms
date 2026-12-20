@@ -43,6 +43,7 @@ public class SolarDcArrayServiceImpl implements SolarDcArrayService {
     public SolarDcArrayDTO update(SolarDcArrayDTO solarDcArrayDTO) {
         LOG.debug("Request to update SolarDcArray : {}", solarDcArrayDTO);
         SolarDcArray solarDcArray = solarDcArrayMapper.toEntity(solarDcArrayDTO);
+        solarDcArray.setIsPersisted();
         solarDcArray = solarDcArrayRepository.save(solarDcArray);
         return solarDcArrayMapper.toDto(solarDcArray);
     }

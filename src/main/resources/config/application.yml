@@ -93,16 +93,16 @@ management:
 spring:
   application:
     name: OCMMS
-  docker:
-    compose:
-      enabled: true
-      lifecycle-management: start-only
-      file: src/main/docker/services.yml
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   profiles:
     # The commented value for `active` can be replaced with valid Spring profiles to load.
     # Otherwise, it will be filled in by maven when building the JAR file
     # Either way, it can be overridden by `--spring.profiles.active` value passed in the commandline or `-Dspring.profiles.active` set in `JAVA_OPTS`
-    active: '@spring.profiles.active@'
+    #active: '@spring.profiles.active@'
+    active: prod
     group:
       dev:
         - secret-samples
@@ -179,7 +179,7 @@ springdoc:
 # Properties to be exposed on the /info management endpoint
 info:
   # Comma separated list of profiles that will trigger the ribbon to show
-  display-ribbon-on-profiles: 'dev'
+  display-ribbon-on-profiles: 'prod'
 
 # ===================================================================
 # JHipster specific properties
@@ -199,7 +199,7 @@ jhipster:
   #   allow-credentials: true
   #   max-age: 1800
   mail:
-    from: OCMMS@localhost
+    from: info@ocmms.com
   api-docs:
     default-include-pattern: /api/**
     management-include-pattern: /management/**
@@ -227,4 +227,26 @@ jhipster:
 # https://www.jhipster.tech/common-application-properties/
 # ===================================================================
 
-# application:
+application:
+  liquibase:
+    async-start: false
+file:
+  upload-dir: c:/dashboard/uploads/
+cmms:
+  report:
+    template:
+      path: C:/report/
+flowable:
+  # 开发环境设为 true 自动建表；生产环境务必设为 false
+  database-schema-update: true
+  # 关闭异步执行器（按需），避免开发环境频繁轮询
+  async-executor-activate: false
+  variable-json-mapper: jackson2
+spring:
+  jpa:
+    #hibernate:
+    #  ddl-auto: validate # 业务表由脚本管理，不要用 update
+    open-in-view: false # 避免懒加载在序列化时隐式查库
+    properties:
+      hibernate:
+        format_sql: true

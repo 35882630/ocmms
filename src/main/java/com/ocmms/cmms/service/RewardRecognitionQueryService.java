@@ -90,6 +90,10 @@ public class RewardRecognitionQueryService extends QueryService<RewardRecognitio
                     buildStringSpecification(criteria.getAvatar(), RewardRecognition_.avatar),
                     buildSpecification(criteria.getEnabled(), RewardRecognition_.enabled),
                     buildStringSpecification(criteria.getMemo(), RewardRecognition_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), RewardRecognition_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), RewardRecognition_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), RewardRecognition_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), RewardRecognition_.lastModifiedDate),
                     buildSpecification(criteria.getMemberId(), root ->
                         root.join(RewardRecognition_.member, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

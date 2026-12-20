@@ -92,6 +92,10 @@ public class SolarInverterQueryService extends QueryService<SolarInverter> {
                     buildRangeSpecification(criteria.getCommissionedAt(), SolarInverter_.commissionedAt),
                     buildSpecification(criteria.getStatus(), SolarInverter_.status),
                     buildRangeSpecification(criteria.getLastCommunicationAt(), SolarInverter_.lastCommunicationAt),
+                    buildStringSpecification(criteria.getCreatedBy(), SolarInverter_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), SolarInverter_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), SolarInverter_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), SolarInverter_.lastModifiedDate),
                     buildSpecification(criteria.getStationId(), root ->
                         root.join(SolarInverter_.station, JoinType.LEFT).get(SolarPowerStation_.id)
                     )

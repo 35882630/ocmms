@@ -32,25 +32,9 @@
               <span>{{ t$('global.field.id') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="id"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('totalInstocked')">
-              <span>{{ t$('ocmmsApp.materialInventory.totalInstocked') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="totalInstocked"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('currentStock')">
-              <span>{{ t$('ocmmsApp.materialInventory.currentStock') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="currentStock"></jhi-sort-indicator>
-            </th>
             <th scope="col" @click="changeOrder('availableStock')">
               <span>{{ t$('ocmmsApp.materialInventory.availableStock') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="availableStock"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('minStock')">
-              <span>{{ t$('ocmmsApp.materialInventory.minStock') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="minStock"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('maxStock')">
-              <span>{{ t$('ocmmsApp.materialInventory.maxStock') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="maxStock"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('reorderStock')">
               <span>{{ t$('ocmmsApp.materialInventory.reorderStock') }}</span>
@@ -92,25 +76,29 @@
               <span>{{ t$('ocmmsApp.materialInventory.instockRequirement') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="instockRequirement"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('totalOutstocked')">
-              <span>{{ t$('ocmmsApp.materialInventory.totalOutstocked') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="totalOutstocked"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('avgUnitPrice')">
-              <span>{{ t$('ocmmsApp.materialInventory.avgUnitPrice') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="avgUnitPrice"></jhi-sort-indicator>
-            </th>
             <th scope="col" @click="changeOrder('safetyStock')">
               <span>{{ t$('ocmmsApp.materialInventory.safetyStock') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="safetyStock"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('onOrderQuantity')">
-              <span>{{ t$('ocmmsApp.materialInventory.onOrderQuantity') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="onOrderQuantity"></jhi-sort-indicator>
+            <th scope="col" @click="changeOrder('materialStatus')">
+              <span>{{ t$('ocmmsApp.materialInventory.materialStatus') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="materialStatus"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('toOrderQuantity')">
-              <span>{{ t$('ocmmsApp.materialInventory.toOrderQuantity') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="toOrderQuantity"></jhi-sort-indicator>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.materialInventory.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.materialInventory.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.materialInventory.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.materialInventory.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('owner.fullName')">
               <span>{{ t$('ocmmsApp.materialInventory.owner') }}</span>
@@ -124,21 +112,29 @@
               <span>{{ t$('ocmmsApp.materialInventory.unitOfMeasure') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="unitOfMeasure.measurement"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('materialType.code')">
+            <th scope="col" @click="changeOrder('materialType.description')">
               <span>{{ t$('ocmmsApp.materialInventory.materialType') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="materialType.code"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="materialType.description"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('materialDiscipline.code')">
+            <th scope="col" @click="changeOrder('materialDiscipline.description')">
               <span>{{ t$('ocmmsApp.materialInventory.materialDiscipline') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="materialDiscipline.code"></jhi-sort-indicator>
+              <jhi-sort-indicator
+                :current-order="propOrder"
+                :reverse="reverse"
+                field-name="materialDiscipline.description"
+              ></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('materialCategory.code')">
+            <th scope="col" @click="changeOrder('materialCategory.description')">
               <span>{{ t$('ocmmsApp.materialInventory.materialCategory') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="materialCategory.code"></jhi-sort-indicator>
+              <jhi-sort-indicator
+                :current-order="propOrder"
+                :reverse="reverse"
+                field-name="materialCategory.description"
+              ></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('instockType.code')">
+            <th scope="col" @click="changeOrder('instockType.description')">
               <span>{{ t$('ocmmsApp.materialInventory.instockType') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="instockType.code"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="instockType.description"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('unspscCode.code')">
               <span>{{ t$('ocmmsApp.materialInventory.unspscCode') }}</span>
@@ -154,11 +150,7 @@
                 materialInventory.id
               }}</router-link>
             </td>
-            <td>{{ materialInventory.totalInstocked }}</td>
-            <td>{{ materialInventory.currentStock }}</td>
             <td>{{ materialInventory.availableStock }}</td>
-            <td>{{ materialInventory.minStock }}</td>
-            <td>{{ materialInventory.maxStock }}</td>
             <td>{{ materialInventory.reorderStock }}</td>
             <td>{{ materialInventory.shelfLifeDay }}</td>
             <td>{{ materialInventory.useLife }}</td>
@@ -169,11 +161,12 @@
             <td>{{ materialInventory.longDescription }}</td>
             <td>{{ materialInventory.hazardousMaterial }}</td>
             <td>{{ materialInventory.instockRequirement }}</td>
-            <td>{{ materialInventory.totalOutstocked }}</td>
-            <td>{{ materialInventory.avgUnitPrice }}</td>
             <td>{{ materialInventory.safetyStock }}</td>
-            <td>{{ materialInventory.onOrderQuantity }}</td>
-            <td>{{ materialInventory.toOrderQuantity }}</td>
+            <td>{{ t$('ocmmsApp.MaterialStatus.' + materialInventory.materialStatus) }}</td>
+            <td>{{ materialInventory.createdBy }}</td>
+            <td>{{ formatDateShort(materialInventory.createdDate) || '' }}</td>
+            <td>{{ materialInventory.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(materialInventory.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="materialInventory.owner">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: materialInventory.owner.id } }">{{
@@ -198,7 +191,7 @@
             <td>
               <div v-if="materialInventory.materialType">
                 <router-link :to="{ name: 'MaterialTypeView', params: { materialTypeId: materialInventory.materialType.id } }">{{
-                  materialInventory.materialType.code
+                  materialInventory.materialType.description
                 }}</router-link>
               </div>
             </td>
@@ -206,7 +199,7 @@
               <div v-if="materialInventory.materialDiscipline">
                 <router-link
                   :to="{ name: 'MaterialDisciplineView', params: { materialDisciplineId: materialInventory.materialDiscipline.id } }"
-                  >{{ materialInventory.materialDiscipline.code }}</router-link
+                  >{{ materialInventory.materialDiscipline.description }}</router-link
                 >
               </div>
             </td>
@@ -214,14 +207,14 @@
               <div v-if="materialInventory.materialCategory">
                 <router-link
                   :to="{ name: 'MaterialCategoryView', params: { materialCategoryId: materialInventory.materialCategory.id } }"
-                  >{{ materialInventory.materialCategory.code }}</router-link
+                  >{{ materialInventory.materialCategory.description }}</router-link
                 >
               </div>
             </td>
             <td>
               <div v-if="materialInventory.instockType">
                 <router-link :to="{ name: 'InstockTypeView', params: { instockTypeId: materialInventory.instockType.id } }">{{
-                  materialInventory.instockType.code
+                  materialInventory.instockType.description
                 }}</router-link>
               </div>
             </td>

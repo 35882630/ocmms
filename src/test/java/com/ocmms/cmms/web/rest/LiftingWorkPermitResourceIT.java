@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.LiftingWorkPermitDTO;
 import com.ocmms.cmms.service.mapper.LiftingWorkPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -76,6 +77,18 @@ class LiftingWorkPermitResourceIT {
     private static final String DEFAULT_SIGNAL_PERSON_NAME = "AAAAAAAAAA";
     private static final String UPDATED_SIGNAL_PERSON_NAME = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/lifting-work-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -124,7 +137,11 @@ class LiftingWorkPermitResourceIT {
             .riggingInspected(DEFAULT_RIGGING_INSPECTED)
             .groundBearingChecked(DEFAULT_GROUND_BEARING_CHECKED)
             .exclusionZoneEstablished(DEFAULT_EXCLUSION_ZONE_ESTABLISHED)
-            .signalPersonName(DEFAULT_SIGNAL_PERSON_NAME);
+            .signalPersonName(DEFAULT_SIGNAL_PERSON_NAME)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -155,7 +172,11 @@ class LiftingWorkPermitResourceIT {
             .riggingInspected(UPDATED_RIGGING_INSPECTED)
             .groundBearingChecked(UPDATED_GROUND_BEARING_CHECKED)
             .exclusionZoneEstablished(UPDATED_EXCLUSION_ZONE_ESTABLISHED)
-            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME);
+            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -415,7 +436,11 @@ class LiftingWorkPermitResourceIT {
             .andExpect(jsonPath("$.[*].riggingInspected").value(hasItem(DEFAULT_RIGGING_INSPECTED)))
             .andExpect(jsonPath("$.[*].groundBearingChecked").value(hasItem(DEFAULT_GROUND_BEARING_CHECKED)))
             .andExpect(jsonPath("$.[*].exclusionZoneEstablished").value(hasItem(DEFAULT_EXCLUSION_ZONE_ESTABLISHED)))
-            .andExpect(jsonPath("$.[*].signalPersonName").value(hasItem(DEFAULT_SIGNAL_PERSON_NAME)));
+            .andExpect(jsonPath("$.[*].signalPersonName").value(hasItem(DEFAULT_SIGNAL_PERSON_NAME)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -456,7 +481,11 @@ class LiftingWorkPermitResourceIT {
             .andExpect(jsonPath("$.riggingInspected").value(DEFAULT_RIGGING_INSPECTED))
             .andExpect(jsonPath("$.groundBearingChecked").value(DEFAULT_GROUND_BEARING_CHECKED))
             .andExpect(jsonPath("$.exclusionZoneEstablished").value(DEFAULT_EXCLUSION_ZONE_ESTABLISHED))
-            .andExpect(jsonPath("$.signalPersonName").value(DEFAULT_SIGNAL_PERSON_NAME));
+            .andExpect(jsonPath("$.signalPersonName").value(DEFAULT_SIGNAL_PERSON_NAME))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -488,7 +517,11 @@ class LiftingWorkPermitResourceIT {
             .riggingInspected(UPDATED_RIGGING_INSPECTED)
             .groundBearingChecked(UPDATED_GROUND_BEARING_CHECKED)
             .exclusionZoneEstablished(UPDATED_EXCLUSION_ZONE_ESTABLISHED)
-            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME);
+            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         LiftingWorkPermitDTO liftingWorkPermitDTO = liftingWorkPermitMapper.toDto(updatedLiftingWorkPermit);
 
         restLiftingWorkPermitMockMvc
@@ -584,7 +617,8 @@ class LiftingWorkPermitResourceIT {
             .liftingEquipment(UPDATED_LIFTING_EQUIPMENT)
             .riggingInspected(UPDATED_RIGGING_INSPECTED)
             .groundBearingChecked(UPDATED_GROUND_BEARING_CHECKED)
-            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME);
+            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME)
+            .createdBy(UPDATED_CREATED_BY);
 
         restLiftingWorkPermitMockMvc
             .perform(
@@ -625,7 +659,11 @@ class LiftingWorkPermitResourceIT {
             .riggingInspected(UPDATED_RIGGING_INSPECTED)
             .groundBearingChecked(UPDATED_GROUND_BEARING_CHECKED)
             .exclusionZoneEstablished(UPDATED_EXCLUSION_ZONE_ESTABLISHED)
-            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME);
+            .signalPersonName(UPDATED_SIGNAL_PERSON_NAME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLiftingWorkPermitMockMvc
             .perform(

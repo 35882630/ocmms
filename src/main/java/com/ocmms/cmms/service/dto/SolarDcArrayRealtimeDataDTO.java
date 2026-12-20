@@ -3,6 +3,7 @@ package com.ocmms.cmms.service.dto;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -26,6 +27,14 @@ public class SolarDcArrayRealtimeDataDTO implements Serializable {
     private BigDecimal normalizedOutputPct;
 
     private String alarmCode;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private SolarDcArrayDTO dcArray;
@@ -86,6 +95,38 @@ public class SolarDcArrayRealtimeDataDTO implements Serializable {
         this.alarmCode = alarmCode;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public SolarDcArrayDTO getDcArray() {
         return dcArray;
     }
@@ -126,6 +167,10 @@ public class SolarDcArrayRealtimeDataDTO implements Serializable {
             ", powerKw=" + getPowerKw() +
             ", normalizedOutputPct=" + getNormalizedOutputPct() +
             ", alarmCode='" + getAlarmCode() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", dcArray=" + getDcArray() +
             "}";
     }

@@ -76,7 +76,9 @@ public class DocumentChangeAsserts {
                 assertThat(a.getCurrentContentHash()).as("check currentContentHash").isEqualTo(expected.getCurrentContentHash())
             )
             .satisfies(a -> assertThat(a.getBeforeMetadata()).as("check beforeMetadata").isEqualTo(expected.getBeforeMetadata()))
-            .satisfies(a -> assertThat(a.getAfterMetadata()).as("check afterMetadata").isEqualTo(expected.getAfterMetadata()));
+            .satisfies(a -> assertThat(a.getAfterMetadata()).as("check afterMetadata").isEqualTo(expected.getAfterMetadata()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -1,0 +1,36 @@
+{
+  "ocmmsApp": {
+    "materialOutstock": {
+      "home": {
+        "title": "Material Outstocks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Outstock",
+        "createOrEditLabel": "Create or edit a Material Outstock",
+        "notFound": "No Material Outstocks found"
+      },
+      "created": "A new Material Outstock is created with identifier { param }",
+      "updated": "A Material Outstock is updated with identifier { param }",
+      "deleted": "A Material Outstock is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Outstock { id }?"
+      },
+      "detail": {
+        "title": "Material Outstock"
+      },
+      "id": "ID",
+      "outstockDate": "Outstock Date",
+      "quantity": "Quantity",
+      "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "receiver": "Receiver",
+      "keeper": "Keeper",
+      "workTask": "Work Task",
+      "materialInstock": "Material Instock",
+      "materialInventory": "Material Inventory",
+      "procurementInformation": "Procurement Information"
+    }
+  }
+}

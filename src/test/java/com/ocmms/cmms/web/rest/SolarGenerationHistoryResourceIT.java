@@ -94,6 +94,18 @@ class SolarGenerationHistoryResourceIT {
     private static final Integer UPDATED_FAULT_COUNT = 2;
     private static final Integer SMALLER_FAULT_COUNT = 1 - 1;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-generation-histories";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -143,7 +155,11 @@ class SolarGenerationHistoryResourceIT {
             .specificYieldKwhPerKw(DEFAULT_SPECIFIC_YIELD_KWH_PER_KW)
             .performanceRatioPct(DEFAULT_PERFORMANCE_RATIO_PCT)
             .availabilityPct(DEFAULT_AVAILABILITY_PCT)
-            .faultCount(DEFAULT_FAULT_COUNT);
+            .faultCount(DEFAULT_FAULT_COUNT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         SolarInverter solarInverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -175,7 +191,11 @@ class SolarGenerationHistoryResourceIT {
             .specificYieldKwhPerKw(UPDATED_SPECIFIC_YIELD_KWH_PER_KW)
             .performanceRatioPct(UPDATED_PERFORMANCE_RATIO_PCT)
             .availabilityPct(UPDATED_AVAILABILITY_PCT)
-            .faultCount(UPDATED_FAULT_COUNT);
+            .faultCount(UPDATED_FAULT_COUNT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         SolarInverter solarInverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -341,7 +361,11 @@ class SolarGenerationHistoryResourceIT {
             .andExpect(jsonPath("$.[*].specificYieldKwhPerKw").value(hasItem(sameNumber(DEFAULT_SPECIFIC_YIELD_KWH_PER_KW))))
             .andExpect(jsonPath("$.[*].performanceRatioPct").value(hasItem(sameNumber(DEFAULT_PERFORMANCE_RATIO_PCT))))
             .andExpect(jsonPath("$.[*].availabilityPct").value(hasItem(sameNumber(DEFAULT_AVAILABILITY_PCT))))
-            .andExpect(jsonPath("$.[*].faultCount").value(hasItem(DEFAULT_FAULT_COUNT)));
+            .andExpect(jsonPath("$.[*].faultCount").value(hasItem(DEFAULT_FAULT_COUNT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -383,7 +407,11 @@ class SolarGenerationHistoryResourceIT {
             .andExpect(jsonPath("$.specificYieldKwhPerKw").value(sameNumber(DEFAULT_SPECIFIC_YIELD_KWH_PER_KW)))
             .andExpect(jsonPath("$.performanceRatioPct").value(sameNumber(DEFAULT_PERFORMANCE_RATIO_PCT)))
             .andExpect(jsonPath("$.availabilityPct").value(sameNumber(DEFAULT_AVAILABILITY_PCT)))
-            .andExpect(jsonPath("$.faultCount").value(DEFAULT_FAULT_COUNT));
+            .andExpect(jsonPath("$.faultCount").value(DEFAULT_FAULT_COUNT))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1298,6 +1326,193 @@ class SolarGenerationHistoryResourceIT {
 
     @Test
     @Transactional
+    void getAllSolarGenerationHistoriesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdBy equals to
+        defaultSolarGenerationHistoryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdBy in
+        defaultSolarGenerationHistoryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdBy is not null
+        defaultSolarGenerationHistoryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdBy contains
+        defaultSolarGenerationHistoryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdBy does not contain
+        defaultSolarGenerationHistoryFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdDate equals to
+        defaultSolarGenerationHistoryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdDate in
+        defaultSolarGenerationHistoryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where createdDate is not null
+        defaultSolarGenerationHistoryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedBy equals to
+        defaultSolarGenerationHistoryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedBy in
+        defaultSolarGenerationHistoryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedBy is not null
+        defaultSolarGenerationHistoryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedBy contains
+        defaultSolarGenerationHistoryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedBy does not contain
+        defaultSolarGenerationHistoryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedDate equals to
+        defaultSolarGenerationHistoryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedDate in
+        defaultSolarGenerationHistoryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSolarGenerationHistoriesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSolarGenerationHistory = solarGenerationHistoryRepository.saveAndFlush(solarGenerationHistory);
+
+        // Get all the solarGenerationHistoryList where lastModifiedDate is not null
+        defaultSolarGenerationHistoryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllSolarGenerationHistoriesByInverterIsEqualToSomething() throws Exception {
         SolarInverter inverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -1344,7 +1559,11 @@ class SolarGenerationHistoryResourceIT {
             .andExpect(jsonPath("$.[*].specificYieldKwhPerKw").value(hasItem(sameNumber(DEFAULT_SPECIFIC_YIELD_KWH_PER_KW))))
             .andExpect(jsonPath("$.[*].performanceRatioPct").value(hasItem(sameNumber(DEFAULT_PERFORMANCE_RATIO_PCT))))
             .andExpect(jsonPath("$.[*].availabilityPct").value(hasItem(sameNumber(DEFAULT_AVAILABILITY_PCT))))
-            .andExpect(jsonPath("$.[*].faultCount").value(hasItem(DEFAULT_FAULT_COUNT)));
+            .andExpect(jsonPath("$.[*].faultCount").value(hasItem(DEFAULT_FAULT_COUNT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restSolarGenerationHistoryMockMvc
@@ -1405,7 +1624,11 @@ class SolarGenerationHistoryResourceIT {
             .specificYieldKwhPerKw(UPDATED_SPECIFIC_YIELD_KWH_PER_KW)
             .performanceRatioPct(UPDATED_PERFORMANCE_RATIO_PCT)
             .availabilityPct(UPDATED_AVAILABILITY_PCT)
-            .faultCount(UPDATED_FAULT_COUNT);
+            .faultCount(UPDATED_FAULT_COUNT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarGenerationHistoryDTO solarGenerationHistoryDTO = solarGenerationHistoryMapper.toDto(updatedSolarGenerationHistory);
 
         restSolarGenerationHistoryMockMvc
@@ -1500,7 +1723,9 @@ class SolarGenerationHistoryResourceIT {
             .periodStart(UPDATED_PERIOD_START)
             .maxPowerKw(UPDATED_MAX_POWER_KW)
             .performanceRatioPct(UPDATED_PERFORMANCE_RATIO_PCT)
-            .availabilityPct(UPDATED_AVAILABILITY_PCT);
+            .availabilityPct(UPDATED_AVAILABILITY_PCT)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restSolarGenerationHistoryMockMvc
             .perform(
@@ -1542,7 +1767,11 @@ class SolarGenerationHistoryResourceIT {
             .specificYieldKwhPerKw(UPDATED_SPECIFIC_YIELD_KWH_PER_KW)
             .performanceRatioPct(UPDATED_PERFORMANCE_RATIO_PCT)
             .availabilityPct(UPDATED_AVAILABILITY_PCT)
-            .faultCount(UPDATED_FAULT_COUNT);
+            .faultCount(UPDATED_FAULT_COUNT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarGenerationHistoryMockMvc
             .perform(

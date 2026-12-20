@@ -79,6 +79,10 @@ class WaterIntensityCriteriaTest {
         waterIntensityCriteria.periodEnd();
         waterIntensityCriteria.consumptionM3();
         waterIntensityCriteria.productionQuantity();
+        waterIntensityCriteria.createdBy();
+        waterIntensityCriteria.createdDate();
+        waterIntensityCriteria.lastModifiedBy();
+        waterIntensityCriteria.lastModifiedDate();
         waterIntensityCriteria.plantSectionId();
         waterIntensityCriteria.uomId();
         waterIntensityCriteria.dashboardSubTopicId();
@@ -96,6 +100,10 @@ class WaterIntensityCriteriaTest {
                 condition.apply(criteria.getPeriodEnd()) &&
                 condition.apply(criteria.getConsumptionM3()) &&
                 condition.apply(criteria.getProductionQuantity()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getUomId()) &&
                 condition.apply(criteria.getDashboardSubTopicId()) &&
@@ -118,6 +126,10 @@ class WaterIntensityCriteriaTest {
                 condition.apply(criteria.getPeriodEnd(), copy.getPeriodEnd()) &&
                 condition.apply(criteria.getConsumptionM3(), copy.getConsumptionM3()) &&
                 condition.apply(criteria.getProductionQuantity(), copy.getProductionQuantity()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getUomId(), copy.getUomId()) &&
                 condition.apply(criteria.getDashboardSubTopicId(), copy.getDashboardSubTopicId()) &&

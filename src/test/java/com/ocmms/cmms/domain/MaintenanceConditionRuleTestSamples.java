@@ -17,7 +17,9 @@ public class MaintenanceConditionRuleTestSamples {
             .ruleCode("ruleCode1")
             .name("name1")
             .monitoredParameter("monitoredParameter1")
-            .persistenceMinutes(1);
+            .persistenceMinutes(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static MaintenanceConditionRule getMaintenanceConditionRuleSample2() {
@@ -26,7 +28,9 @@ public class MaintenanceConditionRuleTestSamples {
             .ruleCode("ruleCode2")
             .name("name2")
             .monitoredParameter("monitoredParameter2")
-            .persistenceMinutes(2);
+            .persistenceMinutes(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static MaintenanceConditionRule getMaintenanceConditionRuleRandomSampleGenerator() {
@@ -35,6 +39,8 @@ public class MaintenanceConditionRuleTestSamples {
             .ruleCode(UUID.randomUUID().toString())
             .name(UUID.randomUUID().toString())
             .monitoredParameter(UUID.randomUUID().toString())
-            .persistenceMinutes(intCount.incrementAndGet());
+            .persistenceMinutes(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

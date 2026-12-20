@@ -85,6 +85,10 @@ public class EhssRateQueryService extends QueryService<EhssRate> {
                     buildRangeSpecification(criteria.getDataRecordTime(), EhssRate_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), EhssRate_.resultValue),
                     buildStringSpecification(criteria.getMemo(), EhssRate_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), EhssRate_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), EhssRate_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), EhssRate_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), EhssRate_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(EhssRate_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(EhssRate_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

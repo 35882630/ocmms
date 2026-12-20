@@ -76,6 +76,22 @@
               <span>{{ t$('ocmmsApp.solarInverter.lastCommunicationAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastCommunicationAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.solarInverter.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.solarInverter.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.solarInverter.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.solarInverter.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('station.stationCode')">
               <span>{{ t$('ocmmsApp.solarInverter.station') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="station.stationCode"></jhi-sort-indicator>
@@ -101,6 +117,10 @@
             <td>{{ solarInverter.commissionedAt }}</td>
             <td>{{ t$('ocmmsApp.SolarInverterStatus.' + solarInverter.status) }}</td>
             <td>{{ formatDateShort(solarInverter.lastCommunicationAt) || '' }}</td>
+            <td>{{ solarInverter.createdBy }}</td>
+            <td>{{ formatDateShort(solarInverter.createdDate) || '' }}</td>
+            <td>{{ solarInverter.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(solarInverter.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="solarInverter.station">
                 <router-link :to="{ name: 'SolarPowerStationView', params: { solarPowerStationId: solarInverter.station.id } }">{{

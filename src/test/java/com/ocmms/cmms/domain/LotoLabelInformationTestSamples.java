@@ -19,7 +19,9 @@ public class LotoLabelInformationTestSamples {
             .location("location1")
             .memo("memo1")
             .processComment("processComment1")
-            .version(1L);
+            .version(1L)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static LotoLabelInformation getLotoLabelInformationSample2() {
@@ -32,7 +34,9 @@ public class LotoLabelInformationTestSamples {
             .location("location2")
             .memo("memo2")
             .processComment("processComment2")
-            .version(2L);
+            .version(2L)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static LotoLabelInformation getLotoLabelInformationRandomSampleGenerator() {
@@ -45,6 +49,8 @@ public class LotoLabelInformationTestSamples {
             .location(UUID.randomUUID().toString())
             .memo(UUID.randomUUID().toString())
             .processComment(UUID.randomUUID().toString())
-            .version(longCount.incrementAndGet());
+            .version(longCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

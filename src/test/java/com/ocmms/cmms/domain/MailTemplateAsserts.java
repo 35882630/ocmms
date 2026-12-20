@@ -52,7 +52,9 @@ public class MailTemplateAsserts {
             .satisfies(a -> assertThat(a.getTemplate()).as("check template").isEqualTo(expected.getTemplate()))
             .satisfies(a -> assertThat(a.getName()).as("check name").isEqualTo(expected.getName()))
             .satisfies(a -> assertThat(a.getRecepientAddress()).as("check recepientAddress").isEqualTo(expected.getRecepientAddress()))
-            .satisfies(a -> assertThat(a.getCopyAddress()).as("check copyAddress").isEqualTo(expected.getCopyAddress()));
+            .satisfies(a -> assertThat(a.getCopyAddress()).as("check copyAddress").isEqualTo(expected.getCopyAddress()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

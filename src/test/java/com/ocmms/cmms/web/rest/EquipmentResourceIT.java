@@ -23,11 +23,13 @@ import com.ocmms.cmms.domain.PlantSection;
 import com.ocmms.cmms.domain.ProcurementInformation;
 import com.ocmms.cmms.domain.RegulatoryType;
 import com.ocmms.cmms.domain.UnitOfMeasure;
+import com.ocmms.cmms.domain.WorkTask;
 import com.ocmms.cmms.repository.EquipmentRepository;
 import com.ocmms.cmms.service.EquipmentService;
 import com.ocmms.cmms.service.dto.EquipmentDTO;
 import com.ocmms.cmms.service.mapper.EquipmentMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
@@ -104,6 +106,18 @@ class EquipmentResourceIT {
     private static final LocalDate UPDATED_DISPOSED_DATE = LocalDate.parse("2026-12-02");
     private static final LocalDate SMALLER_DISPOSED_DATE = LocalDate.ofEpochDay(-1L);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/equipment";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -156,7 +170,11 @@ class EquipmentResourceIT {
             .regulatory(DEFAULT_REGULATORY)
             .warrantyStartDate(DEFAULT_WARRANTY_START_DATE)
             .warrantyEndDate(DEFAULT_WARRANTY_END_DATE)
-            .disposedDate(DEFAULT_DISPOSED_DATE);
+            .disposedDate(DEFAULT_DISPOSED_DATE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -180,7 +198,11 @@ class EquipmentResourceIT {
             .regulatory(UPDATED_REGULATORY)
             .warrantyStartDate(UPDATED_WARRANTY_START_DATE)
             .warrantyEndDate(UPDATED_WARRANTY_END_DATE)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -263,7 +285,11 @@ class EquipmentResourceIT {
             .andExpect(jsonPath("$.[*].regulatory").value(hasItem(DEFAULT_REGULATORY)))
             .andExpect(jsonPath("$.[*].warrantyStartDate").value(hasItem(DEFAULT_WARRANTY_START_DATE.toString())))
             .andExpect(jsonPath("$.[*].warrantyEndDate").value(hasItem(DEFAULT_WARRANTY_END_DATE.toString())))
-            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -308,7 +334,11 @@ class EquipmentResourceIT {
             .andExpect(jsonPath("$.regulatory").value(DEFAULT_REGULATORY))
             .andExpect(jsonPath("$.warrantyStartDate").value(DEFAULT_WARRANTY_START_DATE.toString()))
             .andExpect(jsonPath("$.warrantyEndDate").value(DEFAULT_WARRANTY_END_DATE.toString()))
-            .andExpect(jsonPath("$.disposedDate").value(DEFAULT_DISPOSED_DATE.toString()));
+            .andExpect(jsonPath("$.disposedDate").value(DEFAULT_DISPOSED_DATE.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1187,6 +1217,184 @@ class EquipmentResourceIT {
 
     @Test
     @Transactional
+    void getAllEquipmentsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdBy equals to
+        defaultEquipmentFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdBy in
+        defaultEquipmentFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdBy is not null
+        defaultEquipmentFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdBy contains
+        defaultEquipmentFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdBy does not contain
+        defaultEquipmentFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdDate equals to
+        defaultEquipmentFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdDate in
+        defaultEquipmentFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where createdDate is not null
+        defaultEquipmentFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedBy equals to
+        defaultEquipmentFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedBy in
+        defaultEquipmentFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedBy is not null
+        defaultEquipmentFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedBy contains
+        defaultEquipmentFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedBy does not contain
+        defaultEquipmentFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedDate equals to
+        defaultEquipmentFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedDate in
+        defaultEquipmentFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipment = equipmentRepository.saveAndFlush(equipment);
+
+        // Get all the equipmentList where lastModifiedDate is not null
+        defaultEquipmentFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllEquipmentsByManufacturerIsEqualToSomething() throws Exception {
         Organization manufacturer;
         if (TestUtil.findAll(em, Organization.class).isEmpty()) {
@@ -1471,6 +1679,28 @@ class EquipmentResourceIT {
         defaultEquipmentShouldNotBeFound("materialInventoryId.equals=" + (materialInventoryId + 1));
     }
 
+    @Test
+    @Transactional
+    void getAllEquipmentsByWorkTaskIsEqualToSomething() throws Exception {
+        WorkTask workTask;
+        if (TestUtil.findAll(em, WorkTask.class).isEmpty()) {
+            equipmentRepository.saveAndFlush(equipment);
+            workTask = WorkTaskResourceIT.createEntity();
+        } else {
+            workTask = TestUtil.findAll(em, WorkTask.class).getFirst();
+        }
+        em.persist(workTask);
+        em.flush();
+        equipment.addWorkTask(workTask);
+        equipmentRepository.saveAndFlush(equipment);
+        Long workTaskId = workTask.getId();
+        // Get all the equipmentList where workTask equals to workTaskId
+        defaultEquipmentShouldBeFound("workTaskId.equals=" + workTaskId);
+
+        // Get all the equipmentList where workTask equals to (workTaskId + 1)
+        defaultEquipmentShouldNotBeFound("workTaskId.equals=" + (workTaskId + 1));
+    }
+
     private void defaultEquipmentFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultEquipmentShouldBeFound(shouldBeFound);
         defaultEquipmentShouldNotBeFound(shouldNotBeFound);
@@ -1498,7 +1728,11 @@ class EquipmentResourceIT {
             .andExpect(jsonPath("$.[*].regulatory").value(hasItem(DEFAULT_REGULATORY)))
             .andExpect(jsonPath("$.[*].warrantyStartDate").value(hasItem(DEFAULT_WARRANTY_START_DATE.toString())))
             .andExpect(jsonPath("$.[*].warrantyEndDate").value(hasItem(DEFAULT_WARRANTY_END_DATE.toString())))
-            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())));
+            .andExpect(jsonPath("$.[*].disposedDate").value(hasItem(DEFAULT_DISPOSED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restEquipmentMockMvc
@@ -1560,7 +1794,11 @@ class EquipmentResourceIT {
             .regulatory(UPDATED_REGULATORY)
             .warrantyStartDate(UPDATED_WARRANTY_START_DATE)
             .warrantyEndDate(UPDATED_WARRANTY_END_DATE)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         EquipmentDTO equipmentDTO = equipmentMapper.toDto(updatedEquipment);
 
         restEquipmentMockMvc
@@ -1657,7 +1895,10 @@ class EquipmentResourceIT {
             .grossWeight(UPDATED_GROSS_WEIGHT)
             .onServiceDate(UPDATED_ON_SERVICE_DATE)
             .ehssCritical(UPDATED_EHSS_CRITICAL)
-            .regulatory(UPDATED_REGULATORY);
+            .regulatory(UPDATED_REGULATORY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEquipmentMockMvc
             .perform(
@@ -1702,7 +1943,11 @@ class EquipmentResourceIT {
             .regulatory(UPDATED_REGULATORY)
             .warrantyStartDate(UPDATED_WARRANTY_START_DATE)
             .warrantyEndDate(UPDATED_WARRANTY_END_DATE)
-            .disposedDate(UPDATED_DISPOSED_DATE);
+            .disposedDate(UPDATED_DISPOSED_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEquipmentMockMvc
             .perform(

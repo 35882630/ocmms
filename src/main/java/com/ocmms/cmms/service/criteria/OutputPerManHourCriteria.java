@@ -32,6 +32,14 @@ public class OutputPerManHourCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter uomId;
 
     private LongFilter dashboardSubTopicId;
@@ -45,6 +53,10 @@ public class OutputPerManHourCriteria implements Serializable, Criteria {
         this.dataRecordTime = other.optionalDataRecordTime().map(ZonedDateTimeFilter::copy).orElse(null);
         this.resultValue = other.optionalResultValue().map(BigDecimalFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.uomId = other.optionalUomId().map(LongFilter::copy).orElse(null);
         this.dashboardSubTopicId = other.optionalDashboardSubTopicId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -131,6 +143,82 @@ public class OutputPerManHourCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getUomId() {
         return uomId;
     }
@@ -202,6 +290,10 @@ public class OutputPerManHourCriteria implements Serializable, Criteria {
             Objects.equals(dataRecordTime, that.dataRecordTime) &&
             Objects.equals(resultValue, that.resultValue) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(uomId, that.uomId) &&
             Objects.equals(dashboardSubTopicId, that.dashboardSubTopicId) &&
             Objects.equals(distinct, that.distinct)
@@ -210,7 +302,19 @@ public class OutputPerManHourCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, dataRecordTime, resultValue, memo, uomId, dashboardSubTopicId, distinct);
+        return Objects.hash(
+            id,
+            dataRecordTime,
+            resultValue,
+            memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            uomId,
+            dashboardSubTopicId,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -221,6 +325,10 @@ public class OutputPerManHourCriteria implements Serializable, Criteria {
             optionalDataRecordTime().map(f -> "dataRecordTime=" + f + ", ").orElse("") +
             optionalResultValue().map(f -> "resultValue=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalUomId().map(f -> "uomId=" + f + ", ").orElse("") +
             optionalDashboardSubTopicId().map(f -> "dashboardSubTopicId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

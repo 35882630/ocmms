@@ -37,7 +37,11 @@
       "alarm": "Alarm",
       "receiveTime": "Receive Time",
       "eventAlarm": "Event Alarm",
-      "inAndOutType": "In And Out Type"
+      "inAndOutType": "In And Out Type",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

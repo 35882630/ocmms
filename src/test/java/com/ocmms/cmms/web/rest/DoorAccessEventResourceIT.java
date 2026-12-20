@@ -100,6 +100,18 @@ class DoorAccessEventResourceIT {
     private static final String DEFAULT_IN_AND_OUT_TYPE = "AAAAAAAAAA";
     private static final String UPDATED_IN_AND_OUT_TYPE = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/door-access-events";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -152,7 +164,11 @@ class DoorAccessEventResourceIT {
             .alarm(DEFAULT_ALARM)
             .receiveTime(DEFAULT_RECEIVE_TIME)
             .eventAlarm(DEFAULT_EVENT_ALARM)
-            .inAndOutType(DEFAULT_IN_AND_OUT_TYPE);
+            .inAndOutType(DEFAULT_IN_AND_OUT_TYPE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -182,7 +198,11 @@ class DoorAccessEventResourceIT {
             .alarm(UPDATED_ALARM)
             .receiveTime(UPDATED_RECEIVE_TIME)
             .eventAlarm(UPDATED_EVENT_ALARM)
-            .inAndOutType(UPDATED_IN_AND_OUT_TYPE);
+            .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -271,7 +291,11 @@ class DoorAccessEventResourceIT {
             .andExpect(jsonPath("$.[*].alarm").value(hasItem(DEFAULT_ALARM)))
             .andExpect(jsonPath("$.[*].receiveTime").value(hasItem(sameInstant(DEFAULT_RECEIVE_TIME))))
             .andExpect(jsonPath("$.[*].eventAlarm").value(hasItem(DEFAULT_EVENT_ALARM)))
-            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)));
+            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -305,7 +329,11 @@ class DoorAccessEventResourceIT {
             .andExpect(jsonPath("$.alarm").value(DEFAULT_ALARM))
             .andExpect(jsonPath("$.receiveTime").value(sameInstant(DEFAULT_RECEIVE_TIME)))
             .andExpect(jsonPath("$.eventAlarm").value(DEFAULT_EVENT_ALARM))
-            .andExpect(jsonPath("$.inAndOutType").value(DEFAULT_IN_AND_OUT_TYPE));
+            .andExpect(jsonPath("$.inAndOutType").value(DEFAULT_IN_AND_OUT_TYPE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1434,6 +1462,190 @@ class DoorAccessEventResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdBy equals to
+        defaultDoorAccessEventFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdBy in
+        defaultDoorAccessEventFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdBy is not null
+        defaultDoorAccessEventFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdBy contains
+        defaultDoorAccessEventFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdBy does not contain
+        defaultDoorAccessEventFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdDate equals to
+        defaultDoorAccessEventFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdDate in
+        defaultDoorAccessEventFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where createdDate is not null
+        defaultDoorAccessEventFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedBy equals to
+        defaultDoorAccessEventFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedBy in
+        defaultDoorAccessEventFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedBy is not null
+        defaultDoorAccessEventFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedBy contains
+        defaultDoorAccessEventFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedBy does not contain
+        defaultDoorAccessEventFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedDate equals to
+        defaultDoorAccessEventFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedDate in
+        defaultDoorAccessEventFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDoorAccessEventsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDoorAccessEvent = doorAccessEventRepository.saveAndFlush(doorAccessEvent);
+
+        // Get all the doorAccessEventList where lastModifiedDate is not null
+        defaultDoorAccessEventFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultDoorAccessEventFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultDoorAccessEventShouldBeFound(shouldBeFound);
         defaultDoorAccessEventShouldNotBeFound(shouldNotBeFound);
@@ -1467,7 +1679,11 @@ class DoorAccessEventResourceIT {
             .andExpect(jsonPath("$.[*].alarm").value(hasItem(DEFAULT_ALARM)))
             .andExpect(jsonPath("$.[*].receiveTime").value(hasItem(sameInstant(DEFAULT_RECEIVE_TIME))))
             .andExpect(jsonPath("$.[*].eventAlarm").value(hasItem(DEFAULT_EVENT_ALARM)))
-            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)));
+            .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restDoorAccessEventMockMvc
@@ -1535,7 +1751,11 @@ class DoorAccessEventResourceIT {
             .alarm(UPDATED_ALARM)
             .receiveTime(UPDATED_RECEIVE_TIME)
             .eventAlarm(UPDATED_EVENT_ALARM)
-            .inAndOutType(UPDATED_IN_AND_OUT_TYPE);
+            .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DoorAccessEventDTO doorAccessEventDTO = doorAccessEventMapper.toDto(updatedDoorAccessEvent);
 
         restDoorAccessEventMockMvc
@@ -1638,7 +1858,10 @@ class DoorAccessEventResourceIT {
             .jobNo(UPDATED_JOB_NO)
             .alarm(UPDATED_ALARM)
             .receiveTime(UPDATED_RECEIVE_TIME)
-            .eventAlarm(UPDATED_EVENT_ALARM);
+            .eventAlarm(UPDATED_EVENT_ALARM)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDoorAccessEventMockMvc
             .perform(
@@ -1689,7 +1912,11 @@ class DoorAccessEventResourceIT {
             .alarm(UPDATED_ALARM)
             .receiveTime(UPDATED_RECEIVE_TIME)
             .eventAlarm(UPDATED_EVENT_ALARM)
-            .inAndOutType(UPDATED_IN_AND_OUT_TYPE);
+            .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDoorAccessEventMockMvc
             .perform(

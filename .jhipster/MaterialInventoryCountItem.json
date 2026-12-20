@@ -1,0 +1,174 @@
+{
+  "annotations": {
+    "changelogDate": "20261218054015",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "lineNumber",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "resultStatus",
+      "fieldType": "FixedAssetInventoryResult",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING,MATCHED,MISMATCH,MISSING,UNREGISTERED,EXCLUDED"
+    },
+    {
+      "fieldName": "inventoryMethod",
+      "fieldType": "FixedAssetInventoryMethod",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "MANUAL,BARCODE,RFID,OTHER"
+    },
+    {
+      "fieldName": "expectedDepartment",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualDepartment",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedLocation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualLocation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedRoom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualRoom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedCustodian",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "actualCustodian",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "expectedMaterialStatus",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedMaterialCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedSerialNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observedCondition",
+      "fieldType": "FixedAssetObservedCondition",
+      "fieldValues": "UNKNOWN,GOOD,FAIR,POOR,DAMAGED,NOT_APPLICABLE"
+    },
+    {
+      "fieldName": "locationMatches",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "custodianMatches",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "conditionMatches",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "tagVerified",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "countedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "String"
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "columnType": "varchar(50)",
+      "fieldName": "createdBy",
+      "fieldType": "String",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "columnType": "varchar(50)",
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant",
+      "nullable": false,
+      "readonly": true
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "MaterialInventoryCountItem",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityField": "inventoryCode",
+      "otherEntityName": "materialInventoryCount",
+      "relationshipName": "materialInventoryCount",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "materialInventory",
+      "relationshipName": "materialInventory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "countedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "confirmedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

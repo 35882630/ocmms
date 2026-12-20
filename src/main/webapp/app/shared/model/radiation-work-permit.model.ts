@@ -12,6 +12,10 @@ export interface IRadiationWorkPermit {
   controlledAreaEstablished?: boolean;
   radiationSafetyOfficer?: string;
   emergencyPlan?: string;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -27,6 +31,10 @@ export class RadiationWorkPermit implements IRadiationWorkPermit {
     public controlledAreaEstablished?: boolean,
     public radiationSafetyOfficer?: string,
     public emergencyPlan?: string,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.dosimeterRequired = this.dosimeterRequired ?? false;

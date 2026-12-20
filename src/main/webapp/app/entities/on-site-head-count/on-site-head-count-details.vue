@@ -25,10 +25,10 @@
             <span>{{ onSiteHeadCount.orgName }}</span>
           </dd>
           <dt>
-            <span>{{ t$('ocmmsApp.onSiteHeadCount.orgGroupIndexCode') }}</span>
+            <span>{{ t$('ocmmsApp.onSiteHeadCount.personType') }}</span>
           </dt>
           <dd>
-            <span>{{ onSiteHeadCount.orgGroupIndexCode }}</span>
+            <span>{{ t$('ocmmsApp.PersonType.' + onSiteHeadCount.personType) }}</span>
           </dd>
           <dt>
             <span>{{ t$('ocmmsApp.onSiteHeadCount.orgCount') }}</span>
@@ -41,6 +41,30 @@
           </dt>
           <dd>
             <span>{{ onSiteHeadCount.memo }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onSiteHeadCount.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ onSiteHeadCount.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onSiteHeadCount.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="onSiteHeadCount.createdDate">{{ formatDateLong(onSiteHeadCount.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onSiteHeadCount.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ onSiteHeadCount.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onSiteHeadCount.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="onSiteHeadCount.lastModifiedDate">{{ formatDateLong(onSiteHeadCount.lastModifiedDate) }}</span>
           </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">

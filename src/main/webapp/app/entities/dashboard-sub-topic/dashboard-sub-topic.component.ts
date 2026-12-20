@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IDashboardSubTopic } from '@/shared/model/dashboard-sub-topic.model';
 
 import DashboardSubTopicService from './dashboard-sub-topic.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'DashboardSubTopic',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const dashboardSubTopicService = inject('dashboardSubTopicService', () => new DashboardSubTopicService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveDashboardSubTopics,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

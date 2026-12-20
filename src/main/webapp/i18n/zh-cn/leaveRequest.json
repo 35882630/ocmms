@@ -30,6 +30,10 @@
       "status": "Status",
       "submittedAt": "Submitted At",
       "decisionComment": "Decision Comment",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "requestor": "Requestor",
       "approver": "Approver"
     }

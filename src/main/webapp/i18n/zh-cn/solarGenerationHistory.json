@@ -29,6 +29,10 @@
       "performanceRatioPct": "Performance Ratio Pct",
       "availabilityPct": "Availability Pct",
       "faultCount": "Fault Count",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "inverter": "Inverter"
     }
   }

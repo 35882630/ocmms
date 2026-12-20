@@ -97,6 +97,10 @@ public class ProcurementInformationQueryService extends QueryService<Procurement
                     buildRangeSpecification(criteria.getInstocked(), ProcurementInformation_.instocked),
                     buildRangeSpecification(criteria.getUnitPrice(), ProcurementInformation_.unitPrice),
                     buildStringSpecification(criteria.getMemo(), ProcurementInformation_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProcurementInformation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProcurementInformation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProcurementInformation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProcurementInformation_.lastModifiedDate),
                     buildSpecification(criteria.getRequesterId(), root ->
                         root.join(ProcurementInformation_.requester, JoinType.LEFT).get(OrganizationMember_.id)
                     ),
@@ -114,6 +118,9 @@ public class ProcurementInformationQueryService extends QueryService<Procurement
                     ),
                     buildSpecification(criteria.getSupplierId(), root ->
                         root.join(ProcurementInformation_.supplier, JoinType.LEFT).get(Organization_.id)
+                    ),
+                    buildSpecification(criteria.getMaterialInstockId(), root ->
+                        root.join(ProcurementInformation_.materialInstocks, JoinType.LEFT).get(MaterialInstock_.id)
                     )
                 )
             );

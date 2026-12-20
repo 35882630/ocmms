@@ -6,6 +6,7 @@ import com.ocmms.cmms.repository.OrganizationRepository;
 import com.ocmms.cmms.service.criteria.OrganizationCriteria;
 import com.ocmms.cmms.service.dto.OrganizationDTO;
 import com.ocmms.cmms.service.mapper.OrganizationMapper;
+import jakarta.persistence.criteria.JoinType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -68,6 +69,12 @@ public class OrganizationQueryService extends QueryService<Organization> {
      */
     protected Specification<Organization> createSpecification(OrganizationCriteria criteria) {
         Specification<Organization> specification = Specification.unrestricted();
+        specification = specification.and((root, query, builder) -> {
+            if (Long.class != query.getResultType()) {
+                root.fetch(Organization_.parentOrganization, JoinType.LEFT);
+            }
+            return null;
+        });
         if (criteria != null) {
             // This has to be called first, because the distinct method returns null
             specification = specification.and(
@@ -75,11 +82,25 @@ public class OrganizationQueryService extends QueryService<Organization> {
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), Organization_.id),
                     buildStringSpecification(criteria.getCode(), Organization_.code),
-                    buildStringSpecification(criteria.getDescription(), Organization_.description),
+                    buildStringSpecification(criteria.getOrgName(), Organization_.orgName),
                     buildStringSpecification(criteria.getAddress(), Organization_.address),
                     buildStringSpecification(criteria.getPhone(), Organization_.phone),
                     buildStringSpecification(criteria.getMail(), Organization_.mail),
-                    buildSpecification(criteria.getDisabled(), Organization_.disabled)
+                    buildSpecification(criteria.getIsSubOrg(), Organization_.isSubOrg),
+                    buildSpecification(criteria.getDisabled(), Organization_.disabled),
+                    buildSpecification(criteria.getOrganizationLevel(), Organization_.organizationLevel),
+                    buildSpecification(criteria.getOrganizationType(), Organization_.organizationType),
+                    buildSpecification(criteria.getRoot(), Organization_.root),
+                    buildStringSpecification(criteria.getCreatedBy(), Organization_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), Organization_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), Organization_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), Organization_.lastModifiedDate),
+                    buildSpecification(criteria.getParentOrganizationId(), root ->
+                        root.join(Organization_.parentOrganization, JoinType.LEFT).get(Organization_.id)
+                    ),
+                    buildSpecification(criteria.getChildOrganizationsId(), root ->
+                        root.join(Organization_.childOrganizationses, JoinType.LEFT).get(Organization_.id)
+                    )
                 )
             );
         }

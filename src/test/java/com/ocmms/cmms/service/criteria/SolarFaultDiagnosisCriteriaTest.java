@@ -86,6 +86,10 @@ class SolarFaultDiagnosisCriteriaTest {
         solarFaultDiagnosisCriteria.confidencePct();
         solarFaultDiagnosisCriteria.summary();
         solarFaultDiagnosisCriteria.recommendation();
+        solarFaultDiagnosisCriteria.createdBy();
+        solarFaultDiagnosisCriteria.createdDate();
+        solarFaultDiagnosisCriteria.lastModifiedBy();
+        solarFaultDiagnosisCriteria.lastModifiedDate();
         solarFaultDiagnosisCriteria.inverterId();
         solarFaultDiagnosisCriteria.dcArrayId();
         solarFaultDiagnosisCriteria.distinct();
@@ -109,6 +113,10 @@ class SolarFaultDiagnosisCriteriaTest {
                 condition.apply(criteria.getConfidencePct()) &&
                 condition.apply(criteria.getSummary()) &&
                 condition.apply(criteria.getRecommendation()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getInverterId()) &&
                 condition.apply(criteria.getDcArrayId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -137,6 +145,10 @@ class SolarFaultDiagnosisCriteriaTest {
                 condition.apply(criteria.getConfidencePct(), copy.getConfidencePct()) &&
                 condition.apply(criteria.getSummary(), copy.getSummary()) &&
                 condition.apply(criteria.getRecommendation(), copy.getRecommendation()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getInverterId(), copy.getInverterId()) &&
                 condition.apply(criteria.getDcArrayId(), copy.getDcArrayId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

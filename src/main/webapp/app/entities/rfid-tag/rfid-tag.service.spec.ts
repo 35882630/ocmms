@@ -48,6 +48,10 @@ describe('Service Tests', () => {
         currentDate,
         0,
         'INVENTORY',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -56,6 +60,8 @@ describe('Service Tests', () => {
         const returnedFromService = {
           registeredAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           lastSeenAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -80,9 +86,17 @@ describe('Service Tests', () => {
           id: 123,
           registeredAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           lastSeenAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { registeredAt: currentDate, lastSeenAt: currentDate, ...returnedFromService };
+        const expected = {
+          registeredAt: currentDate,
+          lastSeenAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -115,10 +129,20 @@ describe('Service Tests', () => {
           lastSeenAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           lastSignalStrength: 1,
           lastEventType: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { registeredAt: currentDate, lastSeenAt: currentDate, ...returnedFromService };
+        const expected = {
+          registeredAt: currentDate,
+          lastSeenAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -146,11 +170,19 @@ describe('Service Tests', () => {
           tagStatus: 'BBBBBB',
           trackingStatus: 'BBBBBB',
           registeredAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
           ...new RfidTag(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { registeredAt: currentDate, lastSeenAt: currentDate, ...returnedFromService };
+        const expected = {
+          registeredAt: currentDate,
+          lastSeenAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -183,9 +215,19 @@ describe('Service Tests', () => {
           lastSeenAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           lastSignalStrength: 1,
           lastEventType: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { registeredAt: currentDate, lastSeenAt: currentDate, ...returnedFromService };
+        const expected = {
+          registeredAt: currentDate,
+          lastSeenAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

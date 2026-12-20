@@ -19,7 +19,9 @@ public class ReportTemplateTestSamples {
             .reportTemplate("reportTemplate1")
             .title("title1")
             .subReport("subReport1")
-            .subReportEntityName("subReportEntityName1");
+            .subReportEntityName("subReportEntityName1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ReportTemplate getReportTemplateSample2() {
@@ -32,7 +34,9 @@ public class ReportTemplateTestSamples {
             .reportTemplate("reportTemplate2")
             .title("title2")
             .subReport("subReport2")
-            .subReportEntityName("subReportEntityName2");
+            .subReportEntityName("subReportEntityName2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ReportTemplate getReportTemplateRandomSampleGenerator() {
@@ -45,6 +49,8 @@ public class ReportTemplateTestSamples {
             .reportTemplate(UUID.randomUUID().toString())
             .title(UUID.randomUUID().toString())
             .subReport(UUID.randomUUID().toString())
-            .subReportEntityName(UUID.randomUUID().toString());
+            .subReportEntityName(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

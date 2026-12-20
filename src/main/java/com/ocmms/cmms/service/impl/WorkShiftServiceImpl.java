@@ -41,6 +41,7 @@ public class WorkShiftServiceImpl implements WorkShiftService {
     public WorkShiftDTO update(WorkShiftDTO workShiftDTO) {
         LOG.debug("Request to update WorkShift : {}", workShiftDTO);
         WorkShift workShift = workShiftMapper.toEntity(workShiftDTO);
+        workShift.setIsPersisted();
         workShift = workShiftRepository.save(workShift);
         return workShiftMapper.toDto(workShift);
     }

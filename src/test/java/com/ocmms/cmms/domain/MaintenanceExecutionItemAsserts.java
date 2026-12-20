@@ -72,7 +72,9 @@ public class MaintenanceExecutionItemAsserts {
             .satisfies(a -> assertThat(a.getMeasuredText()).as("check measuredText").isEqualTo(expected.getMeasuredText()))
             .satisfies(a -> assertThat(a.getActualResult()).as("check actualResult").isEqualTo(expected.getActualResult()))
             .satisfies(a -> assertThat(a.getResultStatus()).as("check resultStatus").isEqualTo(expected.getResultStatus()))
-            .satisfies(a -> assertThat(a.getNotes()).as("check notes").isEqualTo(expected.getNotes()));
+            .satisfies(a -> assertThat(a.getNotes()).as("check notes").isEqualTo(expected.getNotes()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

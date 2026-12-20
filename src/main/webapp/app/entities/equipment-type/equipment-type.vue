@@ -48,6 +48,22 @@
               <span>{{ t$('ocmmsApp.equipmentType.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.equipmentType.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.equipmentType.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.equipmentType.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.equipmentType.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('parentEquipmentType.description')">
               <span>{{ t$('ocmmsApp.equipmentType.parentEquipmentType') }}</span>
               <jhi-sort-indicator
@@ -70,6 +86,10 @@
             <td>{{ equipmentType.description }}</td>
             <td>{{ equipmentType.root }}</td>
             <td>{{ equipmentType.memo }}</td>
+            <td>{{ equipmentType.createdBy }}</td>
+            <td>{{ formatDateShort(equipmentType.createdDate) || '' }}</td>
+            <td>{{ equipmentType.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(equipmentType.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="equipmentType.parentEquipmentType">
                 <router-link :to="{ name: 'EquipmentTypeView', params: { equipmentTypeId: equipmentType.parentEquipmentType.id } }">{{

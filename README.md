@@ -22,6 +22,26 @@ In the project root, JHipster generates configuration files for tools like git, 
 
 ## Development
 
+### Language configuration
+
+Administrators can edit Chinese and English translations under **Administration > Language configuration**.
+Saved entries override bundled translations by dotted key; removing an override restores the bundled value.
+Liquibase creates the translation table and seeds the bundled Chinese and English entries once, without replacing existing entries.
+An absent translation is stored as `NULL`; an intentionally empty translation remains an empty string.
+The public `GET /api/i18n/config` endpoint supplies overrides at startup and when switching languages;
+write operations under `/api/admin/i18n/config` require administrator access. If loading fails, bundled translations remain available.
+Changes apply immediately in the editor's session; other sessions load them on a page reload or when loading a language.
+
+### Entity table configuration
+
+Business entities with list pages carry `EntityDisplay` and `ColumnDisplay` annotations. Startup synchronizes missing
+translation keys and table-column settings without overwriting database edits. Liquibase runs synchronously so these
+tables exist before the scan. Administrators can adjust visibility, supported sorting, width (zero means automatic),
+and order under **Administration > Table display configuration**. A user's saved column selection takes precedence
+over default visibility; restoring defaults uses the database settings. A list without a sorting handler cannot
+enable sorting through configuration alone. Configuration covers existing list columns; it does not add fields that
+are absent from the list template.
+
 ### Doing API-First development using openapi-generator-cli
 
 [OpenAPI-Generator](https://openapi-generator.tech) is configured for this application. You can generate API code from the `src/main/resources/swagger/api.yml` definition file by running:

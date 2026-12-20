@@ -17,6 +17,10 @@ export interface IWorkPermitRiskAnalysis {
   responsiblePerson?: string | null;
   controlVerified?: boolean;
   reviewedAt?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
   assessedBy?: IOrganizationMember | null;
 }
@@ -35,6 +39,10 @@ export class WorkPermitRiskAnalysis implements IWorkPermitRiskAnalysis {
     public responsiblePerson?: string | null,
     public controlVerified?: boolean,
     public reviewedAt?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
     public assessedBy?: IOrganizationMember | null,
   ) {

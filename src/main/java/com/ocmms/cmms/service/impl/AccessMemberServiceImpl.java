@@ -41,6 +41,7 @@ public class AccessMemberServiceImpl implements AccessMemberService {
     public AccessMemberDTO update(AccessMemberDTO accessMemberDTO) {
         LOG.debug("Request to update AccessMember : {}", accessMemberDTO);
         AccessMember accessMember = accessMemberMapper.toEntity(accessMemberDTO);
+        accessMember.setIsPersisted();
         accessMember = accessMemberRepository.save(accessMember);
         return accessMemberMapper.toDto(accessMember);
     }

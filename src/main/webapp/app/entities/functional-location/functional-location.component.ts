@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IFunctionalLocation } from '@/shared/model/functional-location.model';
 
 import FunctionalLocationService from './functional-location.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'FunctionalLocation',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const functionalLocationService = inject('functionalLocationService', () => new FunctionalLocationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveFunctionalLocations,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

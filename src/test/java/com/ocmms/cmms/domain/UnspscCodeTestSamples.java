@@ -15,7 +15,9 @@ public class UnspscCodeTestSamples {
             .code("code1")
             .chineseDescription("chineseDescription1")
             .englishDescription("englishDescription1")
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static UnspscCode getUnspscCodeSample2() {
@@ -24,7 +26,9 @@ public class UnspscCodeTestSamples {
             .code("code2")
             .chineseDescription("chineseDescription2")
             .englishDescription("englishDescription2")
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static UnspscCode getUnspscCodeRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class UnspscCodeTestSamples {
             .code(UUID.randomUUID().toString())
             .chineseDescription(UUID.randomUUID().toString())
             .englishDescription(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

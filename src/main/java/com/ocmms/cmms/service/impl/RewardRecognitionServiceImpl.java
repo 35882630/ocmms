@@ -46,6 +46,7 @@ public class RewardRecognitionServiceImpl implements RewardRecognitionService {
     public RewardRecognitionDTO update(RewardRecognitionDTO rewardRecognitionDTO) {
         LOG.debug("Request to update RewardRecognition : {}", rewardRecognitionDTO);
         RewardRecognition rewardRecognition = rewardRecognitionMapper.toEntity(rewardRecognitionDTO);
+        rewardRecognition.setIsPersisted();
         rewardRecognition = rewardRecognitionRepository.save(rewardRecognition);
         return rewardRecognitionMapper.toDto(rewardRecognition);
     }

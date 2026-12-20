@@ -49,6 +49,30 @@
             <span>{{ electricalWorkPermit.arcFlashPpeAvailable }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.electricalWorkPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ electricalWorkPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricalWorkPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="electricalWorkPermit.createdDate">{{ formatDateLong(electricalWorkPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricalWorkPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ electricalWorkPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricalWorkPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="electricalWorkPermit.lastModifiedDate">{{ formatDateLong(electricalWorkPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.electricalWorkPermit.workPermit') }}</span>
           </dt>
           <dd>

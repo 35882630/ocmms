@@ -49,6 +49,30 @@
             <span>{{ waterIntensity.productionQuantity }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.waterIntensity.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ waterIntensity.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.waterIntensity.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="waterIntensity.createdDate">{{ formatDateLong(waterIntensity.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.waterIntensity.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ waterIntensity.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.waterIntensity.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="waterIntensity.lastModifiedDate">{{ formatDateLong(waterIntensity.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.waterIntensity.plantSection') }}</span>
           </dt>
           <dd>

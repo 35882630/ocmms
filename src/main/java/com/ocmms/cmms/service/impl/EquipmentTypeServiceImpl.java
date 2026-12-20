@@ -43,6 +43,7 @@ public class EquipmentTypeServiceImpl implements EquipmentTypeService {
     public EquipmentTypeDTO update(EquipmentTypeDTO equipmentTypeDTO) {
         LOG.debug("Request to update EquipmentType : {}", equipmentTypeDTO);
         EquipmentType equipmentType = equipmentTypeMapper.toEntity(equipmentTypeDTO);
+        equipmentType.setIsPersisted();
         equipmentType = equipmentTypeRepository.save(equipmentType);
         return equipmentTypeMapper.toDto(equipmentType);
     }

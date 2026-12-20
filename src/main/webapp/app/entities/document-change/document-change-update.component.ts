@@ -50,6 +50,8 @@ export default defineComponent({
       try {
         const res = await documentChangeService().find(documentChangeId);
         res.changedAt = new Date(res.changedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         documentChange.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -105,6 +107,10 @@ export default defineComponent({
       currentContentHash: {},
       beforeMetadata: {},
       afterMetadata: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       document: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

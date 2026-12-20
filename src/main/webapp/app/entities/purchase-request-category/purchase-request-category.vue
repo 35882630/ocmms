@@ -40,6 +40,22 @@
               <span>{{ t$('ocmmsApp.purchaseRequestCategory.description') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="description"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.purchaseRequestCategory.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.purchaseRequestCategory.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.purchaseRequestCategory.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.purchaseRequestCategory.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -53,6 +69,10 @@
             </td>
             <td>{{ purchaseRequestCategory.code }}</td>
             <td>{{ purchaseRequestCategory.description }}</td>
+            <td>{{ purchaseRequestCategory.createdBy }}</td>
+            <td>{{ formatDateShort(purchaseRequestCategory.createdDate) || '' }}</td>
+            <td>{{ purchaseRequestCategory.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(purchaseRequestCategory.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

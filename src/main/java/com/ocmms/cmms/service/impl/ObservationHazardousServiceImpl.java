@@ -46,6 +46,7 @@ public class ObservationHazardousServiceImpl implements ObservationHazardousServ
     public ObservationHazardousDTO update(ObservationHazardousDTO observationHazardousDTO) {
         LOG.debug("Request to update ObservationHazardous : {}", observationHazardousDTO);
         ObservationHazardous observationHazardous = observationHazardousMapper.toEntity(observationHazardousDTO);
+        observationHazardous.setIsPersisted();
         observationHazardous = observationHazardousRepository.save(observationHazardous);
         return observationHazardousMapper.toDto(observationHazardous);
     }

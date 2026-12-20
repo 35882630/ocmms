@@ -24,6 +24,10 @@
       "startDay": "Start Day",
       "endDate": "End Date",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "submitter": "Submitter",
       "approver": "Approver"
     }

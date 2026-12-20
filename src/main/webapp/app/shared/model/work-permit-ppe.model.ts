@@ -8,6 +8,10 @@ export interface IWorkPermitPpe {
   verified?: boolean;
   verificationNote?: string | null;
   verifiedAt?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
   ppeType?: IPpeType;
   verifiedBy?: IOrganizationMember | null;
@@ -20,6 +24,10 @@ export class WorkPermitPpe implements IWorkPermitPpe {
     public verified?: boolean,
     public verificationNote?: string | null,
     public verifiedAt?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
     public ppeType?: IPpeType,
     public verifiedBy?: IOrganizationMember | null,

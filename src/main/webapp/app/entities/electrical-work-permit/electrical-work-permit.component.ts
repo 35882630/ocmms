@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IElectricalWorkPermit } from '@/shared/model/electrical-work-permit.model';
 
 import ElectricalWorkPermitService from './electrical-work-permit.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'ElectricalWorkPermit',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const electricalWorkPermitService = inject('electricalWorkPermitService', () => new ElectricalWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveElectricalWorkPermits,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

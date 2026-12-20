@@ -11,7 +11,7 @@ import CurrencyService from '@/entities/currency/currency.service';
 import OrganizationService from '@/entities/organization/organization.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IAssetStatus } from '@/shared/model/asset-status.model';
 import { type IAssetType } from '@/shared/model/asset-type.model';
 import { type ICostCenter } from '@/shared/model/cost-center.model';
@@ -64,6 +64,8 @@ export default defineComponent({
     const retrieveFixedAsset = async fixedAssetId => {
       try {
         const res = await fixedAssetService().find(fixedAssetId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         fixedAsset.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -128,6 +130,10 @@ export default defineComponent({
       room: {},
       memo: {},
       disposedDate: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       assetStatus: {},
       assetType: {},
       organization: {},
@@ -152,6 +158,7 @@ export default defineComponent({
       currencies,
       costCenters,
       v$,
+      ...useDateFormat({ entityRef: fixedAsset }),
       t$,
     };
   },

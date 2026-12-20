@@ -22,7 +22,11 @@
       "startDay": "Start Day",
       "days": "Days",
       "endDay": "End Day",
-      "memo": "Memo"
+      "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

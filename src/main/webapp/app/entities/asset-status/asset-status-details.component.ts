@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IAssetStatus } from '@/shared/model/asset-status.model';
 
 import AssetStatusService from './asset-status.service';
@@ -10,6 +11,7 @@ import AssetStatusService from './asset-status.service';
 export default defineComponent({
   name: 'AssetStatusDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const assetStatusService = inject('assetStatusService', () => new AssetStatusService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       assetStatus,
 
       previousState,

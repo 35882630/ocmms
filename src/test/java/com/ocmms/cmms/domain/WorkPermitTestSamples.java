@@ -15,7 +15,9 @@ public class WorkPermitTestSamples {
             .permitNumber("permitNumber1")
             .title("title1")
             .workDescription("workDescription1")
-            .worksite("worksite1");
+            .worksite("worksite1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static WorkPermit getWorkPermitSample2() {
@@ -24,7 +26,9 @@ public class WorkPermitTestSamples {
             .permitNumber("permitNumber2")
             .title("title2")
             .workDescription("workDescription2")
-            .worksite("worksite2");
+            .worksite("worksite2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static WorkPermit getWorkPermitRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class WorkPermitTestSamples {
             .permitNumber(UUID.randomUUID().toString())
             .title(UUID.randomUUID().toString())
             .workDescription(UUID.randomUUID().toString())
-            .worksite(UUID.randomUUID().toString());
+            .worksite(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

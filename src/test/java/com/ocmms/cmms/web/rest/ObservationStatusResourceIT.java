@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.ObservationStatusRepository;
 import com.ocmms.cmms.service.dto.ObservationStatusDTO;
 import com.ocmms.cmms.service.mapper.ObservationStatusMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class ObservationStatusResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/observation-statuses";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class ObservationStatusResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ObservationStatus createEntity() {
-        return new ObservationStatus().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new ObservationStatus()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class ObservationStatusResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ObservationStatus createUpdatedEntity() {
-        return new ObservationStatus().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new ObservationStatus()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -153,7 +178,11 @@ class ObservationStatusResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(observationStatus.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -169,7 +198,11 @@ class ObservationStatusResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(observationStatus.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -293,6 +326,193 @@ class ObservationStatusResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdBy equals to
+        defaultObservationStatusFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdBy in
+        defaultObservationStatusFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdBy is not null
+        defaultObservationStatusFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdBy contains
+        defaultObservationStatusFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdBy does not contain
+        defaultObservationStatusFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdDate equals to
+        defaultObservationStatusFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdDate in
+        defaultObservationStatusFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where createdDate is not null
+        defaultObservationStatusFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedBy equals to
+        defaultObservationStatusFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedBy in
+        defaultObservationStatusFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedBy is not null
+        defaultObservationStatusFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedBy contains
+        defaultObservationStatusFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedBy does not contain
+        defaultObservationStatusFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedDate equals to
+        defaultObservationStatusFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedDate in
+        defaultObservationStatusFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllObservationStatusesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedObservationStatus = observationStatusRepository.saveAndFlush(observationStatus);
+
+        // Get all the observationStatusList where lastModifiedDate is not null
+        defaultObservationStatusFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultObservationStatusFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultObservationStatusShouldBeFound(shouldBeFound);
         defaultObservationStatusShouldNotBeFound(shouldNotBeFound);
@@ -308,7 +528,11 @@ class ObservationStatusResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(observationStatus.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restObservationStatusMockMvc
@@ -356,7 +580,13 @@ class ObservationStatusResourceIT {
         ObservationStatus updatedObservationStatus = observationStatusRepository.findById(observationStatus.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedObservationStatus are not directly saved in db
         em.detach(updatedObservationStatus);
-        updatedObservationStatus.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedObservationStatus
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ObservationStatusDTO observationStatusDTO = observationStatusMapper.toDto(updatedObservationStatus);
 
         restObservationStatusMockMvc
@@ -446,7 +676,11 @@ class ObservationStatusResourceIT {
         ObservationStatus partialUpdatedObservationStatus = new ObservationStatus();
         partialUpdatedObservationStatus.setId(observationStatus.getId());
 
-        partialUpdatedObservationStatus.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedObservationStatus
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restObservationStatusMockMvc
             .perform(
@@ -477,7 +711,13 @@ class ObservationStatusResourceIT {
         ObservationStatus partialUpdatedObservationStatus = new ObservationStatus();
         partialUpdatedObservationStatus.setId(observationStatus.getId());
 
-        partialUpdatedObservationStatus.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedObservationStatus
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restObservationStatusMockMvc
             .perform(

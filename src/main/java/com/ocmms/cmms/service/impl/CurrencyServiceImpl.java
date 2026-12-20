@@ -41,6 +41,7 @@ public class CurrencyServiceImpl implements CurrencyService {
     public CurrencyDTO update(CurrencyDTO currencyDTO) {
         LOG.debug("Request to update Currency : {}", currencyDTO);
         Currency currency = currencyMapper.toEntity(currencyDTO);
+        currency.setIsPersisted();
         currency = currencyRepository.save(currency);
         return currencyMapper.toDto(currency);
     }

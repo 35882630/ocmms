@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.buddyAssigned') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="buddyAssigned"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.lowTemperatureWorkPermit.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -86,6 +102,10 @@
             <td>{{ lowTemperatureWorkPermit.emergencyWarmingPlan }}</td>
             <td>{{ lowTemperatureWorkPermit.buddySystemRequired }}</td>
             <td>{{ lowTemperatureWorkPermit.buddyAssigned }}</td>
+            <td>{{ lowTemperatureWorkPermit.createdBy }}</td>
+            <td>{{ formatDateShort(lowTemperatureWorkPermit.createdDate) || '' }}</td>
+            <td>{{ lowTemperatureWorkPermit.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(lowTemperatureWorkPermit.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="lowTemperatureWorkPermit.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: lowTemperatureWorkPermit.workPermit.id } }">{{

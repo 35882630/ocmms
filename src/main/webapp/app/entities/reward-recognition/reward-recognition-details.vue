@@ -37,6 +37,30 @@
             <span>{{ rewardRecognition.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.rewardRecognition.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rewardRecognition.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rewardRecognition.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rewardRecognition.createdDate">{{ formatDateLong(rewardRecognition.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rewardRecognition.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rewardRecognition.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rewardRecognition.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rewardRecognition.lastModifiedDate">{{ formatDateLong(rewardRecognition.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.rewardRecognition.member') }}</span>
           </dt>
           <dd>
@@ -52,7 +76,7 @@
           <dd>
             <div v-if="rewardRecognition.release">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: rewardRecognition.release.id } }">{{
-                rewardRecognition.release.description
+                rewardRecognition.release.orgName
               }}</router-link>
             </div>
           </dd>

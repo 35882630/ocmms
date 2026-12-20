@@ -14,6 +14,10 @@ export interface ILotoHazardousPoint {
   energyRelease?: string | null;
   status?: keyof typeof LotoStatus | null;
   version?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   lotoPotentialHazardous?: ILotoPotentialHazardous | null;
   developedBy?: IOrganizationMember | null;
   reviewedBy?: IOrganizationMember | null;
@@ -33,6 +37,10 @@ export class LotoHazardousPoint implements ILotoHazardousPoint {
     public energyRelease?: string | null,
     public status?: keyof typeof LotoStatus | null,
     public version?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public lotoPotentialHazardous?: ILotoPotentialHazardous | null,
     public developedBy?: IOrganizationMember | null,
     public reviewedBy?: IOrganizationMember | null,

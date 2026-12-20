@@ -90,6 +90,10 @@ public class ProjectExecutionRecordQueryService extends QueryService<ProjectExec
                     buildRangeSpecification(criteria.getWorkedHours(), ProjectExecutionRecord_.workedHours),
                     buildSpecification(criteria.getStatus(), ProjectExecutionRecord_.status),
                     buildRangeSpecification(criteria.getRecordedAt(), ProjectExecutionRecord_.recordedAt),
+                    buildStringSpecification(criteria.getCreatedBy(), ProjectExecutionRecord_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProjectExecutionRecord_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProjectExecutionRecord_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProjectExecutionRecord_.lastModifiedDate),
                     buildSpecification(criteria.getProjectTaskId(), root ->
                         root.join(ProjectExecutionRecord_.projectTask, JoinType.LEFT).get(ProjectTask_.id)
                     ),

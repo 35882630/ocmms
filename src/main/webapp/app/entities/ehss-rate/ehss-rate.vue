@@ -44,6 +44,22 @@
               <span>{{ t$('ocmmsApp.ehssRate.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.ehssRate.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.ehssRate.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.ehssRate.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.ehssRate.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('uom.measurement')">
               <span>{{ t$('ocmmsApp.ehssRate.uom') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="uom.measurement"></jhi-sort-indicator>
@@ -67,6 +83,10 @@
             <td>{{ formatDateShort(ehssRate.dataRecordTime) || '' }}</td>
             <td>{{ ehssRate.resultValue }}</td>
             <td>{{ ehssRate.memo }}</td>
+            <td>{{ ehssRate.createdBy }}</td>
+            <td>{{ formatDateShort(ehssRate.createdDate) || '' }}</td>
+            <td>{{ ehssRate.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(ehssRate.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="ehssRate.uom">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: ehssRate.uom.id } }">{{

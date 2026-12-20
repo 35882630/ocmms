@@ -83,6 +83,10 @@ public class PlantLocationQueryService extends QueryService<PlantLocation> {
                     buildRangeSpecification(criteria.getId(), PlantLocation_.id),
                     buildStringSpecification(criteria.getCode(), PlantLocation_.code),
                     buildStringSpecification(criteria.getDescription(), PlantLocation_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), PlantLocation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), PlantLocation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), PlantLocation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), PlantLocation_.lastModifiedDate),
                     buildSpecification(criteria.getOrganizationId(), root ->
                         root.join(PlantLocation_.organization, JoinType.LEFT).get(Organization_.id)
                     )

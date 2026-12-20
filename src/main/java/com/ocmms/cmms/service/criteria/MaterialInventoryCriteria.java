@@ -1,5 +1,6 @@
 package com.ocmms.cmms.service.criteria;
 
+import com.ocmms.cmms.domain.enumeration.MaterialStatus;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
@@ -21,20 +22,29 @@ import tech.jhipster.service.filter.*;
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class MaterialInventoryCriteria implements Serializable, Criteria {
 
+    /**
+     * Class for filtering MaterialStatus
+     */
+    public static class MaterialStatusFilter extends Filter<MaterialStatus> {
+
+        public MaterialStatusFilter() {}
+
+        public MaterialStatusFilter(MaterialStatusFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public MaterialStatusFilter copy() {
+            return new MaterialStatusFilter(this);
+        }
+    }
+
     @Serial
     private static final long serialVersionUID = 1L;
 
     private LongFilter id;
 
-    private BigDecimalFilter totalInstocked;
-
-    private BigDecimalFilter currentStock;
-
     private BigDecimalFilter availableStock;
-
-    private BigDecimalFilter minStock;
-
-    private BigDecimalFilter maxStock;
 
     private BigDecimalFilter reorderStock;
 
@@ -56,15 +66,17 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
 
     private StringFilter instockRequirement;
 
-    private BigDecimalFilter totalOutstocked;
-
-    private BigDecimalFilter avgUnitPrice;
-
     private BigDecimalFilter safetyStock;
 
-    private BigDecimalFilter onOrderQuantity;
+    private MaterialStatusFilter materialStatus;
 
-    private BigDecimalFilter toOrderQuantity;
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
 
     private LongFilter ownerId;
 
@@ -82,17 +94,15 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
 
     private LongFilter unspscCodeId;
 
+    private LongFilter materialInstockId;
+
     private Boolean distinct;
 
     public MaterialInventoryCriteria() {}
 
     public MaterialInventoryCriteria(MaterialInventoryCriteria other) {
         this.id = other.optionalId().map(LongFilter::copy).orElse(null);
-        this.totalInstocked = other.optionalTotalInstocked().map(BigDecimalFilter::copy).orElse(null);
-        this.currentStock = other.optionalCurrentStock().map(BigDecimalFilter::copy).orElse(null);
         this.availableStock = other.optionalAvailableStock().map(BigDecimalFilter::copy).orElse(null);
-        this.minStock = other.optionalMinStock().map(BigDecimalFilter::copy).orElse(null);
-        this.maxStock = other.optionalMaxStock().map(BigDecimalFilter::copy).orElse(null);
         this.reorderStock = other.optionalReorderStock().map(BigDecimalFilter::copy).orElse(null);
         this.shelfLifeDay = other.optionalShelfLifeDay().map(LongFilter::copy).orElse(null);
         this.useLife = other.optionalUseLife().map(BooleanFilter::copy).orElse(null);
@@ -103,11 +113,12 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         this.longDescription = other.optionalLongDescription().map(StringFilter::copy).orElse(null);
         this.hazardousMaterial = other.optionalHazardousMaterial().map(BooleanFilter::copy).orElse(null);
         this.instockRequirement = other.optionalInstockRequirement().map(StringFilter::copy).orElse(null);
-        this.totalOutstocked = other.optionalTotalOutstocked().map(BigDecimalFilter::copy).orElse(null);
-        this.avgUnitPrice = other.optionalAvgUnitPrice().map(BigDecimalFilter::copy).orElse(null);
         this.safetyStock = other.optionalSafetyStock().map(BigDecimalFilter::copy).orElse(null);
-        this.onOrderQuantity = other.optionalOnOrderQuantity().map(BigDecimalFilter::copy).orElse(null);
-        this.toOrderQuantity = other.optionalToOrderQuantity().map(BigDecimalFilter::copy).orElse(null);
+        this.materialStatus = other.optionalMaterialStatus().map(MaterialStatusFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.ownerId = other.optionalOwnerId().map(LongFilter::copy).orElse(null);
         this.abcIndicatorId = other.optionalAbcIndicatorId().map(LongFilter::copy).orElse(null);
         this.unitOfMeasureId = other.optionalUnitOfMeasureId().map(LongFilter::copy).orElse(null);
@@ -116,6 +127,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         this.materialCategoryId = other.optionalMaterialCategoryId().map(LongFilter::copy).orElse(null);
         this.instockTypeId = other.optionalInstockTypeId().map(LongFilter::copy).orElse(null);
         this.unspscCodeId = other.optionalUnspscCodeId().map(LongFilter::copy).orElse(null);
+        this.materialInstockId = other.optionalMaterialInstockId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -143,44 +155,6 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         this.id = id;
     }
 
-    public BigDecimalFilter getTotalInstocked() {
-        return totalInstocked;
-    }
-
-    public Optional<BigDecimalFilter> optionalTotalInstocked() {
-        return Optional.ofNullable(totalInstocked);
-    }
-
-    public BigDecimalFilter totalInstocked() {
-        if (totalInstocked == null) {
-            setTotalInstocked(new BigDecimalFilter());
-        }
-        return totalInstocked;
-    }
-
-    public void setTotalInstocked(BigDecimalFilter totalInstocked) {
-        this.totalInstocked = totalInstocked;
-    }
-
-    public BigDecimalFilter getCurrentStock() {
-        return currentStock;
-    }
-
-    public Optional<BigDecimalFilter> optionalCurrentStock() {
-        return Optional.ofNullable(currentStock);
-    }
-
-    public BigDecimalFilter currentStock() {
-        if (currentStock == null) {
-            setCurrentStock(new BigDecimalFilter());
-        }
-        return currentStock;
-    }
-
-    public void setCurrentStock(BigDecimalFilter currentStock) {
-        this.currentStock = currentStock;
-    }
-
     public BigDecimalFilter getAvailableStock() {
         return availableStock;
     }
@@ -198,44 +172,6 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
 
     public void setAvailableStock(BigDecimalFilter availableStock) {
         this.availableStock = availableStock;
-    }
-
-    public BigDecimalFilter getMinStock() {
-        return minStock;
-    }
-
-    public Optional<BigDecimalFilter> optionalMinStock() {
-        return Optional.ofNullable(minStock);
-    }
-
-    public BigDecimalFilter minStock() {
-        if (minStock == null) {
-            setMinStock(new BigDecimalFilter());
-        }
-        return minStock;
-    }
-
-    public void setMinStock(BigDecimalFilter minStock) {
-        this.minStock = minStock;
-    }
-
-    public BigDecimalFilter getMaxStock() {
-        return maxStock;
-    }
-
-    public Optional<BigDecimalFilter> optionalMaxStock() {
-        return Optional.ofNullable(maxStock);
-    }
-
-    public BigDecimalFilter maxStock() {
-        if (maxStock == null) {
-            setMaxStock(new BigDecimalFilter());
-        }
-        return maxStock;
-    }
-
-    public void setMaxStock(BigDecimalFilter maxStock) {
-        this.maxStock = maxStock;
     }
 
     public BigDecimalFilter getReorderStock() {
@@ -428,44 +364,6 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         this.instockRequirement = instockRequirement;
     }
 
-    public BigDecimalFilter getTotalOutstocked() {
-        return totalOutstocked;
-    }
-
-    public Optional<BigDecimalFilter> optionalTotalOutstocked() {
-        return Optional.ofNullable(totalOutstocked);
-    }
-
-    public BigDecimalFilter totalOutstocked() {
-        if (totalOutstocked == null) {
-            setTotalOutstocked(new BigDecimalFilter());
-        }
-        return totalOutstocked;
-    }
-
-    public void setTotalOutstocked(BigDecimalFilter totalOutstocked) {
-        this.totalOutstocked = totalOutstocked;
-    }
-
-    public BigDecimalFilter getAvgUnitPrice() {
-        return avgUnitPrice;
-    }
-
-    public Optional<BigDecimalFilter> optionalAvgUnitPrice() {
-        return Optional.ofNullable(avgUnitPrice);
-    }
-
-    public BigDecimalFilter avgUnitPrice() {
-        if (avgUnitPrice == null) {
-            setAvgUnitPrice(new BigDecimalFilter());
-        }
-        return avgUnitPrice;
-    }
-
-    public void setAvgUnitPrice(BigDecimalFilter avgUnitPrice) {
-        this.avgUnitPrice = avgUnitPrice;
-    }
-
     public BigDecimalFilter getSafetyStock() {
         return safetyStock;
     }
@@ -485,42 +383,99 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         this.safetyStock = safetyStock;
     }
 
-    public BigDecimalFilter getOnOrderQuantity() {
-        return onOrderQuantity;
+    public MaterialStatusFilter getMaterialStatus() {
+        return materialStatus;
     }
 
-    public Optional<BigDecimalFilter> optionalOnOrderQuantity() {
-        return Optional.ofNullable(onOrderQuantity);
+    public Optional<MaterialStatusFilter> optionalMaterialStatus() {
+        return Optional.ofNullable(materialStatus);
     }
 
-    public BigDecimalFilter onOrderQuantity() {
-        if (onOrderQuantity == null) {
-            setOnOrderQuantity(new BigDecimalFilter());
+    public MaterialStatusFilter materialStatus() {
+        if (materialStatus == null) {
+            setMaterialStatus(new MaterialStatusFilter());
         }
-        return onOrderQuantity;
+        return materialStatus;
     }
 
-    public void setOnOrderQuantity(BigDecimalFilter onOrderQuantity) {
-        this.onOrderQuantity = onOrderQuantity;
+    public void setMaterialStatus(MaterialStatusFilter materialStatus) {
+        this.materialStatus = materialStatus;
     }
 
-    public BigDecimalFilter getToOrderQuantity() {
-        return toOrderQuantity;
+    public StringFilter getCreatedBy() {
+        return createdBy;
     }
 
-    public Optional<BigDecimalFilter> optionalToOrderQuantity() {
-        return Optional.ofNullable(toOrderQuantity);
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
     }
 
-    public BigDecimalFilter toOrderQuantity() {
-        if (toOrderQuantity == null) {
-            setToOrderQuantity(new BigDecimalFilter());
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
         }
-        return toOrderQuantity;
+        return createdBy;
     }
 
-    public void setToOrderQuantity(BigDecimalFilter toOrderQuantity) {
-        this.toOrderQuantity = toOrderQuantity;
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public LongFilter getOwnerId() {
@@ -675,6 +630,25 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         this.unspscCodeId = unspscCodeId;
     }
 
+    public LongFilter getMaterialInstockId() {
+        return materialInstockId;
+    }
+
+    public Optional<LongFilter> optionalMaterialInstockId() {
+        return Optional.ofNullable(materialInstockId);
+    }
+
+    public LongFilter materialInstockId() {
+        if (materialInstockId == null) {
+            setMaterialInstockId(new LongFilter());
+        }
+        return materialInstockId;
+    }
+
+    public void setMaterialInstockId(LongFilter materialInstockId) {
+        this.materialInstockId = materialInstockId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -705,11 +679,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
         final MaterialInventoryCriteria that = (MaterialInventoryCriteria) o;
         return (
             Objects.equals(id, that.id) &&
-            Objects.equals(totalInstocked, that.totalInstocked) &&
-            Objects.equals(currentStock, that.currentStock) &&
             Objects.equals(availableStock, that.availableStock) &&
-            Objects.equals(minStock, that.minStock) &&
-            Objects.equals(maxStock, that.maxStock) &&
             Objects.equals(reorderStock, that.reorderStock) &&
             Objects.equals(shelfLifeDay, that.shelfLifeDay) &&
             Objects.equals(useLife, that.useLife) &&
@@ -720,11 +690,12 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
             Objects.equals(longDescription, that.longDescription) &&
             Objects.equals(hazardousMaterial, that.hazardousMaterial) &&
             Objects.equals(instockRequirement, that.instockRequirement) &&
-            Objects.equals(totalOutstocked, that.totalOutstocked) &&
-            Objects.equals(avgUnitPrice, that.avgUnitPrice) &&
             Objects.equals(safetyStock, that.safetyStock) &&
-            Objects.equals(onOrderQuantity, that.onOrderQuantity) &&
-            Objects.equals(toOrderQuantity, that.toOrderQuantity) &&
+            Objects.equals(materialStatus, that.materialStatus) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(ownerId, that.ownerId) &&
             Objects.equals(abcIndicatorId, that.abcIndicatorId) &&
             Objects.equals(unitOfMeasureId, that.unitOfMeasureId) &&
@@ -733,6 +704,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
             Objects.equals(materialCategoryId, that.materialCategoryId) &&
             Objects.equals(instockTypeId, that.instockTypeId) &&
             Objects.equals(unspscCodeId, that.unspscCodeId) &&
+            Objects.equals(materialInstockId, that.materialInstockId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -741,11 +713,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
     public int hashCode() {
         return Objects.hash(
             id,
-            totalInstocked,
-            currentStock,
             availableStock,
-            minStock,
-            maxStock,
             reorderStock,
             shelfLifeDay,
             useLife,
@@ -756,11 +724,12 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
             longDescription,
             hazardousMaterial,
             instockRequirement,
-            totalOutstocked,
-            avgUnitPrice,
             safetyStock,
-            onOrderQuantity,
-            toOrderQuantity,
+            materialStatus,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             ownerId,
             abcIndicatorId,
             unitOfMeasureId,
@@ -769,6 +738,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
             materialCategoryId,
             instockTypeId,
             unspscCodeId,
+            materialInstockId,
             distinct
         );
     }
@@ -778,11 +748,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
     public String toString() {
         return "MaterialInventoryCriteria{" +
             optionalId().map(f -> "id=" + f + ", ").orElse("") +
-            optionalTotalInstocked().map(f -> "totalInstocked=" + f + ", ").orElse("") +
-            optionalCurrentStock().map(f -> "currentStock=" + f + ", ").orElse("") +
             optionalAvailableStock().map(f -> "availableStock=" + f + ", ").orElse("") +
-            optionalMinStock().map(f -> "minStock=" + f + ", ").orElse("") +
-            optionalMaxStock().map(f -> "maxStock=" + f + ", ").orElse("") +
             optionalReorderStock().map(f -> "reorderStock=" + f + ", ").orElse("") +
             optionalShelfLifeDay().map(f -> "shelfLifeDay=" + f + ", ").orElse("") +
             optionalUseLife().map(f -> "useLife=" + f + ", ").orElse("") +
@@ -793,11 +759,12 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
             optionalLongDescription().map(f -> "longDescription=" + f + ", ").orElse("") +
             optionalHazardousMaterial().map(f -> "hazardousMaterial=" + f + ", ").orElse("") +
             optionalInstockRequirement().map(f -> "instockRequirement=" + f + ", ").orElse("") +
-            optionalTotalOutstocked().map(f -> "totalOutstocked=" + f + ", ").orElse("") +
-            optionalAvgUnitPrice().map(f -> "avgUnitPrice=" + f + ", ").orElse("") +
             optionalSafetyStock().map(f -> "safetyStock=" + f + ", ").orElse("") +
-            optionalOnOrderQuantity().map(f -> "onOrderQuantity=" + f + ", ").orElse("") +
-            optionalToOrderQuantity().map(f -> "toOrderQuantity=" + f + ", ").orElse("") +
+            optionalMaterialStatus().map(f -> "materialStatus=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalOwnerId().map(f -> "ownerId=" + f + ", ").orElse("") +
             optionalAbcIndicatorId().map(f -> "abcIndicatorId=" + f + ", ").orElse("") +
             optionalUnitOfMeasureId().map(f -> "unitOfMeasureId=" + f + ", ").orElse("") +
@@ -806,6 +773,7 @@ public class MaterialInventoryCriteria implements Serializable, Criteria {
             optionalMaterialCategoryId().map(f -> "materialCategoryId=" + f + ", ").orElse("") +
             optionalInstockTypeId().map(f -> "instockTypeId=" + f + ", ").orElse("") +
             optionalUnspscCodeId().map(f -> "unspscCodeId=" + f + ", ").orElse("") +
+            optionalMaterialInstockId().map(f -> "materialInstockId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

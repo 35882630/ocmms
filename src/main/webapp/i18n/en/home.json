@@ -1,19 +1,71 @@
 {
   "home": {
-    "title": "Welcome, Java Hipster!",
-    "subtitle": "This is your homepage",
-    "logged": {
-      "message": "You are logged in as user \"{ username }\"."
+    "public": {
+      "eyebrow": "OCMMS · Operations and Maintenance",
+      "title": "A clearer view of equipment and field work",
+      "description": "Manage equipment records, inspections, maintenance work orders, and work permits in one place.",
+      "login": "Sign in",
+      "register": "Create an account",
+      "capabilitiesTitle": "Core capabilities",
+      "capabilities": {
+        "assets": "Equipment and facility records",
+        "inspection": "Inspection and maintenance",
+        "workOrders": "Maintenance work orders",
+        "permits": "Work permits and approvals"
+      },
+      "updates": {
+        "title": "Latest updates",
+        "loading": "Loading announcements…",
+        "empty": "There are no public announcements right now.",
+        "error": "Announcements could not be loaded. Try again.",
+        "retry": "Reload"
+      }
     },
-    "question": "If you have any questions on JHipster:",
-    "link": {
-      "homepage": "JHipster homepage",
-      "stackoverflow": "JHipster on Stack Overflow",
-      "bugtracker": "JHipster bug tracker",
-      "chat": "JHipster public chat room",
-      "follow": "follow {'@'}jhipster on Twitter"
+    "noticeType": {
+      "NOTICE": "Notice",
+      "ALARM": "Alert"
     },
-    "like": "If you like JHipster, don't forget to give us a star on",
-    "github": "GitHub"
+    "dashboard": {
+      "title": "Workspace",
+      "greeting": "Hello, { username }",
+      "refresh": "Refresh",
+      "loading": "Loading your workspace…",
+      "error": "Your workspace could not be loaded. Try again.",
+      "retry": "Retry",
+      "tasks": {
+        "title": "My open work orders",
+        "viewAll": "View all",
+        "empty": "You have no unfinished work orders assigned to you.",
+        "untitled": "Untitled work order",
+        "due": "Due:"
+      },
+      "notices": {
+        "title": "Latest notices",
+        "viewAll": "View all",
+        "empty": "There are no active notices."
+      },
+      "approvals": {
+        "title": "Approvals for me",
+        "viewAll": "View all",
+        "empty": "You have no pending work-permit approvals."
+      },
+      "loto": {
+        "title": "LOTO workflow tasks",
+        "label": "LOTO label",
+        "hazardousPoints": "Associated hazardous points",
+        "empty": "You have no LOTO workflow tasks.",
+        "error": "LOTO workflow tasks could not be loaded. Try again.",
+        "comment": "Approval comment",
+        "action": "Approval decision",
+        "selectAction": "Choose a decision",
+        "approve": "Approve",
+        "reject": "Reject",
+        "submitOnly": "This is a developer submission and cannot be rejected.",
+        "submit": "Submit",
+        "submitting": "Submitting…",
+        "submitted": "LOTO task submitted.",
+        "submitError": "Submission failed. Retry or refresh the task list."
+      }
+    }
   }
 }

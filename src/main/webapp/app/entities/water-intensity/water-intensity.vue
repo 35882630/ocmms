@@ -60,6 +60,22 @@
               <span>{{ t$('ocmmsApp.waterIntensity.productionQuantity') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="productionQuantity"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.waterIntensity.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.waterIntensity.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.waterIntensity.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.waterIntensity.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('plantSection.code')">
               <span>{{ t$('ocmmsApp.waterIntensity.plantSection') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="plantSection.code"></jhi-sort-indicator>
@@ -93,6 +109,10 @@
             <td>{{ formatDateShort(waterIntensity.periodEnd) || '' }}</td>
             <td>{{ waterIntensity.consumptionM3 }}</td>
             <td>{{ waterIntensity.productionQuantity }}</td>
+            <td>{{ waterIntensity.createdBy }}</td>
+            <td>{{ formatDateShort(waterIntensity.createdDate) || '' }}</td>
+            <td>{{ waterIntensity.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(waterIntensity.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="waterIntensity.plantSection">
                 <router-link :to="{ name: 'PlantSectionView', params: { plantSectionId: waterIntensity.plantSection.id } }">{{

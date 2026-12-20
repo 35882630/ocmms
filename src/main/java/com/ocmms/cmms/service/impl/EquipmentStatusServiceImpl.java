@@ -41,6 +41,7 @@ public class EquipmentStatusServiceImpl implements EquipmentStatusService {
     public EquipmentStatusDTO update(EquipmentStatusDTO equipmentStatusDTO) {
         LOG.debug("Request to update EquipmentStatus : {}", equipmentStatusDTO);
         EquipmentStatus equipmentStatus = equipmentStatusMapper.toEntity(equipmentStatusDTO);
+        equipmentStatus.setIsPersisted();
         equipmentStatus = equipmentStatusRepository.save(equipmentStatus);
         return equipmentStatusMapper.toDto(equipmentStatus);
     }

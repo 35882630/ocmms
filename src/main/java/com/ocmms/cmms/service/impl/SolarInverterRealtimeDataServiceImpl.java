@@ -46,6 +46,7 @@ public class SolarInverterRealtimeDataServiceImpl implements SolarInverterRealti
     public SolarInverterRealtimeDataDTO update(SolarInverterRealtimeDataDTO solarInverterRealtimeDataDTO) {
         LOG.debug("Request to update SolarInverterRealtimeData : {}", solarInverterRealtimeDataDTO);
         SolarInverterRealtimeData solarInverterRealtimeData = solarInverterRealtimeDataMapper.toEntity(solarInverterRealtimeDataDTO);
+        solarInverterRealtimeData.setIsPersisted();
         solarInverterRealtimeData = solarInverterRealtimeDataRepository.save(solarInverterRealtimeData);
         return solarInverterRealtimeDataMapper.toDto(solarInverterRealtimeData);
     }

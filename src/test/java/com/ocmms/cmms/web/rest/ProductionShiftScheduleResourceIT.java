@@ -82,6 +82,18 @@ class ProductionShiftScheduleResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/production-shift-schedules";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -127,7 +139,11 @@ class ProductionShiftScheduleResourceIT {
             .plannedEnd(DEFAULT_PLANNED_END)
             .plannedQuantity(DEFAULT_PLANNED_QUANTITY)
             .status(DEFAULT_STATUS)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkShift workShift;
         if (TestUtil.findAll(em, WorkShift.class).isEmpty()) {
@@ -165,7 +181,11 @@ class ProductionShiftScheduleResourceIT {
             .plannedEnd(UPDATED_PLANNED_END)
             .plannedQuantity(UPDATED_PLANNED_QUANTITY)
             .status(UPDATED_STATUS)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkShift workShift;
         if (TestUtil.findAll(em, WorkShift.class).isEmpty()) {
@@ -352,7 +372,11 @@ class ProductionShiftScheduleResourceIT {
             .andExpect(jsonPath("$.[*].plannedEnd").value(hasItem(sameInstant(DEFAULT_PLANNED_END))))
             .andExpect(jsonPath("$.[*].plannedQuantity").value(hasItem(sameNumber(DEFAULT_PLANNED_QUANTITY))))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -390,7 +414,11 @@ class ProductionShiftScheduleResourceIT {
             .andExpect(jsonPath("$.plannedEnd").value(sameInstant(DEFAULT_PLANNED_END)))
             .andExpect(jsonPath("$.plannedQuantity").value(sameNumber(DEFAULT_PLANNED_QUANTITY)))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -889,6 +917,193 @@ class ProductionShiftScheduleResourceIT {
 
     @Test
     @Transactional
+    void getAllProductionShiftSchedulesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdBy equals to
+        defaultProductionShiftScheduleFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdBy in
+        defaultProductionShiftScheduleFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdBy is not null
+        defaultProductionShiftScheduleFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdBy contains
+        defaultProductionShiftScheduleFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdBy does not contain
+        defaultProductionShiftScheduleFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdDate equals to
+        defaultProductionShiftScheduleFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdDate in
+        defaultProductionShiftScheduleFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where createdDate is not null
+        defaultProductionShiftScheduleFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedBy equals to
+        defaultProductionShiftScheduleFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedBy in
+        defaultProductionShiftScheduleFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedBy is not null
+        defaultProductionShiftScheduleFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedBy contains
+        defaultProductionShiftScheduleFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedBy does not contain
+        defaultProductionShiftScheduleFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedDate equals to
+        defaultProductionShiftScheduleFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedDate in
+        defaultProductionShiftScheduleFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionShiftSchedulesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionShiftSchedule = productionShiftScheduleRepository.saveAndFlush(productionShiftSchedule);
+
+        // Get all the productionShiftScheduleList where lastModifiedDate is not null
+        defaultProductionShiftScheduleFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProductionShiftSchedulesByWorkShiftIsEqualToSomething() throws Exception {
         WorkShift workShift;
         if (TestUtil.findAll(em, WorkShift.class).isEmpty()) {
@@ -973,7 +1188,11 @@ class ProductionShiftScheduleResourceIT {
             .andExpect(jsonPath("$.[*].plannedEnd").value(hasItem(sameInstant(DEFAULT_PLANNED_END))))
             .andExpect(jsonPath("$.[*].plannedQuantity").value(hasItem(sameNumber(DEFAULT_PLANNED_QUANTITY))))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProductionShiftScheduleMockMvc
@@ -1030,7 +1249,11 @@ class ProductionShiftScheduleResourceIT {
             .plannedEnd(UPDATED_PLANNED_END)
             .plannedQuantity(UPDATED_PLANNED_QUANTITY)
             .status(UPDATED_STATUS)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProductionShiftScheduleDTO productionShiftScheduleDTO = productionShiftScheduleMapper.toDto(updatedProductionShiftSchedule);
 
         restProductionShiftScheduleMockMvc
@@ -1124,7 +1347,9 @@ class ProductionShiftScheduleResourceIT {
             .scheduleCode(UPDATED_SCHEDULE_CODE)
             .plannedStart(UPDATED_PLANNED_START)
             .plannedEnd(UPDATED_PLANNED_END)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restProductionShiftScheduleMockMvc
             .perform(
@@ -1162,7 +1387,11 @@ class ProductionShiftScheduleResourceIT {
             .plannedEnd(UPDATED_PLANNED_END)
             .plannedQuantity(UPDATED_PLANNED_QUANTITY)
             .status(UPDATED_STATUS)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductionShiftScheduleMockMvc
             .perform(

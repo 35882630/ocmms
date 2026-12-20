@@ -85,6 +85,10 @@ class LotoLabelInformationCriteriaTest {
         lotoLabelInformationCriteria.processComment();
         lotoLabelInformationCriteria.releasedDate();
         lotoLabelInformationCriteria.version();
+        lotoLabelInformationCriteria.createdBy();
+        lotoLabelInformationCriteria.createdDate();
+        lotoLabelInformationCriteria.lastModifiedBy();
+        lotoLabelInformationCriteria.lastModifiedDate();
         lotoLabelInformationCriteria.developedById();
         lotoLabelInformationCriteria.reviewedById();
         lotoLabelInformationCriteria.releasedById();
@@ -110,6 +114,10 @@ class LotoLabelInformationCriteriaTest {
                 condition.apply(criteria.getProcessComment()) &&
                 condition.apply(criteria.getReleasedDate()) &&
                 condition.apply(criteria.getVersion()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDevelopedById()) &&
                 condition.apply(criteria.getReviewedById()) &&
                 condition.apply(criteria.getReleasedById()) &&
@@ -140,6 +148,10 @@ class LotoLabelInformationCriteriaTest {
                 condition.apply(criteria.getProcessComment(), copy.getProcessComment()) &&
                 condition.apply(criteria.getReleasedDate(), copy.getReleasedDate()) &&
                 condition.apply(criteria.getVersion(), copy.getVersion()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDevelopedById(), copy.getDevelopedById()) &&
                 condition.apply(criteria.getReviewedById(), copy.getReviewedById()) &&
                 condition.apply(criteria.getReleasedById(), copy.getReleasedById()) &&

@@ -48,8 +48,8 @@ public class OrganizationMemberAsserts {
     public static void assertOrganizationMemberUpdatableFieldsEquals(OrganizationMember expected, OrganizationMember actual) {
         assertThat(actual)
             .as("Verify OrganizationMember relevant properties")
+            .satisfies(a -> assertThat(a.getPersonId()).as("check personId").isEqualTo(expected.getPersonId()))
             .satisfies(a -> assertThat(a.getDepartment()).as("check department").isEqualTo(expected.getDepartment()))
-            .satisfies(a -> assertThat(a.getPersonnelId()).as("check personnelId").isEqualTo(expected.getPersonnelId()))
             .satisfies(a -> assertThat(a.getFullName()).as("check fullName").isEqualTo(expected.getFullName()))
             .satisfies(a -> assertThat(a.getPhone()).as("check phone").isEqualTo(expected.getPhone()))
             .satisfies(a ->
@@ -65,7 +65,9 @@ public class OrganizationMemberAsserts {
                     .isEqualTo(expected.getResignationDate())
             )
             .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
-            .satisfies(a -> assertThat(a.getMemberType()).as("check memberType").isEqualTo(expected.getMemberType()));
+            .satisfies(a -> assertThat(a.getMemberType()).as("check memberType").isEqualTo(expected.getMemberType()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

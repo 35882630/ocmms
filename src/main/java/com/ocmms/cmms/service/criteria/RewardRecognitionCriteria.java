@@ -36,6 +36,14 @@ public class RewardRecognitionCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter memberId;
 
     private LongFilter releaseId;
@@ -51,6 +59,10 @@ public class RewardRecognitionCriteria implements Serializable, Criteria {
         this.avatar = other.optionalAvatar().map(StringFilter::copy).orElse(null);
         this.enabled = other.optionalEnabled().map(BooleanFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.memberId = other.optionalMemberId().map(LongFilter::copy).orElse(null);
         this.releaseId = other.optionalReleaseId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -175,6 +187,82 @@ public class RewardRecognitionCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getMemberId() {
         return memberId;
     }
@@ -248,6 +336,10 @@ public class RewardRecognitionCriteria implements Serializable, Criteria {
             Objects.equals(avatar, that.avatar) &&
             Objects.equals(enabled, that.enabled) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(memberId, that.memberId) &&
             Objects.equals(releaseId, that.releaseId) &&
             Objects.equals(distinct, that.distinct)
@@ -256,7 +348,21 @@ public class RewardRecognitionCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, description, department, avatar, enabled, memo, memberId, releaseId, distinct);
+        return Objects.hash(
+            id,
+            description,
+            department,
+            avatar,
+            enabled,
+            memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            memberId,
+            releaseId,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -269,6 +375,10 @@ public class RewardRecognitionCriteria implements Serializable, Criteria {
             optionalAvatar().map(f -> "avatar=" + f + ", ").orElse("") +
             optionalEnabled().map(f -> "enabled=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalMemberId().map(f -> "memberId=" + f + ", ").orElse("") +
             optionalReleaseId().map(f -> "releaseId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

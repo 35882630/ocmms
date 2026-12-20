@@ -90,6 +90,10 @@ class ProjectTaskCriteriaTest {
         projectTaskCriteria.actualHours();
         projectTaskCriteria.plannedCost();
         projectTaskCriteria.actualCost();
+        projectTaskCriteria.createdBy();
+        projectTaskCriteria.createdDate();
+        projectTaskCriteria.lastModifiedBy();
+        projectTaskCriteria.lastModifiedDate();
         projectTaskCriteria.projectId();
         projectTaskCriteria.planId();
         projectTaskCriteria.parentId();
@@ -120,6 +124,10 @@ class ProjectTaskCriteriaTest {
                 condition.apply(criteria.getActualHours()) &&
                 condition.apply(criteria.getPlannedCost()) &&
                 condition.apply(criteria.getActualCost()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectId()) &&
                 condition.apply(criteria.getPlanId()) &&
                 condition.apply(criteria.getParentId()) &&
@@ -152,6 +160,10 @@ class ProjectTaskCriteriaTest {
                 condition.apply(criteria.getActualHours(), copy.getActualHours()) &&
                 condition.apply(criteria.getPlannedCost(), copy.getPlannedCost()) &&
                 condition.apply(criteria.getActualCost(), copy.getActualCost()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getProjectId(), copy.getProjectId()) &&
                 condition.apply(criteria.getPlanId(), copy.getPlanId()) &&
                 condition.apply(criteria.getParentId(), copy.getParentId()) &&

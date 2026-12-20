@@ -80,6 +80,10 @@ class WorkShiftCriteriaTest {
         workShiftCriteria.breakMinutes();
         workShiftCriteria.crossesMidnight();
         workShiftCriteria.active();
+        workShiftCriteria.createdBy();
+        workShiftCriteria.createdDate();
+        workShiftCriteria.lastModifiedBy();
+        workShiftCriteria.lastModifiedDate();
         workShiftCriteria.distinct();
     }
 
@@ -95,6 +99,10 @@ class WorkShiftCriteriaTest {
                 condition.apply(criteria.getBreakMinutes()) &&
                 condition.apply(criteria.getCrossesMidnight()) &&
                 condition.apply(criteria.getActive()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -112,6 +120,10 @@ class WorkShiftCriteriaTest {
                 condition.apply(criteria.getBreakMinutes(), copy.getBreakMinutes()) &&
                 condition.apply(criteria.getCrossesMidnight(), copy.getCrossesMidnight()) &&
                 condition.apply(criteria.getActive(), copy.getActive()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

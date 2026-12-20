@@ -55,6 +55,10 @@ describe('Service Tests', () => {
         'ONLINE',
         'AAAAAAA',
         'AAAAAAA',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -63,6 +67,8 @@ describe('Service Tests', () => {
         const returnedFromService = {
           sampledAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           receivedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -87,9 +93,17 @@ describe('Service Tests', () => {
           id: 123,
           sampledAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           receivedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { sampledAt: currentDate, receivedAt: currentDate, ...returnedFromService };
+        const expected = {
+          sampledAt: currentDate,
+          receivedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -129,10 +143,20 @@ describe('Service Tests', () => {
           communicationStatus: 'BBBBBB',
           faultCode: 'BBBBBB',
           dataQuality: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { sampledAt: currentDate, receivedAt: currentDate, ...returnedFromService };
+        const expected = {
+          sampledAt: currentDate,
+          receivedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -165,7 +189,13 @@ describe('Service Tests', () => {
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { sampledAt: currentDate, receivedAt: currentDate, ...returnedFromService };
+        const expected = {
+          sampledAt: currentDate,
+          receivedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -205,9 +235,19 @@ describe('Service Tests', () => {
           communicationStatus: 'BBBBBB',
           faultCode: 'BBBBBB',
           dataQuality: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { sampledAt: currentDate, receivedAt: currentDate, ...returnedFromService };
+        const expected = {
+          sampledAt: currentDate,
+          receivedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

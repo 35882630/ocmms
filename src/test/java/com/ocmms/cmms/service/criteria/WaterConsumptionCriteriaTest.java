@@ -80,6 +80,10 @@ class WaterConsumptionCriteriaTest {
         waterConsumptionCriteria.consumptionM3();
         waterConsumptionCriteria.recordQuality();
         waterConsumptionCriteria.memo();
+        waterConsumptionCriteria.createdBy();
+        waterConsumptionCriteria.createdDate();
+        waterConsumptionCriteria.lastModifiedBy();
+        waterConsumptionCriteria.lastModifiedDate();
         waterConsumptionCriteria.meterId();
         waterConsumptionCriteria.unitId();
         waterConsumptionCriteria.distinct();
@@ -97,6 +101,10 @@ class WaterConsumptionCriteriaTest {
                 condition.apply(criteria.getConsumptionM3()) &&
                 condition.apply(criteria.getRecordQuality()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMeterId()) &&
                 condition.apply(criteria.getUnitId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -119,6 +127,10 @@ class WaterConsumptionCriteriaTest {
                 condition.apply(criteria.getConsumptionM3(), copy.getConsumptionM3()) &&
                 condition.apply(criteria.getRecordQuality(), copy.getRecordQuality()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMeterId(), copy.getMeterId()) &&
                 condition.apply(criteria.getUnitId(), copy.getUnitId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

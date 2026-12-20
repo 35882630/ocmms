@@ -52,6 +52,64 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="on-stream-factor-createdBy">{{ t$('ocmmsApp.onStreamFactor.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="on-stream-factor-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-stream-factor-createdDate">{{ t$('ocmmsApp.onStreamFactor.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="on-stream-factor-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-stream-factor-lastModifiedBy">{{
+              t$('ocmmsApp.onStreamFactor.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="on-stream-factor-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="on-stream-factor-lastModifiedDate">{{
+              t$('ocmmsApp.onStreamFactor.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="on-stream-factor-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="on-stream-factor">{{ t$('ocmmsApp.onStreamFactor.uom') }}</label>
             <select class="form-select" id="on-stream-factor-uom" data-cy="uom" name="uom" v-model="onStreamFactor.uom">
               <option :value="null"></option>

@@ -24,6 +24,30 @@
           <dd>
             <span>{{ currency.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.currency.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ currency.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.currency.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="currency.createdDate">{{ formatDateLong(currency.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.currency.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ currency.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.currency.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="currency.lastModifiedDate">{{ formatDateLong(currency.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

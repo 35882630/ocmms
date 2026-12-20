@@ -43,6 +43,30 @@
             <span>{{ processAlarmChangeLog.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.processAlarmChangeLog.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ processAlarmChangeLog.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processAlarmChangeLog.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="processAlarmChangeLog.createdDate">{{ formatDateLong(processAlarmChangeLog.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processAlarmChangeLog.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ processAlarmChangeLog.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processAlarmChangeLog.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="processAlarmChangeLog.lastModifiedDate">{{ formatDateLong(processAlarmChangeLog.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.processAlarmChangeLog.releasedBy') }}</span>
           </dt>
           <dd>

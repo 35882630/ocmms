@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IObservationStatus } from '@/shared/model/observation-status.model';
 
 import ObservationStatusService from './observation-status.service';
@@ -10,6 +11,7 @@ import ObservationStatusService from './observation-status.service';
 export default defineComponent({
   name: 'ObservationStatusDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const observationStatusService = inject('observationStatusService', () => new ObservationStatusService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       observationStatus,
 
       previousState,

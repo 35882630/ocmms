@@ -11,6 +11,10 @@ export interface ISolarPanelModel {
   maxPowerCurrentA?: number | null;
   powerTemperatureCoefficientPctPerC?: number | null;
   warrantyYears?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class SolarPanelModel implements ISolarPanelModel {
@@ -27,5 +31,9 @@ export class SolarPanelModel implements ISolarPanelModel {
     public maxPowerCurrentA?: number | null,
     public powerTemperatureCoefficientPctPerC?: number | null,
     public warrantyYears?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

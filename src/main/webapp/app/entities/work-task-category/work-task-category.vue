@@ -40,6 +40,26 @@
               <span>{{ t$('ocmmsApp.workTaskCategory.description') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="description"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('showInDropdown')">
+              <span>{{ t$('ocmmsApp.workTaskCategory.showInDropdown') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="showInDropdown"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.workTaskCategory.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.workTaskCategory.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.workTaskCategory.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.workTaskCategory.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -52,6 +72,11 @@
             </td>
             <td>{{ workTaskCategory.code }}</td>
             <td>{{ workTaskCategory.description }}</td>
+            <td>{{ workTaskCategory.showInDropdown }}</td>
+            <td>{{ workTaskCategory.createdBy }}</td>
+            <td>{{ formatDateShort(workTaskCategory.createdDate) || '' }}</td>
+            <td>{{ workTaskCategory.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(workTaskCategory.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

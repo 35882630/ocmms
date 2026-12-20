@@ -85,7 +85,9 @@ public class LeaveRequestAsserts {
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getSubmittedAt())
             )
-            .satisfies(a -> assertThat(a.getDecisionComment()).as("check decisionComment").isEqualTo(expected.getDecisionComment()));
+            .satisfies(a -> assertThat(a.getDecisionComment()).as("check decisionComment").isEqualTo(expected.getDecisionComment()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

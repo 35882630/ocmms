@@ -46,6 +46,7 @@ public class MaterialInventoryServiceImpl implements MaterialInventoryService {
     public MaterialInventoryDTO update(MaterialInventoryDTO materialInventoryDTO) {
         LOG.debug("Request to update MaterialInventory : {}", materialInventoryDTO);
         MaterialInventory materialInventory = materialInventoryMapper.toEntity(materialInventoryDTO);
+        materialInventory.setIsPersisted();
         materialInventory = materialInventoryRepository.save(materialInventory);
         return materialInventoryMapper.toDto(materialInventory);
     }

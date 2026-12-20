@@ -88,6 +88,7 @@ public class InspectionStandardResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        inspectionStandard.setIsPersisted();
         inspectionStandard = inspectionStandardRepository.save(inspectionStandard);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, inspectionStandard.getId().toString()))
@@ -136,6 +137,10 @@ public class InspectionStandardResource {
                 updateIfPresent(existingInspectionStandard::setValidTo, inspectionStandard.getValidTo());
                 updateIfPresent(existingInspectionStandard::setApprovedAt, inspectionStandard.getApprovedAt());
                 updateIfPresent(existingInspectionStandard::setNotes, inspectionStandard.getNotes());
+                updateIfPresent(existingInspectionStandard::setCreatedBy, inspectionStandard.getCreatedBy());
+                updateIfPresent(existingInspectionStandard::setCreatedDate, inspectionStandard.getCreatedDate());
+                updateIfPresent(existingInspectionStandard::setLastModifiedBy, inspectionStandard.getLastModifiedBy());
+                updateIfPresent(existingInspectionStandard::setLastModifiedDate, inspectionStandard.getLastModifiedDate());
 
                 return existingInspectionStandard;
             })

@@ -19,7 +19,9 @@ public class RfidReadRecordTestSamples {
             .antennaNumber(1)
             .signalStrength(1)
             .processingMessage("processingMessage1")
-            .locationNameAtRead("locationNameAtRead1");
+            .locationNameAtRead("locationNameAtRead1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static RfidReadRecord getRfidReadRecordSample2() {
@@ -30,7 +32,9 @@ public class RfidReadRecordTestSamples {
             .antennaNumber(2)
             .signalStrength(2)
             .processingMessage("processingMessage2")
-            .locationNameAtRead("locationNameAtRead2");
+            .locationNameAtRead("locationNameAtRead2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static RfidReadRecord getRfidReadRecordRandomSampleGenerator() {
@@ -41,6 +45,8 @@ public class RfidReadRecordTestSamples {
             .antennaNumber(intCount.incrementAndGet())
             .signalStrength(intCount.incrementAndGet())
             .processingMessage(UUID.randomUUID().toString())
-            .locationNameAtRead(UUID.randomUUID().toString());
+            .locationNameAtRead(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.PurchaseRequestPriorityRepository;
 import com.ocmms.cmms.service.dto.PurchaseRequestPriorityDTO;
 import com.ocmms.cmms.service.mapper.PurchaseRequestPriorityMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class PurchaseRequestPriorityResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/purchase-request-priorities";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class PurchaseRequestPriorityResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static PurchaseRequestPriority createEntity() {
-        return new PurchaseRequestPriority().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new PurchaseRequestPriority()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class PurchaseRequestPriorityResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static PurchaseRequestPriority createUpdatedEntity() {
-        return new PurchaseRequestPriority().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new PurchaseRequestPriority()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -158,7 +183,11 @@ class PurchaseRequestPriorityResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(purchaseRequestPriority.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -174,7 +203,11 @@ class PurchaseRequestPriorityResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(purchaseRequestPriority.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -301,6 +334,193 @@ class PurchaseRequestPriorityResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdBy equals to
+        defaultPurchaseRequestPriorityFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdBy in
+        defaultPurchaseRequestPriorityFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdBy is not null
+        defaultPurchaseRequestPriorityFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdBy contains
+        defaultPurchaseRequestPriorityFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdBy does not contain
+        defaultPurchaseRequestPriorityFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdDate equals to
+        defaultPurchaseRequestPriorityFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdDate in
+        defaultPurchaseRequestPriorityFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where createdDate is not null
+        defaultPurchaseRequestPriorityFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedBy equals to
+        defaultPurchaseRequestPriorityFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedBy in
+        defaultPurchaseRequestPriorityFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedBy is not null
+        defaultPurchaseRequestPriorityFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedBy contains
+        defaultPurchaseRequestPriorityFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedBy does not contain
+        defaultPurchaseRequestPriorityFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedDate equals to
+        defaultPurchaseRequestPriorityFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedDate in
+        defaultPurchaseRequestPriorityFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestPrioritiesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestPriority = purchaseRequestPriorityRepository.saveAndFlush(purchaseRequestPriority);
+
+        // Get all the purchaseRequestPriorityList where lastModifiedDate is not null
+        defaultPurchaseRequestPriorityFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultPurchaseRequestPriorityFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultPurchaseRequestPriorityShouldBeFound(shouldBeFound);
         defaultPurchaseRequestPriorityShouldNotBeFound(shouldNotBeFound);
@@ -316,7 +536,11 @@ class PurchaseRequestPriorityResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(purchaseRequestPriority.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restPurchaseRequestPriorityMockMvc
@@ -366,7 +590,13 @@ class PurchaseRequestPriorityResourceIT {
             .orElseThrow();
         // Disconnect from session so that the updates on updatedPurchaseRequestPriority are not directly saved in db
         em.detach(updatedPurchaseRequestPriority);
-        updatedPurchaseRequestPriority.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedPurchaseRequestPriority
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         PurchaseRequestPriorityDTO purchaseRequestPriorityDTO = purchaseRequestPriorityMapper.toDto(updatedPurchaseRequestPriority);
 
         restPurchaseRequestPriorityMockMvc
@@ -456,7 +686,10 @@ class PurchaseRequestPriorityResourceIT {
         PurchaseRequestPriority partialUpdatedPurchaseRequestPriority = new PurchaseRequestPriority();
         partialUpdatedPurchaseRequestPriority.setId(purchaseRequestPriority.getId());
 
-        partialUpdatedPurchaseRequestPriority.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedPurchaseRequestPriority
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPurchaseRequestPriorityMockMvc
             .perform(
@@ -487,7 +720,13 @@ class PurchaseRequestPriorityResourceIT {
         PurchaseRequestPriority partialUpdatedPurchaseRequestPriority = new PurchaseRequestPriority();
         partialUpdatedPurchaseRequestPriority.setId(purchaseRequestPriority.getId());
 
-        partialUpdatedPurchaseRequestPriority.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedPurchaseRequestPriority
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPurchaseRequestPriorityMockMvc
             .perform(

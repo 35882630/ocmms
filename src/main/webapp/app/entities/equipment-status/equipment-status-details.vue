@@ -24,6 +24,30 @@
           <dd>
             <span>{{ equipmentStatus.memo }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentStatus.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentStatus.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentStatus.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentStatus.createdDate">{{ formatDateLong(equipmentStatus.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentStatus.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentStatus.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentStatus.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentStatus.lastModifiedDate">{{ formatDateLong(equipmentStatus.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

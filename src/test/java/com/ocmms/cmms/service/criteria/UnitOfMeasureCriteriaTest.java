@@ -78,6 +78,10 @@ class UnitOfMeasureCriteriaTest {
         unitOfMeasureCriteria.type();
         unitOfMeasureCriteria.description();
         unitOfMeasureCriteria.measurement();
+        unitOfMeasureCriteria.createdBy();
+        unitOfMeasureCriteria.createdDate();
+        unitOfMeasureCriteria.lastModifiedBy();
+        unitOfMeasureCriteria.lastModifiedDate();
         unitOfMeasureCriteria.distinct();
     }
 
@@ -91,6 +95,10 @@ class UnitOfMeasureCriteriaTest {
                 condition.apply(criteria.getType()) &&
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getMeasurement()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -109,6 +117,10 @@ class UnitOfMeasureCriteriaTest {
                 condition.apply(criteria.getType(), copy.getType()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getMeasurement(), copy.getMeasurement()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

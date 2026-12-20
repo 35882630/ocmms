@@ -37,34 +37,38 @@
             <span v-if="workTask.actualCompletionDate">{{ formatDateLong(workTask.actualCompletionDate) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workTask.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTask.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTask.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workTask.createdDate">{{ formatDateLong(workTask.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTask.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workTask.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTask.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workTask.lastModifiedDate">{{ formatDateLong(workTask.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workTask.observationHazardous') }}</span>
           </dt>
           <dd>
             <div v-if="workTask.observationHazardous">
               <router-link
                 :to="{ name: 'ObservationHazardousView', params: { observationHazardousId: workTask.observationHazardous.id } }"
-                >{{ workTask.observationHazardous.code }}</router-link
+                >{{ workTask.observationHazardous.description }}</router-link
               >
-            </div>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.workTask.functionalLocation') }}</span>
-          </dt>
-          <dd>
-            <div v-if="workTask.functionalLocation">
-              <router-link :to="{ name: 'FunctionalLocationView', params: { functionalLocationId: workTask.functionalLocation.id } }">{{
-                workTask.functionalLocation.tag
-              }}</router-link>
-            </div>
-          </dd>
-          <dt>
-            <span>{{ t$('ocmmsApp.workTask.equipment') }}</span>
-          </dt>
-          <dd>
-            <div v-if="workTask.equipment">
-              <router-link :to="{ name: 'EquipmentView', params: { equipmentId: workTask.equipment.id } }">{{
-                workTask.equipment.tag
-              }}</router-link>
             </div>
           </dd>
           <dt>
@@ -108,13 +112,33 @@
             </div>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workTask.functionalLocation') }}</span>
+          </dt>
+          <dd>
+            <span v-for="(functionalLocation, i) in workTask.functionalLocations" :key="functionalLocation.id"
+              >{{ i > 0 ? ', ' : '' }}
+              <router-link :to="{ name: 'FunctionalLocationView', params: { functionalLocationId: functionalLocation.id } }">{{
+                functionalLocation.tag
+              }}</router-link>
+            </span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workTask.equipment') }}</span>
+          </dt>
+          <dd>
+            <span v-for="(equipment, i) in workTask.equipments" :key="equipment.id"
+              >{{ i > 0 ? ', ' : '' }}
+              <router-link :to="{ name: 'EquipmentView', params: { equipmentId: equipment.id } }">{{ equipment.tag }}</router-link>
+            </span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workTask.workTaskCategories') }}</span>
           </dt>
           <dd>
             <span v-for="(workTaskCategories, i) in workTask.workTaskCategorieses" :key="workTaskCategories.id"
               >{{ i > 0 ? ', ' : '' }}
               <router-link :to="{ name: 'WorkTaskCategoryView', params: { workTaskCategoryId: workTaskCategories.id } }">{{
-                workTaskCategories.code
+                workTaskCategories.description
               }}</router-link>
             </span>
           </dd>

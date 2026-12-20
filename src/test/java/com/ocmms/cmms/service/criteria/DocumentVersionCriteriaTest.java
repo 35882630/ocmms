@@ -83,6 +83,10 @@ class DocumentVersionCriteriaTest {
         documentVersionCriteria.sha256();
         documentVersionCriteria.changeSummary();
         documentVersionCriteria.createdAt();
+        documentVersionCriteria.createdBy();
+        documentVersionCriteria.createdDate();
+        documentVersionCriteria.lastModifiedBy();
+        documentVersionCriteria.lastModifiedDate();
         documentVersionCriteria.documentId();
         documentVersionCriteria.uploadedById();
         documentVersionCriteria.distinct();
@@ -103,6 +107,10 @@ class DocumentVersionCriteriaTest {
                 condition.apply(criteria.getSha256()) &&
                 condition.apply(criteria.getChangeSummary()) &&
                 condition.apply(criteria.getCreatedAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDocumentId()) &&
                 condition.apply(criteria.getUploadedById()) &&
                 condition.apply(criteria.getDistinct()),
@@ -128,6 +136,10 @@ class DocumentVersionCriteriaTest {
                 condition.apply(criteria.getSha256(), copy.getSha256()) &&
                 condition.apply(criteria.getChangeSummary(), copy.getChangeSummary()) &&
                 condition.apply(criteria.getCreatedAt(), copy.getCreatedAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDocumentId(), copy.getDocumentId()) &&
                 condition.apply(criteria.getUploadedById(), copy.getUploadedById()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

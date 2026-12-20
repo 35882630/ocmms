@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.ConfinedSpacePermitDTO;
 import com.ocmms.cmms.service.mapper.ConfinedSpacePermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -70,6 +71,18 @@ class ConfinedSpacePermitResourceIT {
     private static final Boolean DEFAULT_ISOLATION_VERIFIED = false;
     private static final Boolean UPDATED_ISOLATION_VERIFIED = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/confined-space-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -116,7 +129,11 @@ class ConfinedSpacePermitResourceIT {
             .ventilationProvided(DEFAULT_VENTILATION_PROVIDED)
             .attendantName(DEFAULT_ATTENDANT_NAME)
             .rescuePlan(DEFAULT_RESCUE_PLAN)
-            .isolationVerified(DEFAULT_ISOLATION_VERIFIED);
+            .isolationVerified(DEFAULT_ISOLATION_VERIFIED)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -145,7 +162,11 @@ class ConfinedSpacePermitResourceIT {
             .ventilationProvided(UPDATED_VENTILATION_PROVIDED)
             .attendantName(UPDATED_ATTENDANT_NAME)
             .rescuePlan(UPDATED_RESCUE_PLAN)
-            .isolationVerified(UPDATED_ISOLATION_VERIFIED);
+            .isolationVerified(UPDATED_ISOLATION_VERIFIED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -372,7 +393,11 @@ class ConfinedSpacePermitResourceIT {
             .andExpect(jsonPath("$.[*].ventilationProvided").value(hasItem(DEFAULT_VENTILATION_PROVIDED)))
             .andExpect(jsonPath("$.[*].attendantName").value(hasItem(DEFAULT_ATTENDANT_NAME)))
             .andExpect(jsonPath("$.[*].rescuePlan").value(hasItem(DEFAULT_RESCUE_PLAN)))
-            .andExpect(jsonPath("$.[*].isolationVerified").value(hasItem(DEFAULT_ISOLATION_VERIFIED)));
+            .andExpect(jsonPath("$.[*].isolationVerified").value(hasItem(DEFAULT_ISOLATION_VERIFIED)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -411,7 +436,11 @@ class ConfinedSpacePermitResourceIT {
             .andExpect(jsonPath("$.ventilationProvided").value(DEFAULT_VENTILATION_PROVIDED))
             .andExpect(jsonPath("$.attendantName").value(DEFAULT_ATTENDANT_NAME))
             .andExpect(jsonPath("$.rescuePlan").value(DEFAULT_RESCUE_PLAN))
-            .andExpect(jsonPath("$.isolationVerified").value(DEFAULT_ISOLATION_VERIFIED));
+            .andExpect(jsonPath("$.isolationVerified").value(DEFAULT_ISOLATION_VERIFIED))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -441,7 +470,11 @@ class ConfinedSpacePermitResourceIT {
             .ventilationProvided(UPDATED_VENTILATION_PROVIDED)
             .attendantName(UPDATED_ATTENDANT_NAME)
             .rescuePlan(UPDATED_RESCUE_PLAN)
-            .isolationVerified(UPDATED_ISOLATION_VERIFIED);
+            .isolationVerified(UPDATED_ISOLATION_VERIFIED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ConfinedSpacePermitDTO confinedSpacePermitDTO = confinedSpacePermitMapper.toDto(updatedConfinedSpacePermit);
 
         restConfinedSpacePermitMockMvc
@@ -536,7 +569,10 @@ class ConfinedSpacePermitResourceIT {
             .ventilationProvided(UPDATED_VENTILATION_PROVIDED)
             .attendantName(UPDATED_ATTENDANT_NAME)
             .rescuePlan(UPDATED_RESCUE_PLAN)
-            .isolationVerified(UPDATED_ISOLATION_VERIFIED);
+            .isolationVerified(UPDATED_ISOLATION_VERIFIED)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restConfinedSpacePermitMockMvc
             .perform(
@@ -575,7 +611,11 @@ class ConfinedSpacePermitResourceIT {
             .ventilationProvided(UPDATED_VENTILATION_PROVIDED)
             .attendantName(UPDATED_ATTENDANT_NAME)
             .rescuePlan(UPDATED_RESCUE_PLAN)
-            .isolationVerified(UPDATED_ISOLATION_VERIFIED);
+            .isolationVerified(UPDATED_ISOLATION_VERIFIED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restConfinedSpacePermitMockMvc
             .perform(

@@ -16,6 +16,7 @@ import com.ocmms.cmms.domain.enumeration.MaintenanceResultStatus;
 import com.ocmms.cmms.repository.MaintenanceExecutionItemRepository;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -67,6 +68,18 @@ class MaintenanceExecutionItemResourceIT {
     private static final String DEFAULT_NOTES = "AAAAAAAAAA";
     private static final String UPDATED_NOTES = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/maintenance-execution-items";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -107,7 +120,11 @@ class MaintenanceExecutionItemResourceIT {
             .measuredText(DEFAULT_MEASURED_TEXT)
             .actualResult(DEFAULT_ACTUAL_RESULT)
             .resultStatus(DEFAULT_RESULT_STATUS)
-            .notes(DEFAULT_NOTES);
+            .notes(DEFAULT_NOTES)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         MaintenanceExecution maintenanceExecution;
         if (TestUtil.findAll(em, MaintenanceExecution.class).isEmpty()) {
@@ -136,7 +153,11 @@ class MaintenanceExecutionItemResourceIT {
             .measuredText(UPDATED_MEASURED_TEXT)
             .actualResult(UPDATED_ACTUAL_RESULT)
             .resultStatus(UPDATED_RESULT_STATUS)
-            .notes(UPDATED_NOTES);
+            .notes(UPDATED_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         MaintenanceExecution maintenanceExecution;
         if (TestUtil.findAll(em, MaintenanceExecution.class).isEmpty()) {
@@ -274,7 +295,11 @@ class MaintenanceExecutionItemResourceIT {
             .andExpect(jsonPath("$.[*].measuredText").value(hasItem(DEFAULT_MEASURED_TEXT)))
             .andExpect(jsonPath("$.[*].actualResult").value(hasItem(DEFAULT_ACTUAL_RESULT)))
             .andExpect(jsonPath("$.[*].resultStatus").value(hasItem(DEFAULT_RESULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].notes").value(hasItem(DEFAULT_NOTES)));
+            .andExpect(jsonPath("$.[*].notes").value(hasItem(DEFAULT_NOTES)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -313,7 +338,11 @@ class MaintenanceExecutionItemResourceIT {
             .andExpect(jsonPath("$.measuredText").value(DEFAULT_MEASURED_TEXT))
             .andExpect(jsonPath("$.actualResult").value(DEFAULT_ACTUAL_RESULT))
             .andExpect(jsonPath("$.resultStatus").value(DEFAULT_RESULT_STATUS.toString()))
-            .andExpect(jsonPath("$.notes").value(DEFAULT_NOTES));
+            .andExpect(jsonPath("$.notes").value(DEFAULT_NOTES))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -345,7 +374,11 @@ class MaintenanceExecutionItemResourceIT {
             .measuredText(UPDATED_MEASURED_TEXT)
             .actualResult(UPDATED_ACTUAL_RESULT)
             .resultStatus(UPDATED_RESULT_STATUS)
-            .notes(UPDATED_NOTES);
+            .notes(UPDATED_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceExecutionItemMockMvc
             .perform(
@@ -429,7 +462,9 @@ class MaintenanceExecutionItemResourceIT {
             .sequenceNumber(UPDATED_SEQUENCE_NUMBER)
             .expectedCriteria(UPDATED_EXPECTED_CRITERIA)
             .measuredText(UPDATED_MEASURED_TEXT)
-            .notes(UPDATED_NOTES);
+            .notes(UPDATED_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceExecutionItemMockMvc
             .perform(
@@ -468,7 +503,11 @@ class MaintenanceExecutionItemResourceIT {
             .measuredText(UPDATED_MEASURED_TEXT)
             .actualResult(UPDATED_ACTUAL_RESULT)
             .resultStatus(UPDATED_RESULT_STATUS)
-            .notes(UPDATED_NOTES);
+            .notes(UPDATED_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceExecutionItemMockMvc
             .perform(

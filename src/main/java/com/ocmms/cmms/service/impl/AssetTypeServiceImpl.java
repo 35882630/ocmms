@@ -41,6 +41,7 @@ public class AssetTypeServiceImpl implements AssetTypeService {
     public AssetTypeDTO update(AssetTypeDTO assetTypeDTO) {
         LOG.debug("Request to update AssetType : {}", assetTypeDTO);
         AssetType assetType = assetTypeMapper.toEntity(assetTypeDTO);
+        assetType.setIsPersisted();
         assetType = assetTypeRepository.save(assetType);
         return assetTypeMapper.toDto(assetType);
     }

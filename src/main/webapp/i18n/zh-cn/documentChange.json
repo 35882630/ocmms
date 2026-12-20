@@ -32,6 +32,10 @@
       "currentContentHash": "Current Content Hash",
       "beforeMetadata": "Before Metadata",
       "afterMetadata": "After Metadata",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "document": "Document",
       "documentVersion": "Document Version",
       "changedBy": "Changed By"

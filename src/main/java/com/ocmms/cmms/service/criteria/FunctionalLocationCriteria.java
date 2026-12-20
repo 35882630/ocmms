@@ -34,6 +34,14 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter abcIndicatorId;
 
     private LongFilter organizationId;
@@ -46,6 +54,8 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
 
     private LongFilter parentLocationId;
 
+    private LongFilter workTaskId;
+
     private Boolean distinct;
 
     public FunctionalLocationCriteria() {}
@@ -56,12 +66,17 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
         this.tag = other.optionalTag().map(StringFilter::copy).orElse(null);
         this.description = other.optionalDescription().map(StringFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.abcIndicatorId = other.optionalAbcIndicatorId().map(LongFilter::copy).orElse(null);
         this.organizationId = other.optionalOrganizationId().map(LongFilter::copy).orElse(null);
         this.plantSectionId = other.optionalPlantSectionId().map(LongFilter::copy).orElse(null);
         this.plantLocationId = other.optionalPlantLocationId().map(LongFilter::copy).orElse(null);
         this.ownerId = other.optionalOwnerId().map(LongFilter::copy).orElse(null);
         this.parentLocationId = other.optionalParentLocationId().map(LongFilter::copy).orElse(null);
+        this.workTaskId = other.optionalWorkTaskId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -163,6 +178,82 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
 
     public void setMemo(StringFilter memo) {
         this.memo = memo;
+    }
+
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public LongFilter getAbcIndicatorId() {
@@ -279,6 +370,25 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
         this.parentLocationId = parentLocationId;
     }
 
+    public LongFilter getWorkTaskId() {
+        return workTaskId;
+    }
+
+    public Optional<LongFilter> optionalWorkTaskId() {
+        return Optional.ofNullable(workTaskId);
+    }
+
+    public LongFilter workTaskId() {
+        if (workTaskId == null) {
+            setWorkTaskId(new LongFilter());
+        }
+        return workTaskId;
+    }
+
+    public void setWorkTaskId(LongFilter workTaskId) {
+        this.workTaskId = workTaskId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -313,12 +423,17 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
             Objects.equals(tag, that.tag) &&
             Objects.equals(description, that.description) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(abcIndicatorId, that.abcIndicatorId) &&
             Objects.equals(organizationId, that.organizationId) &&
             Objects.equals(plantSectionId, that.plantSectionId) &&
             Objects.equals(plantLocationId, that.plantLocationId) &&
             Objects.equals(ownerId, that.ownerId) &&
             Objects.equals(parentLocationId, that.parentLocationId) &&
+            Objects.equals(workTaskId, that.workTaskId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -331,12 +446,17 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
             tag,
             description,
             memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             abcIndicatorId,
             organizationId,
             plantSectionId,
             plantLocationId,
             ownerId,
             parentLocationId,
+            workTaskId,
             distinct
         );
     }
@@ -350,12 +470,17 @@ public class FunctionalLocationCriteria implements Serializable, Criteria {
             optionalTag().map(f -> "tag=" + f + ", ").orElse("") +
             optionalDescription().map(f -> "description=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalAbcIndicatorId().map(f -> "abcIndicatorId=" + f + ", ").orElse("") +
             optionalOrganizationId().map(f -> "organizationId=" + f + ", ").orElse("") +
             optionalPlantSectionId().map(f -> "plantSectionId=" + f + ", ").orElse("") +
             optionalPlantLocationId().map(f -> "plantLocationId=" + f + ", ").orElse("") +
             optionalOwnerId().map(f -> "ownerId=" + f + ", ").orElse("") +
             optionalParentLocationId().map(f -> "parentLocationId=" + f + ", ").orElse("") +
+            optionalWorkTaskId().map(f -> "workTaskId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

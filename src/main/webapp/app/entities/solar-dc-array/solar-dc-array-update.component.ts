@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import SolarInverterService from '@/entities/solar-inverter/solar-inverter.service';
 import SolarPanelModelService from '@/entities/solar-panel-model/solar-panel-model.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type ISolarDcArray, SolarDcArray } from '@/shared/model/solar-dc-array.model';
 import { type ISolarInverter } from '@/shared/model/solar-inverter.model';
 import { type ISolarPanelModel } from '@/shared/model/solar-panel-model.model';
@@ -40,6 +40,8 @@ export default defineComponent({
     const retrieveSolarDcArray = async solarDcArrayId => {
       try {
         const res = await solarDcArrayService().find(solarDcArrayId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarDcArray.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -91,6 +93,10 @@ export default defineComponent({
       active: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       inverter: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -111,6 +117,7 @@ export default defineComponent({
       solarInverters,
       solarPanelModels,
       v$,
+      ...useDateFormat({ entityRef: solarDcArray }),
       t$,
     };
   },

@@ -56,6 +56,10 @@ describe('Service Tests', () => {
         currentDate,
         false,
         'AAAAAAA',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -64,6 +68,8 @@ describe('Service Tests', () => {
         const returnedFromService = {
           eventTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
           receiveTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -88,9 +94,17 @@ describe('Service Tests', () => {
           id: 123,
           eventTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
           receiveTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { eventTime: currentDate, receiveTime: currentDate, ...returnedFromService };
+        const expected = {
+          eventTime: currentDate,
+          receiveTime: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -131,10 +145,20 @@ describe('Service Tests', () => {
           receiveTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
           eventAlarm: true,
           inAndOutType: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { eventTime: currentDate, receiveTime: currentDate, ...returnedFromService };
+        const expected = {
+          eventTime: currentDate,
+          receiveTime: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -166,11 +190,18 @@ describe('Service Tests', () => {
           devIndexCode: 'BBBBBB',
           alarm: true,
           inAndOutType: 'BBBBBB',
+          createdBy: 'BBBBBB',
           ...new DoorAccessEvent(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { eventTime: currentDate, receiveTime: currentDate, ...returnedFromService };
+        const expected = {
+          eventTime: currentDate,
+          receiveTime: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -211,9 +242,19 @@ describe('Service Tests', () => {
           receiveTime: dayjs(currentDate).format(DATE_TIME_FORMAT),
           eventAlarm: true,
           inAndOutType: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { eventTime: currentDate, receiveTime: currentDate, ...returnedFromService };
+        const expected = {
+          eventTime: currentDate,
+          receiveTime: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

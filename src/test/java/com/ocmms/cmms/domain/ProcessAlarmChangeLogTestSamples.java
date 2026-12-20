@@ -16,7 +16,9 @@ public class ProcessAlarmChangeLogTestSamples {
             .beforeValue("beforeValue1")
             .newValue("newValue1")
             .changeReason("changeReason1")
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProcessAlarmChangeLog getProcessAlarmChangeLogSample2() {
@@ -26,7 +28,9 @@ public class ProcessAlarmChangeLogTestSamples {
             .beforeValue("beforeValue2")
             .newValue("newValue2")
             .changeReason("changeReason2")
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProcessAlarmChangeLog getProcessAlarmChangeLogRandomSampleGenerator() {
@@ -36,6 +40,8 @@ public class ProcessAlarmChangeLogTestSamples {
             .beforeValue(UUID.randomUUID().toString())
             .newValue(UUID.randomUUID().toString())
             .changeReason(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -43,6 +43,30 @@
             <span>{{ maintenanceStandardItem.estimatedDurationHours }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandardItem.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceStandardItem.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandardItem.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceStandardItem.createdDate">{{ formatDateLong(maintenanceStandardItem.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandardItem.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceStandardItem.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandardItem.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceStandardItem.lastModifiedDate">{{ formatDateLong(maintenanceStandardItem.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.maintenanceStandardItem.standard') }}</span>
           </dt>
           <dd>

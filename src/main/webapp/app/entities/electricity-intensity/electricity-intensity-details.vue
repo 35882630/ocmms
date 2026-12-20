@@ -49,6 +49,30 @@
             <span>{{ electricityIntensity.productionQuantity }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.electricityIntensity.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ electricityIntensity.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricityIntensity.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="electricityIntensity.createdDate">{{ formatDateLong(electricityIntensity.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricityIntensity.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ electricityIntensity.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricityIntensity.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="electricityIntensity.lastModifiedDate">{{ formatDateLong(electricityIntensity.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.electricityIntensity.plantSection') }}</span>
           </dt>
           <dd>

@@ -73,6 +73,30 @@
             <span v-if="documentVersion.createdAt">{{ formatDateLong(documentVersion.createdAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.documentVersion.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ documentVersion.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentVersion.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="documentVersion.createdDate">{{ formatDateLong(documentVersion.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentVersion.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ documentVersion.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.documentVersion.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="documentVersion.lastModifiedDate">{{ formatDateLong(documentVersion.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.documentVersion.document') }}</span>
           </dt>
           <dd>

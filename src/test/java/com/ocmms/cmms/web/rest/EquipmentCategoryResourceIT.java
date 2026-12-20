@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.EquipmentCategoryRepository;
 import com.ocmms.cmms.service.dto.EquipmentCategoryDTO;
 import com.ocmms.cmms.service.mapper.EquipmentCategoryMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class EquipmentCategoryResourceIT {
 
     private static final String DEFAULT_CODE = "AAAAAAAAAA";
     private static final String UPDATED_CODE = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/equipment-categories";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class EquipmentCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static EquipmentCategory createEntity() {
-        return new EquipmentCategory().description(DEFAULT_DESCRIPTION).code(DEFAULT_CODE);
+        return new EquipmentCategory()
+            .description(DEFAULT_DESCRIPTION)
+            .code(DEFAULT_CODE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class EquipmentCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static EquipmentCategory createUpdatedEntity() {
-        return new EquipmentCategory().description(UPDATED_DESCRIPTION).code(UPDATED_CODE);
+        return new EquipmentCategory()
+            .description(UPDATED_DESCRIPTION)
+            .code(UPDATED_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -153,7 +178,11 @@ class EquipmentCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(equipmentCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)));
+            .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -169,7 +198,11 @@ class EquipmentCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(equipmentCategory.getId().intValue()))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.code").value(DEFAULT_CODE));
+            .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -293,6 +326,193 @@ class EquipmentCategoryResourceIT {
         defaultEquipmentCategoryFiltering("code.doesNotContain=" + UPDATED_CODE, "code.doesNotContain=" + DEFAULT_CODE);
     }
 
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdBy equals to
+        defaultEquipmentCategoryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdBy in
+        defaultEquipmentCategoryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdBy is not null
+        defaultEquipmentCategoryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdBy contains
+        defaultEquipmentCategoryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdBy does not contain
+        defaultEquipmentCategoryFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdDate equals to
+        defaultEquipmentCategoryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdDate in
+        defaultEquipmentCategoryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where createdDate is not null
+        defaultEquipmentCategoryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedBy equals to
+        defaultEquipmentCategoryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedBy in
+        defaultEquipmentCategoryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedBy is not null
+        defaultEquipmentCategoryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedBy contains
+        defaultEquipmentCategoryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedBy does not contain
+        defaultEquipmentCategoryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedDate equals to
+        defaultEquipmentCategoryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedDate in
+        defaultEquipmentCategoryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentCategoriesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentCategory = equipmentCategoryRepository.saveAndFlush(equipmentCategory);
+
+        // Get all the equipmentCategoryList where lastModifiedDate is not null
+        defaultEquipmentCategoryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultEquipmentCategoryFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultEquipmentCategoryShouldBeFound(shouldBeFound);
         defaultEquipmentCategoryShouldNotBeFound(shouldNotBeFound);
@@ -308,7 +528,11 @@ class EquipmentCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(equipmentCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)));
+            .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restEquipmentCategoryMockMvc
@@ -356,7 +580,13 @@ class EquipmentCategoryResourceIT {
         EquipmentCategory updatedEquipmentCategory = equipmentCategoryRepository.findById(equipmentCategory.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedEquipmentCategory are not directly saved in db
         em.detach(updatedEquipmentCategory);
-        updatedEquipmentCategory.description(UPDATED_DESCRIPTION).code(UPDATED_CODE);
+        updatedEquipmentCategory
+            .description(UPDATED_DESCRIPTION)
+            .code(UPDATED_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         EquipmentCategoryDTO equipmentCategoryDTO = equipmentCategoryMapper.toDto(updatedEquipmentCategory);
 
         restEquipmentCategoryMockMvc
@@ -446,7 +676,11 @@ class EquipmentCategoryResourceIT {
         EquipmentCategory partialUpdatedEquipmentCategory = new EquipmentCategory();
         partialUpdatedEquipmentCategory.setId(equipmentCategory.getId());
 
-        partialUpdatedEquipmentCategory.code(UPDATED_CODE);
+        partialUpdatedEquipmentCategory
+            .code(UPDATED_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEquipmentCategoryMockMvc
             .perform(
@@ -477,7 +711,13 @@ class EquipmentCategoryResourceIT {
         EquipmentCategory partialUpdatedEquipmentCategory = new EquipmentCategory();
         partialUpdatedEquipmentCategory.setId(equipmentCategory.getId());
 
-        partialUpdatedEquipmentCategory.description(UPDATED_DESCRIPTION).code(UPDATED_CODE);
+        partialUpdatedEquipmentCategory
+            .description(UPDATED_DESCRIPTION)
+            .code(UPDATED_CODE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEquipmentCategoryMockMvc
             .perform(

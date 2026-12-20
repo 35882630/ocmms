@@ -14,6 +14,7 @@ import com.ocmms.cmms.repository.DashboardTopicRepository;
 import com.ocmms.cmms.service.dto.DashboardTopicDTO;
 import com.ocmms.cmms.service.mapper.DashboardTopicMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -53,6 +54,18 @@ class DashboardTopicResourceIT {
     private static final String DEFAULT_CRON_EXPRESSION = "AAAAAAAAAA";
     private static final String UPDATED_CRON_EXPRESSION = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/dashboard-topics";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -91,7 +104,11 @@ class DashboardTopicResourceIT {
             .description(DEFAULT_DESCRIPTION)
             .topic(DEFAULT_TOPIC)
             .enabled(DEFAULT_ENABLED)
-            .cronExpression(DEFAULT_CRON_EXPRESSION);
+            .cronExpression(DEFAULT_CRON_EXPRESSION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -107,7 +124,11 @@ class DashboardTopicResourceIT {
             .description(UPDATED_DESCRIPTION)
             .topic(UPDATED_TOPIC)
             .enabled(UPDATED_ENABLED)
-            .cronExpression(UPDATED_CRON_EXPRESSION);
+            .cronExpression(UPDATED_CRON_EXPRESSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -182,7 +203,11 @@ class DashboardTopicResourceIT {
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].topic").value(hasItem(DEFAULT_TOPIC.toString())))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].cronExpression").value(hasItem(DEFAULT_CRON_EXPRESSION)));
+            .andExpect(jsonPath("$.[*].cronExpression").value(hasItem(DEFAULT_CRON_EXPRESSION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -202,7 +227,11 @@ class DashboardTopicResourceIT {
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.topic").value(DEFAULT_TOPIC.toString()))
             .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
-            .andExpect(jsonPath("$.cronExpression").value(DEFAULT_CRON_EXPRESSION));
+            .andExpect(jsonPath("$.cronExpression").value(DEFAULT_CRON_EXPRESSION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -504,6 +533,190 @@ class DashboardTopicResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdBy equals to
+        defaultDashboardTopicFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdBy in
+        defaultDashboardTopicFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdBy is not null
+        defaultDashboardTopicFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdBy contains
+        defaultDashboardTopicFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdBy does not contain
+        defaultDashboardTopicFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdDate equals to
+        defaultDashboardTopicFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdDate in
+        defaultDashboardTopicFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where createdDate is not null
+        defaultDashboardTopicFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedBy equals to
+        defaultDashboardTopicFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedBy in
+        defaultDashboardTopicFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedBy is not null
+        defaultDashboardTopicFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedBy contains
+        defaultDashboardTopicFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedBy does not contain
+        defaultDashboardTopicFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedDate equals to
+        defaultDashboardTopicFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedDate in
+        defaultDashboardTopicFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllDashboardTopicsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedDashboardTopic = dashboardTopicRepository.saveAndFlush(dashboardTopic);
+
+        // Get all the dashboardTopicList where lastModifiedDate is not null
+        defaultDashboardTopicFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultDashboardTopicFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultDashboardTopicShouldBeFound(shouldBeFound);
         defaultDashboardTopicShouldNotBeFound(shouldNotBeFound);
@@ -523,7 +736,11 @@ class DashboardTopicResourceIT {
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].topic").value(hasItem(DEFAULT_TOPIC.toString())))
             .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
-            .andExpect(jsonPath("$.[*].cronExpression").value(hasItem(DEFAULT_CRON_EXPRESSION)));
+            .andExpect(jsonPath("$.[*].cronExpression").value(hasItem(DEFAULT_CRON_EXPRESSION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restDashboardTopicMockMvc
@@ -577,7 +794,11 @@ class DashboardTopicResourceIT {
             .description(UPDATED_DESCRIPTION)
             .topic(UPDATED_TOPIC)
             .enabled(UPDATED_ENABLED)
-            .cronExpression(UPDATED_CRON_EXPRESSION);
+            .cronExpression(UPDATED_CRON_EXPRESSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DashboardTopicDTO dashboardTopicDTO = dashboardTopicMapper.toDto(updatedDashboardTopic);
 
         restDashboardTopicMockMvc
@@ -667,7 +888,13 @@ class DashboardTopicResourceIT {
         DashboardTopic partialUpdatedDashboardTopic = new DashboardTopic();
         partialUpdatedDashboardTopic.setId(dashboardTopic.getId());
 
-        partialUpdatedDashboardTopic.description(UPDATED_DESCRIPTION).topic(UPDATED_TOPIC).enabled(UPDATED_ENABLED);
+        partialUpdatedDashboardTopic
+            .description(UPDATED_DESCRIPTION)
+            .topic(UPDATED_TOPIC)
+            .enabled(UPDATED_ENABLED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDashboardTopicMockMvc
             .perform(
@@ -704,7 +931,11 @@ class DashboardTopicResourceIT {
             .description(UPDATED_DESCRIPTION)
             .topic(UPDATED_TOPIC)
             .enabled(UPDATED_ENABLED)
-            .cronExpression(UPDATED_CRON_EXPRESSION);
+            .cronExpression(UPDATED_CRON_EXPRESSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDashboardTopicMockMvc
             .perform(

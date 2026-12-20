@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.DocumentChangeType;
 import jakarta.persistence.Lob;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -47,6 +48,14 @@ public class DocumentChangeDTO implements Serializable {
 
     @Lob
     private String afterMetadata;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private DocumentDTO document;
@@ -176,6 +185,38 @@ public class DocumentChangeDTO implements Serializable {
         this.afterMetadata = afterMetadata;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public DocumentDTO getDocument() {
         return document;
     }
@@ -240,6 +281,10 @@ public class DocumentChangeDTO implements Serializable {
             ", currentContentHash='" + getCurrentContentHash() + "'" +
             ", beforeMetadata='" + getBeforeMetadata() + "'" +
             ", afterMetadata='" + getAfterMetadata() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", document=" + getDocument() +
             ", documentVersion=" + getDocumentVersion() +
             ", changedBy=" + getChangedBy() +

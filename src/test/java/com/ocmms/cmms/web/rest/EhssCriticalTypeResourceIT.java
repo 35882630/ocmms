@@ -16,6 +16,7 @@ import com.ocmms.cmms.service.EhssCriticalTypeService;
 import com.ocmms.cmms.service.dto.EhssCriticalTypeDTO;
 import com.ocmms.cmms.service.mapper.EhssCriticalTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -58,6 +59,18 @@ class EhssCriticalTypeResourceIT {
 
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/ehss-critical-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -102,7 +115,11 @@ class EhssCriticalTypeResourceIT {
             .root(DEFAULT_ROOT)
             .description(DEFAULT_DESCRIPTION)
             .riskMatrix(DEFAULT_RISK_MATRIX)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -117,7 +134,11 @@ class EhssCriticalTypeResourceIT {
             .root(UPDATED_ROOT)
             .description(UPDATED_DESCRIPTION)
             .riskMatrix(UPDATED_RISK_MATRIX)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -191,7 +212,11 @@ class EhssCriticalTypeResourceIT {
             .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].riskMatrix").value(hasItem(DEFAULT_RISK_MATRIX)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -227,7 +252,11 @@ class EhssCriticalTypeResourceIT {
             .andExpect(jsonPath("$.root").value(DEFAULT_ROOT))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.riskMatrix").value(DEFAULT_RISK_MATRIX))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -489,6 +518,193 @@ class EhssCriticalTypeResourceIT {
 
     @Test
     @Transactional
+    void getAllEhssCriticalTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdBy equals to
+        defaultEhssCriticalTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdBy in
+        defaultEhssCriticalTypeFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdBy is not null
+        defaultEhssCriticalTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdBy contains
+        defaultEhssCriticalTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdBy does not contain
+        defaultEhssCriticalTypeFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdDate equals to
+        defaultEhssCriticalTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdDate in
+        defaultEhssCriticalTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where createdDate is not null
+        defaultEhssCriticalTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedBy equals to
+        defaultEhssCriticalTypeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedBy in
+        defaultEhssCriticalTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedBy is not null
+        defaultEhssCriticalTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedBy contains
+        defaultEhssCriticalTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedBy does not contain
+        defaultEhssCriticalTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedDate equals to
+        defaultEhssCriticalTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedDate in
+        defaultEhssCriticalTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEhssCriticalTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEhssCriticalType = ehssCriticalTypeRepository.saveAndFlush(ehssCriticalType);
+
+        // Get all the ehssCriticalTypeList where lastModifiedDate is not null
+        defaultEhssCriticalTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllEhssCriticalTypesByParentCriticalTypeIsEqualToSomething() throws Exception {
         EhssCriticalType parentCriticalType;
         if (TestUtil.findAll(em, EhssCriticalType.class).isEmpty()) {
@@ -527,7 +743,11 @@ class EhssCriticalTypeResourceIT {
             .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].riskMatrix").value(hasItem(DEFAULT_RISK_MATRIX)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restEhssCriticalTypeMockMvc
@@ -580,7 +800,11 @@ class EhssCriticalTypeResourceIT {
             .root(UPDATED_ROOT)
             .description(UPDATED_DESCRIPTION)
             .riskMatrix(UPDATED_RISK_MATRIX)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         EhssCriticalTypeDTO ehssCriticalTypeDTO = ehssCriticalTypeMapper.toDto(updatedEhssCriticalType);
 
         restEhssCriticalTypeMockMvc
@@ -670,7 +894,12 @@ class EhssCriticalTypeResourceIT {
         EhssCriticalType partialUpdatedEhssCriticalType = new EhssCriticalType();
         partialUpdatedEhssCriticalType.setId(ehssCriticalType.getId());
 
-        partialUpdatedEhssCriticalType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        partialUpdatedEhssCriticalType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restEhssCriticalTypeMockMvc
             .perform(
@@ -706,7 +935,11 @@ class EhssCriticalTypeResourceIT {
             .root(UPDATED_ROOT)
             .description(UPDATED_DESCRIPTION)
             .riskMatrix(UPDATED_RISK_MATRIX)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEhssCriticalTypeMockMvc
             .perform(

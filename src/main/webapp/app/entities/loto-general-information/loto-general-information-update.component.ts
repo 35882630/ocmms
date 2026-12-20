@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type ILotoGeneralInformation, LotoGeneralInformation } from '@/shared/model/loto-general-information.model';
 
 import LotoGeneralInformationService from './loto-general-information.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveLotoGeneralInformation = async lotoGeneralInformationId => {
       try {
         const res = await lotoGeneralInformationService().find(lotoGeneralInformationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         lotoGeneralInformation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -49,6 +51,10 @@ export default defineComponent({
       title: {},
       execution: {},
       pointReminder: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, lotoGeneralInformation as any);
     v$.value.$validate();
@@ -61,6 +67,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: lotoGeneralInformation }),
       t$,
     };
   },

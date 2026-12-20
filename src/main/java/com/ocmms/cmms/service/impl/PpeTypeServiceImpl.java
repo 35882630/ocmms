@@ -41,6 +41,7 @@ public class PpeTypeServiceImpl implements PpeTypeService {
     public PpeTypeDTO update(PpeTypeDTO ppeTypeDTO) {
         LOG.debug("Request to update PpeType : {}", ppeTypeDTO);
         PpeType ppeType = ppeTypeMapper.toEntity(ppeTypeDTO);
+        ppeType.setIsPersisted();
         ppeType = ppeTypeRepository.save(ppeType);
         return ppeTypeMapper.toDto(ppeType);
     }

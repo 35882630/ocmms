@@ -88,6 +88,7 @@ public class OverhaulStandardStepResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        overhaulStandardStep.setIsPersisted();
         overhaulStandardStep = overhaulStandardStepRepository.save(overhaulStandardStep);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, overhaulStandardStep.getId().toString()))
@@ -132,6 +133,10 @@ public class OverhaulStandardStepResource {
                 updateIfPresent(existingOverhaulStandardStep::setAcceptanceCriteria, overhaulStandardStep.getAcceptanceCriteria());
                 updateIfPresent(existingOverhaulStandardStep::setMandatory, overhaulStandardStep.getMandatory());
                 updateIfPresent(existingOverhaulStandardStep::setEstimatedDurationHours, overhaulStandardStep.getEstimatedDurationHours());
+                updateIfPresent(existingOverhaulStandardStep::setCreatedBy, overhaulStandardStep.getCreatedBy());
+                updateIfPresent(existingOverhaulStandardStep::setCreatedDate, overhaulStandardStep.getCreatedDate());
+                updateIfPresent(existingOverhaulStandardStep::setLastModifiedBy, overhaulStandardStep.getLastModifiedBy());
+                updateIfPresent(existingOverhaulStandardStep::setLastModifiedDate, overhaulStandardStep.getLastModifiedDate());
 
                 return existingOverhaulStandardStep;
             })

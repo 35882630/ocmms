@@ -70,6 +70,14 @@ public class LotoLabelInformationCriteria implements Serializable, Criteria {
 
     private LongFilter version;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter developedById;
 
     private LongFilter reviewedById;
@@ -99,6 +107,10 @@ public class LotoLabelInformationCriteria implements Serializable, Criteria {
         this.processComment = other.optionalProcessComment().map(StringFilter::copy).orElse(null);
         this.releasedDate = other.optionalReleasedDate().map(ZonedDateTimeFilter::copy).orElse(null);
         this.version = other.optionalVersion().map(LongFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.developedById = other.optionalDevelopedById().map(LongFilter::copy).orElse(null);
         this.reviewedById = other.optionalReviewedById().map(LongFilter::copy).orElse(null);
         this.releasedById = other.optionalReleasedById().map(LongFilter::copy).orElse(null);
@@ -378,6 +390,82 @@ public class LotoLabelInformationCriteria implements Serializable, Criteria {
         this.version = version;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getDevelopedById() {
         return developedById;
     }
@@ -516,6 +604,10 @@ public class LotoLabelInformationCriteria implements Serializable, Criteria {
             Objects.equals(processComment, that.processComment) &&
             Objects.equals(releasedDate, that.releasedDate) &&
             Objects.equals(version, that.version) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(developedById, that.developedById) &&
             Objects.equals(reviewedById, that.reviewedById) &&
             Objects.equals(releasedById, that.releasedById) &&
@@ -542,6 +634,10 @@ public class LotoLabelInformationCriteria implements Serializable, Criteria {
             processComment,
             releasedDate,
             version,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             developedById,
             reviewedById,
             releasedById,
@@ -569,6 +665,10 @@ public class LotoLabelInformationCriteria implements Serializable, Criteria {
             optionalProcessComment().map(f -> "processComment=" + f + ", ").orElse("") +
             optionalReleasedDate().map(f -> "releasedDate=" + f + ", ").orElse("") +
             optionalVersion().map(f -> "version=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalDevelopedById().map(f -> "developedById=" + f + ", ").orElse("") +
             optionalReviewedById().map(f -> "reviewedById=" + f + ", ").orElse("") +
             optionalReleasedById().map(f -> "releasedById=" + f + ", ").orElse("") +

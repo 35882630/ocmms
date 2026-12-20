@@ -44,6 +44,7 @@ public class MaterialCategoryServiceImpl implements MaterialCategoryService {
     public MaterialCategoryDTO update(MaterialCategoryDTO materialCategoryDTO) {
         LOG.debug("Request to update MaterialCategory : {}", materialCategoryDTO);
         MaterialCategory materialCategory = materialCategoryMapper.toEntity(materialCategoryDTO);
+        materialCategory.setIsPersisted();
         materialCategory = materialCategoryRepository.save(materialCategory);
         return materialCategoryMapper.toDto(materialCategory);
     }

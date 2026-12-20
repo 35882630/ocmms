@@ -25,6 +25,30 @@
             <span>{{ ehssRate.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.ehssRate.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ ehssRate.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ehssRate.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="ehssRate.createdDate">{{ formatDateLong(ehssRate.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ehssRate.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ ehssRate.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ehssRate.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="ehssRate.lastModifiedDate">{{ formatDateLong(ehssRate.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.ehssRate.uom') }}</span>
           </dt>
           <dd>

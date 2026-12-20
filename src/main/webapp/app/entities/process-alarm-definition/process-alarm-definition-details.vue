@@ -97,6 +97,30 @@
             <span>{{ processAlarmDefinition.alarmAction }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.processAlarmDefinition.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ processAlarmDefinition.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processAlarmDefinition.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="processAlarmDefinition.createdDate">{{ formatDateLong(processAlarmDefinition.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processAlarmDefinition.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ processAlarmDefinition.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processAlarmDefinition.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="processAlarmDefinition.lastModifiedDate">{{ formatDateLong(processAlarmDefinition.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.processAlarmDefinition.otDevice') }}</span>
           </dt>
           <dd>

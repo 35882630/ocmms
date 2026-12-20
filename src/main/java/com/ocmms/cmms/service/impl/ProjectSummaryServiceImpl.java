@@ -43,6 +43,7 @@ public class ProjectSummaryServiceImpl implements ProjectSummaryService {
     public ProjectSummaryDTO update(ProjectSummaryDTO projectSummaryDTO) {
         LOG.debug("Request to update ProjectSummary : {}", projectSummaryDTO);
         ProjectSummary projectSummary = projectSummaryMapper.toEntity(projectSummaryDTO);
+        projectSummary.setIsPersisted();
         projectSummary = projectSummaryRepository.save(projectSummary);
         return projectSummaryMapper.toDto(projectSummary);
     }

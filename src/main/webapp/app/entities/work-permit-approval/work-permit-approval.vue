@@ -56,6 +56,22 @@
               <span>{{ t$('ocmmsApp.workPermitApproval.decidedAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="decidedAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.workPermitApproval.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.workPermitApproval.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.workPermitApproval.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.workPermitApproval.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.workPermitApproval.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -84,6 +100,10 @@
             <td>{{ workPermitApproval.comment }}</td>
             <td>{{ formatDateShort(workPermitApproval.assignedAt) || '' }}</td>
             <td>{{ formatDateShort(workPermitApproval.decidedAt) || '' }}</td>
+            <td>{{ workPermitApproval.createdBy }}</td>
+            <td>{{ formatDateShort(workPermitApproval.createdDate) || '' }}</td>
+            <td>{{ workPermitApproval.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(workPermitApproval.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="workPermitApproval.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: workPermitApproval.workPermit.id } }">{{

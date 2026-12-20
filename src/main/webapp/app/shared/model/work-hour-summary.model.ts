@@ -16,6 +16,10 @@ export interface IWorkHourSummary {
   absenceHours?: number | null;
   lateCount?: number | null;
   calculatedAt?: Date;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   member?: IOrganizationMember;
   plantSection?: IPlantSection | null;
 }
@@ -35,6 +39,10 @@ export class WorkHourSummary implements IWorkHourSummary {
     public absenceHours?: number | null,
     public lateCount?: number | null,
     public calculatedAt?: Date,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public member?: IOrganizationMember,
     public plantSection?: IPlantSection | null,
   ) {}

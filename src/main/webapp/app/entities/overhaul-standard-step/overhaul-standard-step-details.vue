@@ -49,6 +49,30 @@
             <span>{{ overhaulStandardStep.estimatedDurationHours }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandardStep.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ overhaulStandardStep.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandardStep.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="overhaulStandardStep.createdDate">{{ formatDateLong(overhaulStandardStep.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandardStep.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ overhaulStandardStep.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.overhaulStandardStep.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="overhaulStandardStep.lastModifiedDate">{{ formatDateLong(overhaulStandardStep.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.overhaulStandardStep.standard') }}</span>
           </dt>
           <dd>

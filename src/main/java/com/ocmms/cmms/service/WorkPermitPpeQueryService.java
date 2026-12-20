@@ -87,6 +87,10 @@ public class WorkPermitPpeQueryService extends QueryService<WorkPermitPpe> {
                     buildSpecification(criteria.getVerified(), WorkPermitPpe_.verified),
                     buildStringSpecification(criteria.getVerificationNote(), WorkPermitPpe_.verificationNote),
                     buildRangeSpecification(criteria.getVerifiedAt(), WorkPermitPpe_.verifiedAt),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkPermitPpe_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkPermitPpe_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkPermitPpe_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkPermitPpe_.lastModifiedDate),
                     buildSpecification(criteria.getWorkPermitId(), root ->
                         root.join(WorkPermitPpe_.workPermit, JoinType.LEFT).get(WorkPermit_.id)
                     ),

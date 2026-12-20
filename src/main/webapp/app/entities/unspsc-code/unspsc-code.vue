@@ -52,6 +52,22 @@
               <span>{{ t$('ocmmsApp.unspscCode.root') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="root"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.unspscCode.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.unspscCode.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.unspscCode.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.unspscCode.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -65,6 +81,10 @@
             <td>{{ unspscCode.englishDescription }}</td>
             <td>{{ unspscCode.memo }}</td>
             <td>{{ unspscCode.root }}</td>
+            <td>{{ unspscCode.createdBy }}</td>
+            <td>{{ formatDateShort(unspscCode.createdDate) || '' }}</td>
+            <td>{{ unspscCode.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(unspscCode.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'UnspscCodeView', params: { unspscCodeId: unspscCode.id } }" custom v-slot="{ navigate }">

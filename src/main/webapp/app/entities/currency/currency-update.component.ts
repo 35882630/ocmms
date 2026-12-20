@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { Currency, type ICurrency } from '@/shared/model/currency.model';
 
 import CurrencyService from './currency.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveCurrency = async currencyId => {
       try {
         const res = await currencyService().find(currencyId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         currency.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -46,6 +48,10 @@ export default defineComponent({
       },
       showabled: {},
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, currency as any);
     v$.value.$validate();
@@ -58,6 +64,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: currency }),
       t$,
     };
   },

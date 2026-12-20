@@ -84,6 +84,22 @@
               <span>{{ t$('ocmmsApp.project.actualCost') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="actualCost"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.project.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.project.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.project.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.project.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('manager.fullName')">
               <span>{{ t$('ocmmsApp.project.manager') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="manager.fullName"></jhi-sort-indicator>
@@ -92,9 +108,9 @@
               <span>{{ t$('ocmmsApp.project.sponsor') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="sponsor.fullName"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('customer.description')">
+            <th scope="col" @click="changeOrder('customer.orgName')">
               <span>{{ t$('ocmmsApp.project.customer') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="customer.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="customer.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -117,6 +133,10 @@
             <td>{{ project.approvedBudget }}</td>
             <td>{{ project.forecastCost }}</td>
             <td>{{ project.actualCost }}</td>
+            <td>{{ project.createdBy }}</td>
+            <td>{{ formatDateShort(project.createdDate) || '' }}</td>
+            <td>{{ project.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(project.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="project.manager">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: project.manager.id } }">{{
@@ -134,7 +154,7 @@
             <td>
               <div v-if="project.customer">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: project.customer.id } }">{{
-                  project.customer.description
+                  project.customer.orgName
                 }}</router-link>
               </div>
             </td>

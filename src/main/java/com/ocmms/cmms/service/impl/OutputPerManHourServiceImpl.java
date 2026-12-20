@@ -46,6 +46,7 @@ public class OutputPerManHourServiceImpl implements OutputPerManHourService {
     public OutputPerManHourDTO update(OutputPerManHourDTO outputPerManHourDTO) {
         LOG.debug("Request to update OutputPerManHour : {}", outputPerManHourDTO);
         OutputPerManHour outputPerManHour = outputPerManHourMapper.toEntity(outputPerManHourDTO);
+        outputPerManHour.setIsPersisted();
         outputPerManHour = outputPerManHourRepository.save(outputPerManHour);
         return outputPerManHourMapper.toDto(outputPerManHour);
     }

@@ -14,7 +14,9 @@ public class ConfinedSpacePermitTestSamples {
             .id(1L)
             .spaceDescription("spaceDescription1")
             .attendantName("attendantName1")
-            .rescuePlan("rescuePlan1");
+            .rescuePlan("rescuePlan1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ConfinedSpacePermit getConfinedSpacePermitSample2() {
@@ -22,7 +24,9 @@ public class ConfinedSpacePermitTestSamples {
             .id(2L)
             .spaceDescription("spaceDescription2")
             .attendantName("attendantName2")
-            .rescuePlan("rescuePlan2");
+            .rescuePlan("rescuePlan2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ConfinedSpacePermit getConfinedSpacePermitRandomSampleGenerator() {
@@ -30,6 +34,8 @@ public class ConfinedSpacePermitTestSamples {
             .id(longCount.incrementAndGet())
             .spaceDescription(UUID.randomUUID().toString())
             .attendantName(UUID.randomUUID().toString())
-            .rescuePlan(UUID.randomUUID().toString());
+            .rescuePlan(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

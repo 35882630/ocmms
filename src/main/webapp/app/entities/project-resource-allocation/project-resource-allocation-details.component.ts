@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProjectResourceAllocation } from '@/shared/model/project-resource-allocation.model';
 
 import ProjectResourceAllocationService from './project-resource-allocation.service';
@@ -10,6 +11,7 @@ import ProjectResourceAllocationService from './project-resource-allocation.serv
 export default defineComponent({
   name: 'ProjectResourceAllocationDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const projectResourceAllocationService = inject('projectResourceAllocationService', () => new ProjectResourceAllocationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       projectResourceAllocation,
 
       previousState,

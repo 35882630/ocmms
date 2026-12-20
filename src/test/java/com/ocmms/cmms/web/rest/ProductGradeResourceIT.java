@@ -65,6 +65,18 @@ class ProductGradeResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/product-grades";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -103,7 +115,14 @@ class ProductGradeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ProductGrade createEntity() {
-        return new ProductGrade().dataRecordTime(DEFAULT_DATA_RECORD_TIME).resultValue(DEFAULT_RESULT_VALUE).memo(DEFAULT_MEMO);
+        return new ProductGrade()
+            .dataRecordTime(DEFAULT_DATA_RECORD_TIME)
+            .resultValue(DEFAULT_RESULT_VALUE)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -113,7 +132,14 @@ class ProductGradeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static ProductGrade createUpdatedEntity() {
-        return new ProductGrade().dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        return new ProductGrade()
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -185,7 +211,11 @@ class ProductGradeResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productGrade.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -219,7 +249,11 @@ class ProductGradeResourceIT {
             .andExpect(jsonPath("$.id").value(productGrade.getId().intValue()))
             .andExpect(jsonPath("$.dataRecordTime").value(sameInstant(DEFAULT_DATA_RECORD_TIME)))
             .andExpect(jsonPath("$.resultValue").value(sameNumber(DEFAULT_RESULT_VALUE)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -456,6 +490,187 @@ class ProductGradeResourceIT {
 
     @Test
     @Transactional
+    void getAllProductGradesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdBy equals to
+        defaultProductGradeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdBy in
+        defaultProductGradeFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdBy is not null
+        defaultProductGradeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdBy contains
+        defaultProductGradeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdBy does not contain
+        defaultProductGradeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdDate equals to
+        defaultProductGradeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdDate in
+        defaultProductGradeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where createdDate is not null
+        defaultProductGradeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedBy equals to
+        defaultProductGradeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedBy in
+        defaultProductGradeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedBy is not null
+        defaultProductGradeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedBy contains
+        defaultProductGradeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedBy does not contain
+        defaultProductGradeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedDate equals to
+        defaultProductGradeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedDate in
+        defaultProductGradeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductGradesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductGrade = productGradeRepository.saveAndFlush(productGrade);
+
+        // Get all the productGradeList where lastModifiedDate is not null
+        defaultProductGradeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProductGradesByUomIsEqualToSomething() throws Exception {
         UnitOfMeasure uom;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -514,7 +729,11 @@ class ProductGradeResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(productGrade.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProductGradeMockMvc
@@ -562,7 +781,14 @@ class ProductGradeResourceIT {
         ProductGrade updatedProductGrade = productGradeRepository.findById(productGrade.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedProductGrade are not directly saved in db
         em.detach(updatedProductGrade);
-        updatedProductGrade.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        updatedProductGrade
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProductGradeDTO productGradeDTO = productGradeMapper.toDto(updatedProductGrade);
 
         restProductGradeMockMvc
@@ -652,7 +878,12 @@ class ProductGradeResourceIT {
         ProductGrade partialUpdatedProductGrade = new ProductGrade();
         partialUpdatedProductGrade.setId(productGrade.getId());
 
-        partialUpdatedProductGrade.resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        partialUpdatedProductGrade
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductGradeMockMvc
             .perform(
@@ -683,7 +914,14 @@ class ProductGradeResourceIT {
         ProductGrade partialUpdatedProductGrade = new ProductGrade();
         partialUpdatedProductGrade.setId(productGrade.getId());
 
-        partialUpdatedProductGrade.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        partialUpdatedProductGrade
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductGradeMockMvc
             .perform(

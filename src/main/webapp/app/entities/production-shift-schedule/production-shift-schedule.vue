@@ -60,6 +60,22 @@
               <span>{{ t$('ocmmsApp.productionShiftSchedule.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.productionShiftSchedule.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.productionShiftSchedule.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.productionShiftSchedule.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.productionShiftSchedule.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workShift.shiftCode')">
               <span>{{ t$('ocmmsApp.productionShiftSchedule.workShift') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workShift.shiftCode"></jhi-sort-indicator>
@@ -90,6 +106,10 @@
             <td>{{ productionShiftSchedule.plannedQuantity }}</td>
             <td>{{ t$('ocmmsApp.ShiftScheduleStatus.' + productionShiftSchedule.status) }}</td>
             <td>{{ productionShiftSchedule.memo }}</td>
+            <td>{{ productionShiftSchedule.createdBy }}</td>
+            <td>{{ formatDateShort(productionShiftSchedule.createdDate) || '' }}</td>
+            <td>{{ productionShiftSchedule.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(productionShiftSchedule.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="productionShiftSchedule.workShift">
                 <router-link :to="{ name: 'WorkShiftView', params: { workShiftId: productionShiftSchedule.workShift.id } }">{{

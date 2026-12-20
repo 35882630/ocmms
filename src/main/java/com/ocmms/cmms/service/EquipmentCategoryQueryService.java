@@ -78,7 +78,11 @@ public class EquipmentCategoryQueryService extends QueryService<EquipmentCategor
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), EquipmentCategory_.id),
                     buildStringSpecification(criteria.getDescription(), EquipmentCategory_.description),
-                    buildStringSpecification(criteria.getCode(), EquipmentCategory_.code)
+                    buildStringSpecification(criteria.getCode(), EquipmentCategory_.code),
+                    buildStringSpecification(criteria.getCreatedBy(), EquipmentCategory_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), EquipmentCategory_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), EquipmentCategory_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), EquipmentCategory_.lastModifiedDate)
                 )
             );
         }

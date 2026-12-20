@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IInspectionStandardItem } from '@/shared/model/inspection-standard-item.model';
 
@@ -11,6 +12,7 @@ export default defineComponent({
   name: 'InspectionStandardItem',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const dataUtils = useDataUtils();
     const inspectionStandardItemService = inject('inspectionStandardItemService', () => new InspectionStandardItemService());
     const alertService = inject('alertService', () => useAlertService(), true);
@@ -69,6 +71,7 @@ export default defineComponent({
       isFetching,
       retrieveInspectionStandardItems,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

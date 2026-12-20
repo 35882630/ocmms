@@ -75,7 +75,9 @@ public class InspectionStandardItemAsserts {
                     .isEqualTo(expected.getUpperLimit())
             )
             .satisfies(a -> assertThat(a.getSequenceNumber()).as("check sequenceNumber").isEqualTo(expected.getSequenceNumber()))
-            .satisfies(a -> assertThat(a.getMandatory()).as("check mandatory").isEqualTo(expected.getMandatory()));
+            .satisfies(a -> assertThat(a.getMandatory()).as("check mandatory").isEqualTo(expected.getMandatory()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

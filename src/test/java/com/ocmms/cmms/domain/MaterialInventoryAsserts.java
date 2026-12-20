@@ -49,28 +49,10 @@ public class MaterialInventoryAsserts {
         assertThat(actual)
             .as("Verify MaterialInventory relevant properties")
             .satisfies(a ->
-                assertThat(a.getTotalInstocked())
-                    .as("check totalInstocked")
-                    .usingComparator(bigDecimalCompareTo)
-                    .isEqualTo(expected.getTotalInstocked())
-            )
-            .satisfies(a ->
-                assertThat(a.getCurrentStock())
-                    .as("check currentStock")
-                    .usingComparator(bigDecimalCompareTo)
-                    .isEqualTo(expected.getCurrentStock())
-            )
-            .satisfies(a ->
                 assertThat(a.getAvailableStock())
                     .as("check availableStock")
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getAvailableStock())
-            )
-            .satisfies(a ->
-                assertThat(a.getMinStock()).as("check minStock").usingComparator(bigDecimalCompareTo).isEqualTo(expected.getMinStock())
-            )
-            .satisfies(a ->
-                assertThat(a.getMaxStock()).as("check maxStock").usingComparator(bigDecimalCompareTo).isEqualTo(expected.getMaxStock())
             )
             .satisfies(a ->
                 assertThat(a.getReorderStock())
@@ -90,35 +72,14 @@ public class MaterialInventoryAsserts {
                 assertThat(a.getInstockRequirement()).as("check instockRequirement").isEqualTo(expected.getInstockRequirement())
             )
             .satisfies(a ->
-                assertThat(a.getTotalOutstocked())
-                    .as("check totalOutstocked")
-                    .usingComparator(bigDecimalCompareTo)
-                    .isEqualTo(expected.getTotalOutstocked())
-            )
-            .satisfies(a ->
-                assertThat(a.getAvgUnitPrice())
-                    .as("check avgUnitPrice")
-                    .usingComparator(bigDecimalCompareTo)
-                    .isEqualTo(expected.getAvgUnitPrice())
-            )
-            .satisfies(a ->
                 assertThat(a.getSafetyStock())
                     .as("check safetyStock")
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getSafetyStock())
             )
-            .satisfies(a ->
-                assertThat(a.getOnOrderQuantity())
-                    .as("check onOrderQuantity")
-                    .usingComparator(bigDecimalCompareTo)
-                    .isEqualTo(expected.getOnOrderQuantity())
-            )
-            .satisfies(a ->
-                assertThat(a.getToOrderQuantity())
-                    .as("check toOrderQuantity")
-                    .usingComparator(bigDecimalCompareTo)
-                    .isEqualTo(expected.getToOrderQuantity())
-            );
+            .satisfies(a -> assertThat(a.getMaterialStatus()).as("check materialStatus").isEqualTo(expected.getMaterialStatus()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

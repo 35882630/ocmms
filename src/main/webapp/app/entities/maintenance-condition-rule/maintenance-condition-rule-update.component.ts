@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import MaintenanceStandardService from '@/entities/maintenance-standard/maintenance-standard.service';
 import OtTagConfigurationService from '@/entities/ot-tag-configuration/ot-tag-configuration.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { ConditionComparisonOperator } from '@/shared/model/enumerations/condition-comparison-operator.model';
 import { type IMaintenanceConditionRule, MaintenanceConditionRule } from '@/shared/model/maintenance-condition-rule.model';
@@ -43,6 +43,8 @@ export default defineComponent({
     const retrieveMaintenanceConditionRule = async maintenanceConditionRuleId => {
       try {
         const res = await maintenanceConditionRuleService().find(maintenanceConditionRuleId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         maintenanceConditionRule.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -94,6 +96,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       standard: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -114,6 +120,7 @@ export default defineComponent({
       otTagConfigurations,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: maintenanceConditionRule }),
       t$,
     };
   },

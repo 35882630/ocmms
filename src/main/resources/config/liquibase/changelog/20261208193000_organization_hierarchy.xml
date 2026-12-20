@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    logicalFilePath="config/liquibase/changelog/20261208193000_organization_hierarchy.xml"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261208193000-organization-hierarchy" author="ocmms">
+        <addColumn tableName="organization">
+            <column name="organization_level" type="varchar(255)"/>
+            <column name="organization_type" type="varchar(255)"/>
+            <column name="root" type="boolean"/>
+            <column name="parent_organization_id" type="bigint"/>
+        </addColumn>
+        <createIndex tableName="organization" indexName="idx_organization_parent">
+            <column name="parent_organization_id"/>
+        </createIndex>
+        <addForeignKeyConstraint baseTableName="organization"
+                                 baseColumnNames="parent_organization_id"
+                                 referencedTableName="organization"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_organization_parent"/>
+    </changeSet>
+
+    <changeSet id="20261218220000-organization-org-name" author="ocmms">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="organization" columnName="org_name"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="organization">
+            <column name="org_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20261218220001-organization-is-sub-org" author="ocmms">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="organization" columnName="is_sub_org"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="organization">
+            <column name="is_sub_org" type="boolean"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

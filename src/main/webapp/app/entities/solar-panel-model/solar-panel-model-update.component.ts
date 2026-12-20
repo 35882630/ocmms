@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type ISolarPanelModel, SolarPanelModel } from '@/shared/model/solar-panel-model.model';
 
 import SolarPanelModelService from './solar-panel-model.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveSolarPanelModel = async solarPanelModelId => {
       try {
         const res = await solarPanelModelService().find(solarPanelModelId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarPanelModel.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -58,6 +60,10 @@ export default defineComponent({
       maxPowerCurrentA: {},
       powerTemperatureCoefficientPctPerC: {},
       warrantyYears: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, solarPanelModel as any);
     v$.value.$validate();
@@ -70,6 +76,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: solarPanelModel }),
       t$,
     };
   },

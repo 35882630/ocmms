@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.ExcavationPermitDTO;
 import com.ocmms.cmms.service.mapper.ExcavationPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -67,6 +68,18 @@ class ExcavationPermitResourceIT {
     private static final Boolean DEFAULT_PERMIT_TO_DIG_OBTAINED = false;
     private static final Boolean UPDATED_PERMIT_TO_DIG_OBTAINED = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/excavation-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -112,7 +125,11 @@ class ExcavationPermitResourceIT {
             .shoringRequired(DEFAULT_SHORING_REQUIRED)
             .shoringInstalled(DEFAULT_SHORING_INSTALLED)
             .barricadesInstalled(DEFAULT_BARRICADES_INSTALLED)
-            .permitToDigObtained(DEFAULT_PERMIT_TO_DIG_OBTAINED);
+            .permitToDigObtained(DEFAULT_PERMIT_TO_DIG_OBTAINED)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -140,7 +157,11 @@ class ExcavationPermitResourceIT {
             .shoringRequired(UPDATED_SHORING_REQUIRED)
             .shoringInstalled(UPDATED_SHORING_INSTALLED)
             .barricadesInstalled(UPDATED_BARRICADES_INSTALLED)
-            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED);
+            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -346,7 +367,11 @@ class ExcavationPermitResourceIT {
             .andExpect(jsonPath("$.[*].shoringRequired").value(hasItem(DEFAULT_SHORING_REQUIRED)))
             .andExpect(jsonPath("$.[*].shoringInstalled").value(hasItem(DEFAULT_SHORING_INSTALLED)))
             .andExpect(jsonPath("$.[*].barricadesInstalled").value(hasItem(DEFAULT_BARRICADES_INSTALLED)))
-            .andExpect(jsonPath("$.[*].permitToDigObtained").value(hasItem(DEFAULT_PERMIT_TO_DIG_OBTAINED)));
+            .andExpect(jsonPath("$.[*].permitToDigObtained").value(hasItem(DEFAULT_PERMIT_TO_DIG_OBTAINED)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -384,7 +409,11 @@ class ExcavationPermitResourceIT {
             .andExpect(jsonPath("$.shoringRequired").value(DEFAULT_SHORING_REQUIRED))
             .andExpect(jsonPath("$.shoringInstalled").value(DEFAULT_SHORING_INSTALLED))
             .andExpect(jsonPath("$.barricadesInstalled").value(DEFAULT_BARRICADES_INSTALLED))
-            .andExpect(jsonPath("$.permitToDigObtained").value(DEFAULT_PERMIT_TO_DIG_OBTAINED));
+            .andExpect(jsonPath("$.permitToDigObtained").value(DEFAULT_PERMIT_TO_DIG_OBTAINED))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -413,7 +442,11 @@ class ExcavationPermitResourceIT {
             .shoringRequired(UPDATED_SHORING_REQUIRED)
             .shoringInstalled(UPDATED_SHORING_INSTALLED)
             .barricadesInstalled(UPDATED_BARRICADES_INSTALLED)
-            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED);
+            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ExcavationPermitDTO excavationPermitDTO = excavationPermitMapper.toDto(updatedExcavationPermit);
 
         restExcavationPermitMockMvc
@@ -507,7 +540,9 @@ class ExcavationPermitResourceIT {
             .soilType(UPDATED_SOIL_TYPE)
             .undergroundUtilitiesLocated(UPDATED_UNDERGROUND_UTILITIES_LOCATED)
             .shoringInstalled(UPDATED_SHORING_INSTALLED)
-            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED);
+            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restExcavationPermitMockMvc
             .perform(
@@ -545,7 +580,11 @@ class ExcavationPermitResourceIT {
             .shoringRequired(UPDATED_SHORING_REQUIRED)
             .shoringInstalled(UPDATED_SHORING_INSTALLED)
             .barricadesInstalled(UPDATED_BARRICADES_INSTALLED)
-            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED);
+            .permitToDigObtained(UPDATED_PERMIT_TO_DIG_OBTAINED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restExcavationPermitMockMvc
             .perform(

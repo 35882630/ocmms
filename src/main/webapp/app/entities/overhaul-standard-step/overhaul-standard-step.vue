@@ -53,6 +53,18 @@
               <span>{{ t$('ocmmsApp.overhaulStandardStep.estimatedDurationHours') }}</span>
             </th>
             <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandardStep.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandardStep.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandardStep.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.overhaulStandardStep.lastModifiedDate') }}</span>
+            </th>
+            <th scope="col">
               <span>{{ t$('ocmmsApp.overhaulStandardStep.standard') }}</span>
             </th>
             <th scope="col"></th>
@@ -72,6 +84,10 @@
             <td>{{ overhaulStandardStep.acceptanceCriteria }}</td>
             <td>{{ overhaulStandardStep.mandatory }}</td>
             <td>{{ overhaulStandardStep.estimatedDurationHours }}</td>
+            <td>{{ overhaulStandardStep.createdBy }}</td>
+            <td>{{ formatDateShort(overhaulStandardStep.createdDate) || '' }}</td>
+            <td>{{ overhaulStandardStep.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(overhaulStandardStep.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="overhaulStandardStep.standard">
                 <router-link :to="{ name: 'OverhaulStandardView', params: { overhaulStandardId: overhaulStandardStep.standard.id } }">{{

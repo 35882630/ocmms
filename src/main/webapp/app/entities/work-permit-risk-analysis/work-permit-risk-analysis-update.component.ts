@@ -47,6 +47,8 @@ export default defineComponent({
       try {
         const res = await workPermitRiskAnalysisService().find(workPermitRiskAnalysisId);
         res.reviewedAt = new Date(res.reviewedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workPermitRiskAnalysis.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -105,6 +107,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       reviewedAt: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

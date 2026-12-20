@@ -19,6 +19,10 @@ export interface IProject {
   approvedBudget?: number | null;
   forecastCost?: number | null;
   actualCost?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   manager?: IOrganizationMember;
   sponsor?: IOrganizationMember | null;
   customer?: IOrganization | null;
@@ -40,6 +44,10 @@ export class Project implements IProject {
     public approvedBudget?: number | null,
     public forecastCost?: number | null,
     public actualCost?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public manager?: IOrganizationMember,
     public sponsor?: IOrganizationMember | null,
     public customer?: IOrganization | null,

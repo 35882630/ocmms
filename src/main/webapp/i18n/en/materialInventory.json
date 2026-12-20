@@ -18,11 +18,7 @@
         "title": "Material Inventory"
       },
       "id": "ID",
-      "totalInstocked": "Total Instocked",
-      "currentStock": "Current Stock",
       "availableStock": "Available Stock",
-      "minStock": "Min Stock",
-      "maxStock": "Max Stock",
       "reorderStock": "Reorder Stock",
       "shelfLifeDay": "Shelf Life Day",
       "useLife": "Use Life",
@@ -33,11 +29,12 @@
       "longDescription": "Long Description",
       "hazardousMaterial": "Hazardous Material",
       "instockRequirement": "Instock Requirement",
-      "totalOutstocked": "Total Outstocked",
-      "avgUnitPrice": "Avg Unit Price",
       "safetyStock": "Safety Stock",
-      "onOrderQuantity": "On Order Quantity",
-      "toOrderQuantity": "To Order Quantity",
+      "materialStatus": "Material Status",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "owner": "Owner",
       "abcIndicator": "Abc Indicator",
       "unitOfMeasure": "Unit Of Measure",
@@ -45,7 +42,8 @@
       "materialDiscipline": "Material Discipline",
       "materialCategory": "Material Category",
       "instockType": "Instock Type",
-      "unspscCode": "Unspsc Code"
+      "unspscCode": "Unspsc Code",
+      "materialInstock": "Material Instock"
     }
   }
 }

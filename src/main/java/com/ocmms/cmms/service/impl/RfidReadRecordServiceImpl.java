@@ -43,6 +43,7 @@ public class RfidReadRecordServiceImpl implements RfidReadRecordService {
     public RfidReadRecordDTO update(RfidReadRecordDTO rfidReadRecordDTO) {
         LOG.debug("Request to update RfidReadRecord : {}", rfidReadRecordDTO);
         RfidReadRecord rfidReadRecord = rfidReadRecordMapper.toEntity(rfidReadRecordDTO);
+        rfidReadRecord.setIsPersisted();
         rfidReadRecord = rfidReadRecordRepository.save(rfidReadRecord);
         return rfidReadRecordMapper.toDto(rfidReadRecord);
     }

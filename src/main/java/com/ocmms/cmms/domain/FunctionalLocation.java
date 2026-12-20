@@ -4,8 +4,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A FunctionalLocation.
@@ -13,8 +17,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "functional_location")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class FunctionalLocation implements Serializable {
+public class FunctionalLocation extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -36,10 +41,27 @@ public class FunctionalLocation implements Serializable {
     @Column(name = "memo")
     private String memo;
 
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private AbcIndicator abcIndicator;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "parentOrganization", "childOrganizationses" }, allowSetters = true)
     private Organization organization;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -56,10 +78,27 @@ public class FunctionalLocation implements Serializable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(
-        value = { "abcIndicator", "organization", "plantSection", "plantLocation", "owner", "parentLocation" },
+        value = { "abcIndicator", "organization", "plantSection", "plantLocation", "owner", "parentLocation", "workTasks" },
         allowSetters = true
     )
     private FunctionalLocation parentLocation;
+
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "functionalLocations")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(
+        value = {
+            "observationHazardous",
+            "workTaskPriority",
+            "owner",
+            "observationStatus",
+            "approver",
+            "functionalLocations",
+            "equipments",
+            "workTaskCategorieses",
+        },
+        allowSetters = true
+    )
+    private Set<WorkTask> workTasks = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -126,6 +165,76 @@ public class FunctionalLocation implements Serializable {
 
     public void setMemo(String memo) {
         this.memo = memo;
+    }
+
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public FunctionalLocation createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public FunctionalLocation createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public FunctionalLocation lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public FunctionalLocation lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public FunctionalLocation setIsPersisted() {
+        this.isPersisted = true;
+        return this;
     }
 
     public AbcIndicator getAbcIndicator() {
@@ -206,6 +315,37 @@ public class FunctionalLocation implements Serializable {
         return this;
     }
 
+    public Set<WorkTask> getWorkTasks() {
+        return this.workTasks;
+    }
+
+    public void setWorkTasks(Set<WorkTask> workTasks) {
+        if (this.workTasks != null) {
+            this.workTasks.forEach(i -> i.removeFunctionalLocation(this));
+        }
+        if (workTasks != null) {
+            workTasks.forEach(i -> i.addFunctionalLocation(this));
+        }
+        this.workTasks = workTasks;
+    }
+
+    public FunctionalLocation workTasks(Set<WorkTask> workTasks) {
+        this.setWorkTasks(workTasks);
+        return this;
+    }
+
+    public FunctionalLocation addWorkTask(WorkTask workTask) {
+        this.workTasks.add(workTask);
+        workTask.getFunctionalLocations().add(this);
+        return this;
+    }
+
+    public FunctionalLocation removeWorkTask(WorkTask workTask) {
+        this.workTasks.remove(workTask);
+        workTask.getFunctionalLocations().remove(this);
+        return this;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -234,6 +374,10 @@ public class FunctionalLocation implements Serializable {
             ", tag='" + getTag() + "'" +
             ", description='" + getDescription() + "'" +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

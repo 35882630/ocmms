@@ -19,6 +19,7 @@ import com.ocmms.cmms.service.LotoHazardousPointService;
 import com.ocmms.cmms.service.dto.LotoHazardousPointDTO;
 import com.ocmms.cmms.service.mapper.LotoHazardousPointMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -75,6 +76,18 @@ class LotoHazardousPointResourceIT {
     private static final Long UPDATED_VERSION = 2L;
     private static final Long SMALLER_VERSION = 1L - 1L;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/loto-hazardous-points";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -122,7 +135,11 @@ class LotoHazardousPointResourceIT {
             .energyDimension(DEFAULT_ENERGY_DIMENSION)
             .energyRelease(DEFAULT_ENERGY_RELEASE)
             .status(DEFAULT_STATUS)
-            .version(DEFAULT_VERSION);
+            .version(DEFAULT_VERSION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -141,7 +158,11 @@ class LotoHazardousPointResourceIT {
             .energyDimension(UPDATED_ENERGY_DIMENSION)
             .energyRelease(UPDATED_ENERGY_RELEASE)
             .status(UPDATED_STATUS)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -222,7 +243,11 @@ class LotoHazardousPointResourceIT {
             .andExpect(jsonPath("$.[*].energyDimension").value(hasItem(DEFAULT_ENERGY_DIMENSION)))
             .andExpect(jsonPath("$.[*].energyRelease").value(hasItem(DEFAULT_ENERGY_RELEASE)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())));
+            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -262,7 +287,11 @@ class LotoHazardousPointResourceIT {
             .andExpect(jsonPath("$.energyDimension").value(DEFAULT_ENERGY_DIMENSION))
             .andExpect(jsonPath("$.energyRelease").value(DEFAULT_ENERGY_RELEASE))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
-            .andExpect(jsonPath("$.version").value(DEFAULT_VERSION.intValue()));
+            .andExpect(jsonPath("$.version").value(DEFAULT_VERSION.intValue()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -771,6 +800,193 @@ class LotoHazardousPointResourceIT {
 
     @Test
     @Transactional
+    void getAllLotoHazardousPointsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdBy equals to
+        defaultLotoHazardousPointFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdBy in
+        defaultLotoHazardousPointFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdBy is not null
+        defaultLotoHazardousPointFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdBy contains
+        defaultLotoHazardousPointFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdBy does not contain
+        defaultLotoHazardousPointFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdDate equals to
+        defaultLotoHazardousPointFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdDate in
+        defaultLotoHazardousPointFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where createdDate is not null
+        defaultLotoHazardousPointFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedBy equals to
+        defaultLotoHazardousPointFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedBy in
+        defaultLotoHazardousPointFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedBy is not null
+        defaultLotoHazardousPointFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedBy contains
+        defaultLotoHazardousPointFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedBy does not contain
+        defaultLotoHazardousPointFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedDate equals to
+        defaultLotoHazardousPointFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedDate in
+        defaultLotoHazardousPointFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoHazardousPointsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoHazardousPoint = lotoHazardousPointRepository.saveAndFlush(lotoHazardousPoint);
+
+        // Get all the lotoHazardousPointList where lastModifiedDate is not null
+        defaultLotoHazardousPointFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllLotoHazardousPointsByLotoPotentialHazardousIsEqualToSomething() throws Exception {
         LotoPotentialHazardous lotoPotentialHazardous;
         if (TestUtil.findAll(em, LotoPotentialHazardous.class).isEmpty()) {
@@ -901,7 +1117,11 @@ class LotoHazardousPointResourceIT {
             .andExpect(jsonPath("$.[*].energyDimension").value(hasItem(DEFAULT_ENERGY_DIMENSION)))
             .andExpect(jsonPath("$.[*].energyRelease").value(hasItem(DEFAULT_ENERGY_RELEASE)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
-            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())));
+            .andExpect(jsonPath("$.[*].version").value(hasItem(DEFAULT_VERSION.intValue())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restLotoHazardousPointMockMvc
@@ -958,7 +1178,11 @@ class LotoHazardousPointResourceIT {
             .energyDimension(UPDATED_ENERGY_DIMENSION)
             .energyRelease(UPDATED_ENERGY_RELEASE)
             .status(UPDATED_STATUS)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         LotoHazardousPointDTO lotoHazardousPointDTO = lotoHazardousPointMapper.toDto(updatedLotoHazardousPoint);
 
         restLotoHazardousPointMockMvc
@@ -1053,7 +1277,8 @@ class LotoHazardousPointResourceIT {
             .note(UPDATED_NOTE)
             .energyRelease(UPDATED_ENERGY_RELEASE)
             .status(UPDATED_STATUS)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restLotoHazardousPointMockMvc
             .perform(
@@ -1093,7 +1318,11 @@ class LotoHazardousPointResourceIT {
             .energyDimension(UPDATED_ENERGY_DIMENSION)
             .energyRelease(UPDATED_ENERGY_RELEASE)
             .status(UPDATED_STATUS)
-            .version(UPDATED_VERSION);
+            .version(UPDATED_VERSION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLotoHazardousPointMockMvc
             .perform(

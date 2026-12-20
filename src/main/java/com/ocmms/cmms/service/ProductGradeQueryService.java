@@ -85,6 +85,10 @@ public class ProductGradeQueryService extends QueryService<ProductGrade> {
                     buildRangeSpecification(criteria.getDataRecordTime(), ProductGrade_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), ProductGrade_.resultValue),
                     buildStringSpecification(criteria.getMemo(), ProductGrade_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProductGrade_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProductGrade_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProductGrade_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProductGrade_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(ProductGrade_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(ProductGrade_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

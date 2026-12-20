@@ -76,6 +76,10 @@ class RegulatoryTypeCriteriaTest {
         regulatoryTypeCriteria.description();
         regulatoryTypeCriteria.root();
         regulatoryTypeCriteria.memo();
+        regulatoryTypeCriteria.createdBy();
+        regulatoryTypeCriteria.createdDate();
+        regulatoryTypeCriteria.lastModifiedBy();
+        regulatoryTypeCriteria.lastModifiedDate();
         regulatoryTypeCriteria.parentTypeId();
         regulatoryTypeCriteria.distinct();
     }
@@ -88,6 +92,10 @@ class RegulatoryTypeCriteriaTest {
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getRoot()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getParentTypeId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -105,6 +113,10 @@ class RegulatoryTypeCriteriaTest {
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getRoot(), copy.getRoot()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getParentTypeId(), copy.getParentTypeId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

@@ -76,6 +76,10 @@ class WorkTaskPriorityCriteriaTest {
         workTaskPriorityCriteria.schedule();
         workTaskPriorityCriteria.complete();
         workTaskPriorityCriteria.description();
+        workTaskPriorityCriteria.createdBy();
+        workTaskPriorityCriteria.createdDate();
+        workTaskPriorityCriteria.lastModifiedBy();
+        workTaskPriorityCriteria.lastModifiedDate();
         workTaskPriorityCriteria.distinct();
     }
 
@@ -87,6 +91,10 @@ class WorkTaskPriorityCriteriaTest {
                 condition.apply(criteria.getSchedule()) &&
                 condition.apply(criteria.getComplete()) &&
                 condition.apply(criteria.getDescription()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -103,6 +111,10 @@ class WorkTaskPriorityCriteriaTest {
                 condition.apply(criteria.getSchedule(), copy.getSchedule()) &&
                 condition.apply(criteria.getComplete(), copy.getComplete()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

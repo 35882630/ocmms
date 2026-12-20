@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ILowTemperatureWorkPermit } from '@/shared/model/low-temperature-work-permit.model';
 
 import LowTemperatureWorkPermitService from './low-temperature-work-permit.service';
@@ -10,6 +11,7 @@ import LowTemperatureWorkPermitService from './low-temperature-work-permit.servi
 export default defineComponent({
   name: 'LowTemperatureWorkPermitDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const lowTemperatureWorkPermitService = inject('lowTemperatureWorkPermitService', () => new LowTemperatureWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       lowTemperatureWorkPermit,
 
       previousState,

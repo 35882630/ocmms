@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "dashboardCarousel": {
+      "home": {
+        "title": "Dashboard Carousels",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Dashboard Carousel",
+        "createOrEditLabel": "创建或编辑 Dashboard Carousel",
+        "notFound": "No Dashboard Carousels found"
+      },
+      "created": "Dashboard Carousel { param } 创建成功",
+      "updated": "Dashboard Carousel { param } 更新成功",
+      "deleted": "Dashboard Carousel { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Dashboard Carousel { id } 吗？"
+      },
+      "detail": {
+        "title": "Dashboard Carousel"
+      },
+      "id": "ID",
+      "intervalSeconds": "Interval Seconds",
+      "itemOrder": "Item Order",
+      "route": "Route",
+      "cronExpression": "Cron Expression",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

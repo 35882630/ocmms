@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261212141000-material-stock-menu" author="copilot">
+        <sql>INSERT INTO entity_menu (path,subgroup_id,label_key,authorities,display_order,new_window,active,created_by)
+            SELECT '/material-stock', s.id, 'global.menu.entities.materialStock', 'ROLE_USER', 25, false, true, 'system'
+            FROM entity_menu_subgroup s
+            WHERE s.code='stock' AND NOT EXISTS (SELECT 1 FROM entity_menu m WHERE m.path='/material-stock')</sql>
+    </changeSet>
+</databaseChangeLog>

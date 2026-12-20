@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IWorkAtHeightPermit, WorkAtHeightPermit } from '@/shared/model/work-at-height-permit.model';
 import { type IWorkPermit } from '@/shared/model/work-permit.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveWorkAtHeightPermit = async workAtHeightPermitId => {
       try {
         const res = await workAtHeightPermitService().find(workAtHeightPermitId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workAtHeightPermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -75,6 +77,10 @@ export default defineComponent({
       rescuePlan: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -91,6 +97,7 @@ export default defineComponent({
       currentLanguage,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: workAtHeightPermit }),
       t$,
     };
   },

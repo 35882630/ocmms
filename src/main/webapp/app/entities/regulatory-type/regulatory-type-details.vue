@@ -31,6 +31,30 @@
             <span>{{ regulatoryType.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.regulatoryType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ regulatoryType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.regulatoryType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="regulatoryType.createdDate">{{ formatDateLong(regulatoryType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.regulatoryType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ regulatoryType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.regulatoryType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="regulatoryType.lastModifiedDate">{{ formatDateLong(regulatoryType.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.regulatoryType.parentType') }}</span>
           </dt>
           <dd>

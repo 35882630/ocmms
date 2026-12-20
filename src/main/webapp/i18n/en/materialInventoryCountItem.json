@@ -1,0 +1,53 @@
+{
+  "ocmmsApp": {
+    "materialInventoryCountItem": {
+      "home": {
+        "title": "Material Inventory Count Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Inventory Count Item",
+        "createOrEditLabel": "Create or edit a Material Inventory Count Item",
+        "notFound": "No Material Inventory Count Items found"
+      },
+      "created": "A new Material Inventory Count Item is created with identifier { param }",
+      "updated": "A Material Inventory Count Item is updated with identifier { param }",
+      "deleted": "A Material Inventory Count Item is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Inventory Count Item { id }?"
+      },
+      "detail": {
+        "title": "Material Inventory Count Item"
+      },
+      "id": "ID",
+      "lineNumber": "Line Number",
+      "resultStatus": "Result Status",
+      "inventoryMethod": "Inventory Method",
+      "expectedDepartment": "Expected Department",
+      "actualDepartment": "Actual Department",
+      "expectedLocation": "Expected Location",
+      "actualLocation": "Actual Location",
+      "expectedRoom": "Expected Room",
+      "actualRoom": "Actual Room",
+      "expectedCustodian": "Expected Custodian",
+      "actualCustodian": "Actual Custodian",
+      "expectedMaterialStatus": "Expected Material Status",
+      "observedMaterialCode": "Observed Material Code",
+      "observedDescription": "Observed Description",
+      "observedSerialNumber": "Observed Serial Number",
+      "observedCondition": "Observed Condition",
+      "locationMatches": "Location Matches",
+      "custodianMatches": "Custodian Matches",
+      "conditionMatches": "Condition Matches",
+      "tagVerified": "Tag Verified",
+      "countedAt": "Counted At",
+      "notes": "Notes",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "materialInventoryCount": "Material Inventory Count",
+      "materialInventory": "Material Inventory",
+      "countedBy": "Counted By",
+      "confirmedBy": "Confirmed By"
+    }
+  }
+}

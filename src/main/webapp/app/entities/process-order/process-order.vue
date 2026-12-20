@@ -80,13 +80,29 @@
               <span>{{ t$('ocmmsApp.processOrder.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.processOrder.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.processOrder.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.processOrder.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.processOrder.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('unitOfMeasure.measurement')">
               <span>{{ t$('ocmmsApp.processOrder.unitOfMeasure') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="unitOfMeasure.measurement"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('customer.description')">
+            <th scope="col" @click="changeOrder('customer.orgName')">
               <span>{{ t$('ocmmsApp.processOrder.customer') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="customer.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="customer.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('productLabelTemplate.code')">
               <span>{{ t$('ocmmsApp.processOrder.productLabelTemplate') }}</span>
@@ -114,6 +130,10 @@
             <td>{{ processOrder.quantity }}</td>
             <td>{{ processOrder.trademark }}</td>
             <td>{{ processOrder.memo }}</td>
+            <td>{{ processOrder.createdBy }}</td>
+            <td>{{ formatDateShort(processOrder.createdDate) || '' }}</td>
+            <td>{{ processOrder.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(processOrder.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="processOrder.unitOfMeasure">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: processOrder.unitOfMeasure.id } }">{{
@@ -124,7 +144,7 @@
             <td>
               <div v-if="processOrder.customer">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: processOrder.customer.id } }">{{
-                  processOrder.customer.description
+                  processOrder.customer.orgName
                 }}</router-link>
               </div>
             </td>

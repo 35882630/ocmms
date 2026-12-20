@@ -22,6 +22,10 @@
       "parameters": "Parameters",
       "title": "Title",
       "entityName": "Entity Name",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "reportTemplate": "Report Template"
     }
   }

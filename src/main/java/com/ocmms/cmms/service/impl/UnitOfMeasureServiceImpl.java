@@ -41,6 +41,7 @@ public class UnitOfMeasureServiceImpl implements UnitOfMeasureService {
     public UnitOfMeasureDTO update(UnitOfMeasureDTO unitOfMeasureDTO) {
         LOG.debug("Request to update UnitOfMeasure : {}", unitOfMeasureDTO);
         UnitOfMeasure unitOfMeasure = unitOfMeasureMapper.toEntity(unitOfMeasureDTO);
+        unitOfMeasure.setIsPersisted();
         unitOfMeasure = unitOfMeasureRepository.save(unitOfMeasure);
         return unitOfMeasureMapper.toDto(unitOfMeasure);
     }

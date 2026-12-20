@@ -25,6 +25,10 @@
       "absenceOfVoltageVerified": "Absence Of Voltage Verified",
       "groundingApplied": "Grounding Applied",
       "arcFlashPpeAvailable": "Arc Flash Ppe Available",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

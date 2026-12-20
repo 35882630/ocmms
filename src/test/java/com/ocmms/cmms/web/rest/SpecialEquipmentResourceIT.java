@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.SpecialEquipmentRepository;
 import com.ocmms.cmms.service.dto.SpecialEquipmentDTO;
 import com.ocmms.cmms.service.mapper.SpecialEquipmentMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -52,6 +53,18 @@ class SpecialEquipmentResourceIT {
     private static final Integer UPDATED_DES_USE_DATE = 2;
     private static final Integer SMALLER_DES_USE_DATE = 1 - 1;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/special-equipments";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -89,7 +102,11 @@ class SpecialEquipmentResourceIT {
             .buildUnitName(DEFAULT_BUILD_UNIT_NAME)
             .buildUnitUnitCode(DEFAULT_BUILD_UNIT_UNIT_CODE)
             .unitName(DEFAULT_UNIT_NAME)
-            .desUseDate(DEFAULT_DES_USE_DATE);
+            .desUseDate(DEFAULT_DES_USE_DATE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -104,7 +121,11 @@ class SpecialEquipmentResourceIT {
             .buildUnitName(UPDATED_BUILD_UNIT_NAME)
             .buildUnitUnitCode(UPDATED_BUILD_UNIT_UNIT_CODE)
             .unitName(UPDATED_UNIT_NAME)
-            .desUseDate(UPDATED_DES_USE_DATE);
+            .desUseDate(UPDATED_DES_USE_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -178,7 +199,11 @@ class SpecialEquipmentResourceIT {
             .andExpect(jsonPath("$.[*].buildUnitName").value(hasItem(DEFAULT_BUILD_UNIT_NAME)))
             .andExpect(jsonPath("$.[*].buildUnitUnitCode").value(hasItem(DEFAULT_BUILD_UNIT_UNIT_CODE)))
             .andExpect(jsonPath("$.[*].unitName").value(hasItem(DEFAULT_UNIT_NAME)))
-            .andExpect(jsonPath("$.[*].desUseDate").value(hasItem(DEFAULT_DES_USE_DATE)));
+            .andExpect(jsonPath("$.[*].desUseDate").value(hasItem(DEFAULT_DES_USE_DATE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -197,7 +222,11 @@ class SpecialEquipmentResourceIT {
             .andExpect(jsonPath("$.buildUnitName").value(DEFAULT_BUILD_UNIT_NAME))
             .andExpect(jsonPath("$.buildUnitUnitCode").value(DEFAULT_BUILD_UNIT_UNIT_CODE))
             .andExpect(jsonPath("$.unitName").value(DEFAULT_UNIT_NAME))
-            .andExpect(jsonPath("$.desUseDate").value(DEFAULT_DES_USE_DATE));
+            .andExpect(jsonPath("$.desUseDate").value(DEFAULT_DES_USE_DATE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -550,6 +579,193 @@ class SpecialEquipmentResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdBy equals to
+        defaultSpecialEquipmentFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdBy in
+        defaultSpecialEquipmentFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdBy is not null
+        defaultSpecialEquipmentFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdBy contains
+        defaultSpecialEquipmentFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdBy does not contain
+        defaultSpecialEquipmentFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdDate equals to
+        defaultSpecialEquipmentFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdDate in
+        defaultSpecialEquipmentFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where createdDate is not null
+        defaultSpecialEquipmentFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedBy equals to
+        defaultSpecialEquipmentFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedBy in
+        defaultSpecialEquipmentFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedBy is not null
+        defaultSpecialEquipmentFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedBy contains
+        defaultSpecialEquipmentFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedBy does not contain
+        defaultSpecialEquipmentFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedDate equals to
+        defaultSpecialEquipmentFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedDate in
+        defaultSpecialEquipmentFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllSpecialEquipmentsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedSpecialEquipment = specialEquipmentRepository.saveAndFlush(specialEquipment);
+
+        // Get all the specialEquipmentList where lastModifiedDate is not null
+        defaultSpecialEquipmentFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultSpecialEquipmentFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultSpecialEquipmentShouldBeFound(shouldBeFound);
         defaultSpecialEquipmentShouldNotBeFound(shouldNotBeFound);
@@ -568,7 +784,11 @@ class SpecialEquipmentResourceIT {
             .andExpect(jsonPath("$.[*].buildUnitName").value(hasItem(DEFAULT_BUILD_UNIT_NAME)))
             .andExpect(jsonPath("$.[*].buildUnitUnitCode").value(hasItem(DEFAULT_BUILD_UNIT_UNIT_CODE)))
             .andExpect(jsonPath("$.[*].unitName").value(hasItem(DEFAULT_UNIT_NAME)))
-            .andExpect(jsonPath("$.[*].desUseDate").value(hasItem(DEFAULT_DES_USE_DATE)));
+            .andExpect(jsonPath("$.[*].desUseDate").value(hasItem(DEFAULT_DES_USE_DATE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restSpecialEquipmentMockMvc
@@ -621,7 +841,11 @@ class SpecialEquipmentResourceIT {
             .buildUnitName(UPDATED_BUILD_UNIT_NAME)
             .buildUnitUnitCode(UPDATED_BUILD_UNIT_UNIT_CODE)
             .unitName(UPDATED_UNIT_NAME)
-            .desUseDate(UPDATED_DES_USE_DATE);
+            .desUseDate(UPDATED_DES_USE_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SpecialEquipmentDTO specialEquipmentDTO = specialEquipmentMapper.toDto(updatedSpecialEquipment);
 
         restSpecialEquipmentMockMvc
@@ -711,7 +935,10 @@ class SpecialEquipmentResourceIT {
         SpecialEquipment partialUpdatedSpecialEquipment = new SpecialEquipment();
         partialUpdatedSpecialEquipment.setId(specialEquipment.getId());
 
-        partialUpdatedSpecialEquipment.buildUnitName(UPDATED_BUILD_UNIT_NAME);
+        partialUpdatedSpecialEquipment
+            .buildUnitName(UPDATED_BUILD_UNIT_NAME)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restSpecialEquipmentMockMvc
             .perform(
@@ -747,7 +974,11 @@ class SpecialEquipmentResourceIT {
             .buildUnitName(UPDATED_BUILD_UNIT_NAME)
             .buildUnitUnitCode(UPDATED_BUILD_UNIT_UNIT_CODE)
             .unitName(UPDATED_UNIT_NAME)
-            .desUseDate(UPDATED_DES_USE_DATE);
+            .desUseDate(UPDATED_DES_USE_DATE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSpecialEquipmentMockMvc
             .perform(

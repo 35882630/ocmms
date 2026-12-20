@@ -4,11 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A WorkTask.
@@ -16,8 +18,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "work_task")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class WorkTask implements Serializable {
+public class WorkTask extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -42,18 +45,60 @@ public class WorkTask implements Serializable {
     @Column(name = "actual_completion_date")
     private ZonedDateTime actualCompletionDate;
 
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "submitter", "owner", "functionalLocation", "equipment", "abcIndicator" }, allowSetters = true)
     private ObservationHazardous observationHazardous;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(
-        value = { "abcIndicator", "organization", "plantSection", "plantLocation", "owner", "parentLocation" },
-        allowSetters = true
-    )
-    private FunctionalLocation functionalLocation;
+    private WorkTaskPriority workTaskPriority;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "user", "organization" }, allowSetters = true)
+    private OrganizationMember owner;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private ObservationStatus observationStatus;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "user", "organization" }, allowSetters = true)
+    private OrganizationMember approver;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "rel_work_task__functional_location",
+        joinColumns = @JoinColumn(name = "work_task_id"),
+        inverseJoinColumns = @JoinColumn(name = "functional_location_id")
+    )
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(
+        value = { "abcIndicator", "organization", "plantSection", "plantLocation", "owner", "parentLocation", "workTasks" },
+        allowSetters = true
+    )
+    private Set<FunctionalLocation> functionalLocations = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "rel_work_task__equipment",
+        joinColumns = @JoinColumn(name = "work_task_id"),
+        inverseJoinColumns = @JoinColumn(name = "equipment_id")
+    )
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(
         value = {
             "manufacturer",
@@ -69,24 +114,11 @@ public class WorkTask implements Serializable {
             "owner",
             "fixedAsset",
             "materialInventory",
+            "workTasks",
         },
         allowSetters = true
     )
-    private Equipment equipment;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    private WorkTaskPriority workTaskPriority;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "user", "organization" }, allowSetters = true)
-    private OrganizationMember owner;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    private ObservationStatus observationStatus;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "user", "organization" }, allowSetters = true)
-    private OrganizationMember approver;
+    private Set<Equipment> equipments = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -178,6 +210,76 @@ public class WorkTask implements Serializable {
         this.actualCompletionDate = actualCompletionDate;
     }
 
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public WorkTask createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public WorkTask createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public WorkTask lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public WorkTask lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public WorkTask setIsPersisted() {
+        this.isPersisted = true;
+        return this;
+    }
+
     public ObservationHazardous getObservationHazardous() {
         return this.observationHazardous;
     }
@@ -188,32 +290,6 @@ public class WorkTask implements Serializable {
 
     public WorkTask observationHazardous(ObservationHazardous observationHazardous) {
         this.setObservationHazardous(observationHazardous);
-        return this;
-    }
-
-    public FunctionalLocation getFunctionalLocation() {
-        return this.functionalLocation;
-    }
-
-    public void setFunctionalLocation(FunctionalLocation functionalLocation) {
-        this.functionalLocation = functionalLocation;
-    }
-
-    public WorkTask functionalLocation(FunctionalLocation functionalLocation) {
-        this.setFunctionalLocation(functionalLocation);
-        return this;
-    }
-
-    public Equipment getEquipment() {
-        return this.equipment;
-    }
-
-    public void setEquipment(Equipment equipment) {
-        this.equipment = equipment;
-    }
-
-    public WorkTask equipment(Equipment equipment) {
-        this.setEquipment(equipment);
         return this;
     }
 
@@ -269,6 +345,52 @@ public class WorkTask implements Serializable {
         return this;
     }
 
+    public Set<FunctionalLocation> getFunctionalLocations() {
+        return this.functionalLocations;
+    }
+
+    public void setFunctionalLocations(Set<FunctionalLocation> functionalLocations) {
+        this.functionalLocations = functionalLocations;
+    }
+
+    public WorkTask functionalLocations(Set<FunctionalLocation> functionalLocations) {
+        this.setFunctionalLocations(functionalLocations);
+        return this;
+    }
+
+    public WorkTask addFunctionalLocation(FunctionalLocation functionalLocation) {
+        this.functionalLocations.add(functionalLocation);
+        return this;
+    }
+
+    public WorkTask removeFunctionalLocation(FunctionalLocation functionalLocation) {
+        this.functionalLocations.remove(functionalLocation);
+        return this;
+    }
+
+    public Set<Equipment> getEquipments() {
+        return this.equipments;
+    }
+
+    public void setEquipments(Set<Equipment> equipments) {
+        this.equipments = equipments;
+    }
+
+    public WorkTask equipments(Set<Equipment> equipments) {
+        this.setEquipments(equipments);
+        return this;
+    }
+
+    public WorkTask addEquipment(Equipment equipment) {
+        this.equipments.add(equipment);
+        return this;
+    }
+
+    public WorkTask removeEquipment(Equipment equipment) {
+        this.equipments.remove(equipment);
+        return this;
+    }
+
     public Set<WorkTaskCategory> getWorkTaskCategorieses() {
         return this.workTaskCategorieses;
     }
@@ -321,6 +443,10 @@ public class WorkTask implements Serializable {
             ", memo='" + getMemo() + "'" +
             ", plannedCompletionDate='" + getPlannedCompletionDate() + "'" +
             ", actualCompletionDate='" + getActualCompletionDate() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

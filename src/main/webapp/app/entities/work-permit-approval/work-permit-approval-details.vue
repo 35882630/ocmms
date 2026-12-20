@@ -43,6 +43,30 @@
             <span v-if="workPermitApproval.decidedAt">{{ formatDateLong(workPermitApproval.decidedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workPermitApproval.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermitApproval.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitApproval.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermitApproval.createdDate">{{ formatDateLong(workPermitApproval.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitApproval.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermitApproval.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitApproval.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermitApproval.lastModifiedDate">{{ formatDateLong(workPermitApproval.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workPermitApproval.workPermit') }}</span>
           </dt>
           <dd>

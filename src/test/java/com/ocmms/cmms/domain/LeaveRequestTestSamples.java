@@ -15,7 +15,9 @@ public class LeaveRequestTestSamples {
             .requestCode("requestCode1")
             .description("description1")
             .attachments("attachments1")
-            .decisionComment("decisionComment1");
+            .decisionComment("decisionComment1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static LeaveRequest getLeaveRequestSample2() {
@@ -24,7 +26,9 @@ public class LeaveRequestTestSamples {
             .requestCode("requestCode2")
             .description("description2")
             .attachments("attachments2")
-            .decisionComment("decisionComment2");
+            .decisionComment("decisionComment2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static LeaveRequest getLeaveRequestRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class LeaveRequestTestSamples {
             .requestCode(UUID.randomUUID().toString())
             .description(UUID.randomUUID().toString())
             .attachments(UUID.randomUUID().toString())
-            .decisionComment(UUID.randomUUID().toString());
+            .decisionComment(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

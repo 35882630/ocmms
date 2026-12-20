@@ -16,7 +16,7 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface ProcessOrderMapper extends EntityMapper<ProcessOrderDTO, ProcessOrder> {
     @Mapping(target = "unitOfMeasure", source = "unitOfMeasure", qualifiedByName = "unitOfMeasureMeasurement")
-    @Mapping(target = "customer", source = "customer", qualifiedByName = "organizationDescription")
+    @Mapping(target = "customer", source = "customer", qualifiedByName = "organizationOrgName")
     @Mapping(target = "productLabelTemplate", source = "productLabelTemplate", qualifiedByName = "productLabelTemplateCode")
     ProcessOrderDTO toDto(ProcessOrder s);
 
@@ -26,11 +26,11 @@ public interface ProcessOrderMapper extends EntityMapper<ProcessOrderDTO, Proces
     @Mapping(target = "measurement", source = "measurement")
     UnitOfMeasureDTO toDtoUnitOfMeasureMeasurement(UnitOfMeasure unitOfMeasure);
 
-    @Named("organizationDescription")
+    @Named("organizationOrgName")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
-    @Mapping(target = "description", source = "description")
-    OrganizationDTO toDtoOrganizationDescription(Organization organization);
+    @Mapping(target = "orgName", source = "orgName")
+    OrganizationDTO toDtoOrganizationOrgName(Organization organization);
 
     @Named("productLabelTemplateCode")
     @BeanMapping(ignoreByDefault = true)

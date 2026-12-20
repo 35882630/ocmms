@@ -56,6 +56,18 @@ class DocumentAccessResourceIT {
     private static final ZonedDateTime DEFAULT_GRANTED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
     private static final ZonedDateTime UPDATED_GRANTED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1796202572775L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/document-accesses";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -94,7 +106,13 @@ class DocumentAccessResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static DocumentAccess createEntity(EntityManager em) {
-        DocumentAccess documentAccess = new DocumentAccess().permission(DEFAULT_PERMISSION).grantedAt(DEFAULT_GRANTED_AT);
+        DocumentAccess documentAccess = new DocumentAccess()
+            .permission(DEFAULT_PERMISSION)
+            .grantedAt(DEFAULT_GRANTED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         Document document;
         if (TestUtil.findAll(em, Document.class).isEmpty()) {
@@ -125,7 +143,13 @@ class DocumentAccessResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static DocumentAccess createUpdatedEntity(EntityManager em) {
-        DocumentAccess updatedDocumentAccess = new DocumentAccess().permission(UPDATED_PERMISSION).grantedAt(UPDATED_GRANTED_AT);
+        DocumentAccess updatedDocumentAccess = new DocumentAccess()
+            .permission(UPDATED_PERMISSION)
+            .grantedAt(UPDATED_GRANTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         Document document;
         if (TestUtil.findAll(em, Document.class).isEmpty()) {
@@ -251,7 +275,11 @@ class DocumentAccessResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(documentAccess.getId().intValue())))
             .andExpect(jsonPath("$.[*].permission").value(hasItem(DEFAULT_PERMISSION.toString())))
-            .andExpect(jsonPath("$.[*].grantedAt").value(hasItem(sameInstant(DEFAULT_GRANTED_AT))));
+            .andExpect(jsonPath("$.[*].grantedAt").value(hasItem(sameInstant(DEFAULT_GRANTED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -284,7 +312,11 @@ class DocumentAccessResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(documentAccess.getId().intValue()))
             .andExpect(jsonPath("$.permission").value(DEFAULT_PERMISSION.toString()))
-            .andExpect(jsonPath("$.grantedAt").value(sameInstant(DEFAULT_GRANTED_AT)));
+            .andExpect(jsonPath("$.grantedAt").value(sameInstant(DEFAULT_GRANTED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -306,7 +338,13 @@ class DocumentAccessResourceIT {
         DocumentAccess updatedDocumentAccess = documentAccessRepository.findById(documentAccess.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedDocumentAccess are not directly saved in db
         em.detach(updatedDocumentAccess);
-        updatedDocumentAccess.permission(UPDATED_PERMISSION).grantedAt(UPDATED_GRANTED_AT);
+        updatedDocumentAccess
+            .permission(UPDATED_PERMISSION)
+            .grantedAt(UPDATED_GRANTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         DocumentAccessDTO documentAccessDTO = documentAccessMapper.toDto(updatedDocumentAccess);
 
         restDocumentAccessMockMvc
@@ -396,7 +434,10 @@ class DocumentAccessResourceIT {
         DocumentAccess partialUpdatedDocumentAccess = new DocumentAccess();
         partialUpdatedDocumentAccess.setId(documentAccess.getId());
 
-        partialUpdatedDocumentAccess.grantedAt(UPDATED_GRANTED_AT);
+        partialUpdatedDocumentAccess
+            .grantedAt(UPDATED_GRANTED_AT)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDocumentAccessMockMvc
             .perform(
@@ -427,7 +468,13 @@ class DocumentAccessResourceIT {
         DocumentAccess partialUpdatedDocumentAccess = new DocumentAccess();
         partialUpdatedDocumentAccess.setId(documentAccess.getId());
 
-        partialUpdatedDocumentAccess.permission(UPDATED_PERMISSION).grantedAt(UPDATED_GRANTED_AT);
+        partialUpdatedDocumentAccess
+            .permission(UPDATED_PERMISSION)
+            .grantedAt(UPDATED_GRANTED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restDocumentAccessMockMvc
             .perform(

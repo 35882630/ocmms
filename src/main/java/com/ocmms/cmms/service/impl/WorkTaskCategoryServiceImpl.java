@@ -44,6 +44,7 @@ public class WorkTaskCategoryServiceImpl implements WorkTaskCategoryService {
     public WorkTaskCategoryDTO update(WorkTaskCategoryDTO workTaskCategoryDTO) {
         LOG.debug("Request to update WorkTaskCategory : {}", workTaskCategoryDTO);
         WorkTaskCategory workTaskCategory = workTaskCategoryMapper.toEntity(workTaskCategoryDTO);
+        workTaskCategory.setIsPersisted();
         workTaskCategory = workTaskCategoryRepository.save(workTaskCategory);
         return workTaskCategoryMapper.toDto(workTaskCategory);
     }

@@ -80,6 +80,22 @@
               <span>{{ t$('ocmmsApp.solarGenerationHistory.faultCount') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="faultCount"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.solarGenerationHistory.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.solarGenerationHistory.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.solarGenerationHistory.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.solarGenerationHistory.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('inverter.inverterCode')">
               <span>{{ t$('ocmmsApp.solarGenerationHistory.inverter') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="inverter.inverterCode"></jhi-sort-indicator>
@@ -105,6 +121,10 @@
             <td>{{ solarGenerationHistory.performanceRatioPct }}</td>
             <td>{{ solarGenerationHistory.availabilityPct }}</td>
             <td>{{ solarGenerationHistory.faultCount }}</td>
+            <td>{{ solarGenerationHistory.createdBy }}</td>
+            <td>{{ formatDateShort(solarGenerationHistory.createdDate) || '' }}</td>
+            <td>{{ solarGenerationHistory.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(solarGenerationHistory.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="solarGenerationHistory.inverter">
                 <router-link :to="{ name: 'SolarInverterView', params: { solarInverterId: solarGenerationHistory.inverter.id } }">{{

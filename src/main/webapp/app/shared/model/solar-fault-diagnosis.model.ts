@@ -20,6 +20,10 @@ export interface ISolarFaultDiagnosis {
   summary?: string;
   recommendation?: string | null;
   evidence?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   inverter?: ISolarInverter;
   dcArray?: ISolarDcArray | null;
 }
@@ -42,6 +46,10 @@ export class SolarFaultDiagnosis implements ISolarFaultDiagnosis {
     public summary?: string,
     public recommendation?: string | null,
     public evidence?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public inverter?: ISolarInverter,
     public dcArray?: ISolarDcArray | null,
   ) {}

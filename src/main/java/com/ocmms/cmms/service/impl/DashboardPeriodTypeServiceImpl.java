@@ -44,6 +44,7 @@ public class DashboardPeriodTypeServiceImpl implements DashboardPeriodTypeServic
     public DashboardPeriodTypeDTO update(DashboardPeriodTypeDTO dashboardPeriodTypeDTO) {
         LOG.debug("Request to update DashboardPeriodType : {}", dashboardPeriodTypeDTO);
         DashboardPeriodType dashboardPeriodType = dashboardPeriodTypeMapper.toEntity(dashboardPeriodTypeDTO);
+        dashboardPeriodType.setIsPersisted();
         dashboardPeriodType = dashboardPeriodTypeRepository.save(dashboardPeriodType);
         return dashboardPeriodTypeMapper.toDto(dashboardPeriodType);
     }

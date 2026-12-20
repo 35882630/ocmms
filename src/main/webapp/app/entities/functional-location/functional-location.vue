@@ -48,13 +48,29 @@
               <span>{{ t$('ocmmsApp.functionalLocation.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.functionalLocation.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.functionalLocation.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.functionalLocation.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.functionalLocation.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('abcIndicator.indicator')">
               <span>{{ t$('ocmmsApp.functionalLocation.abcIndicator') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="abcIndicator.indicator"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('organization.description')">
+            <th scope="col" @click="changeOrder('organization.orgName')">
               <span>{{ t$('ocmmsApp.functionalLocation.organization') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('plantSection.description')">
               <span>{{ t$('ocmmsApp.functionalLocation.plantSection') }}</span>
@@ -86,6 +102,10 @@
             <td>{{ functionalLocation.tag }}</td>
             <td>{{ functionalLocation.description }}</td>
             <td>{{ functionalLocation.memo }}</td>
+            <td>{{ functionalLocation.createdBy }}</td>
+            <td>{{ formatDateShort(functionalLocation.createdDate) || '' }}</td>
+            <td>{{ functionalLocation.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(functionalLocation.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="functionalLocation.abcIndicator">
                 <router-link :to="{ name: 'AbcIndicatorView', params: { abcIndicatorId: functionalLocation.abcIndicator.id } }">{{
@@ -96,7 +116,7 @@
             <td>
               <div v-if="functionalLocation.organization">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: functionalLocation.organization.id } }">{{
-                  functionalLocation.organization.description
+                  functionalLocation.organization.orgName
                 }}</router-link>
               </div>
             </td>

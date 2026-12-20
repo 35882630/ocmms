@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProcessAlarmChangeLog } from '@/shared/model/process-alarm-change-log.model';
 
 import ProcessAlarmChangeLogService from './process-alarm-change-log.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'ProcessAlarmChangeLog',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const processAlarmChangeLogService = inject('processAlarmChangeLogService', () => new ProcessAlarmChangeLogService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveProcessAlarmChangeLogs,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

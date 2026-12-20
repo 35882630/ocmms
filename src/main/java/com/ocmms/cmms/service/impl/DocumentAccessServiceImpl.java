@@ -43,6 +43,7 @@ public class DocumentAccessServiceImpl implements DocumentAccessService {
     public DocumentAccessDTO update(DocumentAccessDTO documentAccessDTO) {
         LOG.debug("Request to update DocumentAccess : {}", documentAccessDTO);
         DocumentAccess documentAccess = documentAccessMapper.toEntity(documentAccessDTO);
+        documentAccess.setIsPersisted();
         documentAccess = documentAccessRepository.save(documentAccess);
         return documentAccessMapper.toDto(documentAccess);
     }

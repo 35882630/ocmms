@@ -26,7 +26,9 @@ public class FixedAssetInventoryItemTestSamples {
             .expectedAssetStatus("expectedAssetStatus1")
             .observedAssetCode("observedAssetCode1")
             .observedDescription("observedDescription1")
-            .observedSerialNumber("observedSerialNumber1");
+            .observedSerialNumber("observedSerialNumber1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static FixedAssetInventoryItem getFixedAssetInventoryItemSample2() {
@@ -44,7 +46,9 @@ public class FixedAssetInventoryItemTestSamples {
             .expectedAssetStatus("expectedAssetStatus2")
             .observedAssetCode("observedAssetCode2")
             .observedDescription("observedDescription2")
-            .observedSerialNumber("observedSerialNumber2");
+            .observedSerialNumber("observedSerialNumber2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static FixedAssetInventoryItem getFixedAssetInventoryItemRandomSampleGenerator() {
@@ -62,6 +66,8 @@ public class FixedAssetInventoryItemTestSamples {
             .expectedAssetStatus(UUID.randomUUID().toString())
             .observedAssetCode(UUID.randomUUID().toString())
             .observedDescription(UUID.randomUUID().toString())
-            .observedSerialNumber(UUID.randomUUID().toString());
+            .observedSerialNumber(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -59,6 +59,18 @@
               <span>{{ t$('ocmmsApp.maintenanceConditionRule.memo') }}</span>
             </th>
             <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceConditionRule.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceConditionRule.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceConditionRule.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceConditionRule.lastModifiedDate') }}</span>
+            </th>
+            <th scope="col">
               <span>{{ t$('ocmmsApp.maintenanceConditionRule.standard') }}</span>
             </th>
             <th scope="col">
@@ -84,6 +96,10 @@
             <td>{{ maintenanceConditionRule.persistenceMinutes }}</td>
             <td>{{ maintenanceConditionRule.enabled }}</td>
             <td>{{ maintenanceConditionRule.memo }}</td>
+            <td>{{ maintenanceConditionRule.createdBy }}</td>
+            <td>{{ formatDateShort(maintenanceConditionRule.createdDate) || '' }}</td>
+            <td>{{ maintenanceConditionRule.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(maintenanceConditionRule.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="maintenanceConditionRule.standard">
                 <router-link

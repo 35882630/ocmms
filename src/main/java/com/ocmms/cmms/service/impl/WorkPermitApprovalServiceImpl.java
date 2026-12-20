@@ -46,6 +46,7 @@ public class WorkPermitApprovalServiceImpl implements WorkPermitApprovalService 
     public WorkPermitApprovalDTO update(WorkPermitApprovalDTO workPermitApprovalDTO) {
         LOG.debug("Request to update WorkPermitApproval : {}", workPermitApprovalDTO);
         WorkPermitApproval workPermitApproval = workPermitApprovalMapper.toEntity(workPermitApprovalDTO);
+        workPermitApproval.setIsPersisted();
         workPermitApproval = workPermitApprovalRepository.save(workPermitApproval);
         return workPermitApprovalMapper.toDto(workPermitApproval);
     }

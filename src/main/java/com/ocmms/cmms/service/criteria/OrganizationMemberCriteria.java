@@ -44,9 +44,9 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
 
     private LongFilter id;
 
-    private StringFilter department;
+    private StringFilter personId;
 
-    private StringFilter personnelId;
+    private StringFilter department;
 
     private StringFilter fullName;
 
@@ -60,6 +60,14 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
 
     private MemberTypeFilter memberType;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter userId;
 
     private LongFilter organizationId;
@@ -70,14 +78,18 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
 
     public OrganizationMemberCriteria(OrganizationMemberCriteria other) {
         this.id = other.optionalId().map(LongFilter::copy).orElse(null);
+        this.personId = other.optionalPersonId().map(StringFilter::copy).orElse(null);
         this.department = other.optionalDepartment().map(StringFilter::copy).orElse(null);
-        this.personnelId = other.optionalPersonnelId().map(StringFilter::copy).orElse(null);
         this.fullName = other.optionalFullName().map(StringFilter::copy).orElse(null);
         this.phone = other.optionalPhone().map(StringFilter::copy).orElse(null);
         this.enrollmentDate = other.optionalEnrollmentDate().map(ZonedDateTimeFilter::copy).orElse(null);
         this.resignationDate = other.optionalResignationDate().map(ZonedDateTimeFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
         this.memberType = other.optionalMemberType().map(MemberTypeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.userId = other.optionalUserId().map(LongFilter::copy).orElse(null);
         this.organizationId = other.optionalOrganizationId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -107,6 +119,25 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
         this.id = id;
     }
 
+    public StringFilter getPersonId() {
+        return personId;
+    }
+
+    public Optional<StringFilter> optionalPersonId() {
+        return Optional.ofNullable(personId);
+    }
+
+    public StringFilter personId() {
+        if (personId == null) {
+            setPersonId(new StringFilter());
+        }
+        return personId;
+    }
+
+    public void setPersonId(StringFilter personId) {
+        this.personId = personId;
+    }
+
     public StringFilter getDepartment() {
         return department;
     }
@@ -124,25 +155,6 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
 
     public void setDepartment(StringFilter department) {
         this.department = department;
-    }
-
-    public StringFilter getPersonnelId() {
-        return personnelId;
-    }
-
-    public Optional<StringFilter> optionalPersonnelId() {
-        return Optional.ofNullable(personnelId);
-    }
-
-    public StringFilter personnelId() {
-        if (personnelId == null) {
-            setPersonnelId(new StringFilter());
-        }
-        return personnelId;
-    }
-
-    public void setPersonnelId(StringFilter personnelId) {
-        this.personnelId = personnelId;
     }
 
     public StringFilter getFullName() {
@@ -259,6 +271,82 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
         this.memberType = memberType;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getUserId() {
         return userId;
     }
@@ -327,14 +415,18 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
         final OrganizationMemberCriteria that = (OrganizationMemberCriteria) o;
         return (
             Objects.equals(id, that.id) &&
+            Objects.equals(personId, that.personId) &&
             Objects.equals(department, that.department) &&
-            Objects.equals(personnelId, that.personnelId) &&
             Objects.equals(fullName, that.fullName) &&
             Objects.equals(phone, that.phone) &&
             Objects.equals(enrollmentDate, that.enrollmentDate) &&
             Objects.equals(resignationDate, that.resignationDate) &&
             Objects.equals(memo, that.memo) &&
             Objects.equals(memberType, that.memberType) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(userId, that.userId) &&
             Objects.equals(organizationId, that.organizationId) &&
             Objects.equals(distinct, that.distinct)
@@ -345,14 +437,18 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
     public int hashCode() {
         return Objects.hash(
             id,
+            personId,
             department,
-            personnelId,
             fullName,
             phone,
             enrollmentDate,
             resignationDate,
             memo,
             memberType,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             userId,
             organizationId,
             distinct
@@ -364,14 +460,18 @@ public class OrganizationMemberCriteria implements Serializable, Criteria {
     public String toString() {
         return "OrganizationMemberCriteria{" +
             optionalId().map(f -> "id=" + f + ", ").orElse("") +
+            optionalPersonId().map(f -> "personId=" + f + ", ").orElse("") +
             optionalDepartment().map(f -> "department=" + f + ", ").orElse("") +
-            optionalPersonnelId().map(f -> "personnelId=" + f + ", ").orElse("") +
             optionalFullName().map(f -> "fullName=" + f + ", ").orElse("") +
             optionalPhone().map(f -> "phone=" + f + ", ").orElse("") +
             optionalEnrollmentDate().map(f -> "enrollmentDate=" + f + ", ").orElse("") +
             optionalResignationDate().map(f -> "resignationDate=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
             optionalMemberType().map(f -> "memberType=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalUserId().map(f -> "userId=" + f + ", ").orElse("") +
             optionalOrganizationId().map(f -> "organizationId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

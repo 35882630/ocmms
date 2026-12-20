@@ -64,7 +64,9 @@ public class LotoGeneralInformationAsserts {
             .satisfies(a -> assertThat(a.getShutdown()).as("check shutdown").isEqualTo(expected.getShutdown()))
             .satisfies(a -> assertThat(a.getTitle()).as("check title").isEqualTo(expected.getTitle()))
             .satisfies(a -> assertThat(a.getExecution()).as("check execution").isEqualTo(expected.getExecution()))
-            .satisfies(a -> assertThat(a.getPointReminder()).as("check pointReminder").isEqualTo(expected.getPointReminder()));
+            .satisfies(a -> assertThat(a.getPointReminder()).as("check pointReminder").isEqualTo(expected.getPointReminder()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

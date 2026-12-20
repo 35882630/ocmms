@@ -85,14 +85,18 @@ public class OrganizationMemberQueryService extends QueryService<OrganizationMem
                 Specification.allOf(
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), OrganizationMember_.id),
+                    buildStringSpecification(criteria.getPersonId(), OrganizationMember_.personId),
                     buildStringSpecification(criteria.getDepartment(), OrganizationMember_.department),
-                    buildStringSpecification(criteria.getPersonnelId(), OrganizationMember_.personnelId),
                     buildStringSpecification(criteria.getFullName(), OrganizationMember_.fullName),
                     buildStringSpecification(criteria.getPhone(), OrganizationMember_.phone),
                     buildRangeSpecification(criteria.getEnrollmentDate(), OrganizationMember_.enrollmentDate),
                     buildRangeSpecification(criteria.getResignationDate(), OrganizationMember_.resignationDate),
                     buildStringSpecification(criteria.getMemo(), OrganizationMember_.memo),
                     buildSpecification(criteria.getMemberType(), OrganizationMember_.memberType),
+                    buildStringSpecification(criteria.getCreatedBy(), OrganizationMember_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OrganizationMember_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OrganizationMember_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OrganizationMember_.lastModifiedDate),
                     buildSpecification(criteria.getUserId(), root -> root.join(OrganizationMember_.user, JoinType.LEFT).get(User_.id)),
                     buildSpecification(criteria.getOrganizationId(), root ->
                         root.join(OrganizationMember_.organization, JoinType.LEFT).get(Organization_.id)

@@ -46,6 +46,7 @@ public class ElectricityIntensityServiceImpl implements ElectricityIntensityServ
     public ElectricityIntensityDTO update(ElectricityIntensityDTO electricityIntensityDTO) {
         LOG.debug("Request to update ElectricityIntensity : {}", electricityIntensityDTO);
         ElectricityIntensity electricityIntensity = electricityIntensityMapper.toEntity(electricityIntensityDTO);
+        electricityIntensity.setIsPersisted();
         electricityIntensity = electricityIntensityRepository.save(electricityIntensity);
         return electricityIntensityMapper.toDto(electricityIntensity);
     }

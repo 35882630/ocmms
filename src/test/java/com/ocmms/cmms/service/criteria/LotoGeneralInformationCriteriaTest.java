@@ -80,6 +80,10 @@ class LotoGeneralInformationCriteriaTest {
         lotoGeneralInformationCriteria.title();
         lotoGeneralInformationCriteria.execution();
         lotoGeneralInformationCriteria.pointReminder();
+        lotoGeneralInformationCriteria.createdBy();
+        lotoGeneralInformationCriteria.createdDate();
+        lotoGeneralInformationCriteria.lastModifiedBy();
+        lotoGeneralInformationCriteria.lastModifiedDate();
         lotoGeneralInformationCriteria.distinct();
     }
 
@@ -95,6 +99,10 @@ class LotoGeneralInformationCriteriaTest {
                 condition.apply(criteria.getTitle()) &&
                 condition.apply(criteria.getExecution()) &&
                 condition.apply(criteria.getPointReminder()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -115,6 +123,10 @@ class LotoGeneralInformationCriteriaTest {
                 condition.apply(criteria.getTitle(), copy.getTitle()) &&
                 condition.apply(criteria.getExecution(), copy.getExecution()) &&
                 condition.apply(criteria.getPointReminder(), copy.getPointReminder()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

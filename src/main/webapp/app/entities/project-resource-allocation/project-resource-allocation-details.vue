@@ -85,6 +85,30 @@
             <span>{{ t$('ocmmsApp.ProjectResourceStatus.' + projectResourceAllocation.status) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.projectResourceAllocation.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectResourceAllocation.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectResourceAllocation.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectResourceAllocation.createdDate">{{ formatDateLong(projectResourceAllocation.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectResourceAllocation.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectResourceAllocation.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectResourceAllocation.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectResourceAllocation.lastModifiedDate">{{ formatDateLong(projectResourceAllocation.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.projectResourceAllocation.project') }}</span>
           </dt>
           <dd>
@@ -111,7 +135,7 @@
             <div v-if="projectResourceAllocation.member">
               <router-link
                 :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: projectResourceAllocation.member.id } }"
-                >{{ projectResourceAllocation.member.personnelId }}</router-link
+                >{{ projectResourceAllocation.member.fullName }}</router-link
               >
             </div>
           </dd>

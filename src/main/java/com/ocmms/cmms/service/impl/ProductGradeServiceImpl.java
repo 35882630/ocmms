@@ -43,6 +43,7 @@ public class ProductGradeServiceImpl implements ProductGradeService {
     public ProductGradeDTO update(ProductGradeDTO productGradeDTO) {
         LOG.debug("Request to update ProductGrade : {}", productGradeDTO);
         ProductGrade productGrade = productGradeMapper.toEntity(productGradeDTO);
+        productGrade.setIsPersisted();
         productGrade = productGradeRepository.save(productGrade);
         return productGradeMapper.toDto(productGrade);
     }

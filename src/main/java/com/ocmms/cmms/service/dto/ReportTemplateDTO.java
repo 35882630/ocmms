@@ -1,6 +1,7 @@
 package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -28,6 +29,14 @@ public class ReportTemplateDTO implements Serializable {
     private String subReport;
 
     private String subReportEntityName;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private Set<MailTemplateDTO> mailTemplates = new HashSet<>();
 
@@ -105,6 +114,38 @@ public class ReportTemplateDTO implements Serializable {
         this.subReportEntityName = subReportEntityName;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public Set<MailTemplateDTO> getMailTemplates() {
         return mailTemplates;
     }
@@ -155,6 +196,10 @@ public class ReportTemplateDTO implements Serializable {
             ", title='" + getTitle() + "'" +
             ", subReport='" + getSubReport() + "'" +
             ", subReportEntityName='" + getSubReportEntityName() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", mailTemplates=" + getMailTemplates() +
             ", reportDefines=" + getReportDefines() +
             "}";

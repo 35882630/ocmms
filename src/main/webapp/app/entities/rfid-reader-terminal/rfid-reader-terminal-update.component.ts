@@ -45,6 +45,8 @@ export default defineComponent({
       try {
         const res = await rfidReaderTerminalService().find(rfidReaderTerminalId);
         res.lastHeartbeatAt = new Date(res.lastHeartbeatAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         rfidReaderTerminal.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -98,6 +100,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       lastHeartbeatAt: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       warehouse: {},
       functionalLocation: {},
     };

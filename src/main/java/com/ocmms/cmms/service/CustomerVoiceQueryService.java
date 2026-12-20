@@ -85,6 +85,10 @@ public class CustomerVoiceQueryService extends QueryService<CustomerVoice> {
                     buildRangeSpecification(criteria.getDataRecordTime(), CustomerVoice_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), CustomerVoice_.resultValue),
                     buildStringSpecification(criteria.getMemo(), CustomerVoice_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), CustomerVoice_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), CustomerVoice_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), CustomerVoice_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), CustomerVoice_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(CustomerVoice_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(CustomerVoice_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

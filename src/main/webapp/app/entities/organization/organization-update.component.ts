@@ -5,7 +5,9 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
+import { OrganizationLevel } from '@/shared/model/enumerations/organization-level.model';
+import { OrganizationType } from '@/shared/model/enumerations/organization-type.model';
 import { type IOrganization, Organization } from '@/shared/model/organization.model';
 
 import OrganizationService from './organization.service';
@@ -17,6 +19,10 @@ export default defineComponent({
     const alertService = inject('alertService', () => useAlertService(), true);
 
     const organization: Ref<IOrganization> = ref(new Organization());
+
+    const organizations: Ref<IOrganization[]> = ref([]);
+    const organizationLevelValues: Ref<string[]> = ref(Object.keys(OrganizationLevel));
+    const organizationTypeValues: Ref<string[]> = ref(Object.keys(OrganizationType));
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'en'), true);
 
@@ -28,6 +34,8 @@ export default defineComponent({
     const retrieveOrganization = async organizationId => {
       try {
         const res = await organizationService().find(organizationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         organization.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -38,17 +46,37 @@ export default defineComponent({
       retrieveOrganization(route.params.organizationId);
     }
 
+    const initRelationships = () => {
+      organizationService()
+        .retrieve()
+        .then(res => {
+          organizations.value = res.data;
+        });
+    };
+
+    initRelationships();
+
     const { t: t$ } = useI18n();
     const validations = useValidation();
     const validationRules = {
       code: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
-      description: {},
+      orgName: {},
       address: {},
       phone: {},
       mail: {},
+      isSubOrg: {},
       disabled: {},
+      organizationLevel: {},
+      organizationType: {},
+      root: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
+      parentOrganization: {},
+      childOrganizationses: {},
     };
     const v$ = useVuelidate(validationRules, organization as any);
     v$.value.$validate();
@@ -58,9 +86,13 @@ export default defineComponent({
       alertService,
       organization,
       previousState,
+      organizationLevelValues,
+      organizationTypeValues,
       isSaving,
       currentLanguage,
+      organizations,
       v$,
+      ...useDateFormat({ entityRef: organization }),
       t$,
     };
   },

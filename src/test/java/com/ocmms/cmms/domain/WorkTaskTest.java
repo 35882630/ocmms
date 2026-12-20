@@ -44,30 +44,6 @@ class WorkTaskTest {
     }
 
     @Test
-    void functionalLocationTest() {
-        WorkTask workTask = getWorkTaskRandomSampleGenerator();
-        FunctionalLocation functionalLocationBack = getFunctionalLocationRandomSampleGenerator();
-
-        workTask.setFunctionalLocation(functionalLocationBack);
-        assertThat(workTask.getFunctionalLocation()).isEqualTo(functionalLocationBack);
-
-        workTask.functionalLocation(null);
-        assertThat(workTask.getFunctionalLocation()).isNull();
-    }
-
-    @Test
-    void equipmentTest() {
-        WorkTask workTask = getWorkTaskRandomSampleGenerator();
-        Equipment equipmentBack = getEquipmentRandomSampleGenerator();
-
-        workTask.setEquipment(equipmentBack);
-        assertThat(workTask.getEquipment()).isEqualTo(equipmentBack);
-
-        workTask.equipment(null);
-        assertThat(workTask.getEquipment()).isNull();
-    }
-
-    @Test
     void workTaskPriorityTest() {
         WorkTask workTask = getWorkTaskRandomSampleGenerator();
         WorkTaskPriority workTaskPriorityBack = getWorkTaskPriorityRandomSampleGenerator();
@@ -113,6 +89,42 @@ class WorkTaskTest {
 
         workTask.approver(null);
         assertThat(workTask.getApprover()).isNull();
+    }
+
+    @Test
+    void functionalLocationTest() {
+        WorkTask workTask = getWorkTaskRandomSampleGenerator();
+        FunctionalLocation functionalLocationBack = getFunctionalLocationRandomSampleGenerator();
+
+        workTask.addFunctionalLocation(functionalLocationBack);
+        assertThat(workTask.getFunctionalLocations()).containsOnly(functionalLocationBack);
+
+        workTask.removeFunctionalLocation(functionalLocationBack);
+        assertThat(workTask.getFunctionalLocations()).doesNotContain(functionalLocationBack);
+
+        workTask.functionalLocations(new HashSet<>(Set.of(functionalLocationBack)));
+        assertThat(workTask.getFunctionalLocations()).containsOnly(functionalLocationBack);
+
+        workTask.setFunctionalLocations(new HashSet<>());
+        assertThat(workTask.getFunctionalLocations()).doesNotContain(functionalLocationBack);
+    }
+
+    @Test
+    void equipmentTest() {
+        WorkTask workTask = getWorkTaskRandomSampleGenerator();
+        Equipment equipmentBack = getEquipmentRandomSampleGenerator();
+
+        workTask.addEquipment(equipmentBack);
+        assertThat(workTask.getEquipments()).containsOnly(equipmentBack);
+
+        workTask.removeEquipment(equipmentBack);
+        assertThat(workTask.getEquipments()).doesNotContain(equipmentBack);
+
+        workTask.equipments(new HashSet<>(Set.of(equipmentBack)));
+        assertThat(workTask.getEquipments()).containsOnly(equipmentBack);
+
+        workTask.setEquipments(new HashSet<>());
+        assertThat(workTask.getEquipments()).doesNotContain(equipmentBack);
     }
 
     @Test

@@ -231,6 +231,60 @@
             </b-input-group>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-createdBy">{{ t$('ocmmsApp.fixedAsset.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="fixed-asset-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-createdDate">{{ t$('ocmmsApp.fixedAsset.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="fixed-asset-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-lastModifiedBy">{{ t$('ocmmsApp.fixedAsset.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="fixed-asset-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-lastModifiedDate">{{ t$('ocmmsApp.fixedAsset.lastModifiedDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="fixed-asset-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="fixed-asset">{{ t$('ocmmsApp.fixedAsset.assetStatus') }}</label>
             <select
               class="form-select"
@@ -247,7 +301,7 @@
                 v-for="assetStatusOption in assetStatuses"
                 :key="assetStatusOption.id"
               >
-                {{ assetStatusOption.code }}
+                {{ assetStatusOption.description }}
               </option>
             </select>
           </div>
@@ -260,7 +314,7 @@
                 v-for="assetTypeOption in assetTypes"
                 :key="assetTypeOption.id"
               >
-                {{ assetTypeOption.code }}
+                {{ assetTypeOption.description }}
               </option>
             </select>
           </div>
@@ -283,7 +337,7 @@
                 v-for="organizationOption in organizations"
                 :key="organizationOption.id"
               >
-                {{ organizationOption.description }}
+                {{ organizationOption.orgName }}
               </option>
             </select>
           </div>
@@ -338,7 +392,7 @@
                 v-for="costCenterOption in costCenters"
                 :key="costCenterOption.id"
               >
-                {{ costCenterOption.code }}
+                {{ costCenterOption.description }}
               </option>
             </select>
           </div>

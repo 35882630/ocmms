@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.MaterialTypeRepository;
 import com.ocmms.cmms.service.dto.MaterialTypeDTO;
 import com.ocmms.cmms.service.mapper.MaterialTypeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class MaterialTypeResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/material-types";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class MaterialTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static MaterialType createEntity() {
-        return new MaterialType().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new MaterialType()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class MaterialTypeResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static MaterialType createUpdatedEntity() {
-        return new MaterialType().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new MaterialType()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -153,7 +178,11 @@ class MaterialTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -169,7 +198,11 @@ class MaterialTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(materialType.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -293,6 +326,187 @@ class MaterialTypeResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdBy equals to
+        defaultMaterialTypeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdBy in
+        defaultMaterialTypeFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdBy is not null
+        defaultMaterialTypeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdBy contains
+        defaultMaterialTypeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdBy does not contain
+        defaultMaterialTypeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdDate equals to
+        defaultMaterialTypeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdDate in
+        defaultMaterialTypeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where createdDate is not null
+        defaultMaterialTypeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedBy equals to
+        defaultMaterialTypeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedBy in
+        defaultMaterialTypeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedBy is not null
+        defaultMaterialTypeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedBy contains
+        defaultMaterialTypeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedBy does not contain
+        defaultMaterialTypeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedDate equals to
+        defaultMaterialTypeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedDate in
+        defaultMaterialTypeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialTypesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMaterialType = materialTypeRepository.saveAndFlush(materialType);
+
+        // Get all the materialTypeList where lastModifiedDate is not null
+        defaultMaterialTypeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultMaterialTypeFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultMaterialTypeShouldBeFound(shouldBeFound);
         defaultMaterialTypeShouldNotBeFound(shouldNotBeFound);
@@ -308,7 +522,11 @@ class MaterialTypeResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialType.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restMaterialTypeMockMvc
@@ -356,7 +574,13 @@ class MaterialTypeResourceIT {
         MaterialType updatedMaterialType = materialTypeRepository.findById(materialType.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedMaterialType are not directly saved in db
         em.detach(updatedMaterialType);
-        updatedMaterialType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedMaterialType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         MaterialTypeDTO materialTypeDTO = materialTypeMapper.toDto(updatedMaterialType);
 
         restMaterialTypeMockMvc
@@ -446,6 +670,8 @@ class MaterialTypeResourceIT {
         MaterialType partialUpdatedMaterialType = new MaterialType();
         partialUpdatedMaterialType.setId(materialType.getId());
 
+        partialUpdatedMaterialType.createdDate(UPDATED_CREATED_DATE).lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
+
         restMaterialTypeMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedMaterialType.getId())
@@ -475,7 +701,13 @@ class MaterialTypeResourceIT {
         MaterialType partialUpdatedMaterialType = new MaterialType();
         partialUpdatedMaterialType.setId(materialType.getId());
 
-        partialUpdatedMaterialType.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedMaterialType
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaterialTypeMockMvc
             .perform(

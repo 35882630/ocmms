@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import ReportTemplateService from '@/entities/report-template/report-template.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IMailTemplate, MailTemplate } from '@/shared/model/mail-template.model';
 import { type IReportTemplate } from '@/shared/model/report-template.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveMailTemplate = async mailTemplateId => {
       try {
         const res = await mailTemplateService().find(mailTemplateId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         mailTemplate.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -63,6 +65,10 @@ export default defineComponent({
       name: {},
       recepientAddress: {},
       copyAddress: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       reportTemplates: {},
     };
     const v$ = useVuelidate(validationRules, mailTemplate as any);
@@ -77,6 +83,7 @@ export default defineComponent({
       currentLanguage,
       reportTemplates,
       v$,
+      ...useDateFormat({ entityRef: mailTemplate }),
       t$,
     };
   },

@@ -17,6 +17,7 @@ import com.ocmms.cmms.service.OtTagConfigurationService;
 import com.ocmms.cmms.service.dto.OtTagConfigurationDTO;
 import com.ocmms.cmms.service.mapper.OtTagConfigurationMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -80,6 +81,18 @@ class OtTagConfigurationResourceIT {
     private static final String DEFAULT_DATA_TYPE = "AAAAAAAAAA";
     private static final String UPDATED_DATA_TYPE = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/ot-tag-configurations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -129,7 +142,11 @@ class OtTagConfigurationResourceIT {
             .description(DEFAULT_DESCRIPTION)
             .singleValue(DEFAULT_SINGLE_VALUE)
             .capacity(DEFAULT_CAPACITY)
-            .dataType(DEFAULT_DATA_TYPE);
+            .dataType(DEFAULT_DATA_TYPE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -150,7 +167,11 @@ class OtTagConfigurationResourceIT {
             .description(UPDATED_DESCRIPTION)
             .singleValue(UPDATED_SINGLE_VALUE)
             .capacity(UPDATED_CAPACITY)
-            .dataType(UPDATED_DATA_TYPE);
+            .dataType(UPDATED_DATA_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -233,7 +254,11 @@ class OtTagConfigurationResourceIT {
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].singleValue").value(hasItem(DEFAULT_SINGLE_VALUE)))
             .andExpect(jsonPath("$.[*].capacity").value(hasItem(DEFAULT_CAPACITY)))
-            .andExpect(jsonPath("$.[*].dataType").value(hasItem(DEFAULT_DATA_TYPE)));
+            .andExpect(jsonPath("$.[*].dataType").value(hasItem(DEFAULT_DATA_TYPE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -275,7 +300,11 @@ class OtTagConfigurationResourceIT {
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.singleValue").value(DEFAULT_SINGLE_VALUE))
             .andExpect(jsonPath("$.capacity").value(DEFAULT_CAPACITY))
-            .andExpect(jsonPath("$.dataType").value(DEFAULT_DATA_TYPE));
+            .andExpect(jsonPath("$.dataType").value(DEFAULT_DATA_TYPE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -895,6 +924,193 @@ class OtTagConfigurationResourceIT {
 
     @Test
     @Transactional
+    void getAllOtTagConfigurationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdBy equals to
+        defaultOtTagConfigurationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdBy in
+        defaultOtTagConfigurationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdBy is not null
+        defaultOtTagConfigurationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdBy contains
+        defaultOtTagConfigurationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdBy does not contain
+        defaultOtTagConfigurationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdDate equals to
+        defaultOtTagConfigurationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdDate in
+        defaultOtTagConfigurationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where createdDate is not null
+        defaultOtTagConfigurationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedBy equals to
+        defaultOtTagConfigurationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedBy in
+        defaultOtTagConfigurationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedBy is not null
+        defaultOtTagConfigurationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedBy contains
+        defaultOtTagConfigurationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedBy does not contain
+        defaultOtTagConfigurationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedDate equals to
+        defaultOtTagConfigurationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedDate in
+        defaultOtTagConfigurationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtTagConfigurationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtTagConfiguration = otTagConfigurationRepository.saveAndFlush(otTagConfiguration);
+
+        // Get all the otTagConfigurationList where lastModifiedDate is not null
+        defaultOtTagConfigurationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllOtTagConfigurationsByDataSourceIsEqualToSomething() throws Exception {
         OtDataSource dataSource;
         if (TestUtil.findAll(em, OtDataSource.class).isEmpty()) {
@@ -939,7 +1155,11 @@ class OtTagConfigurationResourceIT {
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].singleValue").value(hasItem(DEFAULT_SINGLE_VALUE)))
             .andExpect(jsonPath("$.[*].capacity").value(hasItem(DEFAULT_CAPACITY)))
-            .andExpect(jsonPath("$.[*].dataType").value(hasItem(DEFAULT_DATA_TYPE)));
+            .andExpect(jsonPath("$.[*].dataType").value(hasItem(DEFAULT_DATA_TYPE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restOtTagConfigurationMockMvc
@@ -998,7 +1218,11 @@ class OtTagConfigurationResourceIT {
             .description(UPDATED_DESCRIPTION)
             .singleValue(UPDATED_SINGLE_VALUE)
             .capacity(UPDATED_CAPACITY)
-            .dataType(UPDATED_DATA_TYPE);
+            .dataType(UPDATED_DATA_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         OtTagConfigurationDTO otTagConfigurationDTO = otTagConfigurationMapper.toDto(updatedOtTagConfiguration);
 
         restOtTagConfigurationMockMvc
@@ -1094,7 +1318,8 @@ class OtTagConfigurationResourceIT {
             .quantity(UPDATED_QUANTITY)
             .valueRange(UPDATED_VALUE_RANGE)
             .singleValue(UPDATED_SINGLE_VALUE)
-            .dataType(UPDATED_DATA_TYPE);
+            .dataType(UPDATED_DATA_TYPE)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restOtTagConfigurationMockMvc
             .perform(
@@ -1136,7 +1361,11 @@ class OtTagConfigurationResourceIT {
             .description(UPDATED_DESCRIPTION)
             .singleValue(UPDATED_SINGLE_VALUE)
             .capacity(UPDATED_CAPACITY)
-            .dataType(UPDATED_DATA_TYPE);
+            .dataType(UPDATED_DATA_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOtTagConfigurationMockMvc
             .perform(

@@ -26,6 +26,10 @@
       "gasTestRequired": "Gas Test Required",
       "gasTestResult": "Gas Test Result",
       "fireBlanketUsed": "Fire Blanket Used",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

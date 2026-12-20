@@ -50,6 +50,8 @@ export default defineComponent({
         const res = await productionShiftScheduleService().find(productionShiftScheduleId);
         res.plannedStart = new Date(res.plannedStart);
         res.plannedEnd = new Date(res.plannedEnd);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         productionShiftSchedule.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -100,6 +102,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workShift: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

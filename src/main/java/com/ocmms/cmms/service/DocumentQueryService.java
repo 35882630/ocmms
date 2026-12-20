@@ -90,6 +90,10 @@ public class DocumentQueryService extends QueryService<Document> {
                     buildSpecification(criteria.getNodeType(), Document_.nodeType),
                     buildRangeSpecification(criteria.getSortOrder(), Document_.sortOrder),
                     buildRangeSpecification(criteria.getCurrentVersion(), Document_.currentVersion),
+                    buildStringSpecification(criteria.getCreatedBy(), Document_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), Document_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), Document_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), Document_.lastModifiedDate),
                     buildSpecification(criteria.getParentId(), root -> root.join(Document_.parent, JoinType.LEFT).get(Document_.id)),
                     buildSpecification(criteria.getOwnerId(), root ->
                         root.join(Document_.owner, JoinType.LEFT).get(OrganizationMember_.id)

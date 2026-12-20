@@ -98,6 +98,10 @@ public class SolarGenerationHistoryQueryService extends QueryService<SolarGenera
                     buildRangeSpecification(criteria.getPerformanceRatioPct(), SolarGenerationHistory_.performanceRatioPct),
                     buildRangeSpecification(criteria.getAvailabilityPct(), SolarGenerationHistory_.availabilityPct),
                     buildRangeSpecification(criteria.getFaultCount(), SolarGenerationHistory_.faultCount),
+                    buildStringSpecification(criteria.getCreatedBy(), SolarGenerationHistory_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), SolarGenerationHistory_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), SolarGenerationHistory_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), SolarGenerationHistory_.lastModifiedDate),
                     buildSpecification(criteria.getInverterId(), root ->
                         root.join(SolarGenerationHistory_.inverter, JoinType.LEFT).get(SolarInverter_.id)
                     )

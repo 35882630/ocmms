@@ -540,6 +540,58 @@
       <font-awesome-icon icon="asterisk" />
       <span>{{ t$('global.menu.entities.fixedAssetInventoryItem') }}</span>
     </b-dropdown-item>
+    <b-dropdown-item to="/material-stock-balance">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialStockBalance') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-stock-document">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialStockDocument') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-stock-line">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialStockLine') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-stock-reconciliation">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialStockReconciliation') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/stock-location">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.stockLocation') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/dashboard-carousel">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.dashboardCarousel') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/menu-item">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.menuItem') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/table-column">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.tableColumn') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/language-translation">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.languageTranslation') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-instock">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialInstock') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-outstock">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialOutstock') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-inventory-count">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialInventoryCount') }}</span>
+    </b-dropdown-item>
+    <b-dropdown-item to="/material-inventory-count-item">
+      <font-awesome-icon icon="asterisk" />
+      <span>{{ t$('global.menu.entities.materialInventoryCountItem') }}</span>
+    </b-dropdown-item>
     <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
   </div>
 </template>

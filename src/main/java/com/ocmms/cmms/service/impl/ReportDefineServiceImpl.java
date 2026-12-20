@@ -41,6 +41,7 @@ public class ReportDefineServiceImpl implements ReportDefineService {
     public ReportDefineDTO update(ReportDefineDTO reportDefineDTO) {
         LOG.debug("Request to update ReportDefine : {}", reportDefineDTO);
         ReportDefine reportDefine = reportDefineMapper.toEntity(reportDefineDTO);
+        reportDefine.setIsPersisted();
         reportDefine = reportDefineRepository.save(reportDefine);
         return reportDefineMapper.toDto(reportDefine);
     }

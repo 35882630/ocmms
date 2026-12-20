@@ -68,6 +68,22 @@
               <span>{{ t$('ocmmsApp.utilityMeter.lastReadingAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastReadingAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.utilityMeter.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.utilityMeter.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.utilityMeter.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.utilityMeter.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('unit.measurement')">
               <span>{{ t$('ocmmsApp.utilityMeter.unit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="unit.measurement"></jhi-sort-indicator>
@@ -99,6 +115,10 @@
             <td>{{ utilityMeter.installationDate }}</td>
             <td>{{ utilityMeter.active }}</td>
             <td>{{ formatDateShort(utilityMeter.lastReadingAt) || '' }}</td>
+            <td>{{ utilityMeter.createdBy }}</td>
+            <td>{{ formatDateShort(utilityMeter.createdDate) || '' }}</td>
+            <td>{{ utilityMeter.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(utilityMeter.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="utilityMeter.unit">
                 <router-link :to="{ name: 'UnitOfMeasureView', params: { unitOfMeasureId: utilityMeter.unit.id } }">{{

@@ -1,6 +1,7 @@
 package com.ocmms.cmms.repository;
 
 import com.ocmms.cmms.domain.DoorAccessEvent;
+import org.javers.spring.annotation.JaversSpringDataAuditable;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.stereotype.Repository;
 
@@ -9,4 +10,5 @@ import org.springframework.stereotype.Repository;
  */
 @SuppressWarnings("unused")
 @Repository
+@JaversSpringDataAuditable
 public interface DoorAccessEventRepository extends JpaRepository<DoorAccessEvent, Long>, JpaSpecificationExecutor<DoorAccessEvent> {}

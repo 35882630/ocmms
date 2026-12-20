@@ -9,6 +9,10 @@ export interface IElectricalWorkPermit {
   absenceOfVoltageVerified?: boolean;
   groundingApplied?: boolean;
   arcFlashPpeAvailable?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -22,6 +26,10 @@ export class ElectricalWorkPermit implements IElectricalWorkPermit {
     public absenceOfVoltageVerified?: boolean,
     public groundingApplied?: boolean,
     public arcFlashPpeAvailable?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.isolationVerified = this.isolationVerified ?? false;

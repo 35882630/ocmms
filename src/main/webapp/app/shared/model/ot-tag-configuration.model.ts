@@ -14,6 +14,10 @@ export interface IOtTagConfiguration {
   singleValue?: string | null;
   capacity?: string | null;
   dataType?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   dataSource?: IOtDataSource | null;
 }
 
@@ -31,6 +35,10 @@ export class OtTagConfiguration implements IOtTagConfiguration {
     public singleValue?: string | null,
     public capacity?: string | null,
     public dataType?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public dataSource?: IOtDataSource | null,
   ) {}
 }

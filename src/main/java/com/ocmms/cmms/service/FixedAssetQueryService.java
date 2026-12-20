@@ -100,6 +100,10 @@ public class FixedAssetQueryService extends QueryService<FixedAsset> {
                     buildStringSpecification(criteria.getRoom(), FixedAsset_.room),
                     buildStringSpecification(criteria.getMemo(), FixedAsset_.memo),
                     buildRangeSpecification(criteria.getDisposedDate(), FixedAsset_.disposedDate),
+                    buildStringSpecification(criteria.getCreatedBy(), FixedAsset_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), FixedAsset_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), FixedAsset_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), FixedAsset_.lastModifiedDate),
                     buildSpecification(criteria.getAssetStatusId(), root ->
                         root.join(FixedAsset_.assetStatus, JoinType.LEFT).get(AssetStatus_.id)
                     ),

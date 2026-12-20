@@ -1,0 +1,125 @@
+{
+  "annotations": {
+    "changelogDate": "20261218053056",
+    "enableAudit": true
+  },
+  "applications": ["OCMMS"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "inventoryCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "inventoryType",
+      "fieldType": "FixedAssetInventoryType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "FULL,CYCLE_COUNT,SPOT_CHECK"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "FixedAssetInventoryStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,PLANNED,IN_PROGRESS,SUBMITTED,APPROVED,CLOSED,CANCELLED"
+    },
+    {
+      "fieldName": "scopeDescription",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "inventoryDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "plannedStart",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "plannedFinish",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "startedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "submittedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "approvedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "closedAt",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "memo",
+      "fieldType": "String"
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "columnType": "varchar(50)",
+      "fieldName": "createdBy",
+      "fieldType": "String",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "columnType": "varchar(50)",
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant",
+      "nullable": false,
+      "readonly": true
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "MaterialInventoryCount",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "coordinator",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "organizationMember",
+      "relationshipName": "approvedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -81,7 +81,9 @@ public class WorkPermitAsserts {
             .satisfies(a ->
                 assertThat(a.getClosedAt()).as("check closedAt").usingComparator(zonedDateTimeSameInstant).isEqualTo(expected.getClosedAt())
             )
-            .satisfies(a -> assertThat(a.getEmergency()).as("check emergency").isEqualTo(expected.getEmergency()));
+            .satisfies(a -> assertThat(a.getEmergency()).as("check emergency").isEqualTo(expected.getEmergency()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

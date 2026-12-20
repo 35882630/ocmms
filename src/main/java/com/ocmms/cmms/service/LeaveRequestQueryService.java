@@ -94,6 +94,10 @@ public class LeaveRequestQueryService extends QueryService<LeaveRequest> {
                     buildSpecification(criteria.getStatus(), LeaveRequest_.status),
                     buildRangeSpecification(criteria.getSubmittedAt(), LeaveRequest_.submittedAt),
                     buildStringSpecification(criteria.getDecisionComment(), LeaveRequest_.decisionComment),
+                    buildStringSpecification(criteria.getCreatedBy(), LeaveRequest_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), LeaveRequest_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), LeaveRequest_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), LeaveRequest_.lastModifiedDate),
                     buildSpecification(criteria.getRequestorId(), root ->
                         root.join(LeaveRequest_.requestor, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

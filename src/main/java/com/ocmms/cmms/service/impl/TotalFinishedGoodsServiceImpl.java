@@ -46,6 +46,7 @@ public class TotalFinishedGoodsServiceImpl implements TotalFinishedGoodsService 
     public TotalFinishedGoodsDTO update(TotalFinishedGoodsDTO totalFinishedGoodsDTO) {
         LOG.debug("Request to update TotalFinishedGoods : {}", totalFinishedGoodsDTO);
         TotalFinishedGoods totalFinishedGoods = totalFinishedGoodsMapper.toEntity(totalFinishedGoodsDTO);
+        totalFinishedGoods.setIsPersisted();
         totalFinishedGoods = totalFinishedGoodsRepository.save(totalFinishedGoods);
         return totalFinishedGoodsMapper.toDto(totalFinishedGoods);
     }

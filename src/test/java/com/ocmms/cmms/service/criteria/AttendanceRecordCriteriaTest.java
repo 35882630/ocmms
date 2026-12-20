@@ -84,6 +84,10 @@ class AttendanceRecordCriteriaTest {
         attendanceRecordCriteria.status();
         attendanceRecordCriteria.source();
         attendanceRecordCriteria.correctionReason();
+        attendanceRecordCriteria.createdBy();
+        attendanceRecordCriteria.createdDate();
+        attendanceRecordCriteria.lastModifiedBy();
+        attendanceRecordCriteria.lastModifiedDate();
         attendanceRecordCriteria.memberId();
         attendanceRecordCriteria.shiftAssignmentId();
         attendanceRecordCriteria.leaveRequestId();
@@ -108,6 +112,10 @@ class AttendanceRecordCriteriaTest {
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getSource()) &&
                 condition.apply(criteria.getCorrectionReason()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMemberId()) &&
                 condition.apply(criteria.getShiftAssignmentId()) &&
                 condition.apply(criteria.getLeaveRequestId()) &&
@@ -137,6 +145,10 @@ class AttendanceRecordCriteriaTest {
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getSource(), copy.getSource()) &&
                 condition.apply(criteria.getCorrectionReason(), copy.getCorrectionReason()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMemberId(), copy.getMemberId()) &&
                 condition.apply(criteria.getShiftAssignmentId(), copy.getShiftAssignmentId()) &&
                 condition.apply(criteria.getLeaveRequestId(), copy.getLeaveRequestId()) &&

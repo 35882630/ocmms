@@ -52,7 +52,9 @@ public class AccessControlDoorAsserts {
             .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
             .satisfies(a -> assertThat(a.getDescription()).as("check description").isEqualTo(expected.getDescription()))
             .satisfies(a -> assertThat(a.getFunctionType()).as("check functionType").isEqualTo(expected.getFunctionType()))
-            .satisfies(a -> assertThat(a.getInAndOutType()).as("check inAndOutType").isEqualTo(expected.getInAndOutType()));
+            .satisfies(a -> assertThat(a.getInAndOutType()).as("check inAndOutType").isEqualTo(expected.getInAndOutType()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

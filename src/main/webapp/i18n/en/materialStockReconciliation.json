@@ -1,0 +1,34 @@
+{
+  "ocmmsApp": {
+    "materialStockReconciliation": {
+      "home": {
+        "title": "Material Stock Reconciliations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Stock Reconciliation",
+        "createOrEditLabel": "Create or edit a Material Stock Reconciliation",
+        "notFound": "No Material Stock Reconciliations found"
+      },
+      "created": "A new Material Stock Reconciliation is created with identifier { param }",
+      "updated": "A Material Stock Reconciliation is updated with identifier { param }",
+      "deleted": "A Material Stock Reconciliation is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Stock Reconciliation { id }?"
+      },
+      "detail": {
+        "title": "Material Stock Reconciliation"
+      },
+      "id": "ID",
+      "entityType": "Entity Type",
+      "entityId": "Entity Id",
+      "previousValueKnown": "Previous Value Known",
+      "previousQuantity": "Previous Quantity",
+      "quantity": "Quantity",
+      "reconciledBy": "Reconciled By",
+      "reconciledAt": "Reconciled At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

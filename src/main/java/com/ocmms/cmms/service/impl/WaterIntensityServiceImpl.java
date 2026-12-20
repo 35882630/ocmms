@@ -43,6 +43,7 @@ public class WaterIntensityServiceImpl implements WaterIntensityService {
     public WaterIntensityDTO update(WaterIntensityDTO waterIntensityDTO) {
         LOG.debug("Request to update WaterIntensity : {}", waterIntensityDTO);
         WaterIntensity waterIntensity = waterIntensityMapper.toEntity(waterIntensityDTO);
+        waterIntensity.setIsPersisted();
         waterIntensity = waterIntensityRepository.save(waterIntensity);
         return waterIntensityMapper.toDto(waterIntensity);
     }

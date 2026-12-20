@@ -44,6 +44,7 @@ public class ObservationStatusServiceImpl implements ObservationStatusService {
     public ObservationStatusDTO update(ObservationStatusDTO observationStatusDTO) {
         LOG.debug("Request to update ObservationStatus : {}", observationStatusDTO);
         ObservationStatus observationStatus = observationStatusMapper.toEntity(observationStatusDTO);
+        observationStatus.setIsPersisted();
         observationStatus = observationStatusRepository.save(observationStatus);
         return observationStatusMapper.toDto(observationStatus);
     }

@@ -73,6 +73,30 @@
             <span>{{ solarGenerationHistory.faultCount }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.solarGenerationHistory.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarGenerationHistory.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarGenerationHistory.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarGenerationHistory.createdDate">{{ formatDateLong(solarGenerationHistory.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarGenerationHistory.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarGenerationHistory.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarGenerationHistory.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarGenerationHistory.lastModifiedDate">{{ formatDateLong(solarGenerationHistory.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.solarGenerationHistory.inverter') }}</span>
           </dt>
           <dd>

@@ -46,6 +46,7 @@ public class LotoLabelInformationServiceImpl implements LotoLabelInformationServ
     public LotoLabelInformationDTO update(LotoLabelInformationDTO lotoLabelInformationDTO) {
         LOG.debug("Request to update LotoLabelInformation : {}", lotoLabelInformationDTO);
         LotoLabelInformation lotoLabelInformation = lotoLabelInformationMapper.toEntity(lotoLabelInformationDTO);
+        lotoLabelInformation.setIsPersisted();
         lotoLabelInformation = lotoLabelInformationRepository.save(lotoLabelInformation);
         return lotoLabelInformationMapper.toDto(lotoLabelInformation);
     }

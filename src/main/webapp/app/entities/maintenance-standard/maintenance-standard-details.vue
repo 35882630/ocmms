@@ -84,6 +84,30 @@
           <dd>
             <span>{{ maintenanceStandard.notes }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandard.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceStandard.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandard.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceStandard.createdDate">{{ formatDateLong(maintenanceStandard.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandard.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceStandard.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceStandard.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceStandard.lastModifiedDate">{{ formatDateLong(maintenanceStandard.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

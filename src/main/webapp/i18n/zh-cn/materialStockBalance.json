@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "materialStockBalance": {
+      "home": {
+        "title": "Material Stock Balances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Stock Balance",
+        "createOrEditLabel": "创建或编辑 Material Stock Balance",
+        "notFound": "No Material Stock Balances found"
+      },
+      "created": "Material Stock Balance { param } 创建成功",
+      "updated": "Material Stock Balance { param } 更新成功",
+      "deleted": "Material Stock Balance { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Stock Balance { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Stock Balance"
+      },
+      "id": "ID",
+      "quantity": "Quantity",
+      "revision": "Revision",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "material": "Material",
+      "location": "Location"
+    }
+  }
+}

@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.LotoGeneralInformationRepository;
 import com.ocmms.cmms.service.dto.LotoGeneralInformationDTO;
 import com.ocmms.cmms.service.mapper.LotoGeneralInformationMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -58,6 +59,18 @@ class LotoGeneralInformationResourceIT {
     private static final String DEFAULT_POINT_REMINDER = "AAAAAAAAAA";
     private static final String UPDATED_POINT_REMINDER = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/loto-general-informations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -98,7 +111,11 @@ class LotoGeneralInformationResourceIT {
             .shutdown(DEFAULT_SHUTDOWN)
             .title(DEFAULT_TITLE)
             .execution(DEFAULT_EXECUTION)
-            .pointReminder(DEFAULT_POINT_REMINDER);
+            .pointReminder(DEFAULT_POINT_REMINDER)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -116,7 +133,11 @@ class LotoGeneralInformationResourceIT {
             .shutdown(UPDATED_SHUTDOWN)
             .title(UPDATED_TITLE)
             .execution(UPDATED_EXECUTION)
-            .pointReminder(UPDATED_POINT_REMINDER);
+            .pointReminder(UPDATED_POINT_REMINDER)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -198,7 +219,11 @@ class LotoGeneralInformationResourceIT {
             .andExpect(jsonPath("$.[*].shutdown").value(hasItem(DEFAULT_SHUTDOWN)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
             .andExpect(jsonPath("$.[*].execution").value(hasItem(DEFAULT_EXECUTION)))
-            .andExpect(jsonPath("$.[*].pointReminder").value(hasItem(DEFAULT_POINT_REMINDER)));
+            .andExpect(jsonPath("$.[*].pointReminder").value(hasItem(DEFAULT_POINT_REMINDER)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -220,7 +245,11 @@ class LotoGeneralInformationResourceIT {
             .andExpect(jsonPath("$.shutdown").value(DEFAULT_SHUTDOWN))
             .andExpect(jsonPath("$.title").value(DEFAULT_TITLE))
             .andExpect(jsonPath("$.execution").value(DEFAULT_EXECUTION))
-            .andExpect(jsonPath("$.pointReminder").value(DEFAULT_POINT_REMINDER));
+            .andExpect(jsonPath("$.pointReminder").value(DEFAULT_POINT_REMINDER))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -695,6 +724,193 @@ class LotoGeneralInformationResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdBy equals to
+        defaultLotoGeneralInformationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdBy in
+        defaultLotoGeneralInformationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdBy is not null
+        defaultLotoGeneralInformationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdBy contains
+        defaultLotoGeneralInformationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdBy does not contain
+        defaultLotoGeneralInformationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdDate equals to
+        defaultLotoGeneralInformationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdDate in
+        defaultLotoGeneralInformationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where createdDate is not null
+        defaultLotoGeneralInformationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedBy equals to
+        defaultLotoGeneralInformationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedBy in
+        defaultLotoGeneralInformationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedBy is not null
+        defaultLotoGeneralInformationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedBy contains
+        defaultLotoGeneralInformationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedBy does not contain
+        defaultLotoGeneralInformationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedDate equals to
+        defaultLotoGeneralInformationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedDate in
+        defaultLotoGeneralInformationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllLotoGeneralInformationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedLotoGeneralInformation = lotoGeneralInformationRepository.saveAndFlush(lotoGeneralInformation);
+
+        // Get all the lotoGeneralInformationList where lastModifiedDate is not null
+        defaultLotoGeneralInformationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultLotoGeneralInformationFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultLotoGeneralInformationShouldBeFound(shouldBeFound);
         defaultLotoGeneralInformationShouldNotBeFound(shouldNotBeFound);
@@ -716,7 +932,11 @@ class LotoGeneralInformationResourceIT {
             .andExpect(jsonPath("$.[*].shutdown").value(hasItem(DEFAULT_SHUTDOWN)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
             .andExpect(jsonPath("$.[*].execution").value(hasItem(DEFAULT_EXECUTION)))
-            .andExpect(jsonPath("$.[*].pointReminder").value(hasItem(DEFAULT_POINT_REMINDER)));
+            .andExpect(jsonPath("$.[*].pointReminder").value(hasItem(DEFAULT_POINT_REMINDER)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restLotoGeneralInformationMockMvc
@@ -774,7 +994,11 @@ class LotoGeneralInformationResourceIT {
             .shutdown(UPDATED_SHUTDOWN)
             .title(UPDATED_TITLE)
             .execution(UPDATED_EXECUTION)
-            .pointReminder(UPDATED_POINT_REMINDER);
+            .pointReminder(UPDATED_POINT_REMINDER)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         LotoGeneralInformationDTO lotoGeneralInformationDTO = lotoGeneralInformationMapper.toDto(updatedLotoGeneralInformation);
 
         restLotoGeneralInformationMockMvc
@@ -864,7 +1088,7 @@ class LotoGeneralInformationResourceIT {
         LotoGeneralInformation partialUpdatedLotoGeneralInformation = new LotoGeneralInformation();
         partialUpdatedLotoGeneralInformation.setId(lotoGeneralInformation.getId());
 
-        partialUpdatedLotoGeneralInformation.shutdown(UPDATED_SHUTDOWN).pointReminder(UPDATED_POINT_REMINDER);
+        partialUpdatedLotoGeneralInformation.shutdown(UPDATED_SHUTDOWN).pointReminder(UPDATED_POINT_REMINDER).createdBy(UPDATED_CREATED_BY);
 
         restLotoGeneralInformationMockMvc
             .perform(
@@ -903,7 +1127,11 @@ class LotoGeneralInformationResourceIT {
             .shutdown(UPDATED_SHUTDOWN)
             .title(UPDATED_TITLE)
             .execution(UPDATED_EXECUTION)
-            .pointReminder(UPDATED_POINT_REMINDER);
+            .pointReminder(UPDATED_POINT_REMINDER)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restLotoGeneralInformationMockMvc
             .perform(

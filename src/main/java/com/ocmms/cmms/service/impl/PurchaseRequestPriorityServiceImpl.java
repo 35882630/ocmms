@@ -44,6 +44,7 @@ public class PurchaseRequestPriorityServiceImpl implements PurchaseRequestPriori
     public PurchaseRequestPriorityDTO update(PurchaseRequestPriorityDTO purchaseRequestPriorityDTO) {
         LOG.debug("Request to update PurchaseRequestPriority : {}", purchaseRequestPriorityDTO);
         PurchaseRequestPriority purchaseRequestPriority = purchaseRequestPriorityMapper.toEntity(purchaseRequestPriorityDTO);
+        purchaseRequestPriority.setIsPersisted();
         purchaseRequestPriority = purchaseRequestPriorityRepository.save(purchaseRequestPriority);
         return purchaseRequestPriorityMapper.toDto(purchaseRequestPriority);
     }

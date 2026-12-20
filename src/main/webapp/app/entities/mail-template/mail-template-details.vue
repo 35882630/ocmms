@@ -43,6 +43,30 @@
             <span>{{ mailTemplate.copyAddress }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.mailTemplate.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ mailTemplate.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.mailTemplate.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="mailTemplate.createdDate">{{ formatDateLong(mailTemplate.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.mailTemplate.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ mailTemplate.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.mailTemplate.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="mailTemplate.lastModifiedDate">{{ formatDateLong(mailTemplate.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.mailTemplate.reportTemplate') }}</span>
           </dt>
           <dd>

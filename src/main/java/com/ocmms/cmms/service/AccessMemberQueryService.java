@@ -79,7 +79,11 @@ public class AccessMemberQueryService extends QueryService<AccessMember> {
                     buildStringSpecification(criteria.getPersonId(), AccessMember_.personId),
                     buildStringSpecification(criteria.getPersonName(), AccessMember_.personName),
                     buildStringSpecification(criteria.getInAndOutType(), AccessMember_.inAndOutType),
-                    buildRangeSpecification(criteria.getLastEventTime(), AccessMember_.lastEventTime)
+                    buildRangeSpecification(criteria.getLastEventTime(), AccessMember_.lastEventTime),
+                    buildStringSpecification(criteria.getCreatedBy(), AccessMember_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), AccessMember_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), AccessMember_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AccessMember_.lastModifiedDate)
                 )
             );
         }

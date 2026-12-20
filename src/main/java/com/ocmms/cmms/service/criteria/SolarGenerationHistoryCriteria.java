@@ -66,6 +66,14 @@ public class SolarGenerationHistoryCriteria implements Serializable, Criteria {
 
     private IntegerFilter faultCount;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter inverterId;
 
     private Boolean distinct;
@@ -85,6 +93,10 @@ public class SolarGenerationHistoryCriteria implements Serializable, Criteria {
         this.performanceRatioPct = other.optionalPerformanceRatioPct().map(BigDecimalFilter::copy).orElse(null);
         this.availabilityPct = other.optionalAvailabilityPct().map(BigDecimalFilter::copy).orElse(null);
         this.faultCount = other.optionalFaultCount().map(IntegerFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.inverterId = other.optionalInverterId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
@@ -322,6 +334,82 @@ public class SolarGenerationHistoryCriteria implements Serializable, Criteria {
         this.faultCount = faultCount;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getInverterId() {
         return inverterId;
     }
@@ -382,6 +470,10 @@ public class SolarGenerationHistoryCriteria implements Serializable, Criteria {
             Objects.equals(performanceRatioPct, that.performanceRatioPct) &&
             Objects.equals(availabilityPct, that.availabilityPct) &&
             Objects.equals(faultCount, that.faultCount) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(inverterId, that.inverterId) &&
             Objects.equals(distinct, that.distinct)
         );
@@ -402,6 +494,10 @@ public class SolarGenerationHistoryCriteria implements Serializable, Criteria {
             performanceRatioPct,
             availabilityPct,
             faultCount,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             inverterId,
             distinct
         );
@@ -423,6 +519,10 @@ public class SolarGenerationHistoryCriteria implements Serializable, Criteria {
             optionalPerformanceRatioPct().map(f -> "performanceRatioPct=" + f + ", ").orElse("") +
             optionalAvailabilityPct().map(f -> "availabilityPct=" + f + ", ").orElse("") +
             optionalFaultCount().map(f -> "faultCount=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalInverterId().map(f -> "inverterId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";

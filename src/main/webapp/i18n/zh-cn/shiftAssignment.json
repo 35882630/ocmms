@@ -23,6 +23,10 @@
       "status": "Status",
       "assignedAt": "Assigned At",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "schedule": "Schedule",
       "member": "Member"
     }

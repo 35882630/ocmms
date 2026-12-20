@@ -52,6 +52,22 @@
               <span>{{ t$('ocmmsApp.safetyOperationDay.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.safetyOperationDay.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.safetyOperationDay.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.safetyOperationDay.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.safetyOperationDay.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -67,6 +83,10 @@
             <td>{{ safetyOperationDay.days }}</td>
             <td>{{ formatDateShort(safetyOperationDay.endDay) || '' }}</td>
             <td>{{ safetyOperationDay.memo }}</td>
+            <td>{{ safetyOperationDay.createdBy }}</td>
+            <td>{{ formatDateShort(safetyOperationDay.createdDate) || '' }}</td>
+            <td>{{ safetyOperationDay.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(safetyOperationDay.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

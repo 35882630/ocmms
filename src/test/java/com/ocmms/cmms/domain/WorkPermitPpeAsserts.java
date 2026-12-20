@@ -56,7 +56,9 @@ public class WorkPermitPpeAsserts {
                     .as("check verifiedAt")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getVerifiedAt())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

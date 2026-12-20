@@ -79,7 +79,11 @@ public class MaterialCategoryQueryService extends QueryService<MaterialCategory>
                     buildRangeSpecification(criteria.getId(), MaterialCategory_.id),
                     buildStringSpecification(criteria.getCode(), MaterialCategory_.code),
                     buildStringSpecification(criteria.getDescription(), MaterialCategory_.description),
-                    buildStringSpecification(criteria.getMemo(), MaterialCategory_.memo)
+                    buildStringSpecification(criteria.getMemo(), MaterialCategory_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), MaterialCategory_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), MaterialCategory_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), MaterialCategory_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), MaterialCategory_.lastModifiedDate)
                 )
             );
         }

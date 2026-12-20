@@ -18,6 +18,10 @@ export interface IProcessAlarmDefinition {
   recommendAction?: string | null;
   memo?: string | null;
   alarmAction?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   otDevice?: IOtDevice | null;
   equipment?: IEquipment | null;
 }
@@ -40,6 +44,10 @@ export class ProcessAlarmDefinition implements IProcessAlarmDefinition {
     public recommendAction?: string | null,
     public memo?: string | null,
     public alarmAction?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public otDevice?: IOtDevice | null,
     public equipment?: IEquipment | null,
   ) {}

@@ -55,6 +55,30 @@
             <span>{{ waterConsumption.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.waterConsumption.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ waterConsumption.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.waterConsumption.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="waterConsumption.createdDate">{{ formatDateLong(waterConsumption.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.waterConsumption.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ waterConsumption.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.waterConsumption.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="waterConsumption.lastModifiedDate">{{ formatDateLong(waterConsumption.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.waterConsumption.meter') }}</span>
           </dt>
           <dd>

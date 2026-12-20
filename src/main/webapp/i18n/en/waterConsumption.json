@@ -26,6 +26,10 @@
       "consumptionM3": "Consumption M 3",
       "recordQuality": "Record Quality",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "meter": "Meter",
       "unit": "Unit"
     }

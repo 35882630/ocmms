@@ -16,6 +16,10 @@ export interface ILeaveRequest {
   status?: keyof typeof LeaveRequestStatus;
   submittedAt?: Date | null;
   decisionComment?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   requestor?: IOrganizationMember | null;
   approver?: IOrganizationMember | null;
 }
@@ -35,6 +39,10 @@ export class LeaveRequest implements ILeaveRequest {
     public status?: keyof typeof LeaveRequestStatus,
     public submittedAt?: Date | null,
     public decisionComment?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public requestor?: IOrganizationMember | null,
     public approver?: IOrganizationMember | null,
   ) {}

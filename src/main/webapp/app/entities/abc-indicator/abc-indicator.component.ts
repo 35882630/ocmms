@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IAbcIndicator } from '@/shared/model/abc-indicator.model';
 
 import AbcIndicatorService from './abc-indicator.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'AbcIndicator',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const abcIndicatorService = inject('abcIndicatorService', () => new AbcIndicatorService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveAbcIndicators,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

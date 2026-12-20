@@ -46,6 +46,7 @@ public class WaterConsumptionServiceImpl implements WaterConsumptionService {
     public WaterConsumptionDTO update(WaterConsumptionDTO waterConsumptionDTO) {
         LOG.debug("Request to update WaterConsumption : {}", waterConsumptionDTO);
         WaterConsumption waterConsumption = waterConsumptionMapper.toEntity(waterConsumptionDTO);
+        waterConsumption.setIsPersisted();
         waterConsumption = waterConsumptionRepository.save(waterConsumption);
         return waterConsumptionMapper.toDto(waterConsumption);
     }

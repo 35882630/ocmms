@@ -20,7 +20,9 @@ public class AttendanceRecordTestSamples {
             .overtimeMinutes(1)
             .lateMinutes(1)
             .earlyLeaveMinutes(1)
-            .correctionReason("correctionReason1");
+            .correctionReason("correctionReason1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static AttendanceRecord getAttendanceRecordSample2() {
@@ -32,7 +34,9 @@ public class AttendanceRecordTestSamples {
             .overtimeMinutes(2)
             .lateMinutes(2)
             .earlyLeaveMinutes(2)
-            .correctionReason("correctionReason2");
+            .correctionReason("correctionReason2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static AttendanceRecord getAttendanceRecordRandomSampleGenerator() {
@@ -44,6 +48,8 @@ public class AttendanceRecordTestSamples {
             .overtimeMinutes(intCount.incrementAndGet())
             .lateMinutes(intCount.incrementAndGet())
             .earlyLeaveMinutes(intCount.incrementAndGet())
-            .correctionReason(UUID.randomUUID().toString());
+            .correctionReason(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "OrganizationLevel": {
+      "null": "",
+      "COMPANY": "COMPANY",
+      "DEPARTMENT": "DEPARTMENT",
+      "SHIFT_TEAM": "SHIFT_TEAM"
+    }
+  }
+}

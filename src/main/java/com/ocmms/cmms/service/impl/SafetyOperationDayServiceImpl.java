@@ -44,6 +44,7 @@ public class SafetyOperationDayServiceImpl implements SafetyOperationDayService 
     public SafetyOperationDayDTO update(SafetyOperationDayDTO safetyOperationDayDTO) {
         LOG.debug("Request to update SafetyOperationDay : {}", safetyOperationDayDTO);
         SafetyOperationDay safetyOperationDay = safetyOperationDayMapper.toEntity(safetyOperationDayDTO);
+        safetyOperationDay.setIsPersisted();
         safetyOperationDay = safetyOperationDayRepository.save(safetyOperationDay);
         return safetyOperationDayMapper.toDto(safetyOperationDay);
     }

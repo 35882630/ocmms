@@ -103,6 +103,18 @@ class WorkHourSummaryResourceIT {
     );
     private static final ZonedDateTime SMALLER_CALCULATED_AT = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/work-hour-summaries";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -153,7 +165,11 @@ class WorkHourSummaryResourceIT {
             .leaveHours(DEFAULT_LEAVE_HOURS)
             .absenceHours(DEFAULT_ABSENCE_HOURS)
             .lateCount(DEFAULT_LATE_COUNT)
-            .calculatedAt(DEFAULT_CALCULATED_AT);
+            .calculatedAt(DEFAULT_CALCULATED_AT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -186,7 +202,11 @@ class WorkHourSummaryResourceIT {
             .leaveHours(UPDATED_LEAVE_HOURS)
             .absenceHours(UPDATED_ABSENCE_HOURS)
             .lateCount(UPDATED_LATE_COUNT)
-            .calculatedAt(UPDATED_CALCULATED_AT);
+            .calculatedAt(UPDATED_CALCULATED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         OrganizationMember organizationMember;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -346,7 +366,11 @@ class WorkHourSummaryResourceIT {
             .andExpect(jsonPath("$.[*].leaveHours").value(hasItem(sameNumber(DEFAULT_LEAVE_HOURS))))
             .andExpect(jsonPath("$.[*].absenceHours").value(hasItem(sameNumber(DEFAULT_ABSENCE_HOURS))))
             .andExpect(jsonPath("$.[*].lateCount").value(hasItem(DEFAULT_LATE_COUNT)))
-            .andExpect(jsonPath("$.[*].calculatedAt").value(hasItem(sameInstant(DEFAULT_CALCULATED_AT))));
+            .andExpect(jsonPath("$.[*].calculatedAt").value(hasItem(sameInstant(DEFAULT_CALCULATED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -389,7 +413,11 @@ class WorkHourSummaryResourceIT {
             .andExpect(jsonPath("$.leaveHours").value(sameNumber(DEFAULT_LEAVE_HOURS)))
             .andExpect(jsonPath("$.absenceHours").value(sameNumber(DEFAULT_ABSENCE_HOURS)))
             .andExpect(jsonPath("$.lateCount").value(DEFAULT_LATE_COUNT))
-            .andExpect(jsonPath("$.calculatedAt").value(sameInstant(DEFAULT_CALCULATED_AT)));
+            .andExpect(jsonPath("$.calculatedAt").value(sameInstant(DEFAULT_CALCULATED_AT)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1350,6 +1378,190 @@ class WorkHourSummaryResourceIT {
 
     @Test
     @Transactional
+    void getAllWorkHourSummariesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdBy equals to
+        defaultWorkHourSummaryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdBy in
+        defaultWorkHourSummaryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdBy is not null
+        defaultWorkHourSummaryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdBy contains
+        defaultWorkHourSummaryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdBy does not contain
+        defaultWorkHourSummaryFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdDate equals to
+        defaultWorkHourSummaryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdDate in
+        defaultWorkHourSummaryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where createdDate is not null
+        defaultWorkHourSummaryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedBy equals to
+        defaultWorkHourSummaryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedBy in
+        defaultWorkHourSummaryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedBy is not null
+        defaultWorkHourSummaryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedBy contains
+        defaultWorkHourSummaryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedBy does not contain
+        defaultWorkHourSummaryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedDate equals to
+        defaultWorkHourSummaryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedDate in
+        defaultWorkHourSummaryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWorkHourSummariesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWorkHourSummary = workHourSummaryRepository.saveAndFlush(workHourSummary);
+
+        // Get all the workHourSummaryList where lastModifiedDate is not null
+        defaultWorkHourSummaryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWorkHourSummariesByMemberIsEqualToSomething() throws Exception {
         OrganizationMember member;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -1417,7 +1629,11 @@ class WorkHourSummaryResourceIT {
             .andExpect(jsonPath("$.[*].leaveHours").value(hasItem(sameNumber(DEFAULT_LEAVE_HOURS))))
             .andExpect(jsonPath("$.[*].absenceHours").value(hasItem(sameNumber(DEFAULT_ABSENCE_HOURS))))
             .andExpect(jsonPath("$.[*].lateCount").value(hasItem(DEFAULT_LATE_COUNT)))
-            .andExpect(jsonPath("$.[*].calculatedAt").value(hasItem(sameInstant(DEFAULT_CALCULATED_AT))));
+            .andExpect(jsonPath("$.[*].calculatedAt").value(hasItem(sameInstant(DEFAULT_CALCULATED_AT))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWorkHourSummaryMockMvc
@@ -1477,7 +1693,11 @@ class WorkHourSummaryResourceIT {
             .leaveHours(UPDATED_LEAVE_HOURS)
             .absenceHours(UPDATED_ABSENCE_HOURS)
             .lateCount(UPDATED_LATE_COUNT)
-            .calculatedAt(UPDATED_CALCULATED_AT);
+            .calculatedAt(UPDATED_CALCULATED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WorkHourSummaryDTO workHourSummaryDTO = workHourSummaryMapper.toDto(updatedWorkHourSummary);
 
         restWorkHourSummaryMockMvc
@@ -1577,7 +1797,9 @@ class WorkHourSummaryResourceIT {
             .approvedOvertimeHours(UPDATED_APPROVED_OVERTIME_HOURS)
             .leaveHours(UPDATED_LEAVE_HOURS)
             .absenceHours(UPDATED_ABSENCE_HOURS)
-            .calculatedAt(UPDATED_CALCULATED_AT);
+            .calculatedAt(UPDATED_CALCULATED_AT)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restWorkHourSummaryMockMvc
             .perform(
@@ -1620,7 +1842,11 @@ class WorkHourSummaryResourceIT {
             .leaveHours(UPDATED_LEAVE_HOURS)
             .absenceHours(UPDATED_ABSENCE_HOURS)
             .lateCount(UPDATED_LATE_COUNT)
-            .calculatedAt(UPDATED_CALCULATED_AT);
+            .calculatedAt(UPDATED_CALCULATED_AT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWorkHourSummaryMockMvc
             .perform(

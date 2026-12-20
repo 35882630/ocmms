@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.ProductionRecordType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -42,6 +43,14 @@ public class ProductionRecordDTO implements Serializable {
     private ZonedDateTime recordedAt;
 
     private String memo;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private ProductionShiftScheduleDTO productionShiftSchedule;
 
@@ -149,6 +158,38 @@ public class ProductionRecordDTO implements Serializable {
         this.memo = memo;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public ProductionShiftScheduleDTO getProductionShiftSchedule() {
         return productionShiftSchedule;
     }
@@ -218,6 +259,10 @@ public class ProductionRecordDTO implements Serializable {
             ", scrapQuantity=" + getScrapQuantity() +
             ", recordedAt='" + getRecordedAt() + "'" +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", productionShiftSchedule=" + getProductionShiftSchedule() +
             ", plantSection=" + getPlantSection() +
             ", unit=" + getUnit() +

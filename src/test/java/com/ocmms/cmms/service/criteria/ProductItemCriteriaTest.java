@@ -75,6 +75,10 @@ class ProductItemCriteriaTest {
         productItemCriteria.dataRecordTime();
         productItemCriteria.resultValue();
         productItemCriteria.memo();
+        productItemCriteria.createdBy();
+        productItemCriteria.createdDate();
+        productItemCriteria.lastModifiedBy();
+        productItemCriteria.lastModifiedDate();
         productItemCriteria.uomId();
         productItemCriteria.dashboardSubTopicId();
         productItemCriteria.distinct();
@@ -87,6 +91,10 @@ class ProductItemCriteriaTest {
                 condition.apply(criteria.getDataRecordTime()) &&
                 condition.apply(criteria.getResultValue()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getUomId()) &&
                 condition.apply(criteria.getDashboardSubTopicId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -101,6 +109,10 @@ class ProductItemCriteriaTest {
                 condition.apply(criteria.getDataRecordTime(), copy.getDataRecordTime()) &&
                 condition.apply(criteria.getResultValue(), copy.getResultValue()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getUomId(), copy.getUomId()) &&
                 condition.apply(criteria.getDashboardSubTopicId(), copy.getDashboardSubTopicId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

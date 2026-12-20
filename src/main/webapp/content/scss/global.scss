@@ -167,6 +167,24 @@ Generic styles
 
 .footer {
   border-top: 1px solid rgba(0, 0, 0, 0.125);
+  text-align: center;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-shell > .container-fluid {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.app-shell > .container-fluid > .jh-card {
+  flex: 1 0 auto;
 }
 
 .hand,
@@ -274,6 +292,11 @@ ui bootstrap tweaks
   padding-left: 0;
 }
 
+.entity-directory-drawer__body {
+  min-height: 0;
+  padding: 0;
+}
+
 // Add space between icon and text in dropdowns
 .dropdown-menu svg:first-child,
 .btn svg:first-child,
@@ -286,3 +309,160 @@ th svg:last-child {
 }
 
 /* jhipster-needle-scss-add-main JHipster will add new css style */
+
+/* Entity list pages */
+#page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+#page-heading > span {
+  min-width: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#page-heading > .d-flex {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#page-heading + br {
+  display: none;
+}
+
+#page-heading .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+#page-heading .btn svg:first-child {
+  margin-right: 0;
+}
+
+#page-heading + br + .alert-warning {
+  padding: 1rem 1.25rem;
+  border-color: var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+#app .d-flex.justify-content-center:has(> .col-8 > form[name='editForm']),
+#app .d-flex.justify-content-center:has(> .col-8 > div > .jh-entity-details) {
+  padding-inline: 1rem;
+}
+
+#app .d-flex.justify-content-center > .col-8:has(> form[name='editForm']),
+#app .d-flex.justify-content-center > .col-8:has(.jh-entity-details) {
+  flex: 0 1 56rem;
+  width: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  background-color: var(--bs-body-bg);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+#app form[name='editForm'] h2,
+#app .jh-entity-heading {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#app form[name='editForm'] .form-control,
+#app form[name='editForm'] .form-select,
+#app form[name='editForm'] textarea {
+  font-size: 1rem;
+}
+
+#app form[name='editForm'] label {
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+}
+
+#app form[name='editForm'] > div:last-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+#app form[name='editForm'] > div:last-of-type .btn,
+#app .jh-entity-details + .btn,
+#app .jh-entity-details + .btn + .btn {
+  min-height: 2.75rem;
+}
+
+#app .jh-entity-details + .btn {
+  margin-inline-end: 0.5rem;
+}
+
+#app .jh-entity-details {
+  grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  margin-inline: 0;
+  margin-bottom: 1.5rem;
+}
+
+#app .jh-entity-details dt {
+  color: var(--bs-secondary-color);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#app .jh-entity-details dd {
+  min-width: 0;
+  border-bottom-color: var(--bs-border-color);
+  overflow-wrap: anywhere;
+}
+
+#removeEntity .modal-content {
+  border-radius: var(--bs-border-radius-lg);
+}
+
+#removeEntity .modal-title {
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  #page-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #page-heading > .d-flex {
+    width: 100%;
+  }
+
+  #page-heading > .d-flex .btn {
+    flex: 1 1 auto;
+  }
+
+  #app .d-flex.justify-content-center:has(> .col-8 > form[name='editForm']),
+  #app .d-flex.justify-content-center:has(> .col-8 > div > .jh-entity-details) {
+    padding-inline: 0.5rem;
+  }
+
+  #app .d-flex.justify-content-center > .col-8:has(> form[name='editForm']),
+  #app .d-flex.justify-content-center > .col-8:has(.jh-entity-details) {
+    padding: 1rem;
+  }
+
+  #app .jh-entity-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

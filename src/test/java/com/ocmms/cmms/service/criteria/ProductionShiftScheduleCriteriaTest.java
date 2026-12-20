@@ -79,6 +79,10 @@ class ProductionShiftScheduleCriteriaTest {
         productionShiftScheduleCriteria.plannedQuantity();
         productionShiftScheduleCriteria.status();
         productionShiftScheduleCriteria.memo();
+        productionShiftScheduleCriteria.createdBy();
+        productionShiftScheduleCriteria.createdDate();
+        productionShiftScheduleCriteria.lastModifiedBy();
+        productionShiftScheduleCriteria.lastModifiedDate();
         productionShiftScheduleCriteria.workShiftId();
         productionShiftScheduleCriteria.plantSectionId();
         productionShiftScheduleCriteria.processOrderId();
@@ -96,6 +100,10 @@ class ProductionShiftScheduleCriteriaTest {
                 condition.apply(criteria.getPlannedQuantity()) &&
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getWorkShiftId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getProcessOrderId()) &&
@@ -118,6 +126,10 @@ class ProductionShiftScheduleCriteriaTest {
                 condition.apply(criteria.getPlannedQuantity(), copy.getPlannedQuantity()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getWorkShiftId(), copy.getWorkShiftId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getProcessOrderId(), copy.getProcessOrderId()) &&

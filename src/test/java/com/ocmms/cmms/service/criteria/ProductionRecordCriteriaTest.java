@@ -83,6 +83,10 @@ class ProductionRecordCriteriaTest {
         productionRecordCriteria.scrapQuantity();
         productionRecordCriteria.recordedAt();
         productionRecordCriteria.memo();
+        productionRecordCriteria.createdBy();
+        productionRecordCriteria.createdDate();
+        productionRecordCriteria.lastModifiedBy();
+        productionRecordCriteria.lastModifiedDate();
         productionRecordCriteria.productionShiftScheduleId();
         productionRecordCriteria.plantSectionId();
         productionRecordCriteria.unitId();
@@ -105,6 +109,10 @@ class ProductionRecordCriteriaTest {
                 condition.apply(criteria.getScrapQuantity()) &&
                 condition.apply(criteria.getRecordedAt()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getProductionShiftScheduleId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getUnitId()) &&
@@ -132,6 +140,10 @@ class ProductionRecordCriteriaTest {
                 condition.apply(criteria.getScrapQuantity(), copy.getScrapQuantity()) &&
                 condition.apply(criteria.getRecordedAt(), copy.getRecordedAt()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getProductionShiftScheduleId(), copy.getProductionShiftScheduleId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getUnitId(), copy.getUnitId()) &&

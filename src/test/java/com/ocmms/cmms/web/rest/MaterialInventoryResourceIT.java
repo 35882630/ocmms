@@ -19,12 +19,14 @@ import com.ocmms.cmms.domain.MaterialType;
 import com.ocmms.cmms.domain.OrganizationMember;
 import com.ocmms.cmms.domain.UnitOfMeasure;
 import com.ocmms.cmms.domain.UnspscCode;
+import com.ocmms.cmms.domain.enumeration.MaterialStatus;
 import com.ocmms.cmms.repository.MaterialInventoryRepository;
 import com.ocmms.cmms.service.MaterialInventoryService;
 import com.ocmms.cmms.service.dto.MaterialInventoryDTO;
 import com.ocmms.cmms.service.mapper.MaterialInventoryMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -53,25 +55,9 @@ import tools.jackson.databind.ObjectMapper;
 @WithMockUser
 class MaterialInventoryResourceIT {
 
-    private static final BigDecimal DEFAULT_TOTAL_INSTOCKED = new BigDecimal(1);
-    private static final BigDecimal UPDATED_TOTAL_INSTOCKED = new BigDecimal(2);
-    private static final BigDecimal SMALLER_TOTAL_INSTOCKED = new BigDecimal(1 - 1);
-
-    private static final BigDecimal DEFAULT_CURRENT_STOCK = new BigDecimal(1);
-    private static final BigDecimal UPDATED_CURRENT_STOCK = new BigDecimal(2);
-    private static final BigDecimal SMALLER_CURRENT_STOCK = new BigDecimal(1 - 1);
-
     private static final BigDecimal DEFAULT_AVAILABLE_STOCK = new BigDecimal(1);
     private static final BigDecimal UPDATED_AVAILABLE_STOCK = new BigDecimal(2);
     private static final BigDecimal SMALLER_AVAILABLE_STOCK = new BigDecimal(1 - 1);
-
-    private static final BigDecimal DEFAULT_MIN_STOCK = new BigDecimal(1);
-    private static final BigDecimal UPDATED_MIN_STOCK = new BigDecimal(2);
-    private static final BigDecimal SMALLER_MIN_STOCK = new BigDecimal(1 - 1);
-
-    private static final BigDecimal DEFAULT_MAX_STOCK = new BigDecimal(1);
-    private static final BigDecimal UPDATED_MAX_STOCK = new BigDecimal(2);
-    private static final BigDecimal SMALLER_MAX_STOCK = new BigDecimal(1 - 1);
 
     private static final BigDecimal DEFAULT_REORDER_STOCK = new BigDecimal(1);
     private static final BigDecimal UPDATED_REORDER_STOCK = new BigDecimal(2);
@@ -105,25 +91,24 @@ class MaterialInventoryResourceIT {
     private static final String DEFAULT_INSTOCK_REQUIREMENT = "AAAAAAAAAA";
     private static final String UPDATED_INSTOCK_REQUIREMENT = "BBBBBBBBBB";
 
-    private static final BigDecimal DEFAULT_TOTAL_OUTSTOCKED = new BigDecimal(1);
-    private static final BigDecimal UPDATED_TOTAL_OUTSTOCKED = new BigDecimal(2);
-    private static final BigDecimal SMALLER_TOTAL_OUTSTOCKED = new BigDecimal(1 - 1);
-
-    private static final BigDecimal DEFAULT_AVG_UNIT_PRICE = new BigDecimal(1);
-    private static final BigDecimal UPDATED_AVG_UNIT_PRICE = new BigDecimal(2);
-    private static final BigDecimal SMALLER_AVG_UNIT_PRICE = new BigDecimal(1 - 1);
-
     private static final BigDecimal DEFAULT_SAFETY_STOCK = new BigDecimal(1);
     private static final BigDecimal UPDATED_SAFETY_STOCK = new BigDecimal(2);
     private static final BigDecimal SMALLER_SAFETY_STOCK = new BigDecimal(1 - 1);
 
-    private static final BigDecimal DEFAULT_ON_ORDER_QUANTITY = new BigDecimal(1);
-    private static final BigDecimal UPDATED_ON_ORDER_QUANTITY = new BigDecimal(2);
-    private static final BigDecimal SMALLER_ON_ORDER_QUANTITY = new BigDecimal(1 - 1);
+    private static final MaterialStatus DEFAULT_MATERIAL_STATUS = MaterialStatus.ACTIVE;
+    private static final MaterialStatus UPDATED_MATERIAL_STATUS = MaterialStatus.INACTIVE;
 
-    private static final BigDecimal DEFAULT_TO_ORDER_QUANTITY = new BigDecimal(1);
-    private static final BigDecimal UPDATED_TO_ORDER_QUANTITY = new BigDecimal(2);
-    private static final BigDecimal SMALLER_TO_ORDER_QUANTITY = new BigDecimal(1 - 1);
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/material-inventories";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -164,11 +149,7 @@ class MaterialInventoryResourceIT {
      */
     public static MaterialInventory createEntity() {
         return new MaterialInventory()
-            .totalInstocked(DEFAULT_TOTAL_INSTOCKED)
-            .currentStock(DEFAULT_CURRENT_STOCK)
             .availableStock(DEFAULT_AVAILABLE_STOCK)
-            .minStock(DEFAULT_MIN_STOCK)
-            .maxStock(DEFAULT_MAX_STOCK)
             .reorderStock(DEFAULT_REORDER_STOCK)
             .shelfLifeDay(DEFAULT_SHELF_LIFE_DAY)
             .useLife(DEFAULT_USE_LIFE)
@@ -179,11 +160,12 @@ class MaterialInventoryResourceIT {
             .longDescription(DEFAULT_LONG_DESCRIPTION)
             .hazardousMaterial(DEFAULT_HAZARDOUS_MATERIAL)
             .instockRequirement(DEFAULT_INSTOCK_REQUIREMENT)
-            .totalOutstocked(DEFAULT_TOTAL_OUTSTOCKED)
-            .avgUnitPrice(DEFAULT_AVG_UNIT_PRICE)
             .safetyStock(DEFAULT_SAFETY_STOCK)
-            .onOrderQuantity(DEFAULT_ON_ORDER_QUANTITY)
-            .toOrderQuantity(DEFAULT_TO_ORDER_QUANTITY);
+            .materialStatus(DEFAULT_MATERIAL_STATUS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -194,11 +176,7 @@ class MaterialInventoryResourceIT {
      */
     public static MaterialInventory createUpdatedEntity() {
         return new MaterialInventory()
-            .totalInstocked(UPDATED_TOTAL_INSTOCKED)
-            .currentStock(UPDATED_CURRENT_STOCK)
             .availableStock(UPDATED_AVAILABLE_STOCK)
-            .minStock(UPDATED_MIN_STOCK)
-            .maxStock(UPDATED_MAX_STOCK)
             .reorderStock(UPDATED_REORDER_STOCK)
             .shelfLifeDay(UPDATED_SHELF_LIFE_DAY)
             .useLife(UPDATED_USE_LIFE)
@@ -209,11 +187,12 @@ class MaterialInventoryResourceIT {
             .longDescription(UPDATED_LONG_DESCRIPTION)
             .hazardousMaterial(UPDATED_HAZARDOUS_MATERIAL)
             .instockRequirement(UPDATED_INSTOCK_REQUIREMENT)
-            .totalOutstocked(UPDATED_TOTAL_OUTSTOCKED)
-            .avgUnitPrice(UPDATED_AVG_UNIT_PRICE)
             .safetyStock(UPDATED_SAFETY_STOCK)
-            .onOrderQuantity(UPDATED_ON_ORDER_QUANTITY)
-            .toOrderQuantity(UPDATED_TO_ORDER_QUANTITY);
+            .materialStatus(UPDATED_MATERIAL_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -283,11 +262,7 @@ class MaterialInventoryResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialInventory.getId().intValue())))
-            .andExpect(jsonPath("$.[*].totalInstocked").value(hasItem(sameNumber(DEFAULT_TOTAL_INSTOCKED))))
-            .andExpect(jsonPath("$.[*].currentStock").value(hasItem(sameNumber(DEFAULT_CURRENT_STOCK))))
             .andExpect(jsonPath("$.[*].availableStock").value(hasItem(sameNumber(DEFAULT_AVAILABLE_STOCK))))
-            .andExpect(jsonPath("$.[*].minStock").value(hasItem(sameNumber(DEFAULT_MIN_STOCK))))
-            .andExpect(jsonPath("$.[*].maxStock").value(hasItem(sameNumber(DEFAULT_MAX_STOCK))))
             .andExpect(jsonPath("$.[*].reorderStock").value(hasItem(sameNumber(DEFAULT_REORDER_STOCK))))
             .andExpect(jsonPath("$.[*].shelfLifeDay").value(hasItem(DEFAULT_SHELF_LIFE_DAY.intValue())))
             .andExpect(jsonPath("$.[*].useLife").value(hasItem(DEFAULT_USE_LIFE)))
@@ -298,11 +273,12 @@ class MaterialInventoryResourceIT {
             .andExpect(jsonPath("$.[*].longDescription").value(hasItem(DEFAULT_LONG_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].hazardousMaterial").value(hasItem(DEFAULT_HAZARDOUS_MATERIAL)))
             .andExpect(jsonPath("$.[*].instockRequirement").value(hasItem(DEFAULT_INSTOCK_REQUIREMENT)))
-            .andExpect(jsonPath("$.[*].totalOutstocked").value(hasItem(sameNumber(DEFAULT_TOTAL_OUTSTOCKED))))
-            .andExpect(jsonPath("$.[*].avgUnitPrice").value(hasItem(sameNumber(DEFAULT_AVG_UNIT_PRICE))))
             .andExpect(jsonPath("$.[*].safetyStock").value(hasItem(sameNumber(DEFAULT_SAFETY_STOCK))))
-            .andExpect(jsonPath("$.[*].onOrderQuantity").value(hasItem(sameNumber(DEFAULT_ON_ORDER_QUANTITY))))
-            .andExpect(jsonPath("$.[*].toOrderQuantity").value(hasItem(sameNumber(DEFAULT_TO_ORDER_QUANTITY))));
+            .andExpect(jsonPath("$.[*].materialStatus").value(hasItem(DEFAULT_MATERIAL_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -334,11 +310,7 @@ class MaterialInventoryResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(materialInventory.getId().intValue()))
-            .andExpect(jsonPath("$.totalInstocked").value(sameNumber(DEFAULT_TOTAL_INSTOCKED)))
-            .andExpect(jsonPath("$.currentStock").value(sameNumber(DEFAULT_CURRENT_STOCK)))
             .andExpect(jsonPath("$.availableStock").value(sameNumber(DEFAULT_AVAILABLE_STOCK)))
-            .andExpect(jsonPath("$.minStock").value(sameNumber(DEFAULT_MIN_STOCK)))
-            .andExpect(jsonPath("$.maxStock").value(sameNumber(DEFAULT_MAX_STOCK)))
             .andExpect(jsonPath("$.reorderStock").value(sameNumber(DEFAULT_REORDER_STOCK)))
             .andExpect(jsonPath("$.shelfLifeDay").value(DEFAULT_SHELF_LIFE_DAY.intValue()))
             .andExpect(jsonPath("$.useLife").value(DEFAULT_USE_LIFE))
@@ -349,11 +321,12 @@ class MaterialInventoryResourceIT {
             .andExpect(jsonPath("$.longDescription").value(DEFAULT_LONG_DESCRIPTION))
             .andExpect(jsonPath("$.hazardousMaterial").value(DEFAULT_HAZARDOUS_MATERIAL))
             .andExpect(jsonPath("$.instockRequirement").value(DEFAULT_INSTOCK_REQUIREMENT))
-            .andExpect(jsonPath("$.totalOutstocked").value(sameNumber(DEFAULT_TOTAL_OUTSTOCKED)))
-            .andExpect(jsonPath("$.avgUnitPrice").value(sameNumber(DEFAULT_AVG_UNIT_PRICE)))
             .andExpect(jsonPath("$.safetyStock").value(sameNumber(DEFAULT_SAFETY_STOCK)))
-            .andExpect(jsonPath("$.onOrderQuantity").value(sameNumber(DEFAULT_ON_ORDER_QUANTITY)))
-            .andExpect(jsonPath("$.toOrderQuantity").value(sameNumber(DEFAULT_TO_ORDER_QUANTITY)));
+            .andExpect(jsonPath("$.materialStatus").value(DEFAULT_MATERIAL_STATUS.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -369,179 +342,6 @@ class MaterialInventoryResourceIT {
         defaultMaterialInventoryFiltering("id.greaterThanOrEqual=" + id, "id.greaterThan=" + id);
 
         defaultMaterialInventoryFiltering("id.lessThanOrEqual=" + id, "id.lessThan=" + id);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked equals to
-        defaultMaterialInventoryFiltering(
-            "totalInstocked.equals=" + DEFAULT_TOTAL_INSTOCKED,
-            "totalInstocked.equals=" + UPDATED_TOTAL_INSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked in
-        defaultMaterialInventoryFiltering(
-            "totalInstocked.in=" + DEFAULT_TOTAL_INSTOCKED + "," + UPDATED_TOTAL_INSTOCKED,
-            "totalInstocked.in=" + UPDATED_TOTAL_INSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked is not null
-        defaultMaterialInventoryFiltering("totalInstocked.specified=true", "totalInstocked.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked is greater than or equal to
-        defaultMaterialInventoryFiltering(
-            "totalInstocked.greaterThanOrEqual=" + DEFAULT_TOTAL_INSTOCKED,
-            "totalInstocked.greaterThanOrEqual=" + UPDATED_TOTAL_INSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked is less than or equal to
-        defaultMaterialInventoryFiltering(
-            "totalInstocked.lessThanOrEqual=" + DEFAULT_TOTAL_INSTOCKED,
-            "totalInstocked.lessThanOrEqual=" + SMALLER_TOTAL_INSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked is less than
-        defaultMaterialInventoryFiltering(
-            "totalInstocked.lessThan=" + UPDATED_TOTAL_INSTOCKED,
-            "totalInstocked.lessThan=" + DEFAULT_TOTAL_INSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalInstockedIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalInstocked is greater than
-        defaultMaterialInventoryFiltering(
-            "totalInstocked.greaterThan=" + SMALLER_TOTAL_INSTOCKED,
-            "totalInstocked.greaterThan=" + DEFAULT_TOTAL_INSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock equals to
-        defaultMaterialInventoryFiltering("currentStock.equals=" + DEFAULT_CURRENT_STOCK, "currentStock.equals=" + UPDATED_CURRENT_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock in
-        defaultMaterialInventoryFiltering(
-            "currentStock.in=" + DEFAULT_CURRENT_STOCK + "," + UPDATED_CURRENT_STOCK,
-            "currentStock.in=" + UPDATED_CURRENT_STOCK
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock is not null
-        defaultMaterialInventoryFiltering("currentStock.specified=true", "currentStock.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock is greater than or equal to
-        defaultMaterialInventoryFiltering(
-            "currentStock.greaterThanOrEqual=" + DEFAULT_CURRENT_STOCK,
-            "currentStock.greaterThanOrEqual=" + UPDATED_CURRENT_STOCK
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock is less than or equal to
-        defaultMaterialInventoryFiltering(
-            "currentStock.lessThanOrEqual=" + DEFAULT_CURRENT_STOCK,
-            "currentStock.lessThanOrEqual=" + SMALLER_CURRENT_STOCK
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock is less than
-        defaultMaterialInventoryFiltering(
-            "currentStock.lessThan=" + UPDATED_CURRENT_STOCK,
-            "currentStock.lessThan=" + DEFAULT_CURRENT_STOCK
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByCurrentStockIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where currentStock is greater than
-        defaultMaterialInventoryFiltering(
-            "currentStock.greaterThan=" + SMALLER_CURRENT_STOCK,
-            "currentStock.greaterThan=" + DEFAULT_CURRENT_STOCK
-        );
     }
 
     @Test
@@ -630,152 +430,6 @@ class MaterialInventoryResourceIT {
             "availableStock.greaterThan=" + SMALLER_AVAILABLE_STOCK,
             "availableStock.greaterThan=" + DEFAULT_AVAILABLE_STOCK
         );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock equals to
-        defaultMaterialInventoryFiltering("minStock.equals=" + DEFAULT_MIN_STOCK, "minStock.equals=" + UPDATED_MIN_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock in
-        defaultMaterialInventoryFiltering("minStock.in=" + DEFAULT_MIN_STOCK + "," + UPDATED_MIN_STOCK, "minStock.in=" + UPDATED_MIN_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock is not null
-        defaultMaterialInventoryFiltering("minStock.specified=true", "minStock.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock is greater than or equal to
-        defaultMaterialInventoryFiltering(
-            "minStock.greaterThanOrEqual=" + DEFAULT_MIN_STOCK,
-            "minStock.greaterThanOrEqual=" + UPDATED_MIN_STOCK
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock is less than or equal to
-        defaultMaterialInventoryFiltering("minStock.lessThanOrEqual=" + DEFAULT_MIN_STOCK, "minStock.lessThanOrEqual=" + SMALLER_MIN_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock is less than
-        defaultMaterialInventoryFiltering("minStock.lessThan=" + UPDATED_MIN_STOCK, "minStock.lessThan=" + DEFAULT_MIN_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMinStockIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where minStock is greater than
-        defaultMaterialInventoryFiltering("minStock.greaterThan=" + SMALLER_MIN_STOCK, "minStock.greaterThan=" + DEFAULT_MIN_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock equals to
-        defaultMaterialInventoryFiltering("maxStock.equals=" + DEFAULT_MAX_STOCK, "maxStock.equals=" + UPDATED_MAX_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock in
-        defaultMaterialInventoryFiltering("maxStock.in=" + DEFAULT_MAX_STOCK + "," + UPDATED_MAX_STOCK, "maxStock.in=" + UPDATED_MAX_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock is not null
-        defaultMaterialInventoryFiltering("maxStock.specified=true", "maxStock.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock is greater than or equal to
-        defaultMaterialInventoryFiltering(
-            "maxStock.greaterThanOrEqual=" + DEFAULT_MAX_STOCK,
-            "maxStock.greaterThanOrEqual=" + UPDATED_MAX_STOCK
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock is less than or equal to
-        defaultMaterialInventoryFiltering("maxStock.lessThanOrEqual=" + DEFAULT_MAX_STOCK, "maxStock.lessThanOrEqual=" + SMALLER_MAX_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock is less than
-        defaultMaterialInventoryFiltering("maxStock.lessThan=" + UPDATED_MAX_STOCK, "maxStock.lessThan=" + DEFAULT_MAX_STOCK);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByMaxStockIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where maxStock is greater than
-        defaultMaterialInventoryFiltering("maxStock.greaterThan=" + SMALLER_MAX_STOCK, "maxStock.greaterThan=" + DEFAULT_MAX_STOCK);
     }
 
     @Test
@@ -1335,179 +989,6 @@ class MaterialInventoryResourceIT {
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked equals to
-        defaultMaterialInventoryFiltering(
-            "totalOutstocked.equals=" + DEFAULT_TOTAL_OUTSTOCKED,
-            "totalOutstocked.equals=" + UPDATED_TOTAL_OUTSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked in
-        defaultMaterialInventoryFiltering(
-            "totalOutstocked.in=" + DEFAULT_TOTAL_OUTSTOCKED + "," + UPDATED_TOTAL_OUTSTOCKED,
-            "totalOutstocked.in=" + UPDATED_TOTAL_OUTSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked is not null
-        defaultMaterialInventoryFiltering("totalOutstocked.specified=true", "totalOutstocked.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked is greater than or equal to
-        defaultMaterialInventoryFiltering(
-            "totalOutstocked.greaterThanOrEqual=" + DEFAULT_TOTAL_OUTSTOCKED,
-            "totalOutstocked.greaterThanOrEqual=" + UPDATED_TOTAL_OUTSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked is less than or equal to
-        defaultMaterialInventoryFiltering(
-            "totalOutstocked.lessThanOrEqual=" + DEFAULT_TOTAL_OUTSTOCKED,
-            "totalOutstocked.lessThanOrEqual=" + SMALLER_TOTAL_OUTSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked is less than
-        defaultMaterialInventoryFiltering(
-            "totalOutstocked.lessThan=" + UPDATED_TOTAL_OUTSTOCKED,
-            "totalOutstocked.lessThan=" + DEFAULT_TOTAL_OUTSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByTotalOutstockedIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where totalOutstocked is greater than
-        defaultMaterialInventoryFiltering(
-            "totalOutstocked.greaterThan=" + SMALLER_TOTAL_OUTSTOCKED,
-            "totalOutstocked.greaterThan=" + DEFAULT_TOTAL_OUTSTOCKED
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice equals to
-        defaultMaterialInventoryFiltering("avgUnitPrice.equals=" + DEFAULT_AVG_UNIT_PRICE, "avgUnitPrice.equals=" + UPDATED_AVG_UNIT_PRICE);
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice in
-        defaultMaterialInventoryFiltering(
-            "avgUnitPrice.in=" + DEFAULT_AVG_UNIT_PRICE + "," + UPDATED_AVG_UNIT_PRICE,
-            "avgUnitPrice.in=" + UPDATED_AVG_UNIT_PRICE
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice is not null
-        defaultMaterialInventoryFiltering("avgUnitPrice.specified=true", "avgUnitPrice.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice is greater than or equal to
-        defaultMaterialInventoryFiltering(
-            "avgUnitPrice.greaterThanOrEqual=" + DEFAULT_AVG_UNIT_PRICE,
-            "avgUnitPrice.greaterThanOrEqual=" + UPDATED_AVG_UNIT_PRICE
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice is less than or equal to
-        defaultMaterialInventoryFiltering(
-            "avgUnitPrice.lessThanOrEqual=" + DEFAULT_AVG_UNIT_PRICE,
-            "avgUnitPrice.lessThanOrEqual=" + SMALLER_AVG_UNIT_PRICE
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice is less than
-        defaultMaterialInventoryFiltering(
-            "avgUnitPrice.lessThan=" + UPDATED_AVG_UNIT_PRICE,
-            "avgUnitPrice.lessThan=" + DEFAULT_AVG_UNIT_PRICE
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByAvgUnitPriceIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where avgUnitPrice is greater than
-        defaultMaterialInventoryFiltering(
-            "avgUnitPrice.greaterThan=" + SMALLER_AVG_UNIT_PRICE,
-            "avgUnitPrice.greaterThan=" + DEFAULT_AVG_UNIT_PRICE
-        );
-    }
-
-    @Test
-    @Transactional
     void getAllMaterialInventoriesBySafetyStockIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
@@ -1590,178 +1071,225 @@ class MaterialInventoryResourceIT {
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsEqualToSomething() throws Exception {
+    void getAllMaterialInventoriesByMaterialStatusIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity equals to
+        // Get all the materialInventoryList where materialStatus equals to
         defaultMaterialInventoryFiltering(
-            "onOrderQuantity.equals=" + DEFAULT_ON_ORDER_QUANTITY,
-            "onOrderQuantity.equals=" + UPDATED_ON_ORDER_QUANTITY
+            "materialStatus.equals=" + DEFAULT_MATERIAL_STATUS,
+            "materialStatus.equals=" + UPDATED_MATERIAL_STATUS
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsInShouldWork() throws Exception {
+    void getAllMaterialInventoriesByMaterialStatusIsInShouldWork() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity in
+        // Get all the materialInventoryList where materialStatus in
         defaultMaterialInventoryFiltering(
-            "onOrderQuantity.in=" + DEFAULT_ON_ORDER_QUANTITY + "," + UPDATED_ON_ORDER_QUANTITY,
-            "onOrderQuantity.in=" + UPDATED_ON_ORDER_QUANTITY
+            "materialStatus.in=" + DEFAULT_MATERIAL_STATUS + "," + UPDATED_MATERIAL_STATUS,
+            "materialStatus.in=" + UPDATED_MATERIAL_STATUS
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsNullOrNotNull() throws Exception {
+    void getAllMaterialInventoriesByMaterialStatusIsNullOrNotNull() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity is not null
-        defaultMaterialInventoryFiltering("onOrderQuantity.specified=true", "onOrderQuantity.specified=false");
+        // Get all the materialInventoryList where materialStatus is not null
+        defaultMaterialInventoryFiltering("materialStatus.specified=true", "materialStatus.specified=false");
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsGreaterThanOrEqualToSomething() throws Exception {
+    void getAllMaterialInventoriesByCreatedByIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity is greater than or equal to
+        // Get all the materialInventoryList where createdBy equals to
+        defaultMaterialInventoryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialInventoriesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
+
+        // Get all the materialInventoryList where createdBy in
         defaultMaterialInventoryFiltering(
-            "onOrderQuantity.greaterThanOrEqual=" + DEFAULT_ON_ORDER_QUANTITY,
-            "onOrderQuantity.greaterThanOrEqual=" + UPDATED_ON_ORDER_QUANTITY
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsLessThanOrEqualToSomething() throws Exception {
+    void getAllMaterialInventoriesByCreatedByIsNullOrNotNull() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity is less than or equal to
+        // Get all the materialInventoryList where createdBy is not null
+        defaultMaterialInventoryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialInventoriesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
+
+        // Get all the materialInventoryList where createdBy contains
+        defaultMaterialInventoryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialInventoriesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
+
+        // Get all the materialInventoryList where createdBy does not contain
         defaultMaterialInventoryFiltering(
-            "onOrderQuantity.lessThanOrEqual=" + DEFAULT_ON_ORDER_QUANTITY,
-            "onOrderQuantity.lessThanOrEqual=" + SMALLER_ON_ORDER_QUANTITY
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsLessThanSomething() throws Exception {
+    void getAllMaterialInventoriesByCreatedDateIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity is less than
+        // Get all the materialInventoryList where createdDate equals to
+        defaultMaterialInventoryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialInventoriesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
+
+        // Get all the materialInventoryList where createdDate in
         defaultMaterialInventoryFiltering(
-            "onOrderQuantity.lessThan=" + UPDATED_ON_ORDER_QUANTITY,
-            "onOrderQuantity.lessThan=" + DEFAULT_ON_ORDER_QUANTITY
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByOnOrderQuantityIsGreaterThanSomething() throws Exception {
+    void getAllMaterialInventoriesByCreatedDateIsNullOrNotNull() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where onOrderQuantity is greater than
+        // Get all the materialInventoryList where createdDate is not null
+        defaultMaterialInventoryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialInventoriesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
+
+        // Get all the materialInventoryList where lastModifiedBy equals to
         defaultMaterialInventoryFiltering(
-            "onOrderQuantity.greaterThan=" + SMALLER_ON_ORDER_QUANTITY,
-            "onOrderQuantity.greaterThan=" + DEFAULT_ON_ORDER_QUANTITY
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsEqualToSomething() throws Exception {
+    void getAllMaterialInventoriesByLastModifiedByIsInShouldWork() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where toOrderQuantity equals to
+        // Get all the materialInventoryList where lastModifiedBy in
         defaultMaterialInventoryFiltering(
-            "toOrderQuantity.equals=" + DEFAULT_TO_ORDER_QUANTITY,
-            "toOrderQuantity.equals=" + UPDATED_TO_ORDER_QUANTITY
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsInShouldWork() throws Exception {
+    void getAllMaterialInventoriesByLastModifiedByIsNullOrNotNull() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where toOrderQuantity in
+        // Get all the materialInventoryList where lastModifiedBy is not null
+        defaultMaterialInventoryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMaterialInventoriesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
+
+        // Get all the materialInventoryList where lastModifiedBy contains
         defaultMaterialInventoryFiltering(
-            "toOrderQuantity.in=" + DEFAULT_TO_ORDER_QUANTITY + "," + UPDATED_TO_ORDER_QUANTITY,
-            "toOrderQuantity.in=" + UPDATED_TO_ORDER_QUANTITY
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsNullOrNotNull() throws Exception {
+    void getAllMaterialInventoriesByLastModifiedByNotContainsSomething() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where toOrderQuantity is not null
-        defaultMaterialInventoryFiltering("toOrderQuantity.specified=true", "toOrderQuantity.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
-
-        // Get all the materialInventoryList where toOrderQuantity is greater than or equal to
+        // Get all the materialInventoryList where lastModifiedBy does not contain
         defaultMaterialInventoryFiltering(
-            "toOrderQuantity.greaterThanOrEqual=" + DEFAULT_TO_ORDER_QUANTITY,
-            "toOrderQuantity.greaterThanOrEqual=" + UPDATED_TO_ORDER_QUANTITY
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsLessThanOrEqualToSomething() throws Exception {
+    void getAllMaterialInventoriesByLastModifiedDateIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where toOrderQuantity is less than or equal to
+        // Get all the materialInventoryList where lastModifiedDate equals to
         defaultMaterialInventoryFiltering(
-            "toOrderQuantity.lessThanOrEqual=" + DEFAULT_TO_ORDER_QUANTITY,
-            "toOrderQuantity.lessThanOrEqual=" + SMALLER_TO_ORDER_QUANTITY
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsLessThanSomething() throws Exception {
+    void getAllMaterialInventoriesByLastModifiedDateIsInShouldWork() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where toOrderQuantity is less than
+        // Get all the materialInventoryList where lastModifiedDate in
         defaultMaterialInventoryFiltering(
-            "toOrderQuantity.lessThan=" + UPDATED_TO_ORDER_QUANTITY,
-            "toOrderQuantity.lessThan=" + DEFAULT_TO_ORDER_QUANTITY
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
         );
     }
 
     @Test
     @Transactional
-    void getAllMaterialInventoriesByToOrderQuantityIsGreaterThanSomething() throws Exception {
+    void getAllMaterialInventoriesByLastModifiedDateIsNullOrNotNull() throws Exception {
         // Initialize the database
         insertedMaterialInventory = materialInventoryRepository.saveAndFlush(materialInventory);
 
-        // Get all the materialInventoryList where toOrderQuantity is greater than
-        defaultMaterialInventoryFiltering(
-            "toOrderQuantity.greaterThan=" + SMALLER_TO_ORDER_QUANTITY,
-            "toOrderQuantity.greaterThan=" + DEFAULT_TO_ORDER_QUANTITY
-        );
+        // Get all the materialInventoryList where lastModifiedDate is not null
+        defaultMaterialInventoryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
     }
 
     @Test
@@ -1954,11 +1482,7 @@ class MaterialInventoryResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(materialInventory.getId().intValue())))
-            .andExpect(jsonPath("$.[*].totalInstocked").value(hasItem(sameNumber(DEFAULT_TOTAL_INSTOCKED))))
-            .andExpect(jsonPath("$.[*].currentStock").value(hasItem(sameNumber(DEFAULT_CURRENT_STOCK))))
             .andExpect(jsonPath("$.[*].availableStock").value(hasItem(sameNumber(DEFAULT_AVAILABLE_STOCK))))
-            .andExpect(jsonPath("$.[*].minStock").value(hasItem(sameNumber(DEFAULT_MIN_STOCK))))
-            .andExpect(jsonPath("$.[*].maxStock").value(hasItem(sameNumber(DEFAULT_MAX_STOCK))))
             .andExpect(jsonPath("$.[*].reorderStock").value(hasItem(sameNumber(DEFAULT_REORDER_STOCK))))
             .andExpect(jsonPath("$.[*].shelfLifeDay").value(hasItem(DEFAULT_SHELF_LIFE_DAY.intValue())))
             .andExpect(jsonPath("$.[*].useLife").value(hasItem(DEFAULT_USE_LIFE)))
@@ -1969,11 +1493,12 @@ class MaterialInventoryResourceIT {
             .andExpect(jsonPath("$.[*].longDescription").value(hasItem(DEFAULT_LONG_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].hazardousMaterial").value(hasItem(DEFAULT_HAZARDOUS_MATERIAL)))
             .andExpect(jsonPath("$.[*].instockRequirement").value(hasItem(DEFAULT_INSTOCK_REQUIREMENT)))
-            .andExpect(jsonPath("$.[*].totalOutstocked").value(hasItem(sameNumber(DEFAULT_TOTAL_OUTSTOCKED))))
-            .andExpect(jsonPath("$.[*].avgUnitPrice").value(hasItem(sameNumber(DEFAULT_AVG_UNIT_PRICE))))
             .andExpect(jsonPath("$.[*].safetyStock").value(hasItem(sameNumber(DEFAULT_SAFETY_STOCK))))
-            .andExpect(jsonPath("$.[*].onOrderQuantity").value(hasItem(sameNumber(DEFAULT_ON_ORDER_QUANTITY))))
-            .andExpect(jsonPath("$.[*].toOrderQuantity").value(hasItem(sameNumber(DEFAULT_TO_ORDER_QUANTITY))));
+            .andExpect(jsonPath("$.[*].materialStatus").value(hasItem(DEFAULT_MATERIAL_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restMaterialInventoryMockMvc
@@ -2022,11 +1547,7 @@ class MaterialInventoryResourceIT {
         // Disconnect from session so that the updates on updatedMaterialInventory are not directly saved in db
         em.detach(updatedMaterialInventory);
         updatedMaterialInventory
-            .totalInstocked(UPDATED_TOTAL_INSTOCKED)
-            .currentStock(UPDATED_CURRENT_STOCK)
             .availableStock(UPDATED_AVAILABLE_STOCK)
-            .minStock(UPDATED_MIN_STOCK)
-            .maxStock(UPDATED_MAX_STOCK)
             .reorderStock(UPDATED_REORDER_STOCK)
             .shelfLifeDay(UPDATED_SHELF_LIFE_DAY)
             .useLife(UPDATED_USE_LIFE)
@@ -2037,11 +1558,12 @@ class MaterialInventoryResourceIT {
             .longDescription(UPDATED_LONG_DESCRIPTION)
             .hazardousMaterial(UPDATED_HAZARDOUS_MATERIAL)
             .instockRequirement(UPDATED_INSTOCK_REQUIREMENT)
-            .totalOutstocked(UPDATED_TOTAL_OUTSTOCKED)
-            .avgUnitPrice(UPDATED_AVG_UNIT_PRICE)
             .safetyStock(UPDATED_SAFETY_STOCK)
-            .onOrderQuantity(UPDATED_ON_ORDER_QUANTITY)
-            .toOrderQuantity(UPDATED_TO_ORDER_QUANTITY);
+            .materialStatus(UPDATED_MATERIAL_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         MaterialInventoryDTO materialInventoryDTO = materialInventoryMapper.toDto(updatedMaterialInventory);
 
         restMaterialInventoryMockMvc
@@ -2132,15 +1654,14 @@ class MaterialInventoryResourceIT {
         partialUpdatedMaterialInventory.setId(materialInventory.getId());
 
         partialUpdatedMaterialInventory
-            .currentStock(UPDATED_CURRENT_STOCK)
-            .availableStock(UPDATED_AVAILABLE_STOCK)
-            .useLife(UPDATED_USE_LIFE)
-            .code(UPDATED_CODE)
-            .criticalPart(UPDATED_CRITICAL_PART)
+            .reorderStock(UPDATED_REORDER_STOCK)
+            .shelfLifeDay(UPDATED_SHELF_LIFE_DAY)
             .shortDescription(UPDATED_SHORT_DESCRIPTION)
+            .longDescription(UPDATED_LONG_DESCRIPTION)
             .instockRequirement(UPDATED_INSTOCK_REQUIREMENT)
-            .avgUnitPrice(UPDATED_AVG_UNIT_PRICE)
-            .safetyStock(UPDATED_SAFETY_STOCK);
+            .safetyStock(UPDATED_SAFETY_STOCK)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaterialInventoryMockMvc
             .perform(
@@ -2172,11 +1693,7 @@ class MaterialInventoryResourceIT {
         partialUpdatedMaterialInventory.setId(materialInventory.getId());
 
         partialUpdatedMaterialInventory
-            .totalInstocked(UPDATED_TOTAL_INSTOCKED)
-            .currentStock(UPDATED_CURRENT_STOCK)
             .availableStock(UPDATED_AVAILABLE_STOCK)
-            .minStock(UPDATED_MIN_STOCK)
-            .maxStock(UPDATED_MAX_STOCK)
             .reorderStock(UPDATED_REORDER_STOCK)
             .shelfLifeDay(UPDATED_SHELF_LIFE_DAY)
             .useLife(UPDATED_USE_LIFE)
@@ -2187,11 +1704,12 @@ class MaterialInventoryResourceIT {
             .longDescription(UPDATED_LONG_DESCRIPTION)
             .hazardousMaterial(UPDATED_HAZARDOUS_MATERIAL)
             .instockRequirement(UPDATED_INSTOCK_REQUIREMENT)
-            .totalOutstocked(UPDATED_TOTAL_OUTSTOCKED)
-            .avgUnitPrice(UPDATED_AVG_UNIT_PRICE)
             .safetyStock(UPDATED_SAFETY_STOCK)
-            .onOrderQuantity(UPDATED_ON_ORDER_QUANTITY)
-            .toOrderQuantity(UPDATED_TO_ORDER_QUANTITY);
+            .materialStatus(UPDATED_MATERIAL_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaterialInventoryMockMvc
             .perform(

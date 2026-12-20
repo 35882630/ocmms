@@ -107,6 +107,10 @@ public class EquipmentQueryService extends QueryService<Equipment> {
                     buildRangeSpecification(criteria.getWarrantyStartDate(), Equipment_.warrantyStartDate),
                     buildRangeSpecification(criteria.getWarrantyEndDate(), Equipment_.warrantyEndDate),
                     buildRangeSpecification(criteria.getDisposedDate(), Equipment_.disposedDate),
+                    buildStringSpecification(criteria.getCreatedBy(), Equipment_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), Equipment_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), Equipment_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), Equipment_.lastModifiedDate),
                     buildSpecification(criteria.getManufacturerId(), root ->
                         root.join(Equipment_.manufacturer, JoinType.LEFT).get(Organization_.id)
                     ),
@@ -145,7 +149,8 @@ public class EquipmentQueryService extends QueryService<Equipment> {
                     ),
                     buildSpecification(criteria.getMaterialInventoryId(), root ->
                         root.join(Equipment_.materialInventory, JoinType.LEFT).get(MaterialInventory_.id)
-                    )
+                    ),
+                    buildSpecification(criteria.getWorkTaskId(), root -> root.join(Equipment_.workTasks, JoinType.LEFT).get(WorkTask_.id))
                 )
             );
         }

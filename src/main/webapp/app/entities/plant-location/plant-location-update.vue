@@ -35,6 +35,62 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="plant-location-createdBy">{{ t$('ocmmsApp.plantLocation.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="plant-location-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="plant-location-createdDate">{{ t$('ocmmsApp.plantLocation.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="plant-location-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="plant-location-lastModifiedBy">{{ t$('ocmmsApp.plantLocation.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="plant-location-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="plant-location-lastModifiedDate">{{
+              t$('ocmmsApp.plantLocation.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="plant-location-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="plant-location">{{ t$('ocmmsApp.plantLocation.organization') }}</label>
             <select
               class="form-select"
@@ -53,7 +109,7 @@
                 v-for="organizationOption in organizations"
                 :key="organizationOption.id"
               >
-                {{ organizationOption.description }}
+                {{ organizationOption.orgName }}
               </option>
             </select>
           </div>

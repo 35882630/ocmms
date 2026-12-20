@@ -18,14 +18,18 @@
         "title": "Organization Member"
       },
       "id": "ID",
+      "personId": "Person Id",
       "department": "Department",
-      "personnelId": "Personnel Id",
       "fullName": "Full Name",
       "phone": "Phone",
       "enrollmentDate": "Enrollment Date",
       "resignationDate": "Resignation Date",
       "memo": "Memo",
       "memberType": "Member Type",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "user": "User",
       "organization": "Organization"
     }

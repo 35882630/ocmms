@@ -78,7 +78,11 @@ public class DashboardChartTypeQueryService extends QueryService<DashboardChartT
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), DashboardChartType_.id),
                     buildStringSpecification(criteria.getCode(), DashboardChartType_.code),
-                    buildStringSpecification(criteria.getDescription(), DashboardChartType_.description)
+                    buildStringSpecification(criteria.getDescription(), DashboardChartType_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), DashboardChartType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DashboardChartType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DashboardChartType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DashboardChartType_.lastModifiedDate)
                 )
             );
         }

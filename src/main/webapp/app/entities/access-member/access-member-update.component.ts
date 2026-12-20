@@ -29,6 +29,8 @@ export default defineComponent({
       try {
         const res = await accessMemberService().find(accessMemberId);
         res.lastEventTime = new Date(res.lastEventTime);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         accessMember.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -48,6 +50,10 @@ export default defineComponent({
       personName: {},
       inAndOutType: {},
       lastEventTime: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, accessMember as any);
     v$.value.$validate();

@@ -24,6 +24,7 @@ import com.ocmms.cmms.service.dto.ProjectResourceAllocationDTO;
 import com.ocmms.cmms.service.mapper.ProjectResourceAllocationMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
@@ -100,6 +101,18 @@ class ProjectResourceAllocationResourceIT {
     private static final ProjectResourceStatus DEFAULT_STATUS = ProjectResourceStatus.PLANNED;
     private static final ProjectResourceStatus UPDATED_STATUS = ProjectResourceStatus.ALLOCATED;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/project-resource-allocations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -151,7 +164,11 @@ class ProjectResourceAllocationResourceIT {
             .actualCost(DEFAULT_ACTUAL_COST)
             .assignedFrom(DEFAULT_ASSIGNED_FROM)
             .assignedTo(DEFAULT_ASSIGNED_TO)
-            .status(DEFAULT_STATUS);
+            .status(DEFAULT_STATUS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -185,7 +202,11 @@ class ProjectResourceAllocationResourceIT {
             .actualCost(UPDATED_ACTUAL_COST)
             .assignedFrom(UPDATED_ASSIGNED_FROM)
             .assignedTo(UPDATED_ASSIGNED_TO)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -361,7 +382,11 @@ class ProjectResourceAllocationResourceIT {
             .andExpect(jsonPath("$.[*].actualCost").value(hasItem(sameNumber(DEFAULT_ACTUAL_COST))))
             .andExpect(jsonPath("$.[*].assignedFrom").value(hasItem(DEFAULT_ASSIGNED_FROM.toString())))
             .andExpect(jsonPath("$.[*].assignedTo").value(hasItem(DEFAULT_ASSIGNED_TO.toString())))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -405,7 +430,11 @@ class ProjectResourceAllocationResourceIT {
             .andExpect(jsonPath("$.actualCost").value(sameNumber(DEFAULT_ACTUAL_COST)))
             .andExpect(jsonPath("$.assignedFrom").value(DEFAULT_ASSIGNED_FROM.toString()))
             .andExpect(jsonPath("$.assignedTo").value(DEFAULT_ASSIGNED_TO.toString()))
-            .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()));
+            .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1363,6 +1392,196 @@ class ProjectResourceAllocationResourceIT {
 
     @Test
     @Transactional
+    void getAllProjectResourceAllocationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdBy equals to
+        defaultProjectResourceAllocationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdBy in
+        defaultProjectResourceAllocationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdBy is not null
+        defaultProjectResourceAllocationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdBy contains
+        defaultProjectResourceAllocationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdBy does not contain
+        defaultProjectResourceAllocationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdDate equals to
+        defaultProjectResourceAllocationFiltering(
+            "createdDate.equals=" + DEFAULT_CREATED_DATE,
+            "createdDate.equals=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdDate in
+        defaultProjectResourceAllocationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where createdDate is not null
+        defaultProjectResourceAllocationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedBy equals to
+        defaultProjectResourceAllocationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedBy in
+        defaultProjectResourceAllocationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedBy is not null
+        defaultProjectResourceAllocationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedBy contains
+        defaultProjectResourceAllocationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedBy does not contain
+        defaultProjectResourceAllocationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedDate equals to
+        defaultProjectResourceAllocationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedDate in
+        defaultProjectResourceAllocationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectResourceAllocationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectResourceAllocation = projectResourceAllocationRepository.saveAndFlush(projectResourceAllocation);
+
+        // Get all the projectResourceAllocationList where lastModifiedDate is not null
+        defaultProjectResourceAllocationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProjectResourceAllocationsByProjectIsEqualToSomething() throws Exception {
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -1497,7 +1716,11 @@ class ProjectResourceAllocationResourceIT {
             .andExpect(jsonPath("$.[*].actualCost").value(hasItem(sameNumber(DEFAULT_ACTUAL_COST))))
             .andExpect(jsonPath("$.[*].assignedFrom").value(hasItem(DEFAULT_ASSIGNED_FROM.toString())))
             .andExpect(jsonPath("$.[*].assignedTo").value(hasItem(DEFAULT_ASSIGNED_TO.toString())))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProjectResourceAllocationMockMvc
@@ -1560,7 +1783,11 @@ class ProjectResourceAllocationResourceIT {
             .actualCost(UPDATED_ACTUAL_COST)
             .assignedFrom(UPDATED_ASSIGNED_FROM)
             .assignedTo(UPDATED_ASSIGNED_TO)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProjectResourceAllocationDTO projectResourceAllocationDTO = projectResourceAllocationMapper.toDto(updatedProjectResourceAllocation);
 
         restProjectResourceAllocationMockMvc
@@ -1657,7 +1884,9 @@ class ProjectResourceAllocationResourceIT {
             .plannedCost(UPDATED_PLANNED_COST)
             .actualCost(UPDATED_ACTUAL_COST)
             .assignedTo(UPDATED_ASSIGNED_TO)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectResourceAllocationMockMvc
             .perform(
@@ -1701,7 +1930,11 @@ class ProjectResourceAllocationResourceIT {
             .actualCost(UPDATED_ACTUAL_COST)
             .assignedFrom(UPDATED_ASSIGNED_FROM)
             .assignedTo(UPDATED_ASSIGNED_TO)
-            .status(UPDATED_STATUS);
+            .status(UPDATED_STATUS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectResourceAllocationMockMvc
             .perform(

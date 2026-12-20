@@ -77,6 +77,10 @@ class ShiftAssignmentCriteriaTest {
         shiftAssignmentCriteria.status();
         shiftAssignmentCriteria.assignedAt();
         shiftAssignmentCriteria.memo();
+        shiftAssignmentCriteria.createdBy();
+        shiftAssignmentCriteria.createdDate();
+        shiftAssignmentCriteria.lastModifiedBy();
+        shiftAssignmentCriteria.lastModifiedDate();
         shiftAssignmentCriteria.scheduleId();
         shiftAssignmentCriteria.memberId();
         shiftAssignmentCriteria.distinct();
@@ -91,6 +95,10 @@ class ShiftAssignmentCriteriaTest {
                 condition.apply(criteria.getStatus()) &&
                 condition.apply(criteria.getAssignedAt()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getScheduleId()) &&
                 condition.apply(criteria.getMemberId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -110,6 +118,10 @@ class ShiftAssignmentCriteriaTest {
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
                 condition.apply(criteria.getAssignedAt(), copy.getAssignedAt()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getScheduleId(), copy.getScheduleId()) &&
                 condition.apply(criteria.getMemberId(), copy.getMemberId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

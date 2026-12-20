@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ILotoPotentialHazardous } from '@/shared/model/loto-potential-hazardous.model';
 
 import LotoPotentialHazardousService from './loto-potential-hazardous.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'LotoPotentialHazardous',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const lotoPotentialHazardousService = inject('lotoPotentialHazardousService', () => new LotoPotentialHazardousService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveLotoPotentialHazardouss,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

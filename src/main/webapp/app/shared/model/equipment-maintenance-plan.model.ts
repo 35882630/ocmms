@@ -27,6 +27,10 @@ export interface IEquipmentMaintenancePlan {
   recurrenceValue?: number | null;
   recurrenceUnit?: keyof typeof MaintenanceIntervalUnit | null;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   equipment?: IEquipment;
   inspectionStandard?: IInspectionStandard | null;
   maintenanceStandard?: IMaintenanceStandard | null;
@@ -53,6 +57,10 @@ export class EquipmentMaintenancePlan implements IEquipmentMaintenancePlan {
     public recurrenceValue?: number | null,
     public recurrenceUnit?: keyof typeof MaintenanceIntervalUnit | null,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public equipment?: IEquipment,
     public inspectionStandard?: IInspectionStandard | null,
     public maintenanceStandard?: IMaintenanceStandard | null,

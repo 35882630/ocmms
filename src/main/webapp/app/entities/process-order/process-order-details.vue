@@ -79,6 +79,30 @@
             <span>{{ processOrder.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.processOrder.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ processOrder.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processOrder.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="processOrder.createdDate">{{ formatDateLong(processOrder.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processOrder.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ processOrder.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.processOrder.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="processOrder.lastModifiedDate">{{ formatDateLong(processOrder.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.processOrder.unitOfMeasure') }}</span>
           </dt>
           <dd>
@@ -94,7 +118,7 @@
           <dd>
             <div v-if="processOrder.customer">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: processOrder.customer.id } }">{{
-                processOrder.customer.description
+                processOrder.customer.orgName
               }}</router-link>
             </div>
           </dd>

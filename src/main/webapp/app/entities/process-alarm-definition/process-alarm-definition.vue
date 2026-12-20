@@ -92,6 +92,22 @@
               <span>{{ t$('ocmmsApp.processAlarmDefinition.alarmAction') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="alarmAction"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.processAlarmDefinition.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.processAlarmDefinition.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.processAlarmDefinition.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.processAlarmDefinition.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('otDevice.name')">
               <span>{{ t$('ocmmsApp.processAlarmDefinition.otDevice') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="otDevice.name"></jhi-sort-indicator>
@@ -125,6 +141,10 @@
             <td>{{ processAlarmDefinition.recommendAction }}</td>
             <td>{{ processAlarmDefinition.memo }}</td>
             <td>{{ processAlarmDefinition.alarmAction }}</td>
+            <td>{{ processAlarmDefinition.createdBy }}</td>
+            <td>{{ formatDateShort(processAlarmDefinition.createdDate) || '' }}</td>
+            <td>{{ processAlarmDefinition.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(processAlarmDefinition.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="processAlarmDefinition.otDevice">
                 <router-link :to="{ name: 'OtDeviceView', params: { otDeviceId: processAlarmDefinition.otDevice.id } }">{{

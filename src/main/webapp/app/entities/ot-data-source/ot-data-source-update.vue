@@ -49,6 +49,62 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="ot-data-source-createdBy">{{ t$('ocmmsApp.otDataSource.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="ot-data-source-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="ot-data-source-createdDate">{{ t$('ocmmsApp.otDataSource.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="ot-data-source-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="ot-data-source-lastModifiedBy">{{ t$('ocmmsApp.otDataSource.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="ot-data-source-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="ot-data-source-lastModifiedDate">{{
+              t$('ocmmsApp.otDataSource.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="ot-data-source-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="ot-data-source">{{ t$('ocmmsApp.otDataSource.otDevice') }}</label>
             <select class="form-select" id="ot-data-source-otDevice" data-cy="otDevice" name="otDevice" v-model="otDataSource.otDevice">
               <option :value="null"></option>

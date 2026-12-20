@@ -46,6 +46,7 @@ public class ProcurementInformationServiceImpl implements ProcurementInformation
     public ProcurementInformationDTO update(ProcurementInformationDTO procurementInformationDTO) {
         LOG.debug("Request to update ProcurementInformation : {}", procurementInformationDTO);
         ProcurementInformation procurementInformation = procurementInformationMapper.toEntity(procurementInformationDTO);
+        procurementInformation.setIsPersisted();
         procurementInformation = procurementInformationRepository.save(procurementInformation);
         return procurementInformationMapper.toDto(procurementInformation);
     }

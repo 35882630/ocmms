@@ -42,6 +42,30 @@
           <dd>
             <span>{{ dashboardTopic.cronExpression }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardTopic.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ dashboardTopic.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardTopic.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="dashboardTopic.createdDate">{{ formatDateLong(dashboardTopic.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardTopic.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ dashboardTopic.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.dashboardTopic.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="dashboardTopic.lastModifiedDate">{{ formatDateLong(dashboardTopic.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

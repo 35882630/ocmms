@@ -1,6 +1,7 @@
 package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -16,6 +17,16 @@ public class WorkTaskCategoryDTO implements Serializable {
     private String code;
 
     private String description;
+
+    private Boolean showInDropdown;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private Set<WorkTaskDTO> workTasks = new HashSet<>();
 
@@ -41,6 +52,46 @@ public class WorkTaskCategoryDTO implements Serializable {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Boolean getShowInDropdown() {
+        return showInDropdown;
+    }
+
+    public void setShowInDropdown(Boolean showInDropdown) {
+        this.showInDropdown = showInDropdown;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public Set<WorkTaskDTO> getWorkTasks() {
@@ -79,6 +130,11 @@ public class WorkTaskCategoryDTO implements Serializable {
             "id=" + getId() +
             ", code='" + getCode() + "'" +
             ", description='" + getDescription() + "'" +
+            ", showInDropdown='" + getShowInDropdown() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", workTasks=" + getWorkTasks() +
             "}";
     }

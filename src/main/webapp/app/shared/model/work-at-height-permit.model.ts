@@ -8,6 +8,10 @@ export interface IWorkAtHeightPermit {
   scaffoldUsed?: boolean;
   scaffoldInspectionValid?: boolean;
   rescuePlan?: string;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -20,6 +24,10 @@ export class WorkAtHeightPermit implements IWorkAtHeightPermit {
     public scaffoldUsed?: boolean,
     public scaffoldInspectionValid?: boolean,
     public rescuePlan?: string,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.fallProtectionRequired = this.fallProtectionRequired ?? false;

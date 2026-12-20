@@ -46,6 +46,7 @@ public class RadiationWorkPermitServiceImpl implements RadiationWorkPermitServic
     public RadiationWorkPermitDTO update(RadiationWorkPermitDTO radiationWorkPermitDTO) {
         LOG.debug("Request to update RadiationWorkPermit : {}", radiationWorkPermitDTO);
         RadiationWorkPermit radiationWorkPermit = radiationWorkPermitMapper.toEntity(radiationWorkPermitDTO);
+        radiationWorkPermit.setIsPersisted();
         radiationWorkPermit = radiationWorkPermitRepository.save(radiationWorkPermit);
         return radiationWorkPermitMapper.toDto(radiationWorkPermit);
     }

@@ -77,6 +77,18 @@
               <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.memo') }}</span>
             </th>
             <th scope="col">
+              <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.lastModifiedDate') }}</span>
+            </th>
+            <th scope="col">
               <span>{{ t$('ocmmsApp.equipmentMaintenancePlan.equipment') }}</span>
             </th>
             <th scope="col">
@@ -120,6 +132,10 @@
             <td>{{ equipmentMaintenancePlan.recurrenceValue }}</td>
             <td>{{ t$('ocmmsApp.MaintenanceIntervalUnit.' + equipmentMaintenancePlan.recurrenceUnit) }}</td>
             <td>{{ equipmentMaintenancePlan.memo }}</td>
+            <td>{{ equipmentMaintenancePlan.createdBy }}</td>
+            <td>{{ formatDateShort(equipmentMaintenancePlan.createdDate) || '' }}</td>
+            <td>{{ equipmentMaintenancePlan.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(equipmentMaintenancePlan.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="equipmentMaintenancePlan.equipment">
                 <router-link :to="{ name: 'EquipmentView', params: { equipmentId: equipmentMaintenancePlan.equipment.id } }">{{

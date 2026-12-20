@@ -36,6 +36,30 @@
           <dd>
             <span>{{ unspscCode.root }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unspscCode.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ unspscCode.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unspscCode.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="unspscCode.createdDate">{{ formatDateLong(unspscCode.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unspscCode.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ unspscCode.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unspscCode.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="unspscCode.lastModifiedDate">{{ formatDateLong(unspscCode.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

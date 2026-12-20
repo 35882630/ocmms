@@ -12,6 +12,10 @@ export interface ISolarDcArray {
   validFrom?: Date;
   validTo?: Date | null;
   active?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   inverter?: ISolarInverter;
   panelModel?: ISolarPanelModel;
 }
@@ -28,6 +32,10 @@ export class SolarDcArray implements ISolarDcArray {
     public validFrom?: Date,
     public validTo?: Date | null,
     public active?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public inverter?: ISolarInverter,
     public panelModel?: ISolarPanelModel,
   ) {

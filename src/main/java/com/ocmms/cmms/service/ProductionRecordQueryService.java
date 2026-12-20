@@ -98,6 +98,10 @@ public class ProductionRecordQueryService extends QueryService<ProductionRecord>
                     buildRangeSpecification(criteria.getScrapQuantity(), ProductionRecord_.scrapQuantity),
                     buildRangeSpecification(criteria.getRecordedAt(), ProductionRecord_.recordedAt),
                     buildStringSpecification(criteria.getMemo(), ProductionRecord_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProductionRecord_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProductionRecord_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProductionRecord_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProductionRecord_.lastModifiedDate),
                     buildSpecification(criteria.getProductionShiftScheduleId(), root ->
                         root.join(ProductionRecord_.productionShiftSchedule, JoinType.LEFT).get(ProductionShiftSchedule_.id)
                     ),

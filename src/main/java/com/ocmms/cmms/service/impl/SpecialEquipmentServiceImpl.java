@@ -44,6 +44,7 @@ public class SpecialEquipmentServiceImpl implements SpecialEquipmentService {
     public SpecialEquipmentDTO update(SpecialEquipmentDTO specialEquipmentDTO) {
         LOG.debug("Request to update SpecialEquipment : {}", specialEquipmentDTO);
         SpecialEquipment specialEquipment = specialEquipmentMapper.toEntity(specialEquipmentDTO);
+        specialEquipment.setIsPersisted();
         specialEquipment = specialEquipmentRepository.save(specialEquipment);
         return specialEquipmentMapper.toDto(specialEquipment);
     }

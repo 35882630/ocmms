@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261207190000-1" author="copilot">
+        <dropNotNullConstraint tableName="translation_configuration" columnName="zh" columnDataType="varchar(4000)"/>
+        <dropNotNullConstraint tableName="translation_configuration" columnName="en" columnDataType="varchar(4000)"/>
+    </changeSet>
+    <changeSet id="20261207190000-2" author="copilot" dbms="mysql">
+        <sqlFile path="config/liquibase/data/translation_configuration_seed.sql" encoding="UTF-8" relativeToChangelogFile="false"/>
+    </changeSet>
+</databaseChangeLog>

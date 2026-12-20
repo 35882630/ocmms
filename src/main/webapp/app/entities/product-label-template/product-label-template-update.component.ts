@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import OrganizationService from '@/entities/organization/organization.service';
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IProductLabelTemplate, ProductLabelTemplate } from '@/shared/model/product-label-template.model';
@@ -40,6 +40,8 @@ export default defineComponent({
     const retrieveProductLabelTemplate = async productLabelTemplateId => {
       try {
         const res = await productLabelTemplateService().find(productLabelTemplateId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         productLabelTemplate.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -74,6 +76,10 @@ export default defineComponent({
       labelDesc: {},
       code: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       developedBy: {},
       approvedBy: {},
       organization: {},
@@ -91,6 +97,7 @@ export default defineComponent({
       organizationMembers,
       organizations,
       v$,
+      ...useDateFormat({ entityRef: productLabelTemplate }),
       t$,
     };
   },

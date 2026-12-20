@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IIncidentSeverity } from '@/shared/model/incident-severity.model';
 
 import IncidentSeverityService from './incident-severity.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'IncidentSeverity',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const incidentSeverityService = inject('incidentSeverityService', () => new IncidentSeverityService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveIncidentSeveritys,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

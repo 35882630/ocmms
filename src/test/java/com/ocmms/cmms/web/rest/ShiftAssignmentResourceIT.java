@@ -66,6 +66,18 @@ class ShiftAssignmentResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/shift-assignments";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -109,7 +121,11 @@ class ShiftAssignmentResourceIT {
             .assignmentRole(DEFAULT_ASSIGNMENT_ROLE)
             .status(DEFAULT_STATUS)
             .assignedAt(DEFAULT_ASSIGNED_AT)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         ProductionShiftSchedule productionShiftSchedule;
         if (TestUtil.findAll(em, ProductionShiftSchedule.class).isEmpty()) {
@@ -145,7 +161,11 @@ class ShiftAssignmentResourceIT {
             .assignmentRole(UPDATED_ASSIGNMENT_ROLE)
             .status(UPDATED_STATUS)
             .assignedAt(UPDATED_ASSIGNED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         ProductionShiftSchedule productionShiftSchedule;
         if (TestUtil.findAll(em, ProductionShiftSchedule.class).isEmpty()) {
@@ -291,7 +311,11 @@ class ShiftAssignmentResourceIT {
             .andExpect(jsonPath("$.[*].assignmentRole").value(hasItem(DEFAULT_ASSIGNMENT_ROLE)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].assignedAt").value(hasItem(sameInstant(DEFAULT_ASSIGNED_AT))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -327,7 +351,11 @@ class ShiftAssignmentResourceIT {
             .andExpect(jsonPath("$.assignmentRole").value(DEFAULT_ASSIGNMENT_ROLE))
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
             .andExpect(jsonPath("$.assignedAt").value(sameInstant(DEFAULT_ASSIGNED_AT)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -630,6 +658,190 @@ class ShiftAssignmentResourceIT {
 
     @Test
     @Transactional
+    void getAllShiftAssignmentsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdBy equals to
+        defaultShiftAssignmentFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdBy in
+        defaultShiftAssignmentFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdBy is not null
+        defaultShiftAssignmentFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdBy contains
+        defaultShiftAssignmentFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdBy does not contain
+        defaultShiftAssignmentFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdDate equals to
+        defaultShiftAssignmentFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdDate in
+        defaultShiftAssignmentFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where createdDate is not null
+        defaultShiftAssignmentFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedBy equals to
+        defaultShiftAssignmentFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedBy in
+        defaultShiftAssignmentFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedBy is not null
+        defaultShiftAssignmentFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedBy contains
+        defaultShiftAssignmentFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedBy does not contain
+        defaultShiftAssignmentFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedDate equals to
+        defaultShiftAssignmentFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedDate in
+        defaultShiftAssignmentFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllShiftAssignmentsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedShiftAssignment = shiftAssignmentRepository.saveAndFlush(shiftAssignment);
+
+        // Get all the shiftAssignmentList where lastModifiedDate is not null
+        defaultShiftAssignmentFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllShiftAssignmentsByScheduleIsEqualToSomething() throws Exception {
         ProductionShiftSchedule schedule;
         if (TestUtil.findAll(em, ProductionShiftSchedule.class).isEmpty()) {
@@ -690,7 +902,11 @@ class ShiftAssignmentResourceIT {
             .andExpect(jsonPath("$.[*].assignmentRole").value(hasItem(DEFAULT_ASSIGNMENT_ROLE)))
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].assignedAt").value(hasItem(sameInstant(DEFAULT_ASSIGNED_AT))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restShiftAssignmentMockMvc
@@ -743,7 +959,11 @@ class ShiftAssignmentResourceIT {
             .assignmentRole(UPDATED_ASSIGNMENT_ROLE)
             .status(UPDATED_STATUS)
             .assignedAt(UPDATED_ASSIGNED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ShiftAssignmentDTO shiftAssignmentDTO = shiftAssignmentMapper.toDto(updatedShiftAssignment);
 
         restShiftAssignmentMockMvc
@@ -833,7 +1053,13 @@ class ShiftAssignmentResourceIT {
         ShiftAssignment partialUpdatedShiftAssignment = new ShiftAssignment();
         partialUpdatedShiftAssignment.setId(shiftAssignment.getId());
 
-        partialUpdatedShiftAssignment.status(UPDATED_STATUS).assignedAt(UPDATED_ASSIGNED_AT).memo(UPDATED_MEMO);
+        partialUpdatedShiftAssignment
+            .status(UPDATED_STATUS)
+            .assignedAt(UPDATED_ASSIGNED_AT)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restShiftAssignmentMockMvc
             .perform(
@@ -869,7 +1095,11 @@ class ShiftAssignmentResourceIT {
             .assignmentRole(UPDATED_ASSIGNMENT_ROLE)
             .status(UPDATED_STATUS)
             .assignedAt(UPDATED_ASSIGNED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restShiftAssignmentMockMvc
             .perform(

@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.projectExecutionRecord.recordedAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="recordedAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.projectExecutionRecord.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.projectExecutionRecord.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.projectExecutionRecord.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.projectExecutionRecord.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('projectTask.taskCode')">
               <span>{{ t$('ocmmsApp.projectExecutionRecord.projectTask') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="projectTask.taskCode"></jhi-sort-indicator>
@@ -90,6 +106,10 @@
             <td>{{ projectExecutionRecord.nextSteps }}</td>
             <td>{{ t$('ocmmsApp.ProjectExecutionStatus.' + projectExecutionRecord.status) }}</td>
             <td>{{ formatDateShort(projectExecutionRecord.recordedAt) || '' }}</td>
+            <td>{{ projectExecutionRecord.createdBy }}</td>
+            <td>{{ formatDateShort(projectExecutionRecord.createdDate) || '' }}</td>
+            <td>{{ projectExecutionRecord.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(projectExecutionRecord.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="projectExecutionRecord.projectTask">
                 <router-link :to="{ name: 'ProjectTaskView', params: { projectTaskId: projectExecutionRecord.projectTask.id } }">{{

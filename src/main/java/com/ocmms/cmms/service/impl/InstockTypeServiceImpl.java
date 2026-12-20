@@ -41,6 +41,7 @@ public class InstockTypeServiceImpl implements InstockTypeService {
     public InstockTypeDTO update(InstockTypeDTO instockTypeDTO) {
         LOG.debug("Request to update InstockType : {}", instockTypeDTO);
         InstockType instockType = instockTypeMapper.toEntity(instockTypeDTO);
+        instockType.setIsPersisted();
         instockType = instockTypeRepository.save(instockType);
         return instockTypeMapper.toDto(instockType);
     }

@@ -51,6 +51,8 @@ export default defineComponent({
       try {
         const res = await utilityMeterService().find(utilityMeterId);
         res.lastReadingAt = new Date(res.lastReadingAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         utilityMeter.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -105,6 +107,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       lastReadingAt: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       unit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

@@ -78,6 +78,10 @@ class ShortMessageCriteriaTest {
         shortMessageCriteria.startDay();
         shortMessageCriteria.endDate();
         shortMessageCriteria.memo();
+        shortMessageCriteria.createdBy();
+        shortMessageCriteria.createdDate();
+        shortMessageCriteria.lastModifiedBy();
+        shortMessageCriteria.lastModifiedDate();
         shortMessageCriteria.submitterId();
         shortMessageCriteria.approverId();
         shortMessageCriteria.distinct();
@@ -93,6 +97,10 @@ class ShortMessageCriteriaTest {
                 condition.apply(criteria.getStartDay()) &&
                 condition.apply(criteria.getEndDate()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getSubmitterId()) &&
                 condition.apply(criteria.getApproverId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -113,6 +121,10 @@ class ShortMessageCriteriaTest {
                 condition.apply(criteria.getStartDay(), copy.getStartDay()) &&
                 condition.apply(criteria.getEndDate(), copy.getEndDate()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getSubmitterId(), copy.getSubmitterId()) &&
                 condition.apply(criteria.getApproverId(), copy.getApproverId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

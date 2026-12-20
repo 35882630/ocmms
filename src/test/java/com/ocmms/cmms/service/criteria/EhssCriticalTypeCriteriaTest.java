@@ -77,6 +77,10 @@ class EhssCriticalTypeCriteriaTest {
         ehssCriticalTypeCriteria.description();
         ehssCriticalTypeCriteria.riskMatrix();
         ehssCriticalTypeCriteria.memo();
+        ehssCriticalTypeCriteria.createdBy();
+        ehssCriticalTypeCriteria.createdDate();
+        ehssCriticalTypeCriteria.lastModifiedBy();
+        ehssCriticalTypeCriteria.lastModifiedDate();
         ehssCriticalTypeCriteria.parentCriticalTypeId();
         ehssCriticalTypeCriteria.distinct();
     }
@@ -90,6 +94,10 @@ class EhssCriticalTypeCriteriaTest {
                 condition.apply(criteria.getDescription()) &&
                 condition.apply(criteria.getRiskMatrix()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getParentCriticalTypeId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -108,6 +116,10 @@ class EhssCriticalTypeCriteriaTest {
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
                 condition.apply(criteria.getRiskMatrix(), copy.getRiskMatrix()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getParentCriticalTypeId(), copy.getParentCriticalTypeId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

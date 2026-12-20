@@ -46,6 +46,7 @@ public class ElectricalWorkPermitServiceImpl implements ElectricalWorkPermitServ
     public ElectricalWorkPermitDTO update(ElectricalWorkPermitDTO electricalWorkPermitDTO) {
         LOG.debug("Request to update ElectricalWorkPermit : {}", electricalWorkPermitDTO);
         ElectricalWorkPermit electricalWorkPermit = electricalWorkPermitMapper.toEntity(electricalWorkPermitDTO);
+        electricalWorkPermit.setIsPersisted();
         electricalWorkPermit = electricalWorkPermitRepository.save(electricalWorkPermit);
         return electricalWorkPermitMapper.toDto(electricalWorkPermit);
     }

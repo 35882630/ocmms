@@ -1,0 +1,31 @@
+{
+  "ocmmsApp": {
+    "materialStockDocument": {
+      "home": {
+        "title": "Material Stock Documents",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Stock Document",
+        "createOrEditLabel": "创建或编辑 Material Stock Document",
+        "notFound": "No Material Stock Documents found"
+      },
+      "created": "Material Stock Document { param } 创建成功",
+      "updated": "Material Stock Document { param } 更新成功",
+      "deleted": "Material Stock Document { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Stock Document { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Stock Document"
+      },
+      "id": "ID",
+      "kind": "Kind",
+      "status": "Status",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "originalDocument": "Original Document",
+      "materialStockDocument": "Material Stock Document"
+    }
+  }
+}

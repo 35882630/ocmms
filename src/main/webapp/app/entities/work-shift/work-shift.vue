@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.workShift.active') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="active"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.workShift.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.workShift.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.workShift.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.workShift.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -80,6 +96,10 @@
             <td>{{ workShift.breakMinutes }}</td>
             <td>{{ workShift.crossesMidnight }}</td>
             <td>{{ workShift.active }}</td>
+            <td>{{ workShift.createdBy }}</td>
+            <td>{{ formatDateShort(workShift.createdDate) || '' }}</td>
+            <td>{{ workShift.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(workShift.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link :to="{ name: 'WorkShiftView', params: { workShiftId: workShift.id } }" custom v-slot="{ navigate }">

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261206190000-1" author="copilot">
+        <createTable tableName="entity_menu_group">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="label_key" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorities" type="varchar(2000)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="display_order" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="${datetimeType}"/>
+            <column name="last_modified_by" type="varchar(50)"/>
+            <column name="last_modified_date" type="${datetimeType}"/>
+        </createTable>
+        <addUniqueConstraint tableName="entity_menu_group" columnNames="code" constraintName="ux_entity_menu_group_code"/>
+
+        <createTable tableName="entity_menu_subgroup">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="group_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="label_key" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorities" type="varchar(2000)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="display_order" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="${datetimeType}"/>
+            <column name="last_modified_by" type="varchar(50)"/>
+            <column name="last_modified_date" type="${datetimeType}"/>
+        </createTable>
+        <addUniqueConstraint tableName="entity_menu_subgroup" columnNames="code" constraintName="ux_entity_menu_subgroup_code"/>
+        <addForeignKeyConstraint
+            baseTableName="entity_menu_subgroup"
+            baseColumnNames="group_id"
+            referencedTableName="entity_menu_group"
+            referencedColumnNames="id"
+            constraintName="fk_entity_menu_subgroup_group"/>
+
+        <createTable tableName="entity_menu">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="path" type="varchar(256)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subgroup_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="label_key" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorities" type="varchar(2000)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="display_order" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="new_window" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="${datetimeType}"/>
+            <column name="last_modified_by" type="varchar(50)"/>
+            <column name="last_modified_date" type="${datetimeType}"/>
+        </createTable>
+        <addUniqueConstraint tableName="entity_menu" columnNames="path" constraintName="ux_entity_menu_path"/>
+        <addForeignKeyConstraint
+            baseTableName="entity_menu"
+            baseColumnNames="subgroup_id"
+            referencedTableName="entity_menu_subgroup"
+            referencedColumnNames="id"
+            constraintName="fk_entity_menu_subgroup"/>
+    </changeSet>
+
+    <changeSet id="20261206190000-2" author="copilot">
+        <loadData tableName="entity_menu_group" file="config/liquibase/data/entity_menu_group.csv" relativeToChangelogFile="false" separator=";">
+            <column name="id" type="numeric"/>
+            <column name="code" type="string"/>
+            <column name="label_key" type="string"/>
+            <column name="authorities" type="string"/>
+            <column name="display_order" type="numeric"/>
+            <column name="active" type="boolean"/>
+            <column name="created_by" type="string"/>
+        </loadData>
+        <loadData tableName="entity_menu_subgroup" file="config/liquibase/data/entity_menu_subgroup.csv" relativeToChangelogFile="false" separator=";">
+            <column name="id" type="numeric"/>
+            <column name="code" type="string"/>
+            <column name="group_id" type="numeric"/>
+            <column name="label_key" type="string"/>
+            <column name="authorities" type="string"/>
+            <column name="display_order" type="numeric"/>
+            <column name="active" type="boolean"/>
+            <column name="created_by" type="string"/>
+        </loadData>
+        <loadData tableName="entity_menu" file="config/liquibase/data/entity_menu.csv" relativeToChangelogFile="false" separator=";">
+            <column name="id" type="numeric"/>
+            <column name="path" type="string"/>
+            <column name="subgroup_id" type="numeric"/>
+            <column name="label_key" type="string"/>
+            <column name="authorities" type="string"/>
+            <column name="display_order" type="numeric"/>
+            <column name="new_window" type="boolean"/>
+            <column name="active" type="boolean"/>
+            <column name="created_by" type="string"/>
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261207200000-1" author="copilot">
+        <createTable tableName="frontend_table_column">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="entity_route" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="table_name" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="field_name" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="display_field" type="varchar(200)"><constraints nullable="false"/></column>
+            <column name="sort_field" type="varchar(200)"><constraints nullable="false"/></column>
+            <column name="label_key" type="varchar(200)"><constraints nullable="false"/></column>
+            <column name="can_sort" type="boolean"><constraints nullable="false"/></column>
+            <column name="sortable" type="boolean"><constraints nullable="false"/></column>
+            <column name="default_visible" type="boolean"><constraints nullable="false"/></column>
+            <column name="width" type="int"><constraints nullable="false"/></column>
+            <column name="display_order" type="int"><constraints nullable="false"/></column>
+        </createTable>
+        <addUniqueConstraint tableName="frontend_table_column" columnNames="entity_route,field_name" constraintName="ux_frontend_table_column"/>
+    </changeSet>
+</databaseChangeLog>

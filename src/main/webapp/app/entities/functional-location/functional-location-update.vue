@@ -61,6 +61,66 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="functional-location-createdBy">{{ t$('ocmmsApp.functionalLocation.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="functional-location-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="functional-location-createdDate">{{
+              t$('ocmmsApp.functionalLocation.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="functional-location-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="functional-location-lastModifiedBy">{{
+              t$('ocmmsApp.functionalLocation.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="functional-location-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="functional-location-lastModifiedDate">{{
+              t$('ocmmsApp.functionalLocation.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="functional-location-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="functional-location">{{ t$('ocmmsApp.functionalLocation.abcIndicator') }}</label>
             <select
               class="form-select"
@@ -102,7 +162,7 @@
                 v-for="organizationOption in organizations"
                 :key="organizationOption.id"
               >
-                {{ organizationOption.description }}
+                {{ organizationOption.orgName }}
               </option>
             </select>
           </div>
@@ -189,6 +249,26 @@
                 :key="functionalLocationOption.id"
               >
                 {{ functionalLocationOption.tag }}
+              </option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="functional-location">{{ t$('ocmmsApp.functionalLocation.workTask') }}</label>
+            <select
+              class="form-select"
+              id="functional-location-workTasks"
+              data-cy="workTask"
+              multiple
+              name="workTask"
+              v-if="functionalLocation.workTasks !== undefined"
+              v-model="functionalLocation.workTasks"
+            >
+              <option
+                :value="getSelected(functionalLocation.workTasks, workTaskOption, 'id')"
+                v-for="workTaskOption in workTasks"
+                :key="workTaskOption.id"
+              >
+                {{ workTaskOption.id }}
               </option>
             </select>
           </div>

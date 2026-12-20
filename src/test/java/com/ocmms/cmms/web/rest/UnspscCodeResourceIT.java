@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.UnspscCodeRepository;
 import com.ocmms.cmms.service.dto.UnspscCodeDTO;
 import com.ocmms.cmms.service.mapper.UnspscCodeMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -48,6 +49,18 @@ class UnspscCodeResourceIT {
 
     private static final Boolean DEFAULT_ROOT = false;
     private static final Boolean UPDATED_ROOT = true;
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/unspsc-codes";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -86,7 +99,11 @@ class UnspscCodeResourceIT {
             .chineseDescription(DEFAULT_CHINESE_DESCRIPTION)
             .englishDescription(DEFAULT_ENGLISH_DESCRIPTION)
             .memo(DEFAULT_MEMO)
-            .root(DEFAULT_ROOT);
+            .root(DEFAULT_ROOT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -101,7 +118,11 @@ class UnspscCodeResourceIT {
             .chineseDescription(UPDATED_CHINESE_DESCRIPTION)
             .englishDescription(UPDATED_ENGLISH_DESCRIPTION)
             .memo(UPDATED_MEMO)
-            .root(UPDATED_ROOT);
+            .root(UPDATED_ROOT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -175,7 +196,11 @@ class UnspscCodeResourceIT {
             .andExpect(jsonPath("$.[*].chineseDescription").value(hasItem(DEFAULT_CHINESE_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].englishDescription").value(hasItem(DEFAULT_ENGLISH_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)));
+            .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -194,7 +219,11 @@ class UnspscCodeResourceIT {
             .andExpect(jsonPath("$.chineseDescription").value(DEFAULT_CHINESE_DESCRIPTION))
             .andExpect(jsonPath("$.englishDescription").value(DEFAULT_ENGLISH_DESCRIPTION))
             .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
-            .andExpect(jsonPath("$.root").value(DEFAULT_ROOT));
+            .andExpect(jsonPath("$.root").value(DEFAULT_ROOT))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -466,6 +495,187 @@ class UnspscCodeResourceIT {
         defaultUnspscCodeFiltering("root.specified=true", "root.specified=false");
     }
 
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdBy equals to
+        defaultUnspscCodeFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdBy in
+        defaultUnspscCodeFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdBy is not null
+        defaultUnspscCodeFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdBy contains
+        defaultUnspscCodeFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdBy does not contain
+        defaultUnspscCodeFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdDate equals to
+        defaultUnspscCodeFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdDate in
+        defaultUnspscCodeFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where createdDate is not null
+        defaultUnspscCodeFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedBy equals to
+        defaultUnspscCodeFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedBy in
+        defaultUnspscCodeFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedBy is not null
+        defaultUnspscCodeFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedBy contains
+        defaultUnspscCodeFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedBy does not contain
+        defaultUnspscCodeFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedDate equals to
+        defaultUnspscCodeFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedDate in
+        defaultUnspscCodeFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnspscCodesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnspscCode = unspscCodeRepository.saveAndFlush(unspscCode);
+
+        // Get all the unspscCodeList where lastModifiedDate is not null
+        defaultUnspscCodeFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultUnspscCodeFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultUnspscCodeShouldBeFound(shouldBeFound);
         defaultUnspscCodeShouldNotBeFound(shouldNotBeFound);
@@ -484,7 +694,11 @@ class UnspscCodeResourceIT {
             .andExpect(jsonPath("$.[*].chineseDescription").value(hasItem(DEFAULT_CHINESE_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].englishDescription").value(hasItem(DEFAULT_ENGLISH_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)));
+            .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restUnspscCodeMockMvc
@@ -537,7 +751,11 @@ class UnspscCodeResourceIT {
             .chineseDescription(UPDATED_CHINESE_DESCRIPTION)
             .englishDescription(UPDATED_ENGLISH_DESCRIPTION)
             .memo(UPDATED_MEMO)
-            .root(UPDATED_ROOT);
+            .root(UPDATED_ROOT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         UnspscCodeDTO unspscCodeDTO = unspscCodeMapper.toDto(updatedUnspscCode);
 
         restUnspscCodeMockMvc
@@ -627,7 +845,11 @@ class UnspscCodeResourceIT {
         UnspscCode partialUpdatedUnspscCode = new UnspscCode();
         partialUpdatedUnspscCode.setId(unspscCode.getId());
 
-        partialUpdatedUnspscCode.root(UPDATED_ROOT);
+        partialUpdatedUnspscCode
+            .root(UPDATED_ROOT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restUnspscCodeMockMvc
             .perform(
@@ -663,7 +885,11 @@ class UnspscCodeResourceIT {
             .chineseDescription(UPDATED_CHINESE_DESCRIPTION)
             .englishDescription(UPDATED_ENGLISH_DESCRIPTION)
             .memo(UPDATED_MEMO)
-            .root(UPDATED_ROOT);
+            .root(UPDATED_ROOT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restUnspscCodeMockMvc
             .perform(

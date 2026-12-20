@@ -6,6 +6,7 @@ import com.ocmms.cmms.domain.enumeration.RiskLikelihood;
 import com.ocmms.cmms.domain.enumeration.RiskSeverity;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -47,6 +48,14 @@ public class WorkPermitRiskAnalysisDTO implements Serializable {
     private Boolean controlVerified;
 
     private ZonedDateTime reviewedAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private WorkPermitDTO workPermit;
@@ -149,6 +158,38 @@ public class WorkPermitRiskAnalysisDTO implements Serializable {
         this.reviewedAt = reviewedAt;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public WorkPermitDTO getWorkPermit() {
         return workPermit;
     }
@@ -202,6 +243,10 @@ public class WorkPermitRiskAnalysisDTO implements Serializable {
             ", responsiblePerson='" + getResponsiblePerson() + "'" +
             ", controlVerified='" + getControlVerified() + "'" +
             ", reviewedAt='" + getReviewedAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", workPermit=" + getWorkPermit() +
             ", assessedBy=" + getAssessedBy() +
             "}";

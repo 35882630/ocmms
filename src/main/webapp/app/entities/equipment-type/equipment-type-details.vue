@@ -31,6 +31,30 @@
             <span>{{ equipmentType.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.equipmentType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentType.createdDate">{{ formatDateLong(equipmentType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipmentType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipmentType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipmentType.lastModifiedDate">{{ formatDateLong(equipmentType.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.equipmentType.parentEquipmentType') }}</span>
           </dt>
           <dd>

@@ -40,9 +40,25 @@
               <span>{{ t$('ocmmsApp.plantLocation.description') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="description"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('organization.description')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.plantLocation.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.plantLocation.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.plantLocation.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.plantLocation.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('organization.orgName')">
               <span>{{ t$('ocmmsApp.plantLocation.organization') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -56,10 +72,14 @@
             </td>
             <td>{{ plantLocation.code }}</td>
             <td>{{ plantLocation.description }}</td>
+            <td>{{ plantLocation.createdBy }}</td>
+            <td>{{ formatDateShort(plantLocation.createdDate) || '' }}</td>
+            <td>{{ plantLocation.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(plantLocation.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="plantLocation.organization">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: plantLocation.organization.id } }">{{
-                  plantLocation.organization.description
+                  plantLocation.organization.orgName
                 }}</router-link>
               </div>
             </td>

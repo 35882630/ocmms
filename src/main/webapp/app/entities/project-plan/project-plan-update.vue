@@ -242,6 +242,60 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="project-plan-createdBy">{{ t$('ocmmsApp.projectPlan.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="project-plan-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="project-plan-createdDate">{{ t$('ocmmsApp.projectPlan.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="project-plan-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="project-plan-lastModifiedBy">{{ t$('ocmmsApp.projectPlan.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="project-plan-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="project-plan-lastModifiedDate">{{ t$('ocmmsApp.projectPlan.lastModifiedDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="project-plan-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="project-plan">{{ t$('ocmmsApp.projectPlan.project') }}</label>
             <select class="form-select" id="project-plan-project" data-cy="project" name="project" v-model="projectPlan.project" required>
               <option v-if="!projectPlan.project" :value="null" selected></option>

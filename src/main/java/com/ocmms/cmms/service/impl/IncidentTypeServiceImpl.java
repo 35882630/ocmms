@@ -41,6 +41,7 @@ public class IncidentTypeServiceImpl implements IncidentTypeService {
     public IncidentTypeDTO update(IncidentTypeDTO incidentTypeDTO) {
         LOG.debug("Request to update IncidentType : {}", incidentTypeDTO);
         IncidentType incidentType = incidentTypeMapper.toEntity(incidentTypeDTO);
+        incidentType.setIsPersisted();
         incidentType = incidentTypeRepository.save(incidentType);
         return incidentTypeMapper.toDto(incidentType);
     }

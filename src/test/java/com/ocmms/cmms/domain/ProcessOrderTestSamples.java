@@ -22,7 +22,9 @@ public class ProcessOrderTestSamples {
             .color("color1")
             .mrpController("mrpController1")
             .trademark("trademark1")
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProcessOrder getProcessOrderSample2() {
@@ -38,7 +40,9 @@ public class ProcessOrderTestSamples {
             .color("color2")
             .mrpController("mrpController2")
             .trademark("trademark2")
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProcessOrder getProcessOrderRandomSampleGenerator() {
@@ -54,6 +58,8 @@ public class ProcessOrderTestSamples {
             .color(UUID.randomUUID().toString())
             .mrpController(UUID.randomUUID().toString())
             .trademark(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

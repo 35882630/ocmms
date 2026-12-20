@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IWorkAtHeightPermit } from '@/shared/model/work-at-height-permit.model';
 
 import WorkAtHeightPermitService from './work-at-height-permit.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'WorkAtHeightPermit',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const workAtHeightPermitService = inject('workAtHeightPermitService', () => new WorkAtHeightPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveWorkAtHeightPermits,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

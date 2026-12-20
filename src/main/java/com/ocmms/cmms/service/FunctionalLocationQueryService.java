@@ -93,6 +93,10 @@ public class FunctionalLocationQueryService extends QueryService<FunctionalLocat
                     buildStringSpecification(criteria.getTag(), FunctionalLocation_.tag),
                     buildStringSpecification(criteria.getDescription(), FunctionalLocation_.description),
                     buildStringSpecification(criteria.getMemo(), FunctionalLocation_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), FunctionalLocation_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), FunctionalLocation_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), FunctionalLocation_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), FunctionalLocation_.lastModifiedDate),
                     buildSpecification(criteria.getAbcIndicatorId(), root ->
                         root.join(FunctionalLocation_.abcIndicator, JoinType.LEFT).get(AbcIndicator_.id)
                     ),
@@ -110,6 +114,9 @@ public class FunctionalLocationQueryService extends QueryService<FunctionalLocat
                     ),
                     buildSpecification(criteria.getParentLocationId(), root ->
                         root.join(FunctionalLocation_.parentLocation, JoinType.LEFT).get(FunctionalLocation_.id)
+                    ),
+                    buildSpecification(criteria.getWorkTaskId(), root ->
+                        root.join(FunctionalLocation_.workTasks, JoinType.LEFT).get(WorkTask_.id)
                     )
                 )
             );

@@ -78,7 +78,11 @@ public class PurchaseRequestPriorityQueryService extends QueryService<PurchaseRe
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), PurchaseRequestPriority_.id),
                     buildStringSpecification(criteria.getCode(), PurchaseRequestPriority_.code),
-                    buildStringSpecification(criteria.getDescription(), PurchaseRequestPriority_.description)
+                    buildStringSpecification(criteria.getDescription(), PurchaseRequestPriority_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), PurchaseRequestPriority_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), PurchaseRequestPriority_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), PurchaseRequestPriority_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), PurchaseRequestPriority_.lastModifiedDate)
                 )
             );
         }

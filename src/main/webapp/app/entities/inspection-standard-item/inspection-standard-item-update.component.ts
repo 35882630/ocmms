@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import InspectionStandardService from '@/entities/inspection-standard/inspection-standard.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { InspectionMethod } from '@/shared/model/enumerations/inspection-method.model';
 import { type IInspectionStandardItem, InspectionStandardItem } from '@/shared/model/inspection-standard-item.model';
@@ -37,6 +37,8 @@ export default defineComponent({
     const retrieveInspectionStandardItem = async inspectionStandardItemId => {
       try {
         const res = await inspectionStandardItemService().find(inspectionStandardItemId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         inspectionStandardItem.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -85,6 +87,10 @@ export default defineComponent({
       mandatory: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       standard: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -103,6 +109,7 @@ export default defineComponent({
       inspectionStandards,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: inspectionStandardItem }),
       t$,
     };
   },

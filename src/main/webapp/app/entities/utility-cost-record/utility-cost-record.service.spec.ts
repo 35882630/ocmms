@@ -49,6 +49,10 @@ describe('Service Tests', () => {
         'AAAAAAA',
         currentDate,
         'AAAAAAA',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -58,6 +62,8 @@ describe('Service Tests', () => {
           periodStart: dayjs(currentDate).format(DATE_TIME_FORMAT),
           periodEnd: dayjs(currentDate).format(DATE_TIME_FORMAT),
           recordedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -83,9 +89,18 @@ describe('Service Tests', () => {
           periodStart: dayjs(currentDate).format(DATE_TIME_FORMAT),
           periodEnd: dayjs(currentDate).format(DATE_TIME_FORMAT),
           recordedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { periodStart: currentDate, periodEnd: currentDate, recordedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          recordedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -119,10 +134,21 @@ describe('Service Tests', () => {
           invoiceNumber: 'BBBBBB',
           recordedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { periodStart: currentDate, periodEnd: currentDate, recordedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          recordedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -153,11 +179,21 @@ describe('Service Tests', () => {
           totalAmount: 1,
           invoiceNumber: 'BBBBBB',
           recordedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...new UtilityCostRecord(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { periodStart: currentDate, periodEnd: currentDate, recordedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          recordedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -191,9 +227,20 @@ describe('Service Tests', () => {
           invoiceNumber: 'BBBBBB',
           recordedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
           memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { periodStart: currentDate, periodEnd: currentDate, recordedAt: currentDate, ...returnedFromService };
+        const expected = {
+          periodStart: currentDate,
+          periodEnd: currentDate,
+          recordedAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

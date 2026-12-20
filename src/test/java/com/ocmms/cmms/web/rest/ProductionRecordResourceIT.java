@@ -93,6 +93,18 @@ class ProductionRecordResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/production-records";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -142,7 +154,11 @@ class ProductionRecordResourceIT {
             .goodQuantity(DEFAULT_GOOD_QUANTITY)
             .scrapQuantity(DEFAULT_SCRAP_QUANTITY)
             .recordedAt(DEFAULT_RECORDED_AT)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         PlantSection plantSection;
         if (TestUtil.findAll(em, PlantSection.class).isEmpty()) {
@@ -184,7 +200,11 @@ class ProductionRecordResourceIT {
             .goodQuantity(UPDATED_GOOD_QUANTITY)
             .scrapQuantity(UPDATED_SCRAP_QUANTITY)
             .recordedAt(UPDATED_RECORDED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         PlantSection plantSection;
         if (TestUtil.findAll(em, PlantSection.class).isEmpty()) {
@@ -387,7 +407,11 @@ class ProductionRecordResourceIT {
             .andExpect(jsonPath("$.[*].goodQuantity").value(hasItem(sameNumber(DEFAULT_GOOD_QUANTITY))))
             .andExpect(jsonPath("$.[*].scrapQuantity").value(hasItem(sameNumber(DEFAULT_SCRAP_QUANTITY))))
             .andExpect(jsonPath("$.[*].recordedAt").value(hasItem(sameInstant(DEFAULT_RECORDED_AT))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -429,7 +453,11 @@ class ProductionRecordResourceIT {
             .andExpect(jsonPath("$.goodQuantity").value(sameNumber(DEFAULT_GOOD_QUANTITY)))
             .andExpect(jsonPath("$.scrapQuantity").value(sameNumber(DEFAULT_SCRAP_QUANTITY)))
             .andExpect(jsonPath("$.recordedAt").value(sameInstant(DEFAULT_RECORDED_AT)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1204,6 +1232,193 @@ class ProductionRecordResourceIT {
 
     @Test
     @Transactional
+    void getAllProductionRecordsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdBy equals to
+        defaultProductionRecordFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdBy in
+        defaultProductionRecordFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdBy is not null
+        defaultProductionRecordFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdBy contains
+        defaultProductionRecordFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdBy does not contain
+        defaultProductionRecordFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdDate equals to
+        defaultProductionRecordFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdDate in
+        defaultProductionRecordFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where createdDate is not null
+        defaultProductionRecordFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedBy equals to
+        defaultProductionRecordFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedBy in
+        defaultProductionRecordFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedBy is not null
+        defaultProductionRecordFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedBy contains
+        defaultProductionRecordFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedBy does not contain
+        defaultProductionRecordFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedDate equals to
+        defaultProductionRecordFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedDate in
+        defaultProductionRecordFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductionRecordsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductionRecord = productionRecordRepository.saveAndFlush(productionRecord);
+
+        // Get all the productionRecordList where lastModifiedDate is not null
+        defaultProductionRecordFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProductionRecordsByProductionShiftScheduleIsEqualToSomething() throws Exception {
         ProductionShiftSchedule productionShiftSchedule;
         if (TestUtil.findAll(em, ProductionShiftSchedule.class).isEmpty()) {
@@ -1314,7 +1529,11 @@ class ProductionRecordResourceIT {
             .andExpect(jsonPath("$.[*].goodQuantity").value(hasItem(sameNumber(DEFAULT_GOOD_QUANTITY))))
             .andExpect(jsonPath("$.[*].scrapQuantity").value(hasItem(sameNumber(DEFAULT_SCRAP_QUANTITY))))
             .andExpect(jsonPath("$.[*].recordedAt").value(hasItem(sameInstant(DEFAULT_RECORDED_AT))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProductionRecordMockMvc
@@ -1373,7 +1592,11 @@ class ProductionRecordResourceIT {
             .goodQuantity(UPDATED_GOOD_QUANTITY)
             .scrapQuantity(UPDATED_SCRAP_QUANTITY)
             .recordedAt(UPDATED_RECORDED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProductionRecordDTO productionRecordDTO = productionRecordMapper.toDto(updatedProductionRecord);
 
         restProductionRecordMockMvc
@@ -1471,7 +1694,11 @@ class ProductionRecordResourceIT {
             .productName(UPDATED_PRODUCT_NAME)
             .producedQuantity(UPDATED_PRODUCED_QUANTITY)
             .recordedAt(UPDATED_RECORDED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductionRecordMockMvc
             .perform(
@@ -1513,7 +1740,11 @@ class ProductionRecordResourceIT {
             .goodQuantity(UPDATED_GOOD_QUANTITY)
             .scrapQuantity(UPDATED_SCRAP_QUANTITY)
             .recordedAt(UPDATED_RECORDED_AT)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductionRecordMockMvc
             .perform(

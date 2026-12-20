@@ -75,6 +75,10 @@ class CurrencyCriteriaTest {
         currencyCriteria.code();
         currencyCriteria.showabled();
         currencyCriteria.description();
+        currencyCriteria.createdBy();
+        currencyCriteria.createdDate();
+        currencyCriteria.lastModifiedBy();
+        currencyCriteria.lastModifiedDate();
         currencyCriteria.distinct();
     }
 
@@ -85,6 +89,10 @@ class CurrencyCriteriaTest {
                 condition.apply(criteria.getCode()) &&
                 condition.apply(criteria.getShowabled()) &&
                 condition.apply(criteria.getDescription()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -97,6 +105,10 @@ class CurrencyCriteriaTest {
                 condition.apply(criteria.getCode(), copy.getCode()) &&
                 condition.apply(criteria.getShowabled(), copy.getShowabled()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

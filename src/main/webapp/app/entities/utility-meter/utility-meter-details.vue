@@ -61,6 +61,30 @@
             <span v-if="utilityMeter.lastReadingAt">{{ formatDateLong(utilityMeter.lastReadingAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.utilityMeter.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ utilityMeter.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.utilityMeter.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="utilityMeter.createdDate">{{ formatDateLong(utilityMeter.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.utilityMeter.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ utilityMeter.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.utilityMeter.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="utilityMeter.lastModifiedDate">{{ formatDateLong(utilityMeter.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.utilityMeter.unit') }}</span>
           </dt>
           <dd>

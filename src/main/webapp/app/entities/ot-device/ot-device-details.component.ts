@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOtDevice } from '@/shared/model/ot-device.model';
 
 import OtDeviceService from './ot-device.service';
@@ -10,6 +11,7 @@ import OtDeviceService from './ot-device.service';
 export default defineComponent({
   name: 'OtDeviceDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const otDeviceService = inject('otDeviceService', () => new OtDeviceService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       otDevice,
 
       previousState,

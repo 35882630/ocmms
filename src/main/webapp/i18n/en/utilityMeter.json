@@ -27,6 +27,10 @@
       "installationDate": "Installation Date",
       "active": "Active",
       "lastReadingAt": "Last Reading At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "unit": "Unit",
       "plantSection": "Plant Section",
       "functionalLocation": "Functional Location"

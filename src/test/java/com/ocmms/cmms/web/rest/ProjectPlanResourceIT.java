@@ -94,6 +94,18 @@ class ProjectPlanResourceIT {
     private static final String DEFAULT_CHANGE_SUMMARY = "AAAAAAAAAA";
     private static final String UPDATED_CHANGE_SUMMARY = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/project-plans";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -143,7 +155,11 @@ class ProjectPlanResourceIT {
             .baselineFinish(DEFAULT_BASELINE_FINISH)
             .budgetBaseline(DEFAULT_BUDGET_BASELINE)
             .approvedAt(DEFAULT_APPROVED_AT)
-            .changeSummary(DEFAULT_CHANGE_SUMMARY);
+            .changeSummary(DEFAULT_CHANGE_SUMMARY)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -175,7 +191,11 @@ class ProjectPlanResourceIT {
             .baselineFinish(UPDATED_BASELINE_FINISH)
             .budgetBaseline(UPDATED_BUDGET_BASELINE)
             .approvedAt(UPDATED_APPROVED_AT)
-            .changeSummary(UPDATED_CHANGE_SUMMARY);
+            .changeSummary(UPDATED_CHANGE_SUMMARY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -334,7 +354,11 @@ class ProjectPlanResourceIT {
             .andExpect(jsonPath("$.[*].baselineFinish").value(hasItem(DEFAULT_BASELINE_FINISH.toString())))
             .andExpect(jsonPath("$.[*].budgetBaseline").value(hasItem(sameNumber(DEFAULT_BUDGET_BASELINE))))
             .andExpect(jsonPath("$.[*].approvedAt").value(hasItem(sameInstant(DEFAULT_APPROVED_AT))))
-            .andExpect(jsonPath("$.[*].changeSummary").value(hasItem(DEFAULT_CHANGE_SUMMARY)));
+            .andExpect(jsonPath("$.[*].changeSummary").value(hasItem(DEFAULT_CHANGE_SUMMARY)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -376,7 +400,11 @@ class ProjectPlanResourceIT {
             .andExpect(jsonPath("$.baselineFinish").value(DEFAULT_BASELINE_FINISH.toString()))
             .andExpect(jsonPath("$.budgetBaseline").value(sameNumber(DEFAULT_BUDGET_BASELINE)))
             .andExpect(jsonPath("$.approvedAt").value(sameInstant(DEFAULT_APPROVED_AT)))
-            .andExpect(jsonPath("$.changeSummary").value(DEFAULT_CHANGE_SUMMARY));
+            .andExpect(jsonPath("$.changeSummary").value(DEFAULT_CHANGE_SUMMARY))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1139,6 +1167,187 @@ class ProjectPlanResourceIT {
 
     @Test
     @Transactional
+    void getAllProjectPlansByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdBy equals to
+        defaultProjectPlanFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdBy in
+        defaultProjectPlanFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdBy is not null
+        defaultProjectPlanFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdBy contains
+        defaultProjectPlanFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdBy does not contain
+        defaultProjectPlanFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdDate equals to
+        defaultProjectPlanFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdDate in
+        defaultProjectPlanFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where createdDate is not null
+        defaultProjectPlanFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedBy equals to
+        defaultProjectPlanFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedBy in
+        defaultProjectPlanFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedBy is not null
+        defaultProjectPlanFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedBy contains
+        defaultProjectPlanFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedBy does not contain
+        defaultProjectPlanFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedDate equals to
+        defaultProjectPlanFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedDate in
+        defaultProjectPlanFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectPlansByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectPlan = projectPlanRepository.saveAndFlush(projectPlan);
+
+        // Get all the projectPlanList where lastModifiedDate is not null
+        defaultProjectPlanFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProjectPlansByProjectIsEqualToSomething() throws Exception {
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -1205,7 +1414,11 @@ class ProjectPlanResourceIT {
             .andExpect(jsonPath("$.[*].baselineFinish").value(hasItem(DEFAULT_BASELINE_FINISH.toString())))
             .andExpect(jsonPath("$.[*].budgetBaseline").value(hasItem(sameNumber(DEFAULT_BUDGET_BASELINE))))
             .andExpect(jsonPath("$.[*].approvedAt").value(hasItem(sameInstant(DEFAULT_APPROVED_AT))))
-            .andExpect(jsonPath("$.[*].changeSummary").value(hasItem(DEFAULT_CHANGE_SUMMARY)));
+            .andExpect(jsonPath("$.[*].changeSummary").value(hasItem(DEFAULT_CHANGE_SUMMARY)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProjectPlanMockMvc
@@ -1264,7 +1477,11 @@ class ProjectPlanResourceIT {
             .baselineFinish(UPDATED_BASELINE_FINISH)
             .budgetBaseline(UPDATED_BUDGET_BASELINE)
             .approvedAt(UPDATED_APPROVED_AT)
-            .changeSummary(UPDATED_CHANGE_SUMMARY);
+            .changeSummary(UPDATED_CHANGE_SUMMARY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProjectPlanDTO projectPlanDTO = projectPlanMapper.toDto(updatedProjectPlan);
 
         restProjectPlanMockMvc
@@ -1359,7 +1576,9 @@ class ProjectPlanResourceIT {
             .planType(UPDATED_PLAN_TYPE)
             .status(UPDATED_STATUS)
             .plannedFinish(UPDATED_PLANNED_FINISH)
-            .changeSummary(UPDATED_CHANGE_SUMMARY);
+            .changeSummary(UPDATED_CHANGE_SUMMARY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE);
 
         restProjectPlanMockMvc
             .perform(
@@ -1401,7 +1620,11 @@ class ProjectPlanResourceIT {
             .baselineFinish(UPDATED_BASELINE_FINISH)
             .budgetBaseline(UPDATED_BUDGET_BASELINE)
             .approvedAt(UPDATED_APPROVED_AT)
-            .changeSummary(UPDATED_CHANGE_SUMMARY);
+            .changeSummary(UPDATED_CHANGE_SUMMARY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectPlanMockMvc
             .perform(

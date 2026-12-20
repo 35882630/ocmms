@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import axios from 'axios';
 import dayjs from 'dayjs';
 
-import { DATE_FORMAT } from '@/shared/composables/date-format';
+import { DATE_FORMAT, DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { Equipment } from '@/shared/model/equipment.model';
 
 import EquipmentService from './equipment.service';
@@ -50,6 +50,10 @@ describe('Service Tests', () => {
         currentDate,
         currentDate,
         currentDate,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -61,6 +65,8 @@ describe('Service Tests', () => {
           warrantyStartDate: dayjs(currentDate).format(DATE_FORMAT),
           warrantyEndDate: dayjs(currentDate).format(DATE_FORMAT),
           disposedDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -88,6 +94,8 @@ describe('Service Tests', () => {
           warrantyStartDate: dayjs(currentDate).format(DATE_FORMAT),
           warrantyEndDate: dayjs(currentDate).format(DATE_FORMAT),
           disposedDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -96,6 +104,8 @@ describe('Service Tests', () => {
           warrantyStartDate: currentDate,
           warrantyEndDate: currentDate,
           disposedDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
 
@@ -132,6 +142,10 @@ describe('Service Tests', () => {
           warrantyStartDate: dayjs(currentDate).format(DATE_FORMAT),
           warrantyEndDate: dayjs(currentDate).format(DATE_FORMAT),
           disposedDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
@@ -141,6 +155,8 @@ describe('Service Tests', () => {
           warrantyStartDate: currentDate,
           warrantyEndDate: currentDate,
           disposedDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
@@ -170,6 +186,7 @@ describe('Service Tests', () => {
           warrantyStartDate: dayjs(currentDate).format(DATE_FORMAT),
           warrantyEndDate: dayjs(currentDate).format(DATE_FORMAT),
           disposedDate: dayjs(currentDate).format(DATE_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...new Equipment(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
@@ -180,6 +197,8 @@ describe('Service Tests', () => {
           warrantyStartDate: currentDate,
           warrantyEndDate: currentDate,
           disposedDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
@@ -216,6 +235,10 @@ describe('Service Tests', () => {
           warrantyStartDate: dayjs(currentDate).format(DATE_FORMAT),
           warrantyEndDate: dayjs(currentDate).format(DATE_FORMAT),
           disposedDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -224,6 +247,8 @@ describe('Service Tests', () => {
           warrantyStartDate: currentDate,
           warrantyEndDate: currentDate,
           disposedDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.get.mockResolvedValue([returnedFromService]);

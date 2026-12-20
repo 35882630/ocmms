@@ -16,7 +16,9 @@ public class AccessMemberTestSamples {
             .orgName("orgName1")
             .personId("personId1")
             .personName("personName1")
-            .inAndOutType("inAndOutType1");
+            .inAndOutType("inAndOutType1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static AccessMember getAccessMemberSample2() {
@@ -26,7 +28,9 @@ public class AccessMemberTestSamples {
             .orgName("orgName2")
             .personId("personId2")
             .personName("personName2")
-            .inAndOutType("inAndOutType2");
+            .inAndOutType("inAndOutType2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static AccessMember getAccessMemberRandomSampleGenerator() {
@@ -36,6 +40,8 @@ public class AccessMemberTestSamples {
             .orgName(UUID.randomUUID().toString())
             .personId(UUID.randomUUID().toString())
             .personName(UUID.randomUUID().toString())
-            .inAndOutType(UUID.randomUUID().toString());
+            .inAndOutType(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

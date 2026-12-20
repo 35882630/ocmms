@@ -34,12 +34,17 @@ describe('Service Tests', () => {
     beforeEach(() => {
       service = new DocumentAccessService();
       currentDate = new Date();
-      elemDefault = new DocumentAccess(123, 'READ', currentDate);
+      elemDefault = new DocumentAccess(123, 'READ', currentDate, 'AAAAAAA', currentDate, 'AAAAAAA', currentDate);
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        const returnedFromService = {
+          grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -58,8 +63,14 @@ describe('Service Tests', () => {
       });
 
       it('should create a DocumentAccess', async () => {
-        const returnedFromService = { id: 123, grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
-        const expected = { grantedAt: currentDate, ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { grantedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -79,9 +90,17 @@ describe('Service Tests', () => {
       });
 
       it('should update a DocumentAccess', async () => {
-        const returnedFromService = { permission: 'BBBBBB', grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        const returnedFromService = {
+          permission: 'BBBBBB',
+          grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
 
-        const expected = { grantedAt: currentDate, ...returnedFromService };
+        const expected = { grantedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -101,10 +120,10 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a DocumentAccess', async () => {
-        const patchObject = { permission: 'BBBBBB', ...new DocumentAccess() };
+        const patchObject = { permission: 'BBBBBB', createdBy: 'BBBBBB', ...new DocumentAccess() };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { grantedAt: currentDate, ...returnedFromService };
+        const expected = { grantedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -124,8 +143,16 @@ describe('Service Tests', () => {
       });
 
       it('should return a list of DocumentAccess', async () => {
-        const returnedFromService = { permission: 'BBBBBB', grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
-        const expected = { grantedAt: currentDate, ...returnedFromService };
+        const returnedFromService = {
+          permission: 'BBBBBB',
+          grantedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { grantedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

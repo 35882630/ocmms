@@ -43,6 +43,7 @@ public class PlantLocationServiceImpl implements PlantLocationService {
     public PlantLocationDTO update(PlantLocationDTO plantLocationDTO) {
         LOG.debug("Request to update PlantLocation : {}", plantLocationDTO);
         PlantLocation plantLocation = plantLocationMapper.toEntity(plantLocationDTO);
+        plantLocation.setIsPersisted();
         plantLocation = plantLocationRepository.save(plantLocation);
         return plantLocationMapper.toDto(plantLocation);
     }

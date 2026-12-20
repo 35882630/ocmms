@@ -84,6 +84,10 @@ class WorkHourSummaryCriteriaTest {
         workHourSummaryCriteria.absenceHours();
         workHourSummaryCriteria.lateCount();
         workHourSummaryCriteria.calculatedAt();
+        workHourSummaryCriteria.createdBy();
+        workHourSummaryCriteria.createdDate();
+        workHourSummaryCriteria.lastModifiedBy();
+        workHourSummaryCriteria.lastModifiedDate();
         workHourSummaryCriteria.memberId();
         workHourSummaryCriteria.plantSectionId();
         workHourSummaryCriteria.distinct();
@@ -105,6 +109,10 @@ class WorkHourSummaryCriteriaTest {
                 condition.apply(criteria.getAbsenceHours()) &&
                 condition.apply(criteria.getLateCount()) &&
                 condition.apply(criteria.getCalculatedAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMemberId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -131,6 +139,10 @@ class WorkHourSummaryCriteriaTest {
                 condition.apply(criteria.getAbsenceHours(), copy.getAbsenceHours()) &&
                 condition.apply(criteria.getLateCount(), copy.getLateCount()) &&
                 condition.apply(criteria.getCalculatedAt(), copy.getCalculatedAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMemberId(), copy.getMemberId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

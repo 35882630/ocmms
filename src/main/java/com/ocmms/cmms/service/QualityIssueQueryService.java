@@ -85,6 +85,10 @@ public class QualityIssueQueryService extends QueryService<QualityIssue> {
                     buildRangeSpecification(criteria.getDataRecordTime(), QualityIssue_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), QualityIssue_.resultValue),
                     buildStringSpecification(criteria.getMemo(), QualityIssue_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), QualityIssue_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), QualityIssue_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), QualityIssue_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), QualityIssue_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root -> root.join(QualityIssue_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)),
                     buildSpecification(criteria.getDashboardSubTopicId(), root ->
                         root.join(QualityIssue_.dashboardSubTopic, JoinType.LEFT).get(DashboardSubTopic_.id)

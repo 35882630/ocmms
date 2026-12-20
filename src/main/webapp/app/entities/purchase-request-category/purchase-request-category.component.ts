@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IPurchaseRequestCategory } from '@/shared/model/purchase-request-category.model';
 
 import PurchaseRequestCategoryService from './purchase-request-category.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'PurchaseRequestCategory',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const purchaseRequestCategoryService = inject('purchaseRequestCategoryService', () => new PurchaseRequestCategoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrievePurchaseRequestCategorys,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

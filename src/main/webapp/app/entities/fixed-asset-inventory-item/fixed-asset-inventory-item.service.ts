@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 import { type IFixedAssetInventoryItem } from '@/shared/model/fixed-asset-inventory-item.model';
+import buildPaginationQueryOpts from '@/shared/sort/sorts';
 
 const baseApiUrl = 'api/fixed-asset-inventory-items';
 
@@ -18,10 +19,10 @@ export default class FixedAssetInventoryItemService {
     });
   }
 
-  retrieve(): Promise<any> {
+  retrieve(paginationQuery?: any): Promise<any> {
     return new Promise<any>((resolve, reject) => {
       axios
-        .get(baseApiUrl)
+        .get(`${baseApiUrl}?${buildPaginationQueryOpts(paginationQuery)}`)
         .then(res => {
           resolve(res);
         })

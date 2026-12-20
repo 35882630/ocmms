@@ -12,6 +12,10 @@ export interface ILiftingWorkPermit {
   groundBearingChecked?: boolean;
   exclusionZoneEstablished?: boolean;
   signalPersonName?: string;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -28,6 +32,10 @@ export class LiftingWorkPermit implements ILiftingWorkPermit {
     public groundBearingChecked?: boolean,
     public exclusionZoneEstablished?: boolean,
     public signalPersonName?: string,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.equipmentInspectionValid = this.equipmentInspectionValid ?? false;

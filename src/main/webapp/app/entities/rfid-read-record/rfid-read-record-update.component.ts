@@ -79,6 +79,8 @@ export default defineComponent({
         const res = await rfidReadRecordService().find(rfidReadRecordId);
         res.readAt = new Date(res.readAt);
         res.receivedAt = new Date(res.receivedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         rfidReadRecord.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -157,6 +159,10 @@ export default defineComponent({
       processingMessage: {},
       trackingStatusSnapshot: {},
       locationNameAtRead: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       rfidTag: {},
       functionalLocationAtRead: {},
       warehouseAtRead: {},

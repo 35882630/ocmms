@@ -149,6 +149,68 @@
             </div>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="low-temperature-work-permit-createdBy">{{
+              t$('ocmmsApp.lowTemperatureWorkPermit.createdBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="low-temperature-work-permit-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="low-temperature-work-permit-createdDate">{{
+              t$('ocmmsApp.lowTemperatureWorkPermit.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="low-temperature-work-permit-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="low-temperature-work-permit-lastModifiedBy">{{
+              t$('ocmmsApp.lowTemperatureWorkPermit.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="low-temperature-work-permit-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="low-temperature-work-permit-lastModifiedDate">{{
+              t$('ocmmsApp.lowTemperatureWorkPermit.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="low-temperature-work-permit-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="low-temperature-work-permit">{{
               t$('ocmmsApp.lowTemperatureWorkPermit.workPermit')
             }}</label>

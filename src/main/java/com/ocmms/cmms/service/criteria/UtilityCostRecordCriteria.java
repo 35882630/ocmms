@@ -88,6 +88,14 @@ public class UtilityCostRecordCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter meterId;
 
     private LongFilter currencyId;
@@ -111,6 +119,10 @@ public class UtilityCostRecordCriteria implements Serializable, Criteria {
         this.invoiceNumber = other.optionalInvoiceNumber().map(StringFilter::copy).orElse(null);
         this.recordedAt = other.optionalRecordedAt().map(ZonedDateTimeFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.meterId = other.optionalMeterId().map(LongFilter::copy).orElse(null);
         this.currencyId = other.optionalCurrencyId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -387,6 +399,82 @@ public class UtilityCostRecordCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getMeterId() {
         return meterId;
     }
@@ -468,6 +556,10 @@ public class UtilityCostRecordCriteria implements Serializable, Criteria {
             Objects.equals(invoiceNumber, that.invoiceNumber) &&
             Objects.equals(recordedAt, that.recordedAt) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(meterId, that.meterId) &&
             Objects.equals(currencyId, that.currencyId) &&
             Objects.equals(distinct, that.distinct)
@@ -491,6 +583,10 @@ public class UtilityCostRecordCriteria implements Serializable, Criteria {
             invoiceNumber,
             recordedAt,
             memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             meterId,
             currencyId,
             distinct
@@ -515,6 +611,10 @@ public class UtilityCostRecordCriteria implements Serializable, Criteria {
             optionalInvoiceNumber().map(f -> "invoiceNumber=" + f + ", ").orElse("") +
             optionalRecordedAt().map(f -> "recordedAt=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalMeterId().map(f -> "meterId=" + f + ", ").orElse("") +
             optionalCurrencyId().map(f -> "currencyId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

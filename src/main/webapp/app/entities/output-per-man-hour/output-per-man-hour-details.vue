@@ -25,6 +25,30 @@
             <span>{{ outputPerManHour.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.outputPerManHour.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ outputPerManHour.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.outputPerManHour.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="outputPerManHour.createdDate">{{ formatDateLong(outputPerManHour.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.outputPerManHour.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ outputPerManHour.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.outputPerManHour.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="outputPerManHour.lastModifiedDate">{{ formatDateLong(outputPerManHour.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.outputPerManHour.uom') }}</span>
           </dt>
           <dd>

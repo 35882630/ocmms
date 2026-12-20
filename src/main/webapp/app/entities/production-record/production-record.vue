@@ -76,6 +76,22 @@
               <span>{{ t$('ocmmsApp.productionRecord.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.productionRecord.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.productionRecord.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.productionRecord.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.productionRecord.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('productionShiftSchedule.scheduleCode')">
               <span>{{ t$('ocmmsApp.productionRecord.productionShiftSchedule') }}</span>
               <jhi-sort-indicator
@@ -117,6 +133,10 @@
             <td>{{ productionRecord.scrapQuantity }}</td>
             <td>{{ formatDateShort(productionRecord.recordedAt) || '' }}</td>
             <td>{{ productionRecord.memo }}</td>
+            <td>{{ productionRecord.createdBy }}</td>
+            <td>{{ formatDateShort(productionRecord.createdDate) || '' }}</td>
+            <td>{{ productionRecord.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(productionRecord.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="productionRecord.productionShiftSchedule">
                 <router-link

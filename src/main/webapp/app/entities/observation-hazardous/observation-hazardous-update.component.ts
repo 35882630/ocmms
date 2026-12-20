@@ -63,6 +63,8 @@ export default defineComponent({
         res.observationDateTime = new Date(res.observationDateTime);
         res.plannedCompletionTime = new Date(res.plannedCompletionTime);
         res.actualCompletionTime = new Date(res.actualCompletionTime);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         observationHazardous.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -115,6 +117,10 @@ export default defineComponent({
       category: {},
       type: {},
       status: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       submitter: {},
       owner: {},
       functionalLocation: {},

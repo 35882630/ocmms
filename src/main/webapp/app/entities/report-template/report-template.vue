@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.reportTemplate.subReportEntityName') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="subReportEntityName"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.reportTemplate.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.reportTemplate.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.reportTemplate.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.reportTemplate.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -82,6 +98,10 @@
             <td>{{ reportTemplate.title }}</td>
             <td>{{ reportTemplate.subReport }}</td>
             <td>{{ reportTemplate.subReportEntityName }}</td>
+            <td>{{ reportTemplate.createdBy }}</td>
+            <td>{{ formatDateShort(reportTemplate.createdDate) || '' }}</td>
+            <td>{{ reportTemplate.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(reportTemplate.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

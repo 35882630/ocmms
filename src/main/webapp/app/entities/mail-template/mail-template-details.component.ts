@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IMailTemplate } from '@/shared/model/mail-template.model';
 
 import MailTemplateService from './mail-template.service';
@@ -10,6 +11,7 @@ import MailTemplateService from './mail-template.service';
 export default defineComponent({
   name: 'MailTemplateDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const mailTemplateService = inject('mailTemplateService', () => new MailTemplateService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       mailTemplate,
 
       previousState,

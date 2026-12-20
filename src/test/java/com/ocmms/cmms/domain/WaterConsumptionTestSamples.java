@@ -10,14 +10,18 @@ public class WaterConsumptionTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static WaterConsumption getWaterConsumptionSample1() {
-        return new WaterConsumption().id(1L).memo("memo1");
+        return new WaterConsumption().id(1L).memo("memo1").createdBy("createdBy1").lastModifiedBy("lastModifiedBy1");
     }
 
     public static WaterConsumption getWaterConsumptionSample2() {
-        return new WaterConsumption().id(2L).memo("memo2");
+        return new WaterConsumption().id(2L).memo("memo2").createdBy("createdBy2").lastModifiedBy("lastModifiedBy2");
     }
 
     public static WaterConsumption getWaterConsumptionRandomSampleGenerator() {
-        return new WaterConsumption().id(longCount.incrementAndGet()).memo(UUID.randomUUID().toString());
+        return new WaterConsumption()
+            .id(longCount.incrementAndGet())
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

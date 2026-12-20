@@ -42,6 +42,30 @@
           <dd>
             <span>{{ unitOfMeasure.measurement }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unitOfMeasure.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ unitOfMeasure.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unitOfMeasure.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="unitOfMeasure.createdDate">{{ formatDateLong(unitOfMeasure.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unitOfMeasure.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ unitOfMeasure.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.unitOfMeasure.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="unitOfMeasure.lastModifiedDate">{{ formatDateLong(unitOfMeasure.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

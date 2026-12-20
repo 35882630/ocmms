@@ -83,6 +83,10 @@ class WorkPermitRiskAnalysisCriteriaTest {
         workPermitRiskAnalysisCriteria.responsiblePerson();
         workPermitRiskAnalysisCriteria.controlVerified();
         workPermitRiskAnalysisCriteria.reviewedAt();
+        workPermitRiskAnalysisCriteria.createdBy();
+        workPermitRiskAnalysisCriteria.createdDate();
+        workPermitRiskAnalysisCriteria.lastModifiedBy();
+        workPermitRiskAnalysisCriteria.lastModifiedDate();
         workPermitRiskAnalysisCriteria.workPermitId();
         workPermitRiskAnalysisCriteria.assessedById();
         workPermitRiskAnalysisCriteria.distinct();
@@ -103,6 +107,10 @@ class WorkPermitRiskAnalysisCriteriaTest {
                 condition.apply(criteria.getResponsiblePerson()) &&
                 condition.apply(criteria.getControlVerified()) &&
                 condition.apply(criteria.getReviewedAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getWorkPermitId()) &&
                 condition.apply(criteria.getAssessedById()) &&
                 condition.apply(criteria.getDistinct()),
@@ -128,6 +136,10 @@ class WorkPermitRiskAnalysisCriteriaTest {
                 condition.apply(criteria.getResponsiblePerson(), copy.getResponsiblePerson()) &&
                 condition.apply(criteria.getControlVerified(), copy.getControlVerified()) &&
                 condition.apply(criteria.getReviewedAt(), copy.getReviewedAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getWorkPermitId(), copy.getWorkPermitId()) &&
                 condition.apply(criteria.getAssessedById(), copy.getAssessedById()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

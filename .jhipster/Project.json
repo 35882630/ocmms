@@ -65,6 +65,22 @@
     {
       "fieldName": "actualCost",
       "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -87,7 +103,7 @@
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "description",
+      "otherEntityField": "orgName",
       "otherEntityName": "organization",
       "relationshipName": "customer",
       "relationshipSide": "left",

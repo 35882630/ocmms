@@ -1,12 +1,17 @@
 package com.ocmms.cmms.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.ocmms.cmms.domain.enumeration.MaterialStatus;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A MaterialInventory.
@@ -14,8 +19,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "material_inventory")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class MaterialInventory implements Serializable {
+public class MaterialInventory extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -25,20 +31,8 @@ public class MaterialInventory implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "total_instocked", precision = 21, scale = 2)
-    private BigDecimal totalInstocked;
-
-    @Column(name = "current_stock", precision = 21, scale = 2)
-    private BigDecimal currentStock;
-
     @Column(name = "available_stock", precision = 21, scale = 2)
     private BigDecimal availableStock;
-
-    @Column(name = "min_stock", precision = 21, scale = 2)
-    private BigDecimal minStock;
-
-    @Column(name = "max_stock", precision = 21, scale = 2)
-    private BigDecimal maxStock;
 
     @Column(name = "reorder_stock", precision = 21, scale = 2)
     private BigDecimal reorderStock;
@@ -70,20 +64,28 @@ public class MaterialInventory implements Serializable {
     @Column(name = "instock_requirement")
     private String instockRequirement;
 
-    @Column(name = "total_outstocked", precision = 21, scale = 2)
-    private BigDecimal totalOutstocked;
-
-    @Column(name = "avg_unit_price", precision = 21, scale = 2)
-    private BigDecimal avgUnitPrice;
-
     @Column(name = "safety_stock", precision = 21, scale = 2)
     private BigDecimal safetyStock;
 
-    @Column(name = "on_order_quantity", precision = 21, scale = 2)
-    private BigDecimal onOrderQuantity;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "material_status")
+    private MaterialStatus materialStatus;
 
-    @Column(name = "to_order_quantity", precision = 21, scale = 2)
-    private BigDecimal toOrderQuantity;
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "user", "organization" }, allowSetters = true)
@@ -110,6 +112,11 @@ public class MaterialInventory implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private UnspscCode unspscCode;
 
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "materialInventory")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "receiver", "procurementInformation", "materialInventory", "stockLocation" }, allowSetters = true)
+    private Set<MaterialInstock> materialInstocks = new HashSet<>();
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -125,32 +132,6 @@ public class MaterialInventory implements Serializable {
         this.id = id;
     }
 
-    public BigDecimal getTotalInstocked() {
-        return this.totalInstocked;
-    }
-
-    public MaterialInventory totalInstocked(BigDecimal totalInstocked) {
-        this.setTotalInstocked(totalInstocked);
-        return this;
-    }
-
-    public void setTotalInstocked(BigDecimal totalInstocked) {
-        this.totalInstocked = totalInstocked;
-    }
-
-    public BigDecimal getCurrentStock() {
-        return this.currentStock;
-    }
-
-    public MaterialInventory currentStock(BigDecimal currentStock) {
-        this.setCurrentStock(currentStock);
-        return this;
-    }
-
-    public void setCurrentStock(BigDecimal currentStock) {
-        this.currentStock = currentStock;
-    }
-
     public BigDecimal getAvailableStock() {
         return this.availableStock;
     }
@@ -162,32 +143,6 @@ public class MaterialInventory implements Serializable {
 
     public void setAvailableStock(BigDecimal availableStock) {
         this.availableStock = availableStock;
-    }
-
-    public BigDecimal getMinStock() {
-        return this.minStock;
-    }
-
-    public MaterialInventory minStock(BigDecimal minStock) {
-        this.setMinStock(minStock);
-        return this;
-    }
-
-    public void setMinStock(BigDecimal minStock) {
-        this.minStock = minStock;
-    }
-
-    public BigDecimal getMaxStock() {
-        return this.maxStock;
-    }
-
-    public MaterialInventory maxStock(BigDecimal maxStock) {
-        this.setMaxStock(maxStock);
-        return this;
-    }
-
-    public void setMaxStock(BigDecimal maxStock) {
-        this.maxStock = maxStock;
     }
 
     public BigDecimal getReorderStock() {
@@ -320,32 +275,6 @@ public class MaterialInventory implements Serializable {
         this.instockRequirement = instockRequirement;
     }
 
-    public BigDecimal getTotalOutstocked() {
-        return this.totalOutstocked;
-    }
-
-    public MaterialInventory totalOutstocked(BigDecimal totalOutstocked) {
-        this.setTotalOutstocked(totalOutstocked);
-        return this;
-    }
-
-    public void setTotalOutstocked(BigDecimal totalOutstocked) {
-        this.totalOutstocked = totalOutstocked;
-    }
-
-    public BigDecimal getAvgUnitPrice() {
-        return this.avgUnitPrice;
-    }
-
-    public MaterialInventory avgUnitPrice(BigDecimal avgUnitPrice) {
-        this.setAvgUnitPrice(avgUnitPrice);
-        return this;
-    }
-
-    public void setAvgUnitPrice(BigDecimal avgUnitPrice) {
-        this.avgUnitPrice = avgUnitPrice;
-    }
-
     public BigDecimal getSafetyStock() {
         return this.safetyStock;
     }
@@ -359,30 +288,87 @@ public class MaterialInventory implements Serializable {
         this.safetyStock = safetyStock;
     }
 
-    public BigDecimal getOnOrderQuantity() {
-        return this.onOrderQuantity;
+    public MaterialStatus getMaterialStatus() {
+        return this.materialStatus;
     }
 
-    public MaterialInventory onOrderQuantity(BigDecimal onOrderQuantity) {
-        this.setOnOrderQuantity(onOrderQuantity);
+    public MaterialInventory materialStatus(MaterialStatus materialStatus) {
+        this.setMaterialStatus(materialStatus);
         return this;
     }
 
-    public void setOnOrderQuantity(BigDecimal onOrderQuantity) {
-        this.onOrderQuantity = onOrderQuantity;
+    public void setMaterialStatus(MaterialStatus materialStatus) {
+        this.materialStatus = materialStatus;
     }
 
-    public BigDecimal getToOrderQuantity() {
-        return this.toOrderQuantity;
+    public String getCreatedBy() {
+        return this.createdBy;
     }
 
-    public MaterialInventory toOrderQuantity(BigDecimal toOrderQuantity) {
-        this.setToOrderQuantity(toOrderQuantity);
+    public MaterialInventory createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
         return this;
     }
 
-    public void setToOrderQuantity(BigDecimal toOrderQuantity) {
-        this.toOrderQuantity = toOrderQuantity;
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public MaterialInventory createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public MaterialInventory lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public MaterialInventory lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public MaterialInventory setIsPersisted() {
+        this.isPersisted = true;
+        return this;
     }
 
     public OrganizationMember getOwner() {
@@ -489,6 +475,37 @@ public class MaterialInventory implements Serializable {
         return this;
     }
 
+    public Set<MaterialInstock> getMaterialInstocks() {
+        return this.materialInstocks;
+    }
+
+    public void setMaterialInstocks(Set<MaterialInstock> materialInstocks) {
+        if (this.materialInstocks != null) {
+            this.materialInstocks.forEach(i -> i.setMaterialInventory(null));
+        }
+        if (materialInstocks != null) {
+            materialInstocks.forEach(i -> i.setMaterialInventory(this));
+        }
+        this.materialInstocks = materialInstocks;
+    }
+
+    public MaterialInventory materialInstocks(Set<MaterialInstock> materialInstocks) {
+        this.setMaterialInstocks(materialInstocks);
+        return this;
+    }
+
+    public MaterialInventory addMaterialInstock(MaterialInstock materialInstock) {
+        this.materialInstocks.add(materialInstock);
+        materialInstock.setMaterialInventory(this);
+        return this;
+    }
+
+    public MaterialInventory removeMaterialInstock(MaterialInstock materialInstock) {
+        this.materialInstocks.remove(materialInstock);
+        materialInstock.setMaterialInventory(null);
+        return this;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -513,11 +530,7 @@ public class MaterialInventory implements Serializable {
     public String toString() {
         return "MaterialInventory{" +
             "id=" + getId() +
-            ", totalInstocked=" + getTotalInstocked() +
-            ", currentStock=" + getCurrentStock() +
             ", availableStock=" + getAvailableStock() +
-            ", minStock=" + getMinStock() +
-            ", maxStock=" + getMaxStock() +
             ", reorderStock=" + getReorderStock() +
             ", shelfLifeDay=" + getShelfLifeDay() +
             ", useLife='" + getUseLife() + "'" +
@@ -528,11 +541,12 @@ public class MaterialInventory implements Serializable {
             ", longDescription='" + getLongDescription() + "'" +
             ", hazardousMaterial='" + getHazardousMaterial() + "'" +
             ", instockRequirement='" + getInstockRequirement() + "'" +
-            ", totalOutstocked=" + getTotalOutstocked() +
-            ", avgUnitPrice=" + getAvgUnitPrice() +
             ", safetyStock=" + getSafetyStock() +
-            ", onOrderQuantity=" + getOnOrderQuantity() +
-            ", toOrderQuantity=" + getToOrderQuantity() +
+            ", materialStatus='" + getMaterialStatus() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

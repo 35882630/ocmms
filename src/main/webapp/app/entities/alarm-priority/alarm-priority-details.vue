@@ -18,6 +18,30 @@
           <dd>
             <span>{{ alarmPriority.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.alarmPriority.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ alarmPriority.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.alarmPriority.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="alarmPriority.createdDate">{{ formatDateLong(alarmPriority.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.alarmPriority.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ alarmPriority.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.alarmPriority.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="alarmPriority.lastModifiedDate">{{ formatDateLong(alarmPriority.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

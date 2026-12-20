@@ -41,6 +41,7 @@ public class UnspscCodeServiceImpl implements UnspscCodeService {
     public UnspscCodeDTO update(UnspscCodeDTO unspscCodeDTO) {
         LOG.debug("Request to update UnspscCode : {}", unspscCodeDTO);
         UnspscCode unspscCode = unspscCodeMapper.toEntity(unspscCodeDTO);
+        unspscCode.setIsPersisted();
         unspscCode = unspscCodeRepository.save(unspscCode);
         return unspscCodeMapper.toDto(unspscCode);
     }

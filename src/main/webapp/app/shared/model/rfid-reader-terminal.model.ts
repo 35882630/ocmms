@@ -20,6 +20,10 @@ export interface IRfidReaderTerminal {
   firmwareVersion?: string | null;
   enabled?: boolean;
   lastHeartbeatAt?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   warehouse?: IWarehouse | null;
   functionalLocation?: IFunctionalLocation | null;
 }
@@ -42,6 +46,10 @@ export class RfidReaderTerminal implements IRfidReaderTerminal {
     public firmwareVersion?: string | null,
     public enabled?: boolean,
     public lastHeartbeatAt?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public warehouse?: IWarehouse | null,
     public functionalLocation?: IFunctionalLocation | null,
   ) {

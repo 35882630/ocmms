@@ -1,12 +1,15 @@
 package com.ocmms.cmms.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.ocmms.cmms.domain.enumeration.MemberType;
 import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.springframework.data.domain.Persistable;
 
 /**
  * A OrganizationMember.
@@ -14,8 +17,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Table(name = "organization_member")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")
-public class OrganizationMember implements Serializable {
+public class OrganizationMember extends AbstractAuditingEntity<Long> implements Serializable, Persistable<Long> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -25,11 +29,11 @@ public class OrganizationMember implements Serializable {
     @Column(name = "id")
     private Long id;
 
+    @Column(name = "person_id")
+    private String personId;
+
     @Column(name = "department")
     private String department;
-
-    @Column(name = "personnel_id")
-    private String personnelId;
 
     @Column(name = "full_name")
     private String fullName;
@@ -50,11 +54,28 @@ public class OrganizationMember implements Serializable {
     @Column(name = "member_type")
     private MemberType memberType;
 
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "created_date")
+    private Instant createdDate;
+
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(name = "last_modified_date")
+    private Instant lastModifiedDate;
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    private boolean isPersisted;
+
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(unique = true)
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "parentOrganization", "childOrganizationses" }, allowSetters = true)
     private Organization organization;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
@@ -72,6 +93,19 @@ public class OrganizationMember implements Serializable {
         this.id = id;
     }
 
+    public String getPersonId() {
+        return this.personId;
+    }
+
+    public OrganizationMember personId(String personId) {
+        this.setPersonId(personId);
+        return this;
+    }
+
+    public void setPersonId(String personId) {
+        this.personId = personId;
+    }
+
     public String getDepartment() {
         return this.department;
     }
@@ -83,19 +117,6 @@ public class OrganizationMember implements Serializable {
 
     public void setDepartment(String department) {
         this.department = department;
-    }
-
-    public String getPersonnelId() {
-        return this.personnelId;
-    }
-
-    public OrganizationMember personnelId(String personnelId) {
-        this.setPersonnelId(personnelId);
-        return this;
-    }
-
-    public void setPersonnelId(String personnelId) {
-        this.personnelId = personnelId;
     }
 
     public String getFullName() {
@@ -176,6 +197,76 @@ public class OrganizationMember implements Serializable {
         this.memberType = memberType;
     }
 
+    public String getCreatedBy() {
+        return this.createdBy;
+    }
+
+    public OrganizationMember createdBy(String createdBy) {
+        this.setCreatedBy(createdBy);
+        return this;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return this.createdDate;
+    }
+
+    public OrganizationMember createdDate(Instant createdDate) {
+        this.setCreatedDate(createdDate);
+        return this;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return this.lastModifiedBy;
+    }
+
+    public OrganizationMember lastModifiedBy(String lastModifiedBy) {
+        this.setLastModifiedBy(lastModifiedBy);
+        return this;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return this.lastModifiedDate;
+    }
+
+    public OrganizationMember lastModifiedDate(Instant lastModifiedDate) {
+        this.setLastModifiedDate(lastModifiedDate);
+        return this;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    @PostLoad
+    @PostPersist
+    public void updateEntityState() {
+        this.setIsPersisted();
+    }
+
+    @org.springframework.data.annotation.Transient
+    @Transient
+    @Override
+    public boolean isNew() {
+        return !this.isPersisted;
+    }
+
+    public OrganizationMember setIsPersisted() {
+        this.isPersisted = true;
+        return this;
+    }
+
     public User getUser() {
         return this.user;
     }
@@ -226,14 +317,18 @@ public class OrganizationMember implements Serializable {
     public String toString() {
         return "OrganizationMember{" +
             "id=" + getId() +
+            ", personId='" + getPersonId() + "'" +
             ", department='" + getDepartment() + "'" +
-            ", personnelId='" + getPersonnelId() + "'" +
             ", fullName='" + getFullName() + "'" +
             ", phone='" + getPhone() + "'" +
             ", enrollmentDate='" + getEnrollmentDate() + "'" +
             ", resignationDate='" + getResignationDate() + "'" +
             ", memo='" + getMemo() + "'" +
             ", memberType='" + getMemberType() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             "}";
     }
 }

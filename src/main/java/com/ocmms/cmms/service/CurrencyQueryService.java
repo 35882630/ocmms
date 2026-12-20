@@ -76,7 +76,11 @@ public class CurrencyQueryService extends QueryService<Currency> {
                     buildRangeSpecification(criteria.getId(), Currency_.id),
                     buildStringSpecification(criteria.getCode(), Currency_.code),
                     buildSpecification(criteria.getShowabled(), Currency_.showabled),
-                    buildStringSpecification(criteria.getDescription(), Currency_.description)
+                    buildStringSpecification(criteria.getDescription(), Currency_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), Currency_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), Currency_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), Currency_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), Currency_.lastModifiedDate)
                 )
             );
         }

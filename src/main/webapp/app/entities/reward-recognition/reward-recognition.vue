@@ -52,13 +52,29 @@
               <span>{{ t$('ocmmsApp.rewardRecognition.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.rewardRecognition.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.rewardRecognition.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.rewardRecognition.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.rewardRecognition.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('member.fullName')">
               <span>{{ t$('ocmmsApp.rewardRecognition.member') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="member.fullName"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('release.description')">
+            <th scope="col" @click="changeOrder('release.orgName')">
               <span>{{ t$('ocmmsApp.rewardRecognition.release') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="release.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="release.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -75,6 +91,10 @@
             <td>{{ rewardRecognition.avatar }}</td>
             <td>{{ rewardRecognition.enabled }}</td>
             <td>{{ rewardRecognition.memo }}</td>
+            <td>{{ rewardRecognition.createdBy }}</td>
+            <td>{{ formatDateShort(rewardRecognition.createdDate) || '' }}</td>
+            <td>{{ rewardRecognition.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(rewardRecognition.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="rewardRecognition.member">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: rewardRecognition.member.id } }">{{
@@ -85,7 +105,7 @@
             <td>
               <div v-if="rewardRecognition.release">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: rewardRecognition.release.id } }">{{
-                  rewardRecognition.release.description
+                  rewardRecognition.release.orgName
                 }}</router-link>
               </div>
             </td>

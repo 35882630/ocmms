@@ -5,7 +5,8 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
+import { PersonType } from '@/shared/model/enumerations/person-type.model';
 import { type IOnSiteHeadCount, OnSiteHeadCount } from '@/shared/model/on-site-head-count.model';
 
 import OnSiteHeadCountService from './on-site-head-count.service';
@@ -17,6 +18,7 @@ export default defineComponent({
     const alertService = inject('alertService', () => useAlertService(), true);
 
     const onSiteHeadCount: Ref<IOnSiteHeadCount> = ref(new OnSiteHeadCount());
+    const personTypeValues: Ref<string[]> = ref(Object.keys(PersonType));
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'en'), true);
 
@@ -28,6 +30,8 @@ export default defineComponent({
     const retrieveOnSiteHeadCount = async onSiteHeadCountId => {
       try {
         const res = await onSiteHeadCountService().find(onSiteHeadCountId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         onSiteHeadCount.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -44,9 +48,15 @@ export default defineComponent({
       orgIndexCode: {},
       orgGroupName: {},
       orgName: {},
-      orgGroupIndexCode: {},
+      personType: {
+        required: validations.required(t$('entity.validation.required').toString()),
+      },
       orgCount: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, onSiteHeadCount as any);
     v$.value.$validate();
@@ -56,9 +66,11 @@ export default defineComponent({
       alertService,
       onSiteHeadCount,
       previousState,
+      personTypeValues,
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: onSiteHeadCount }),
       t$,
     };
   },

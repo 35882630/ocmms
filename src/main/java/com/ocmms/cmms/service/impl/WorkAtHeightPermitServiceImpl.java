@@ -46,6 +46,7 @@ public class WorkAtHeightPermitServiceImpl implements WorkAtHeightPermitService 
     public WorkAtHeightPermitDTO update(WorkAtHeightPermitDTO workAtHeightPermitDTO) {
         LOG.debug("Request to update WorkAtHeightPermit : {}", workAtHeightPermitDTO);
         WorkAtHeightPermit workAtHeightPermit = workAtHeightPermitMapper.toEntity(workAtHeightPermitDTO);
+        workAtHeightPermit.setIsPersisted();
         workAtHeightPermit = workAtHeightPermitRepository.save(workAtHeightPermit);
         return workAtHeightPermitMapper.toDto(workAtHeightPermit);
     }

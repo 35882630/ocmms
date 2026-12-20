@@ -46,6 +46,7 @@ public class OrganizationMemberServiceImpl implements OrganizationMemberService 
     public OrganizationMemberDTO update(OrganizationMemberDTO organizationMemberDTO) {
         LOG.debug("Request to update OrganizationMember : {}", organizationMemberDTO);
         OrganizationMember organizationMember = organizationMemberMapper.toEntity(organizationMemberDTO);
+        organizationMember.setIsPersisted();
         organizationMember = organizationMemberRepository.save(organizationMember);
         return organizationMemberMapper.toDto(organizationMember);
     }

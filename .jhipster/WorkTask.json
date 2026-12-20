@@ -25,6 +25,22 @@
     {
       "fieldName": "actualCompletionDate",
       "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -32,23 +48,9 @@
   "pagination": "pagination",
   "relationships": [
     {
-      "otherEntityField": "code",
+      "otherEntityField": "description",
       "otherEntityName": "observationHazardous",
       "relationshipName": "observationHazardous",
-      "relationshipSide": "left",
-      "relationshipType": "many-to-one"
-    },
-    {
-      "otherEntityField": "tag",
-      "otherEntityName": "functionalLocation",
-      "relationshipName": "functionalLocation",
-      "relationshipSide": "left",
-      "relationshipType": "many-to-one"
-    },
-    {
-      "otherEntityField": "tag",
-      "otherEntityName": "equipment",
-      "relationshipName": "equipment",
       "relationshipSide": "left",
       "relationshipType": "many-to-one"
     },
@@ -81,7 +83,21 @@
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "code",
+      "otherEntityField": "tag",
+      "otherEntityName": "functionalLocation",
+      "relationshipName": "functionalLocation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityField": "tag",
+      "otherEntityName": "equipment",
+      "relationshipName": "equipment",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityField": "description",
       "otherEntityName": "workTaskCategory",
       "relationshipName": "workTaskCategories",
       "relationshipSide": "left",

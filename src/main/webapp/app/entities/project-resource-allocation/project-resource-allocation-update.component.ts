@@ -10,7 +10,7 @@ import OrganizationMemberService from '@/entities/organization-member/organizati
 import ProjectService from '@/entities/project/project.service';
 import ProjectTaskService from '@/entities/project-task/project-task.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { ProjectResourceType } from '@/shared/model/enumerations/project-resource-type.model';
 import { type IEquipment } from '@/shared/model/equipment.model';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
@@ -62,6 +62,8 @@ export default defineComponent({
     const retrieveProjectResourceAllocation = async projectResourceAllocationId => {
       try {
         const res = await projectResourceAllocationService().find(projectResourceAllocationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         projectResourceAllocation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -126,6 +128,10 @@ export default defineComponent({
       status: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       project: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -152,6 +158,7 @@ export default defineComponent({
       equipments,
       materialInventories,
       v$,
+      ...useDateFormat({ entityRef: projectResourceAllocation }),
       t$,
     };
   },

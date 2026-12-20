@@ -75,6 +75,10 @@ class OtDataSourceCriteriaTest {
         otDataSourceCriteria.name();
         otDataSourceCriteria.connectionString();
         otDataSourceCriteria.description();
+        otDataSourceCriteria.createdBy();
+        otDataSourceCriteria.createdDate();
+        otDataSourceCriteria.lastModifiedBy();
+        otDataSourceCriteria.lastModifiedDate();
         otDataSourceCriteria.otDeviceId();
         otDataSourceCriteria.distinct();
     }
@@ -86,6 +90,10 @@ class OtDataSourceCriteriaTest {
                 condition.apply(criteria.getName()) &&
                 condition.apply(criteria.getConnectionString()) &&
                 condition.apply(criteria.getDescription()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getOtDeviceId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -102,6 +110,10 @@ class OtDataSourceCriteriaTest {
                 condition.apply(criteria.getName(), copy.getName()) &&
                 condition.apply(criteria.getConnectionString(), copy.getConnectionString()) &&
                 condition.apply(criteria.getDescription(), copy.getDescription()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getOtDeviceId(), copy.getOtDeviceId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

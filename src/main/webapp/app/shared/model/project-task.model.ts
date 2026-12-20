@@ -25,6 +25,10 @@ export interface IProjectTask {
   actualHours?: number | null;
   plannedCost?: number | null;
   actualCost?: number | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   project?: IProject;
   plan?: IProjectPlan;
   parent?: IProjectTask | null;
@@ -53,6 +57,10 @@ export class ProjectTask implements IProjectTask {
     public actualHours?: number | null,
     public plannedCost?: number | null,
     public actualCost?: number | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public project?: IProject,
     public plan?: IProjectPlan,
     public parent?: IProjectTask | null,

@@ -97,6 +97,30 @@
             <span>{{ solarFaultDiagnosis.evidence }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.solarFaultDiagnosis.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarFaultDiagnosis.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarFaultDiagnosis.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarFaultDiagnosis.createdDate">{{ formatDateLong(solarFaultDiagnosis.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarFaultDiagnosis.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarFaultDiagnosis.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarFaultDiagnosis.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarFaultDiagnosis.lastModifiedDate">{{ formatDateLong(solarFaultDiagnosis.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.solarFaultDiagnosis.inverter') }}</span>
           </dt>
           <dd>

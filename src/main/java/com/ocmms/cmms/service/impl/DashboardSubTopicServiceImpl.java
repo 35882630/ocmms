@@ -46,6 +46,7 @@ public class DashboardSubTopicServiceImpl implements DashboardSubTopicService {
     public DashboardSubTopicDTO update(DashboardSubTopicDTO dashboardSubTopicDTO) {
         LOG.debug("Request to update DashboardSubTopic : {}", dashboardSubTopicDTO);
         DashboardSubTopic dashboardSubTopic = dashboardSubTopicMapper.toEntity(dashboardSubTopicDTO);
+        dashboardSubTopic.setIsPersisted();
         dashboardSubTopic = dashboardSubTopicRepository.save(dashboardSubTopic);
         return dashboardSubTopicMapper.toDto(dashboardSubTopic);
     }

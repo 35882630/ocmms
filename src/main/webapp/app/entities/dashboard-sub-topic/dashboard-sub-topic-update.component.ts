@@ -8,7 +8,7 @@ import DashboardTopicService from '@/entities/dashboard-topic/dashboard-topic.se
 import OrganizationMemberService from '@/entities/organization-member/organization-member.service';
 import OtTagConfigurationService from '@/entities/ot-tag-configuration/ot-tag-configuration.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { DashboardSubTopic, type IDashboardSubTopic } from '@/shared/model/dashboard-sub-topic.model';
 import { type IDashboardTopic } from '@/shared/model/dashboard-topic.model';
 import { ChartType } from '@/shared/model/enumerations/chart-type.model';
@@ -50,6 +50,8 @@ export default defineComponent({
     const retrieveDashboardSubTopic = async dashboardSubTopicId => {
       try {
         const res = await dashboardSubTopicService().find(dashboardSubTopicId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         dashboardSubTopic.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -96,6 +98,10 @@ export default defineComponent({
       serviceClass: {},
       periodType: {},
       chartType: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       dashboardTopic: {},
       owner: {},
       otTagName: {},
@@ -116,6 +122,7 @@ export default defineComponent({
       organizationMembers,
       otTagConfigurations,
       v$,
+      ...useDateFormat({ entityRef: dashboardSubTopic }),
       t$,
     };
   },

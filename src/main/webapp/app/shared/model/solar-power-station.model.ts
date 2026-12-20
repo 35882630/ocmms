@@ -11,6 +11,10 @@ export interface ISolarPowerStation {
   commissionedAt?: Date | null;
   timezone?: string | null;
   status?: keyof typeof SolarStationStatus;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class SolarPowerStation implements ISolarPowerStation {
@@ -26,5 +30,9 @@ export class SolarPowerStation implements ISolarPowerStation {
     public commissionedAt?: Date | null,
     public timezone?: string | null,
     public status?: keyof typeof SolarStationStatus,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

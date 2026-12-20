@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IPurchaseRequestPriority, PurchaseRequestPriority } from '@/shared/model/purchase-request-priority.model';
 
 import PurchaseRequestPriorityService from './purchase-request-priority.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrievePurchaseRequestPriority = async purchaseRequestPriorityId => {
       try {
         const res = await purchaseRequestPriorityService().find(purchaseRequestPriorityId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         purchaseRequestPriority.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -43,6 +45,10 @@ export default defineComponent({
     const validationRules = {
       code: {},
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, purchaseRequestPriority as any);
     v$.value.$validate();
@@ -55,6 +61,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: purchaseRequestPriority }),
       t$,
     };
   },

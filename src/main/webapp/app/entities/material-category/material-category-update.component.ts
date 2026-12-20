@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IMaterialCategory, MaterialCategory } from '@/shared/model/material-category.model';
 
 import MaterialCategoryService from './material-category.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveMaterialCategory = async materialCategoryId => {
       try {
         const res = await materialCategoryService().find(materialCategoryId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         materialCategory.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -44,6 +46,10 @@ export default defineComponent({
       code: {},
       description: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, materialCategory as any);
     v$.value.$validate();
@@ -56,6 +62,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: materialCategory }),
       t$,
     };
   },

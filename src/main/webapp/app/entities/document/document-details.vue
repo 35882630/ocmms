@@ -55,6 +55,30 @@
             <span>{{ document.currentVersion }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.document.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ document.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.document.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="document.createdDate">{{ formatDateLong(document.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.document.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ document.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.document.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="document.lastModifiedDate">{{ formatDateLong(document.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.document.parent') }}</span>
           </dt>
           <dd>

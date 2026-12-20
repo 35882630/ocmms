@@ -102,6 +102,10 @@ public class OvertimeRegisterQueryService extends QueryService<OvertimeRegister>
                     buildRangeSpecification(criteria.getRequestApproveDate(), OvertimeRegister_.requestApproveDate),
                     buildRangeSpecification(criteria.getConfirmApproveDate(), OvertimeRegister_.confirmApproveDate),
                     buildStringSpecification(criteria.getMemo(), OvertimeRegister_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), OvertimeRegister_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OvertimeRegister_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OvertimeRegister_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OvertimeRegister_.lastModifiedDate),
                     buildSpecification(criteria.getRequesterId(), root ->
                         root.join(OvertimeRegister_.requester, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

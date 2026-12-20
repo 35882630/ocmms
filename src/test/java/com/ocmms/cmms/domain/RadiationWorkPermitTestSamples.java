@@ -14,7 +14,9 @@ public class RadiationWorkPermitTestSamples {
             .id(1L)
             .radiationSource("radiationSource1")
             .radiationSafetyOfficer("radiationSafetyOfficer1")
-            .emergencyPlan("emergencyPlan1");
+            .emergencyPlan("emergencyPlan1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static RadiationWorkPermit getRadiationWorkPermitSample2() {
@@ -22,7 +24,9 @@ public class RadiationWorkPermitTestSamples {
             .id(2L)
             .radiationSource("radiationSource2")
             .radiationSafetyOfficer("radiationSafetyOfficer2")
-            .emergencyPlan("emergencyPlan2");
+            .emergencyPlan("emergencyPlan2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static RadiationWorkPermit getRadiationWorkPermitRandomSampleGenerator() {
@@ -30,6 +34,8 @@ public class RadiationWorkPermitTestSamples {
             .id(longCount.incrementAndGet())
             .radiationSource(UUID.randomUUID().toString())
             .radiationSafetyOfficer(UUID.randomUUID().toString())
-            .emergencyPlan(UUID.randomUUID().toString());
+            .emergencyPlan(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

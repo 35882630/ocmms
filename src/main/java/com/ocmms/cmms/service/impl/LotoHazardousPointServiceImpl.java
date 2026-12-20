@@ -46,6 +46,7 @@ public class LotoHazardousPointServiceImpl implements LotoHazardousPointService 
     public LotoHazardousPointDTO update(LotoHazardousPointDTO lotoHazardousPointDTO) {
         LOG.debug("Request to update LotoHazardousPoint : {}", lotoHazardousPointDTO);
         LotoHazardousPoint lotoHazardousPoint = lotoHazardousPointMapper.toEntity(lotoHazardousPointDTO);
+        lotoHazardousPoint.setIsPersisted();
         lotoHazardousPoint = lotoHazardousPointRepository.save(lotoHazardousPoint);
         return lotoHazardousPointMapper.toDto(lotoHazardousPoint);
     }

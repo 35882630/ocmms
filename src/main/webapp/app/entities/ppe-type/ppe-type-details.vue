@@ -42,6 +42,30 @@
           <dd>
             <span>{{ ppeType.active }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ppeType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ ppeType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ppeType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="ppeType.createdDate">{{ formatDateLong(ppeType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ppeType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ ppeType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ppeType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="ppeType.lastModifiedDate">{{ formatDateLong(ppeType.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

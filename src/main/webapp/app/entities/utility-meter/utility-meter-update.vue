@@ -183,6 +183,62 @@
             </div>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="utility-meter-createdBy">{{ t$('ocmmsApp.utilityMeter.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="utility-meter-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="utility-meter-createdDate">{{ t$('ocmmsApp.utilityMeter.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="utility-meter-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="utility-meter-lastModifiedBy">{{ t$('ocmmsApp.utilityMeter.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="utility-meter-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="utility-meter-lastModifiedDate">{{
+              t$('ocmmsApp.utilityMeter.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="utility-meter-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="utility-meter">{{ t$('ocmmsApp.utilityMeter.unit') }}</label>
             <select class="form-select" id="utility-meter-unit" data-cy="unit" name="unit" v-model="utilityMeter.unit" required>
               <option v-if="!utilityMeter.unit" :value="null" selected></option>

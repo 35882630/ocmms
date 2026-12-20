@@ -55,6 +55,30 @@
             <span>{{ hotWorkPermit.fireBlanketUsed }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.hotWorkPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ hotWorkPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.hotWorkPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="hotWorkPermit.createdDate">{{ formatDateLong(hotWorkPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.hotWorkPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ hotWorkPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.hotWorkPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="hotWorkPermit.lastModifiedDate">{{ formatDateLong(hotWorkPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.hotWorkPermit.workPermit') }}</span>
           </dt>
           <dd>

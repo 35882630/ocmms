@@ -46,6 +46,7 @@ public class ProductionShiftScheduleServiceImpl implements ProductionShiftSchedu
     public ProductionShiftScheduleDTO update(ProductionShiftScheduleDTO productionShiftScheduleDTO) {
         LOG.debug("Request to update ProductionShiftSchedule : {}", productionShiftScheduleDTO);
         ProductionShiftSchedule productionShiftSchedule = productionShiftScheduleMapper.toEntity(productionShiftScheduleDTO);
+        productionShiftSchedule.setIsPersisted();
         productionShiftSchedule = productionShiftScheduleRepository.save(productionShiftSchedule);
         return productionShiftScheduleMapper.toDto(productionShiftSchedule);
     }

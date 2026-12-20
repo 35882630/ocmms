@@ -29,6 +29,10 @@
       "sha256": "Sha 256",
       "changeSummary": "Change Summary",
       "createdAt": "Created At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "document": "Document",
       "uploadedBy": "Uploaded By"
     }

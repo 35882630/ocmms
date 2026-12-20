@@ -44,6 +44,7 @@ public class WorkTaskPriorityServiceImpl implements WorkTaskPriorityService {
     public WorkTaskPriorityDTO update(WorkTaskPriorityDTO workTaskPriorityDTO) {
         LOG.debug("Request to update WorkTaskPriority : {}", workTaskPriorityDTO);
         WorkTaskPriority workTaskPriority = workTaskPriorityMapper.toEntity(workTaskPriorityDTO);
+        workTaskPriority.setIsPersisted();
         workTaskPriority = workTaskPriorityRepository.save(workTaskPriority);
         return workTaskPriorityMapper.toDto(workTaskPriority);
     }

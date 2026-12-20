@@ -21,9 +21,13 @@
       "orgIndexCode": "Org Index Code",
       "orgGroupName": "Org Group Name",
       "orgName": "Org Name",
-      "orgGroupIndexCode": "Org Group Index Code",
+      "personType": "Person Type",
       "orgCount": "Org Count",
-      "memo": "Memo"
+      "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

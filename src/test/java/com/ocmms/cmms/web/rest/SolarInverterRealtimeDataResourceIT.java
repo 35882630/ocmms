@@ -109,6 +109,18 @@ class SolarInverterRealtimeDataResourceIT {
     private static final String DEFAULT_DATA_QUALITY = "AAAAAAAAAA";
     private static final String UPDATED_DATA_QUALITY = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/solar-inverter-realtime-data";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -166,7 +178,11 @@ class SolarInverterRealtimeDataResourceIT {
             .operationState(DEFAULT_OPERATION_STATE)
             .communicationStatus(DEFAULT_COMMUNICATION_STATUS)
             .faultCode(DEFAULT_FAULT_CODE)
-            .dataQuality(DEFAULT_DATA_QUALITY);
+            .dataQuality(DEFAULT_DATA_QUALITY)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         SolarInverter solarInverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -206,7 +222,11 @@ class SolarInverterRealtimeDataResourceIT {
             .operationState(UPDATED_OPERATION_STATE)
             .communicationStatus(UPDATED_COMMUNICATION_STATUS)
             .faultCode(UPDATED_FAULT_CODE)
-            .dataQuality(UPDATED_DATA_QUALITY);
+            .dataQuality(UPDATED_DATA_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         SolarInverter solarInverter;
         if (TestUtil.findAll(em, SolarInverter.class).isEmpty()) {
@@ -390,7 +410,11 @@ class SolarInverterRealtimeDataResourceIT {
             .andExpect(jsonPath("$.[*].operationState").value(hasItem(DEFAULT_OPERATION_STATE.toString())))
             .andExpect(jsonPath("$.[*].communicationStatus").value(hasItem(DEFAULT_COMMUNICATION_STATUS.toString())))
             .andExpect(jsonPath("$.[*].faultCode").value(hasItem(DEFAULT_FAULT_CODE)))
-            .andExpect(jsonPath("$.[*].dataQuality").value(hasItem(DEFAULT_DATA_QUALITY)));
+            .andExpect(jsonPath("$.[*].dataQuality").value(hasItem(DEFAULT_DATA_QUALITY)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -440,7 +464,11 @@ class SolarInverterRealtimeDataResourceIT {
             .andExpect(jsonPath("$.operationState").value(DEFAULT_OPERATION_STATE.toString()))
             .andExpect(jsonPath("$.communicationStatus").value(DEFAULT_COMMUNICATION_STATUS.toString()))
             .andExpect(jsonPath("$.faultCode").value(DEFAULT_FAULT_CODE))
-            .andExpect(jsonPath("$.dataQuality").value(DEFAULT_DATA_QUALITY));
+            .andExpect(jsonPath("$.dataQuality").value(DEFAULT_DATA_QUALITY))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -483,7 +511,11 @@ class SolarInverterRealtimeDataResourceIT {
             .operationState(UPDATED_OPERATION_STATE)
             .communicationStatus(UPDATED_COMMUNICATION_STATUS)
             .faultCode(UPDATED_FAULT_CODE)
-            .dataQuality(UPDATED_DATA_QUALITY);
+            .dataQuality(UPDATED_DATA_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         SolarInverterRealtimeDataDTO solarInverterRealtimeDataDTO = solarInverterRealtimeDataMapper.toDto(updatedSolarInverterRealtimeData);
 
         restSolarInverterRealtimeDataMockMvc
@@ -582,7 +614,9 @@ class SolarInverterRealtimeDataResourceIT {
             .moduleTemperatureC(UPDATED_MODULE_TEMPERATURE_C)
             .gridVoltageV(UPDATED_GRID_VOLTAGE_V)
             .gridFrequencyHz(UPDATED_GRID_FREQUENCY_HZ)
-            .conversionEfficiencyPct(UPDATED_CONVERSION_EFFICIENCY_PCT);
+            .conversionEfficiencyPct(UPDATED_CONVERSION_EFFICIENCY_PCT)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restSolarInverterRealtimeDataMockMvc
             .perform(
@@ -632,7 +666,11 @@ class SolarInverterRealtimeDataResourceIT {
             .operationState(UPDATED_OPERATION_STATE)
             .communicationStatus(UPDATED_COMMUNICATION_STATUS)
             .faultCode(UPDATED_FAULT_CODE)
-            .dataQuality(UPDATED_DATA_QUALITY);
+            .dataQuality(UPDATED_DATA_QUALITY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restSolarInverterRealtimeDataMockMvc
             .perform(

@@ -10,6 +10,10 @@ export interface IConfinedSpacePermit {
   attendantName?: string;
   rescuePlan?: string;
   isolationVerified?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
 }
 
@@ -24,6 +28,10 @@ export class ConfinedSpacePermit implements IConfinedSpacePermit {
     public attendantName?: string,
     public rescuePlan?: string,
     public isolationVerified?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
   ) {
     this.ventilationProvided = this.ventilationProvided ?? false;

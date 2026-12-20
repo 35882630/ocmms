@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.ConsumptionRecordQuality;
 import com.ocmms.cmms.domain.enumeration.ElectricityType;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -34,6 +35,14 @@ public class ElectricityConsumptionDTO implements Serializable {
     private BigDecimal consumptionKwh;
 
     private ConsumptionRecordQuality recordQuality;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private UtilityMeterDTO meter;
 
@@ -131,6 +140,38 @@ public class ElectricityConsumptionDTO implements Serializable {
         this.recordQuality = recordQuality;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public UtilityMeterDTO getMeter() {
         return meter;
     }
@@ -199,6 +240,10 @@ public class ElectricityConsumptionDTO implements Serializable {
             ", currentReading=" + getCurrentReading() +
             ", consumptionKwh=" + getConsumptionKwh() +
             ", recordQuality='" + getRecordQuality() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", meter=" + getMeter() +
             ", plantSection=" + getPlantSection() +
             ", uom=" + getUom() +

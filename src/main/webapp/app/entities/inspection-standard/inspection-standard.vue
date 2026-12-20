@@ -64,6 +64,18 @@
             <th scope="col">
               <span>{{ t$('ocmmsApp.inspectionStandard.notes') }}</span>
             </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandard.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandard.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandard.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.inspectionStandard.lastModifiedDate') }}</span>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -85,6 +97,10 @@
             <td>{{ inspectionStandard.validTo }}</td>
             <td>{{ formatDateShort(inspectionStandard.approvedAt) || '' }}</td>
             <td>{{ inspectionStandard.notes }}</td>
+            <td>{{ inspectionStandard.createdBy }}</td>
+            <td>{{ formatDateShort(inspectionStandard.createdDate) || '' }}</td>
+            <td>{{ inspectionStandard.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(inspectionStandard.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

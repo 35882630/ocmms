@@ -8,7 +8,7 @@ import OrganizationMemberService from '@/entities/organization-member/organizati
 import ProjectService from '@/entities/project/project.service';
 import ProjectPlanService from '@/entities/project-plan/project-plan.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { ProjectPriority } from '@/shared/model/enumerations/project-priority.model';
 import { ProjectTaskStatus } from '@/shared/model/enumerations/project-task-status.model';
@@ -55,6 +55,8 @@ export default defineComponent({
     const retrieveProjectTask = async projectTaskId => {
       try {
         const res = await projectTaskService().find(projectTaskId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         projectTask.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -126,6 +128,10 @@ export default defineComponent({
       actualHours: {},
       plannedCost: {},
       actualCost: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       project: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -155,6 +161,7 @@ export default defineComponent({
       organizationMembers,
       ...dataUtils,
       v$,
+      ...useDateFormat({ entityRef: projectTask }),
       t$,
     };
   },

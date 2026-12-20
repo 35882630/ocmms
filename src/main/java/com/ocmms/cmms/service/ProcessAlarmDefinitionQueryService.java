@@ -100,6 +100,10 @@ public class ProcessAlarmDefinitionQueryService extends QueryService<ProcessAlar
                     buildStringSpecification(criteria.getRecommendAction(), ProcessAlarmDefinition_.recommendAction),
                     buildStringSpecification(criteria.getMemo(), ProcessAlarmDefinition_.memo),
                     buildStringSpecification(criteria.getAlarmAction(), ProcessAlarmDefinition_.alarmAction),
+                    buildStringSpecification(criteria.getCreatedBy(), ProcessAlarmDefinition_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProcessAlarmDefinition_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProcessAlarmDefinition_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProcessAlarmDefinition_.lastModifiedDate),
                     buildSpecification(criteria.getOtDeviceId(), root ->
                         root.join(ProcessAlarmDefinition_.otDevice, JoinType.LEFT).get(OtDevice_.id)
                     ),

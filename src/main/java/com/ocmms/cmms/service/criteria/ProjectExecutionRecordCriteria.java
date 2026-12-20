@@ -54,6 +54,14 @@ public class ProjectExecutionRecordCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter recordedAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter projectTaskId;
 
     private LongFilter recordedById;
@@ -69,6 +77,10 @@ public class ProjectExecutionRecordCriteria implements Serializable, Criteria {
         this.workedHours = other.optionalWorkedHours().map(BigDecimalFilter::copy).orElse(null);
         this.status = other.optionalStatus().map(ProjectExecutionStatusFilter::copy).orElse(null);
         this.recordedAt = other.optionalRecordedAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.projectTaskId = other.optionalProjectTaskId().map(LongFilter::copy).orElse(null);
         this.recordedById = other.optionalRecordedById().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -193,6 +205,82 @@ public class ProjectExecutionRecordCriteria implements Serializable, Criteria {
         this.recordedAt = recordedAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getProjectTaskId() {
         return projectTaskId;
     }
@@ -266,6 +354,10 @@ public class ProjectExecutionRecordCriteria implements Serializable, Criteria {
             Objects.equals(workedHours, that.workedHours) &&
             Objects.equals(status, that.status) &&
             Objects.equals(recordedAt, that.recordedAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(projectTaskId, that.projectTaskId) &&
             Objects.equals(recordedById, that.recordedById) &&
             Objects.equals(distinct, that.distinct)
@@ -274,7 +366,21 @@ public class ProjectExecutionRecordCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, executionDate, progressPct, workedHours, status, recordedAt, projectTaskId, recordedById, distinct);
+        return Objects.hash(
+            id,
+            executionDate,
+            progressPct,
+            workedHours,
+            status,
+            recordedAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
+            projectTaskId,
+            recordedById,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -287,6 +393,10 @@ public class ProjectExecutionRecordCriteria implements Serializable, Criteria {
             optionalWorkedHours().map(f -> "workedHours=" + f + ", ").orElse("") +
             optionalStatus().map(f -> "status=" + f + ", ").orElse("") +
             optionalRecordedAt().map(f -> "recordedAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalProjectTaskId().map(f -> "projectTaskId=" + f + ", ").orElse("") +
             optionalRecordedById().map(f -> "recordedById=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

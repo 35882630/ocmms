@@ -15,7 +15,9 @@ public class LiftingWorkPermitTestSamples {
             .liftingPlanNumber("liftingPlanNumber1")
             .loadDescription("loadDescription1")
             .liftingEquipment("liftingEquipment1")
-            .signalPersonName("signalPersonName1");
+            .signalPersonName("signalPersonName1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static LiftingWorkPermit getLiftingWorkPermitSample2() {
@@ -24,7 +26,9 @@ public class LiftingWorkPermitTestSamples {
             .liftingPlanNumber("liftingPlanNumber2")
             .loadDescription("loadDescription2")
             .liftingEquipment("liftingEquipment2")
-            .signalPersonName("signalPersonName2");
+            .signalPersonName("signalPersonName2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static LiftingWorkPermit getLiftingWorkPermitRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class LiftingWorkPermitTestSamples {
             .liftingPlanNumber(UUID.randomUUID().toString())
             .loadDescription(UUID.randomUUID().toString())
             .liftingEquipment(UUID.randomUUID().toString())
-            .signalPersonName(UUID.randomUUID().toString());
+            .signalPersonName(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -25,6 +25,30 @@
             <span>{{ totalFinishedGoods.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.totalFinishedGoods.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ totalFinishedGoods.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.totalFinishedGoods.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="totalFinishedGoods.createdDate">{{ formatDateLong(totalFinishedGoods.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.totalFinishedGoods.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ totalFinishedGoods.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.totalFinishedGoods.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="totalFinishedGoods.lastModifiedDate">{{ formatDateLong(totalFinishedGoods.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.totalFinishedGoods.uom') }}</span>
           </dt>
           <dd>

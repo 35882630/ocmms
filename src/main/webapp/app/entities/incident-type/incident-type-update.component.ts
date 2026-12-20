@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IIncidentType, IncidentType } from '@/shared/model/incident-type.model';
 
 import IncidentTypeService from './incident-type.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveIncidentType = async incidentTypeId => {
       try {
         const res = await incidentTypeService().find(incidentTypeId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         incidentType.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -43,6 +45,10 @@ export default defineComponent({
     const validationRules = {
       code: {},
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, incidentType as any);
     v$.value.$validate();
@@ -55,6 +61,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: incidentType }),
       t$,
     };
   },

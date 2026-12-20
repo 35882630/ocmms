@@ -45,6 +45,8 @@ export default defineComponent({
         res.startDateTime = new Date(res.startDateTime);
         res.endDateTime = new Date(res.endDateTime);
         res.submittedAt = new Date(res.submittedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         overtimeRegister.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -88,6 +90,10 @@ export default defineComponent({
       requestApproveDate: {},
       confirmApproveDate: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       requester: {},
       approvedBy: {},
       confirmedBy: {},

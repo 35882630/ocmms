@@ -93,6 +93,10 @@ public class ProductionShiftScheduleQueryService extends QueryService<Production
                     buildRangeSpecification(criteria.getPlannedQuantity(), ProductionShiftSchedule_.plannedQuantity),
                     buildSpecification(criteria.getStatus(), ProductionShiftSchedule_.status),
                     buildStringSpecification(criteria.getMemo(), ProductionShiftSchedule_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProductionShiftSchedule_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProductionShiftSchedule_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProductionShiftSchedule_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProductionShiftSchedule_.lastModifiedDate),
                     buildSpecification(criteria.getWorkShiftId(), root ->
                         root.join(ProductionShiftSchedule_.workShift, JoinType.LEFT).get(WorkShift_.id)
                     ),

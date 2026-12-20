@@ -10,11 +10,23 @@ public class EquipmentStatusTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static EquipmentStatus getEquipmentStatusSample1() {
-        return new EquipmentStatus().id(1L).code("code1").description("description1").memo("memo1");
+        return new EquipmentStatus()
+            .id(1L)
+            .code("code1")
+            .description("description1")
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static EquipmentStatus getEquipmentStatusSample2() {
-        return new EquipmentStatus().id(2L).code("code2").description("description2").memo("memo2");
+        return new EquipmentStatus()
+            .id(2L)
+            .code("code2")
+            .description("description2")
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static EquipmentStatus getEquipmentStatusRandomSampleGenerator() {
@@ -22,6 +34,8 @@ public class EquipmentStatusTestSamples {
             .id(longCount.incrementAndGet())
             .code(UUID.randomUUID().toString())
             .description(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

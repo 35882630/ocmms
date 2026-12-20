@@ -21,7 +21,11 @@
       "riskLevel": "Risk Level",
       "description": "Description",
       "status": "Status",
-      "indicator": "Indicator"
+      "indicator": "Indicator",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

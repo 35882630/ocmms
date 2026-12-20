@@ -85,6 +85,30 @@
             <span>{{ project.actualCost }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.project.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ project.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.project.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="project.createdDate">{{ formatDateLong(project.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.project.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ project.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.project.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="project.lastModifiedDate">{{ formatDateLong(project.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.project.manager') }}</span>
           </dt>
           <dd>
@@ -110,7 +134,7 @@
           <dd>
             <div v-if="project.customer">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: project.customer.id } }">{{
-                project.customer.description
+                project.customer.orgName
               }}</router-link>
             </div>
           </dd>

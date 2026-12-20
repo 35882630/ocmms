@@ -36,6 +36,30 @@
           <dd>
             <span>{{ safetyOperationDay.memo }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.safetyOperationDay.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ safetyOperationDay.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.safetyOperationDay.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="safetyOperationDay.createdDate">{{ formatDateLong(safetyOperationDay.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.safetyOperationDay.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ safetyOperationDay.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.safetyOperationDay.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="safetyOperationDay.lastModifiedDate">{{ formatDateLong(safetyOperationDay.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

@@ -76,6 +76,22 @@
               <span>{{ t$('ocmmsApp.documentVersion.createdAt') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdAt"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.documentVersion.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.documentVersion.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.documentVersion.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.documentVersion.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('document.title')">
               <span>{{ t$('ocmmsApp.documentVersion.document') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="document.title"></jhi-sort-indicator>
@@ -105,6 +121,10 @@
             <td>{{ documentVersion.sha256 }}</td>
             <td>{{ documentVersion.changeSummary }}</td>
             <td>{{ formatDateShort(documentVersion.createdAt) || '' }}</td>
+            <td>{{ documentVersion.createdBy }}</td>
+            <td>{{ formatDateShort(documentVersion.createdDate) || '' }}</td>
+            <td>{{ documentVersion.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(documentVersion.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="documentVersion.document">
                 <router-link :to="{ name: 'DocumentView', params: { documentId: documentVersion.document.id } }">{{

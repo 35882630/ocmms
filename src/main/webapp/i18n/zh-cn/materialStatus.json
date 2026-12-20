@@ -1,0 +1,10 @@
+{
+  "ocmmsApp": {
+    "MaterialStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "INACTIVE": "INACTIVE",
+      "BLOCKED": "BLOCKED"
+    }
+  }
+}

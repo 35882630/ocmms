@@ -34,7 +34,22 @@ describe('Service Tests', () => {
     beforeEach(() => {
       service = new UtilityMeterService();
       currentDate = new Date();
-      elemDefault = new UtilityMeter(123, 'AAAAAAA', 'AAAAAAA', 'ELECTRICITY', 'AAAAAAA', 'CUMULATIVE', 0, currentDate, false, currentDate);
+      elemDefault = new UtilityMeter(
+        123,
+        'AAAAAAA',
+        'AAAAAAA',
+        'ELECTRICITY',
+        'AAAAAAA',
+        'CUMULATIVE',
+        0,
+        currentDate,
+        false,
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+      );
     });
 
     describe('Service methods', () => {
@@ -42,6 +57,8 @@ describe('Service Tests', () => {
         const returnedFromService = {
           installationDate: dayjs(currentDate).format(DATE_FORMAT),
           lastReadingAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -66,9 +83,17 @@ describe('Service Tests', () => {
           id: 123,
           installationDate: dayjs(currentDate).format(DATE_FORMAT),
           lastReadingAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { installationDate: currentDate, lastReadingAt: currentDate, ...returnedFromService };
+        const expected = {
+          installationDate: currentDate,
+          lastReadingAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -98,10 +123,20 @@ describe('Service Tests', () => {
           installationDate: dayjs(currentDate).format(DATE_FORMAT),
           active: true,
           lastReadingAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { installationDate: currentDate, lastReadingAt: currentDate, ...returnedFromService };
+        const expected = {
+          installationDate: currentDate,
+          lastReadingAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -128,11 +163,18 @@ describe('Service Tests', () => {
           readingMode: 'BBBBBB',
           installationDate: dayjs(currentDate).format(DATE_FORMAT),
           lastReadingAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...new UtilityMeter(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { installationDate: currentDate, lastReadingAt: currentDate, ...returnedFromService };
+        const expected = {
+          installationDate: currentDate,
+          lastReadingAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -162,9 +204,19 @@ describe('Service Tests', () => {
           installationDate: dayjs(currentDate).format(DATE_FORMAT),
           active: true,
           lastReadingAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { installationDate: currentDate, lastReadingAt: currentDate, ...returnedFromService };
+        const expected = {
+          installationDate: currentDate,
+          lastReadingAt: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

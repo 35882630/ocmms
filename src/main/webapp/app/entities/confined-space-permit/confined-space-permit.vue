@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.confinedSpacePermit.isolationVerified') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="isolationVerified"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.confinedSpacePermit.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.confinedSpacePermit.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.confinedSpacePermit.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.confinedSpacePermit.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.confinedSpacePermit.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -86,6 +102,10 @@
             <td>{{ confinedSpacePermit.attendantName }}</td>
             <td>{{ confinedSpacePermit.rescuePlan }}</td>
             <td>{{ confinedSpacePermit.isolationVerified }}</td>
+            <td>{{ confinedSpacePermit.createdBy }}</td>
+            <td>{{ formatDateShort(confinedSpacePermit.createdDate) || '' }}</td>
+            <td>{{ confinedSpacePermit.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(confinedSpacePermit.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="confinedSpacePermit.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: confinedSpacePermit.workPermit.id } }">{{

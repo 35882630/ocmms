@@ -73,6 +73,30 @@
             <span v-if="workPermitRiskAnalysis.reviewedAt">{{ formatDateLong(workPermitRiskAnalysis.reviewedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workPermitRiskAnalysis.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermitRiskAnalysis.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitRiskAnalysis.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermitRiskAnalysis.createdDate">{{ formatDateLong(workPermitRiskAnalysis.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitRiskAnalysis.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermitRiskAnalysis.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermitRiskAnalysis.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermitRiskAnalysis.lastModifiedDate">{{ formatDateLong(workPermitRiskAnalysis.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workPermitRiskAnalysis.workPermit') }}</span>
           </dt>
           <dd>

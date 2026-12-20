@@ -1,4 +1,5 @@
 import { type IAbcIndicator } from '@/shared/model/abc-indicator.model';
+import { type MaterialStatus } from '@/shared/model/enumerations/material-status.model';
 import { type IInstockType } from '@/shared/model/instock-type.model';
 import { type IMaterialCategory } from '@/shared/model/material-category.model';
 import { type IMaterialDiscipline } from '@/shared/model/material-discipline.model';
@@ -6,14 +7,9 @@ import { type IMaterialType } from '@/shared/model/material-type.model';
 import { type IOrganizationMember } from '@/shared/model/organization-member.model';
 import { type IUnitOfMeasure } from '@/shared/model/unit-of-measure.model';
 import { type IUnspscCode } from '@/shared/model/unspsc-code.model';
-
 export interface IMaterialInventory {
   id?: number;
-  totalInstocked?: number | null;
-  currentStock?: number | null;
   availableStock?: number | null;
-  minStock?: number | null;
-  maxStock?: number | null;
   reorderStock?: number | null;
   shelfLifeDay?: number | null;
   useLife?: boolean | null;
@@ -24,11 +20,12 @@ export interface IMaterialInventory {
   longDescription?: string | null;
   hazardousMaterial?: boolean | null;
   instockRequirement?: string | null;
-  totalOutstocked?: number | null;
-  avgUnitPrice?: number | null;
   safetyStock?: number | null;
-  onOrderQuantity?: number | null;
-  toOrderQuantity?: number | null;
+  materialStatus?: keyof typeof MaterialStatus | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   owner?: IOrganizationMember | null;
   abcIndicator?: IAbcIndicator | null;
   unitOfMeasure?: IUnitOfMeasure | null;
@@ -42,11 +39,7 @@ export interface IMaterialInventory {
 export class MaterialInventory implements IMaterialInventory {
   constructor(
     public id?: number,
-    public totalInstocked?: number | null,
-    public currentStock?: number | null,
     public availableStock?: number | null,
-    public minStock?: number | null,
-    public maxStock?: number | null,
     public reorderStock?: number | null,
     public shelfLifeDay?: number | null,
     public useLife?: boolean | null,
@@ -57,11 +50,12 @@ export class MaterialInventory implements IMaterialInventory {
     public longDescription?: string | null,
     public hazardousMaterial?: boolean | null,
     public instockRequirement?: string | null,
-    public totalOutstocked?: number | null,
-    public avgUnitPrice?: number | null,
     public safetyStock?: number | null,
-    public onOrderQuantity?: number | null,
-    public toOrderQuantity?: number | null,
+    public materialStatus?: keyof typeof MaterialStatus | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public owner?: IOrganizationMember | null,
     public abcIndicator?: IAbcIndicator | null,
     public unitOfMeasure?: IUnitOfMeasure | null,

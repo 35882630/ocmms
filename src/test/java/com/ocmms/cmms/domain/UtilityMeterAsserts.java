@@ -67,7 +67,9 @@ public class UtilityMeterAsserts {
                     .as("check lastReadingAt")
                     .usingComparator(zonedDateTimeSameInstant)
                     .isEqualTo(expected.getLastReadingAt())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

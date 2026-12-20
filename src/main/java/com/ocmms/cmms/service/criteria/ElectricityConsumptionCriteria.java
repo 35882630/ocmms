@@ -82,6 +82,14 @@ public class ElectricityConsumptionCriteria implements Serializable, Criteria {
 
     private ConsumptionRecordQualityFilter recordQuality;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter meterId;
 
     private LongFilter plantSectionId;
@@ -106,6 +114,10 @@ public class ElectricityConsumptionCriteria implements Serializable, Criteria {
         this.currentReading = other.optionalCurrentReading().map(BigDecimalFilter::copy).orElse(null);
         this.consumptionKwh = other.optionalConsumptionKwh().map(BigDecimalFilter::copy).orElse(null);
         this.recordQuality = other.optionalRecordQuality().map(ConsumptionRecordQualityFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.meterId = other.optionalMeterId().map(LongFilter::copy).orElse(null);
         this.plantSectionId = other.optionalPlantSectionId().map(LongFilter::copy).orElse(null);
         this.uomId = other.optionalUomId().map(LongFilter::copy).orElse(null);
@@ -327,6 +339,82 @@ public class ElectricityConsumptionCriteria implements Serializable, Criteria {
         this.recordQuality = recordQuality;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getMeterId() {
         return meterId;
     }
@@ -443,6 +531,10 @@ public class ElectricityConsumptionCriteria implements Serializable, Criteria {
             Objects.equals(currentReading, that.currentReading) &&
             Objects.equals(consumptionKwh, that.consumptionKwh) &&
             Objects.equals(recordQuality, that.recordQuality) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(meterId, that.meterId) &&
             Objects.equals(plantSectionId, that.plantSectionId) &&
             Objects.equals(uomId, that.uomId) &&
@@ -465,6 +557,10 @@ public class ElectricityConsumptionCriteria implements Serializable, Criteria {
             currentReading,
             consumptionKwh,
             recordQuality,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             meterId,
             plantSectionId,
             uomId,
@@ -488,6 +584,10 @@ public class ElectricityConsumptionCriteria implements Serializable, Criteria {
             optionalCurrentReading().map(f -> "currentReading=" + f + ", ").orElse("") +
             optionalConsumptionKwh().map(f -> "consumptionKwh=" + f + ", ").orElse("") +
             optionalRecordQuality().map(f -> "recordQuality=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalMeterId().map(f -> "meterId=" + f + ", ").orElse("") +
             optionalPlantSectionId().map(f -> "plantSectionId=" + f + ", ").orElse("") +
             optionalUomId().map(f -> "uomId=" + f + ", ").orElse("") +

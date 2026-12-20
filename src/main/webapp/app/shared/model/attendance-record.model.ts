@@ -18,6 +18,10 @@ export interface IAttendanceRecord {
   status?: keyof typeof AttendanceStatus;
   source?: keyof typeof AttendanceSource;
   correctionReason?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   member?: IOrganizationMember;
   shiftAssignment?: IShiftAssignment | null;
   leaveRequest?: ILeaveRequest | null;
@@ -40,6 +44,10 @@ export class AttendanceRecord implements IAttendanceRecord {
     public status?: keyof typeof AttendanceStatus,
     public source?: keyof typeof AttendanceSource,
     public correctionReason?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public member?: IOrganizationMember,
     public shiftAssignment?: IShiftAssignment | null,
     public leaveRequest?: ILeaveRequest | null,

@@ -27,7 +27,9 @@ public class DoorAccessEventTestSamples {
             .readerDevName("readerDevName1")
             .devIndexCode("devIndexCode1")
             .jobNo("jobNo1")
-            .inAndOutType("inAndOutType1");
+            .inAndOutType("inAndOutType1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static DoorAccessEvent getDoorAccessEventSample2() {
@@ -48,7 +50,9 @@ public class DoorAccessEventTestSamples {
             .readerDevName("readerDevName2")
             .devIndexCode("devIndexCode2")
             .jobNo("jobNo2")
-            .inAndOutType("inAndOutType2");
+            .inAndOutType("inAndOutType2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static DoorAccessEvent getDoorAccessEventRandomSampleGenerator() {
@@ -69,6 +73,8 @@ public class DoorAccessEventTestSamples {
             .readerDevName(UUID.randomUUID().toString())
             .devIndexCode(UUID.randomUUID().toString())
             .jobNo(UUID.randomUUID().toString())
-            .inAndOutType(UUID.randomUUID().toString());
+            .inAndOutType(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

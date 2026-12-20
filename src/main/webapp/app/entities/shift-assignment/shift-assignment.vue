@@ -52,13 +52,29 @@
               <span>{{ t$('ocmmsApp.shiftAssignment.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.shiftAssignment.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.shiftAssignment.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.shiftAssignment.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.shiftAssignment.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('schedule.scheduleCode')">
               <span>{{ t$('ocmmsApp.shiftAssignment.schedule') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="schedule.scheduleCode"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('member.personnelId')">
+            <th scope="col" @click="changeOrder('member.fullName')">
               <span>{{ t$('ocmmsApp.shiftAssignment.member') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="member.personnelId"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="member.fullName"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -75,6 +91,10 @@
             <td>{{ t$('ocmmsApp.ShiftAssignmentStatus.' + shiftAssignment.status) }}</td>
             <td>{{ formatDateShort(shiftAssignment.assignedAt) || '' }}</td>
             <td>{{ shiftAssignment.memo }}</td>
+            <td>{{ shiftAssignment.createdBy }}</td>
+            <td>{{ formatDateShort(shiftAssignment.createdDate) || '' }}</td>
+            <td>{{ shiftAssignment.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(shiftAssignment.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="shiftAssignment.schedule">
                 <router-link
@@ -86,7 +106,7 @@
             <td>
               <div v-if="shiftAssignment.member">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: shiftAssignment.member.id } }">{{
-                  shiftAssignment.member.personnelId
+                  shiftAssignment.member.fullName
                 }}</router-link>
               </div>
             </td>

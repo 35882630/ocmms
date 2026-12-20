@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ICostCenter } from '@/shared/model/cost-center.model';
 
 import CostCenterService from './cost-center.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'CostCenter',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const costCenterService = inject('costCenterService', () => new CostCenterService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveCostCenters,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

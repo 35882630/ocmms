@@ -24,6 +24,10 @@
       "powerKw": "Power Kw",
       "normalizedOutputPct": "Normalized Output Pct",
       "alarmCode": "Alarm Code",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "dcArray": "Dc Array"
     }
   }

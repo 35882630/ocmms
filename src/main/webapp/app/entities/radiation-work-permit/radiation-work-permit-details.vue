@@ -61,6 +61,30 @@
             <span>{{ radiationWorkPermit.emergencyPlan }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.radiationWorkPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ radiationWorkPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.radiationWorkPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="radiationWorkPermit.createdDate">{{ formatDateLong(radiationWorkPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.radiationWorkPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ radiationWorkPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.radiationWorkPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="radiationWorkPermit.lastModifiedDate">{{ formatDateLong(radiationWorkPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.radiationWorkPermit.workPermit') }}</span>
           </dt>
           <dd>

@@ -9,6 +9,10 @@ export interface IShiftAssignment {
   status?: keyof typeof ShiftAssignmentStatus;
   assignedAt?: Date;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   schedule?: IProductionShiftSchedule;
   member?: IOrganizationMember;
 }
@@ -21,6 +25,10 @@ export class ShiftAssignment implements IShiftAssignment {
     public status?: keyof typeof ShiftAssignmentStatus,
     public assignedAt?: Date,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public schedule?: IProductionShiftSchedule,
     public member?: IOrganizationMember,
   ) {}

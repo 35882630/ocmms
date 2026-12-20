@@ -90,6 +90,18 @@ class MaintenanceExecutionResourceIT {
     private static final String DEFAULT_SIGNOFF_NOTES = "AAAAAAAAAA";
     private static final String UPDATED_SIGNOFF_NOTES = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/maintenance-executions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -135,7 +147,11 @@ class MaintenanceExecutionResourceIT {
             .totalCost(DEFAULT_TOTAL_COST)
             .followUpRequired(DEFAULT_FOLLOW_UP_REQUIRED)
             .followUpDescription(DEFAULT_FOLLOW_UP_DESCRIPTION)
-            .signoffNotes(DEFAULT_SIGNOFF_NOTES);
+            .signoffNotes(DEFAULT_SIGNOFF_NOTES)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         EquipmentMaintenancePlan equipmentMaintenancePlan;
         if (TestUtil.findAll(em, EquipmentMaintenancePlan.class).isEmpty()) {
@@ -169,7 +185,11 @@ class MaintenanceExecutionResourceIT {
             .totalCost(UPDATED_TOTAL_COST)
             .followUpRequired(UPDATED_FOLLOW_UP_REQUIRED)
             .followUpDescription(UPDATED_FOLLOW_UP_DESCRIPTION)
-            .signoffNotes(UPDATED_SIGNOFF_NOTES);
+            .signoffNotes(UPDATED_SIGNOFF_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         EquipmentMaintenancePlan equipmentMaintenancePlan;
         if (TestUtil.findAll(em, EquipmentMaintenancePlan.class).isEmpty()) {
@@ -310,7 +330,11 @@ class MaintenanceExecutionResourceIT {
             .andExpect(jsonPath("$.[*].totalCost").value(hasItem(sameNumber(DEFAULT_TOTAL_COST))))
             .andExpect(jsonPath("$.[*].followUpRequired").value(hasItem(DEFAULT_FOLLOW_UP_REQUIRED)))
             .andExpect(jsonPath("$.[*].followUpDescription").value(hasItem(DEFAULT_FOLLOW_UP_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].signoffNotes").value(hasItem(DEFAULT_SIGNOFF_NOTES)));
+            .andExpect(jsonPath("$.[*].signoffNotes").value(hasItem(DEFAULT_SIGNOFF_NOTES)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -354,7 +378,11 @@ class MaintenanceExecutionResourceIT {
             .andExpect(jsonPath("$.totalCost").value(sameNumber(DEFAULT_TOTAL_COST)))
             .andExpect(jsonPath("$.followUpRequired").value(DEFAULT_FOLLOW_UP_REQUIRED))
             .andExpect(jsonPath("$.followUpDescription").value(DEFAULT_FOLLOW_UP_DESCRIPTION))
-            .andExpect(jsonPath("$.signoffNotes").value(DEFAULT_SIGNOFF_NOTES));
+            .andExpect(jsonPath("$.signoffNotes").value(DEFAULT_SIGNOFF_NOTES))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -391,7 +419,11 @@ class MaintenanceExecutionResourceIT {
             .totalCost(UPDATED_TOTAL_COST)
             .followUpRequired(UPDATED_FOLLOW_UP_REQUIRED)
             .followUpDescription(UPDATED_FOLLOW_UP_DESCRIPTION)
-            .signoffNotes(UPDATED_SIGNOFF_NOTES);
+            .signoffNotes(UPDATED_SIGNOFF_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceExecutionMockMvc
             .perform(
@@ -481,7 +513,9 @@ class MaintenanceExecutionResourceIT {
             .laborHours(UPDATED_LABOR_HOURS)
             .totalCost(UPDATED_TOTAL_COST)
             .followUpRequired(UPDATED_FOLLOW_UP_REQUIRED)
-            .followUpDescription(UPDATED_FOLLOW_UP_DESCRIPTION);
+            .followUpDescription(UPDATED_FOLLOW_UP_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restMaintenanceExecutionMockMvc
             .perform(
@@ -525,7 +559,11 @@ class MaintenanceExecutionResourceIT {
             .totalCost(UPDATED_TOTAL_COST)
             .followUpRequired(UPDATED_FOLLOW_UP_REQUIRED)
             .followUpDescription(UPDATED_FOLLOW_UP_DESCRIPTION)
-            .signoffNotes(UPDATED_SIGNOFF_NOTES);
+            .signoffNotes(UPDATED_SIGNOFF_NOTES)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMaintenanceExecutionMockMvc
             .perform(

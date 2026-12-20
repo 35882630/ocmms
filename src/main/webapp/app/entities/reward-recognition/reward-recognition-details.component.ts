@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IRewardRecognition } from '@/shared/model/reward-recognition.model';
 
 import RewardRecognitionService from './reward-recognition.service';
@@ -10,6 +11,7 @@ import RewardRecognitionService from './reward-recognition.service';
 export default defineComponent({
   name: 'RewardRecognitionDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const rewardRecognitionService = inject('rewardRecognitionService', () => new RewardRecognitionService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       rewardRecognition,
 
       previousState,

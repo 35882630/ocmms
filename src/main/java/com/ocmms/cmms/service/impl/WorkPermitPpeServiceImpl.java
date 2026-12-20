@@ -43,6 +43,7 @@ public class WorkPermitPpeServiceImpl implements WorkPermitPpeService {
     public WorkPermitPpeDTO update(WorkPermitPpeDTO workPermitPpeDTO) {
         LOG.debug("Request to update WorkPermitPpe : {}", workPermitPpeDTO);
         WorkPermitPpe workPermitPpe = workPermitPpeMapper.toEntity(workPermitPpeDTO);
+        workPermitPpe.setIsPersisted();
         workPermitPpe = workPermitPpeRepository.save(workPermitPpe);
         return workPermitPpeMapper.toDto(workPermitPpe);
     }

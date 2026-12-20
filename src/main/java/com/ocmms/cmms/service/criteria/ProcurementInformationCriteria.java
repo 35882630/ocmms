@@ -42,6 +42,14 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter requesterId;
 
     private LongFilter materialInventoryId;
@@ -53,6 +61,8 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
     private LongFilter purchaseRequestCategoryId;
 
     private LongFilter supplierId;
+
+    private LongFilter materialInstockId;
 
     private Boolean distinct;
 
@@ -68,12 +78,17 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
         this.instocked = other.optionalInstocked().map(BigDecimalFilter::copy).orElse(null);
         this.unitPrice = other.optionalUnitPrice().map(BigDecimalFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.requesterId = other.optionalRequesterId().map(LongFilter::copy).orElse(null);
         this.materialInventoryId = other.optionalMaterialInventoryId().map(LongFilter::copy).orElse(null);
         this.currencyId = other.optionalCurrencyId().map(LongFilter::copy).orElse(null);
         this.purchaseRequestPriorityId = other.optionalPurchaseRequestPriorityId().map(LongFilter::copy).orElse(null);
         this.purchaseRequestCategoryId = other.optionalPurchaseRequestCategoryId().map(LongFilter::copy).orElse(null);
         this.supplierId = other.optionalSupplierId().map(LongFilter::copy).orElse(null);
+        this.materialInstockId = other.optionalMaterialInstockId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -253,6 +268,82 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getRequesterId() {
         return requesterId;
     }
@@ -367,6 +458,25 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
         this.supplierId = supplierId;
     }
 
+    public LongFilter getMaterialInstockId() {
+        return materialInstockId;
+    }
+
+    public Optional<LongFilter> optionalMaterialInstockId() {
+        return Optional.ofNullable(materialInstockId);
+    }
+
+    public LongFilter materialInstockId() {
+        if (materialInstockId == null) {
+            setMaterialInstockId(new LongFilter());
+        }
+        return materialInstockId;
+    }
+
+    public void setMaterialInstockId(LongFilter materialInstockId) {
+        this.materialInstockId = materialInstockId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -405,12 +515,17 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
             Objects.equals(instocked, that.instocked) &&
             Objects.equals(unitPrice, that.unitPrice) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(requesterId, that.requesterId) &&
             Objects.equals(materialInventoryId, that.materialInventoryId) &&
             Objects.equals(currencyId, that.currencyId) &&
             Objects.equals(purchaseRequestPriorityId, that.purchaseRequestPriorityId) &&
             Objects.equals(purchaseRequestCategoryId, that.purchaseRequestCategoryId) &&
             Objects.equals(supplierId, that.supplierId) &&
+            Objects.equals(materialInstockId, that.materialInstockId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
@@ -427,12 +542,17 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
             instocked,
             unitPrice,
             memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             requesterId,
             materialInventoryId,
             currencyId,
             purchaseRequestPriorityId,
             purchaseRequestCategoryId,
             supplierId,
+            materialInstockId,
             distinct
         );
     }
@@ -450,12 +570,17 @@ public class ProcurementInformationCriteria implements Serializable, Criteria {
             optionalInstocked().map(f -> "instocked=" + f + ", ").orElse("") +
             optionalUnitPrice().map(f -> "unitPrice=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalRequesterId().map(f -> "requesterId=" + f + ", ").orElse("") +
             optionalMaterialInventoryId().map(f -> "materialInventoryId=" + f + ", ").orElse("") +
             optionalCurrencyId().map(f -> "currencyId=" + f + ", ").orElse("") +
             optionalPurchaseRequestPriorityId().map(f -> "purchaseRequestPriorityId=" + f + ", ").orElse("") +
             optionalPurchaseRequestCategoryId().map(f -> "purchaseRequestCategoryId=" + f + ", ").orElse("") +
             optionalSupplierId().map(f -> "supplierId=" + f + ", ").orElse("") +
+            optionalMaterialInstockId().map(f -> "materialInstockId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

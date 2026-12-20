@@ -17,9 +17,10 @@ public class OnSiteHeadCountTestSamples {
             .orgIndexCode("orgIndexCode1")
             .orgGroupName("orgGroupName1")
             .orgName("orgName1")
-            .orgGroupIndexCode("orgGroupIndexCode1")
             .orgCount(1)
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static OnSiteHeadCount getOnSiteHeadCountSample2() {
@@ -28,9 +29,10 @@ public class OnSiteHeadCountTestSamples {
             .orgIndexCode("orgIndexCode2")
             .orgGroupName("orgGroupName2")
             .orgName("orgName2")
-            .orgGroupIndexCode("orgGroupIndexCode2")
             .orgCount(2)
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static OnSiteHeadCount getOnSiteHeadCountRandomSampleGenerator() {
@@ -39,8 +41,9 @@ public class OnSiteHeadCountTestSamples {
             .orgIndexCode(UUID.randomUUID().toString())
             .orgGroupName(UUID.randomUUID().toString())
             .orgName(UUID.randomUUID().toString())
-            .orgGroupIndexCode(UUID.randomUUID().toString())
             .orgCount(intCount.incrementAndGet())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

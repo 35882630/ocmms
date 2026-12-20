@@ -21,6 +21,22 @@
     {
       "fieldName": "memo",
       "fieldType": "String"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -35,7 +51,7 @@
       "relationshipType": "many-to-one"
     },
     {
-      "otherEntityField": "description",
+      "otherEntityField": "orgName",
       "otherEntityName": "organization",
       "relationshipName": "organization",
       "relationshipSide": "left",

@@ -76,6 +76,10 @@ class WorkPermitPpeCriteriaTest {
         workPermitPpeCriteria.verified();
         workPermitPpeCriteria.verificationNote();
         workPermitPpeCriteria.verifiedAt();
+        workPermitPpeCriteria.createdBy();
+        workPermitPpeCriteria.createdDate();
+        workPermitPpeCriteria.lastModifiedBy();
+        workPermitPpeCriteria.lastModifiedDate();
         workPermitPpeCriteria.workPermitId();
         workPermitPpeCriteria.ppeTypeId();
         workPermitPpeCriteria.verifiedById();
@@ -90,6 +94,10 @@ class WorkPermitPpeCriteriaTest {
                 condition.apply(criteria.getVerified()) &&
                 condition.apply(criteria.getVerificationNote()) &&
                 condition.apply(criteria.getVerifiedAt()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getWorkPermitId()) &&
                 condition.apply(criteria.getPpeTypeId()) &&
                 condition.apply(criteria.getVerifiedById()) &&
@@ -109,6 +117,10 @@ class WorkPermitPpeCriteriaTest {
                 condition.apply(criteria.getVerified(), copy.getVerified()) &&
                 condition.apply(criteria.getVerificationNote(), copy.getVerificationNote()) &&
                 condition.apply(criteria.getVerifiedAt(), copy.getVerifiedAt()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getWorkPermitId(), copy.getWorkPermitId()) &&
                 condition.apply(criteria.getPpeTypeId(), copy.getPpeTypeId()) &&
                 condition.apply(criteria.getVerifiedById(), copy.getVerifiedById()) &&

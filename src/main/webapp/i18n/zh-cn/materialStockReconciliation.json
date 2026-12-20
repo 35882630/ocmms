@@ -1,0 +1,34 @@
+{
+  "ocmmsApp": {
+    "materialStockReconciliation": {
+      "home": {
+        "title": "Material Stock Reconciliations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Material Stock Reconciliation",
+        "createOrEditLabel": "创建或编辑 Material Stock Reconciliation",
+        "notFound": "No Material Stock Reconciliations found"
+      },
+      "created": "Material Stock Reconciliation { param } 创建成功",
+      "updated": "Material Stock Reconciliation { param } 更新成功",
+      "deleted": "Material Stock Reconciliation { param } 删除成功",
+      "delete": {
+        "question": "你确定要删除 Material Stock Reconciliation { id } 吗？"
+      },
+      "detail": {
+        "title": "Material Stock Reconciliation"
+      },
+      "id": "ID",
+      "entityType": "Entity Type",
+      "entityId": "Entity Id",
+      "previousValueKnown": "Previous Value Known",
+      "previousQuantity": "Previous Quantity",
+      "quantity": "Quantity",
+      "reconciledBy": "Reconciled By",
+      "reconciledAt": "Reconciled At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

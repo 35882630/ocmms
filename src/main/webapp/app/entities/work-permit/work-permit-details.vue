@@ -79,6 +79,30 @@
             <span>{{ workPermit.emergency }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.workPermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermit.createdDate">{{ formatDateLong(workPermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ workPermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.workPermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="workPermit.lastModifiedDate">{{ formatDateLong(workPermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.workPermit.requester') }}</span>
           </dt>
           <dd>

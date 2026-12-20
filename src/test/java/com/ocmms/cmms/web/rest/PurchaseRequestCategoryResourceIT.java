@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.PurchaseRequestCategoryRepository;
 import com.ocmms.cmms.service.dto.PurchaseRequestCategoryDTO;
 import com.ocmms.cmms.service.mapper.PurchaseRequestCategoryMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +40,18 @@ class PurchaseRequestCategoryResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/purchase-request-categories";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -72,7 +85,13 @@ class PurchaseRequestCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static PurchaseRequestCategory createEntity() {
-        return new PurchaseRequestCategory().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION);
+        return new PurchaseRequestCategory()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -82,7 +101,13 @@ class PurchaseRequestCategoryResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static PurchaseRequestCategory createUpdatedEntity() {
-        return new PurchaseRequestCategory().code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        return new PurchaseRequestCategory()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -158,7 +183,11 @@ class PurchaseRequestCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(purchaseRequestCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -174,7 +203,11 @@ class PurchaseRequestCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(purchaseRequestCategory.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -301,6 +334,193 @@ class PurchaseRequestCategoryResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdBy equals to
+        defaultPurchaseRequestCategoryFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdBy in
+        defaultPurchaseRequestCategoryFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdBy is not null
+        defaultPurchaseRequestCategoryFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdBy contains
+        defaultPurchaseRequestCategoryFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdBy does not contain
+        defaultPurchaseRequestCategoryFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdDate equals to
+        defaultPurchaseRequestCategoryFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdDate in
+        defaultPurchaseRequestCategoryFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where createdDate is not null
+        defaultPurchaseRequestCategoryFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedBy equals to
+        defaultPurchaseRequestCategoryFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedBy in
+        defaultPurchaseRequestCategoryFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedBy is not null
+        defaultPurchaseRequestCategoryFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedBy contains
+        defaultPurchaseRequestCategoryFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedBy does not contain
+        defaultPurchaseRequestCategoryFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedDate equals to
+        defaultPurchaseRequestCategoryFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedDate in
+        defaultPurchaseRequestCategoryFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllPurchaseRequestCategoriesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedPurchaseRequestCategory = purchaseRequestCategoryRepository.saveAndFlush(purchaseRequestCategory);
+
+        // Get all the purchaseRequestCategoryList where lastModifiedDate is not null
+        defaultPurchaseRequestCategoryFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultPurchaseRequestCategoryFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultPurchaseRequestCategoryShouldBeFound(shouldBeFound);
         defaultPurchaseRequestCategoryShouldNotBeFound(shouldNotBeFound);
@@ -316,7 +536,11 @@ class PurchaseRequestCategoryResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(purchaseRequestCategory.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restPurchaseRequestCategoryMockMvc
@@ -366,7 +590,13 @@ class PurchaseRequestCategoryResourceIT {
             .orElseThrow();
         // Disconnect from session so that the updates on updatedPurchaseRequestCategory are not directly saved in db
         em.detach(updatedPurchaseRequestCategory);
-        updatedPurchaseRequestCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        updatedPurchaseRequestCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         PurchaseRequestCategoryDTO purchaseRequestCategoryDTO = purchaseRequestCategoryMapper.toDto(updatedPurchaseRequestCategory);
 
         restPurchaseRequestCategoryMockMvc
@@ -456,7 +686,11 @@ class PurchaseRequestCategoryResourceIT {
         PurchaseRequestCategory partialUpdatedPurchaseRequestCategory = new PurchaseRequestCategory();
         partialUpdatedPurchaseRequestCategory.setId(purchaseRequestCategory.getId());
 
-        partialUpdatedPurchaseRequestCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedPurchaseRequestCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restPurchaseRequestCategoryMockMvc
             .perform(
@@ -487,7 +721,13 @@ class PurchaseRequestCategoryResourceIT {
         PurchaseRequestCategory partialUpdatedPurchaseRequestCategory = new PurchaseRequestCategory();
         partialUpdatedPurchaseRequestCategory.setId(purchaseRequestCategory.getId());
 
-        partialUpdatedPurchaseRequestCategory.code(UPDATED_CODE).description(UPDATED_DESCRIPTION);
+        partialUpdatedPurchaseRequestCategory
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restPurchaseRequestCategoryMockMvc
             .perform(

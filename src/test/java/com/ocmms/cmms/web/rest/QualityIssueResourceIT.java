@@ -65,6 +65,18 @@ class QualityIssueResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/quality-issues";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -103,7 +115,14 @@ class QualityIssueResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static QualityIssue createEntity() {
-        return new QualityIssue().dataRecordTime(DEFAULT_DATA_RECORD_TIME).resultValue(DEFAULT_RESULT_VALUE).memo(DEFAULT_MEMO);
+        return new QualityIssue()
+            .dataRecordTime(DEFAULT_DATA_RECORD_TIME)
+            .resultValue(DEFAULT_RESULT_VALUE)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -113,7 +132,14 @@ class QualityIssueResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static QualityIssue createUpdatedEntity() {
-        return new QualityIssue().dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        return new QualityIssue()
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -185,7 +211,11 @@ class QualityIssueResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(qualityIssue.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -219,7 +249,11 @@ class QualityIssueResourceIT {
             .andExpect(jsonPath("$.id").value(qualityIssue.getId().intValue()))
             .andExpect(jsonPath("$.dataRecordTime").value(sameInstant(DEFAULT_DATA_RECORD_TIME)))
             .andExpect(jsonPath("$.resultValue").value(sameNumber(DEFAULT_RESULT_VALUE)))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -456,6 +490,187 @@ class QualityIssueResourceIT {
 
     @Test
     @Transactional
+    void getAllQualityIssuesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdBy equals to
+        defaultQualityIssueFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdBy in
+        defaultQualityIssueFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdBy is not null
+        defaultQualityIssueFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdBy contains
+        defaultQualityIssueFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdBy does not contain
+        defaultQualityIssueFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdDate equals to
+        defaultQualityIssueFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdDate in
+        defaultQualityIssueFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where createdDate is not null
+        defaultQualityIssueFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedBy equals to
+        defaultQualityIssueFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedBy in
+        defaultQualityIssueFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedBy is not null
+        defaultQualityIssueFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedBy contains
+        defaultQualityIssueFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedBy does not contain
+        defaultQualityIssueFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedDate equals to
+        defaultQualityIssueFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedDate in
+        defaultQualityIssueFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllQualityIssuesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedQualityIssue = qualityIssueRepository.saveAndFlush(qualityIssue);
+
+        // Get all the qualityIssueList where lastModifiedDate is not null
+        defaultQualityIssueFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllQualityIssuesByUomIsEqualToSomething() throws Exception {
         UnitOfMeasure uom;
         if (TestUtil.findAll(em, UnitOfMeasure.class).isEmpty()) {
@@ -514,7 +729,11 @@ class QualityIssueResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(qualityIssue.getId().intValue())))
             .andExpect(jsonPath("$.[*].dataRecordTime").value(hasItem(sameInstant(DEFAULT_DATA_RECORD_TIME))))
             .andExpect(jsonPath("$.[*].resultValue").value(hasItem(sameNumber(DEFAULT_RESULT_VALUE))))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restQualityIssueMockMvc
@@ -562,7 +781,14 @@ class QualityIssueResourceIT {
         QualityIssue updatedQualityIssue = qualityIssueRepository.findById(qualityIssue.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedQualityIssue are not directly saved in db
         em.detach(updatedQualityIssue);
-        updatedQualityIssue.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        updatedQualityIssue
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         QualityIssueDTO qualityIssueDTO = qualityIssueMapper.toDto(updatedQualityIssue);
 
         restQualityIssueMockMvc
@@ -652,7 +878,7 @@ class QualityIssueResourceIT {
         QualityIssue partialUpdatedQualityIssue = new QualityIssue();
         partialUpdatedQualityIssue.setId(qualityIssue.getId());
 
-        partialUpdatedQualityIssue.resultValue(UPDATED_RESULT_VALUE);
+        partialUpdatedQualityIssue.resultValue(UPDATED_RESULT_VALUE).lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restQualityIssueMockMvc
             .perform(
@@ -683,7 +909,14 @@ class QualityIssueResourceIT {
         QualityIssue partialUpdatedQualityIssue = new QualityIssue();
         partialUpdatedQualityIssue.setId(qualityIssue.getId());
 
-        partialUpdatedQualityIssue.dataRecordTime(UPDATED_DATA_RECORD_TIME).resultValue(UPDATED_RESULT_VALUE).memo(UPDATED_MEMO);
+        partialUpdatedQualityIssue
+            .dataRecordTime(UPDATED_DATA_RECORD_TIME)
+            .resultValue(UPDATED_RESULT_VALUE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restQualityIssueMockMvc
             .perform(

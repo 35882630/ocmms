@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IMaterialDiscipline } from '@/shared/model/material-discipline.model';
 
 import MaterialDisciplineService from './material-discipline.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'MaterialDiscipline',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const materialDisciplineService = inject('materialDisciplineService', () => new MaterialDisciplineService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveMaterialDisciplines,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

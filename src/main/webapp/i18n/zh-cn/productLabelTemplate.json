@@ -24,6 +24,10 @@
       "labelDesc": "Label Desc",
       "code": "Code",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "developedBy": "Developed By",
       "approvedBy": "Approved By",
       "organization": "Organization"

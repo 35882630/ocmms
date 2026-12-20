@@ -9,6 +9,10 @@ export interface IOtDevice {
   subnetMask?: string | null;
   userName?: string | null;
   password?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
 }
 
 export class OtDevice implements IOtDevice {
@@ -23,5 +27,9 @@ export class OtDevice implements IOtDevice {
     public subnetMask?: string | null,
     public userName?: string | null,
     public password?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
   ) {}
 }

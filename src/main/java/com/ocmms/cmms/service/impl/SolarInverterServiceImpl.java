@@ -43,6 +43,7 @@ public class SolarInverterServiceImpl implements SolarInverterService {
     public SolarInverterDTO update(SolarInverterDTO solarInverterDTO) {
         LOG.debug("Request to update SolarInverter : {}", solarInverterDTO);
         SolarInverter solarInverter = solarInverterMapper.toEntity(solarInverterDTO);
+        solarInverter.setIsPersisted();
         solarInverter = solarInverterRepository.save(solarInverter);
         return solarInverterMapper.toDto(solarInverter);
     }

@@ -20,6 +20,10 @@ export interface IProjectResourceAllocation {
   assignedFrom?: Date | null;
   assignedTo?: Date | null;
   status?: keyof typeof ProjectResourceStatus;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   project?: IProject;
   projectTask?: IProjectTask | null;
   member?: IOrganizationMember | null;
@@ -43,6 +47,10 @@ export class ProjectResourceAllocation implements IProjectResourceAllocation {
     public assignedFrom?: Date | null,
     public assignedTo?: Date | null,
     public status?: keyof typeof ProjectResourceStatus,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public project?: IProject,
     public projectTask?: IProjectTask | null,
     public member?: IOrganizationMember | null,

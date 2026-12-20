@@ -30,6 +30,10 @@
       "quantity": "Quantity",
       "trademark": "Trademark",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "unitOfMeasure": "Unit Of Measure",
       "customer": "Customer",
       "productLabelTemplate": "Product Label Template"

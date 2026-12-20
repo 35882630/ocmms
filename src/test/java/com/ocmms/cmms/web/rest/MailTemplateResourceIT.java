@@ -14,6 +14,7 @@ import com.ocmms.cmms.repository.MailTemplateRepository;
 import com.ocmms.cmms.service.dto.MailTemplateDTO;
 import com.ocmms.cmms.service.mapper.MailTemplateMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -53,6 +54,18 @@ class MailTemplateResourceIT {
     private static final String DEFAULT_COPY_ADDRESS = "AAAAAAAAAA";
     private static final String UPDATED_COPY_ADDRESS = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/mail-templates";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -91,7 +104,11 @@ class MailTemplateResourceIT {
             .template(DEFAULT_TEMPLATE)
             .name(DEFAULT_NAME)
             .recepientAddress(DEFAULT_RECEPIENT_ADDRESS)
-            .copyAddress(DEFAULT_COPY_ADDRESS);
+            .copyAddress(DEFAULT_COPY_ADDRESS)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -107,7 +124,11 @@ class MailTemplateResourceIT {
             .template(UPDATED_TEMPLATE)
             .name(UPDATED_NAME)
             .recepientAddress(UPDATED_RECEPIENT_ADDRESS)
-            .copyAddress(UPDATED_COPY_ADDRESS);
+            .copyAddress(UPDATED_COPY_ADDRESS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -182,7 +203,11 @@ class MailTemplateResourceIT {
             .andExpect(jsonPath("$.[*].template").value(hasItem(DEFAULT_TEMPLATE)))
             .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
             .andExpect(jsonPath("$.[*].recepientAddress").value(hasItem(DEFAULT_RECEPIENT_ADDRESS)))
-            .andExpect(jsonPath("$.[*].copyAddress").value(hasItem(DEFAULT_COPY_ADDRESS)));
+            .andExpect(jsonPath("$.[*].copyAddress").value(hasItem(DEFAULT_COPY_ADDRESS)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -202,7 +227,11 @@ class MailTemplateResourceIT {
             .andExpect(jsonPath("$.template").value(DEFAULT_TEMPLATE))
             .andExpect(jsonPath("$.name").value(DEFAULT_NAME))
             .andExpect(jsonPath("$.recepientAddress").value(DEFAULT_RECEPIENT_ADDRESS))
-            .andExpect(jsonPath("$.copyAddress").value(DEFAULT_COPY_ADDRESS));
+            .andExpect(jsonPath("$.copyAddress").value(DEFAULT_COPY_ADDRESS))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -540,6 +569,187 @@ class MailTemplateResourceIT {
 
     @Test
     @Transactional
+    void getAllMailTemplatesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdBy equals to
+        defaultMailTemplateFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdBy in
+        defaultMailTemplateFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdBy is not null
+        defaultMailTemplateFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdBy contains
+        defaultMailTemplateFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdBy does not contain
+        defaultMailTemplateFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdDate equals to
+        defaultMailTemplateFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdDate in
+        defaultMailTemplateFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where createdDate is not null
+        defaultMailTemplateFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedBy equals to
+        defaultMailTemplateFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedBy in
+        defaultMailTemplateFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedBy is not null
+        defaultMailTemplateFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedBy contains
+        defaultMailTemplateFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedBy does not contain
+        defaultMailTemplateFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedDate equals to
+        defaultMailTemplateFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedDate in
+        defaultMailTemplateFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllMailTemplatesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedMailTemplate = mailTemplateRepository.saveAndFlush(mailTemplate);
+
+        // Get all the mailTemplateList where lastModifiedDate is not null
+        defaultMailTemplateFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllMailTemplatesByReportTemplateIsEqualToSomething() throws Exception {
         ReportTemplate reportTemplate;
         if (TestUtil.findAll(em, ReportTemplate.class).isEmpty()) {
@@ -579,7 +789,11 @@ class MailTemplateResourceIT {
             .andExpect(jsonPath("$.[*].template").value(hasItem(DEFAULT_TEMPLATE)))
             .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
             .andExpect(jsonPath("$.[*].recepientAddress").value(hasItem(DEFAULT_RECEPIENT_ADDRESS)))
-            .andExpect(jsonPath("$.[*].copyAddress").value(hasItem(DEFAULT_COPY_ADDRESS)));
+            .andExpect(jsonPath("$.[*].copyAddress").value(hasItem(DEFAULT_COPY_ADDRESS)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restMailTemplateMockMvc
@@ -633,7 +847,11 @@ class MailTemplateResourceIT {
             .template(UPDATED_TEMPLATE)
             .name(UPDATED_NAME)
             .recepientAddress(UPDATED_RECEPIENT_ADDRESS)
-            .copyAddress(UPDATED_COPY_ADDRESS);
+            .copyAddress(UPDATED_COPY_ADDRESS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         MailTemplateDTO mailTemplateDTO = mailTemplateMapper.toDto(updatedMailTemplate);
 
         restMailTemplateMockMvc
@@ -723,7 +941,7 @@ class MailTemplateResourceIT {
         MailTemplate partialUpdatedMailTemplate = new MailTemplate();
         partialUpdatedMailTemplate.setId(mailTemplate.getId());
 
-        partialUpdatedMailTemplate.name(UPDATED_NAME);
+        partialUpdatedMailTemplate.name(UPDATED_NAME).lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMailTemplateMockMvc
             .perform(
@@ -760,7 +978,11 @@ class MailTemplateResourceIT {
             .template(UPDATED_TEMPLATE)
             .name(UPDATED_NAME)
             .recepientAddress(UPDATED_RECEPIENT_ADDRESS)
-            .copyAddress(UPDATED_COPY_ADDRESS);
+            .copyAddress(UPDATED_COPY_ADDRESS)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restMailTemplateMockMvc
             .perform(

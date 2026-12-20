@@ -97,6 +97,10 @@ public class ElectricityConsumptionQueryService extends QueryService<Electricity
                     buildRangeSpecification(criteria.getCurrentReading(), ElectricityConsumption_.currentReading),
                     buildRangeSpecification(criteria.getConsumptionKwh(), ElectricityConsumption_.consumptionKwh),
                     buildSpecification(criteria.getRecordQuality(), ElectricityConsumption_.recordQuality),
+                    buildStringSpecification(criteria.getCreatedBy(), ElectricityConsumption_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ElectricityConsumption_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ElectricityConsumption_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ElectricityConsumption_.lastModifiedDate),
                     buildSpecification(criteria.getMeterId(), root ->
                         root.join(ElectricityConsumption_.meter, JoinType.LEFT).get(UtilityMeter_.id)
                     ),

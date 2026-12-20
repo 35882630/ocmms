@@ -34,7 +34,19 @@ describe('Service Tests', () => {
     beforeEach(() => {
       service = new ShortMessageService();
       currentDate = new Date();
-      elemDefault = new ShortMessage(123, 'AAAAAAA', 'ALARM', false, currentDate, currentDate, 'AAAAAAA');
+      elemDefault = new ShortMessage(
+        123,
+        'AAAAAAA',
+        'ALARM',
+        false,
+        currentDate,
+        currentDate,
+        'AAAAAAA',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+      );
     });
 
     describe('Service methods', () => {
@@ -42,6 +54,8 @@ describe('Service Tests', () => {
         const returnedFromService = {
           startDay: dayjs(currentDate).format(DATE_TIME_FORMAT),
           endDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -66,9 +80,17 @@ describe('Service Tests', () => {
           id: 123,
           startDay: dayjs(currentDate).format(DATE_TIME_FORMAT),
           endDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { startDay: currentDate, endDate: currentDate, ...returnedFromService };
+        const expected = {
+          startDay: currentDate,
+          endDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -95,10 +117,20 @@ describe('Service Tests', () => {
           startDay: dayjs(currentDate).format(DATE_TIME_FORMAT),
           endDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { startDay: currentDate, endDate: currentDate, ...returnedFromService };
+        const expected = {
+          startDay: currentDate,
+          endDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -118,10 +150,21 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a ShortMessage', async () => {
-        const patchObject = { messageType: 'BBBBBB', startDay: dayjs(currentDate).format(DATE_TIME_FORMAT), ...new ShortMessage() };
+        const patchObject = {
+          messageType: 'BBBBBB',
+          startDay: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...new ShortMessage(),
+        };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { startDay: currentDate, endDate: currentDate, ...returnedFromService };
+        const expected = {
+          startDay: currentDate,
+          endDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -148,9 +191,19 @@ describe('Service Tests', () => {
           startDay: dayjs(currentDate).format(DATE_TIME_FORMAT),
           endDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { startDay: currentDate, endDate: currentDate, ...returnedFromService };
+        const expected = {
+          startDay: currentDate,
+          endDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
+          ...returnedFromService,
+        };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

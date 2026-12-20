@@ -55,6 +55,30 @@
             <span>{{ maintenanceExecutionItem.notes }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.maintenanceExecutionItem.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceExecutionItem.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceExecutionItem.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceExecutionItem.createdDate">{{ formatDateLong(maintenanceExecutionItem.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceExecutionItem.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ maintenanceExecutionItem.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.maintenanceExecutionItem.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="maintenanceExecutionItem.lastModifiedDate">{{ formatDateLong(maintenanceExecutionItem.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.maintenanceExecutionItem.execution') }}</span>
           </dt>
           <dd>

@@ -29,6 +29,10 @@
       "responsiblePerson": "Responsible Person",
       "controlVerified": "Control Verified",
       "reviewedAt": "Reviewed At",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit",
       "assessedBy": "Assessed By"
     }

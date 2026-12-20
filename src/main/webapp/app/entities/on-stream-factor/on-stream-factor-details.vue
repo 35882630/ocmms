@@ -25,6 +25,30 @@
             <span>{{ onStreamFactor.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.onStreamFactor.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ onStreamFactor.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onStreamFactor.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="onStreamFactor.createdDate">{{ formatDateLong(onStreamFactor.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onStreamFactor.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ onStreamFactor.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.onStreamFactor.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="onStreamFactor.lastModifiedDate">{{ formatDateLong(onStreamFactor.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.onStreamFactor.uom') }}</span>
           </dt>
           <dd>

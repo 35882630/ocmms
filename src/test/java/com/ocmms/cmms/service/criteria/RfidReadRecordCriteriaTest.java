@@ -84,6 +84,10 @@ class RfidReadRecordCriteriaTest {
         rfidReadRecordCriteria.processingMessage();
         rfidReadRecordCriteria.trackingStatusSnapshot();
         rfidReadRecordCriteria.locationNameAtRead();
+        rfidReadRecordCriteria.createdBy();
+        rfidReadRecordCriteria.createdDate();
+        rfidReadRecordCriteria.lastModifiedBy();
+        rfidReadRecordCriteria.lastModifiedDate();
         rfidReadRecordCriteria.rfidTagId();
         rfidReadRecordCriteria.functionalLocationAtReadId();
         rfidReadRecordCriteria.warehouseAtReadId();
@@ -110,6 +114,10 @@ class RfidReadRecordCriteriaTest {
                 condition.apply(criteria.getProcessingMessage()) &&
                 condition.apply(criteria.getTrackingStatusSnapshot()) &&
                 condition.apply(criteria.getLocationNameAtRead()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getRfidTagId()) &&
                 condition.apply(criteria.getFunctionalLocationAtReadId()) &&
                 condition.apply(criteria.getWarehouseAtReadId()) &&
@@ -141,6 +149,10 @@ class RfidReadRecordCriteriaTest {
                 condition.apply(criteria.getProcessingMessage(), copy.getProcessingMessage()) &&
                 condition.apply(criteria.getTrackingStatusSnapshot(), copy.getTrackingStatusSnapshot()) &&
                 condition.apply(criteria.getLocationNameAtRead(), copy.getLocationNameAtRead()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getRfidTagId(), copy.getRfidTagId()) &&
                 condition.apply(criteria.getFunctionalLocationAtReadId(), copy.getFunctionalLocationAtReadId()) &&
                 condition.apply(criteria.getWarehouseAtReadId(), copy.getWarehouseAtReadId()) &&

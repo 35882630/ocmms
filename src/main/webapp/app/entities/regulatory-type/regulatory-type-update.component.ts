@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IRegulatoryType, RegulatoryType } from '@/shared/model/regulatory-type.model';
 
 import RegulatoryTypeService from './regulatory-type.service';
@@ -30,6 +30,8 @@ export default defineComponent({
     const retrieveRegulatoryType = async regulatoryTypeId => {
       try {
         const res = await regulatoryTypeService().find(regulatoryTypeId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         regulatoryType.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -57,6 +59,10 @@ export default defineComponent({
       description: {},
       root: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       parentType: {},
     };
     const v$ = useVuelidate(validationRules, regulatoryType as any);
@@ -71,6 +77,7 @@ export default defineComponent({
       currentLanguage,
       regulatoryTypes,
       v$,
+      ...useDateFormat({ entityRef: regulatoryType }),
       t$,
     };
   },

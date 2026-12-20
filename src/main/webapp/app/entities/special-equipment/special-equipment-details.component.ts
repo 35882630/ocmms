@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ISpecialEquipment } from '@/shared/model/special-equipment.model';
 
 import SpecialEquipmentService from './special-equipment.service';
@@ -10,6 +11,7 @@ import SpecialEquipmentService from './special-equipment.service';
 export default defineComponent({
   name: 'SpecialEquipmentDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const specialEquipmentService = inject('specialEquipmentService', () => new SpecialEquipmentService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       specialEquipment,
 
       previousState,

@@ -1,0 +1,42 @@
+{
+  "ocmmsApp": {
+    "materialInventoryCount": {
+      "home": {
+        "title": "Material Inventory Counts",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Material Inventory Count",
+        "createOrEditLabel": "Create or edit a Material Inventory Count",
+        "notFound": "No Material Inventory Counts found"
+      },
+      "created": "A new Material Inventory Count is created with identifier { param }",
+      "updated": "A Material Inventory Count is updated with identifier { param }",
+      "deleted": "A Material Inventory Count is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Material Inventory Count { id }?"
+      },
+      "detail": {
+        "title": "Material Inventory Count"
+      },
+      "id": "ID",
+      "inventoryCode": "Inventory Code",
+      "name": "Name",
+      "inventoryType": "Inventory Type",
+      "status": "Status",
+      "scopeDescription": "Scope Description",
+      "inventoryDate": "Inventory Date",
+      "plannedStart": "Planned Start",
+      "plannedFinish": "Planned Finish",
+      "startedAt": "Started At",
+      "submittedAt": "Submitted At",
+      "approvedAt": "Approved At",
+      "closedAt": "Closed At",
+      "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "coordinator": "Coordinator",
+      "approvedBy": "Approved By"
+    }
+  }
+}

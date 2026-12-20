@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261207210000-1" author="copilot">
+        <createTable tableName="maintenance_checklist">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="execution_id" type="bigint"><constraints nullable="false" unique="true" uniqueConstraintName="ux_checklist_execution"/></column>
+            <column name="completed_at" type="${datetimeType}"/>
+            <column name="completed_by" type="varchar(50)"/>
+            <column name="version" type="bigint"><constraints nullable="false"/></column>
+            <column name="created_by" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="created_date" type="${datetimeType}"/>
+            <column name="last_modified_by" type="varchar(50)"/>
+            <column name="last_modified_date" type="${datetimeType}"/>
+        </createTable>
+        <createTable tableName="maintenance_checklist_item">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="checklist_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="item_order" type="integer"><constraints nullable="false"/></column>
+            <column name="control_point" type="varchar(255)"/>
+            <column name="original_state" type="varchar(500)"/>
+            <column name="action_taken" type="varchar(500)"/>
+            <column name="operator_name" type="varchar(100)"/>
+            <column name="restoration_status" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="actual_state" type="varchar(500)"/>
+            <column name="checker_name" type="varchar(100)"/>
+            <column name="checked_at" type="${datetimeType}"/>
+            <column name="remarks" type="varchar(1000)"/>
+        </createTable>
+        <createTable tableName="maintenance_checklist_archive">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="checklist_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="file_name" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="content_type" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="content" type="${blobType}"><constraints nullable="false"/></column>
+            <column name="uploaded_by" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="uploaded_at" type="${datetimeType}"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="maintenance_checklist" baseColumnNames="execution_id" referencedTableName="maintenance_execution" referencedColumnNames="id" constraintName="fk_checklist_execution"/>
+        <addForeignKeyConstraint baseTableName="maintenance_checklist_item" baseColumnNames="checklist_id" referencedTableName="maintenance_checklist" referencedColumnNames="id" constraintName="fk_checklist_item"/>
+        <addForeignKeyConstraint baseTableName="maintenance_checklist_archive" baseColumnNames="checklist_id" referencedTableName="maintenance_checklist" referencedColumnNames="id" constraintName="fk_checklist_archive"/>
+    </changeSet>
+    <changeSet id="20261207210000-2" author="copilot" dbms="mysql">
+        <sqlFile path="config/liquibase/data/maintenance_checklist_translations.sql" encoding="UTF-8" relativeToChangelogFile="false"/>
+    </changeSet>
+</databaseChangeLog>

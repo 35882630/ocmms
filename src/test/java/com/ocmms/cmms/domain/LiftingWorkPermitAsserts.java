@@ -72,7 +72,9 @@ public class LiftingWorkPermitAsserts {
                     .as("check exclusionZoneEstablished")
                     .isEqualTo(expected.getExclusionZoneEstablished())
             )
-            .satisfies(a -> assertThat(a.getSignalPersonName()).as("check signalPersonName").isEqualTo(expected.getSignalPersonName()));
+            .satisfies(a -> assertThat(a.getSignalPersonName()).as("check signalPersonName").isEqualTo(expected.getSignalPersonName()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -88,9 +88,25 @@
               <span>{{ t$('ocmmsApp.equipment.disposedDate') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="disposedDate"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('manufacturer.description')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.equipment.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.equipment.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.equipment.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.equipment.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('manufacturer.orgName')">
               <span>{{ t$('ocmmsApp.equipment.manufacturer') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="manufacturer.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="manufacturer.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('plantSection.code')">
               <span>{{ t$('ocmmsApp.equipment.plantSection') }}</span>
@@ -166,10 +182,14 @@
             <td>{{ equipment.warrantyStartDate }}</td>
             <td>{{ equipment.warrantyEndDate }}</td>
             <td>{{ equipment.disposedDate }}</td>
+            <td>{{ equipment.createdBy }}</td>
+            <td>{{ formatDateShort(equipment.createdDate) || '' }}</td>
+            <td>{{ equipment.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(equipment.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="equipment.manufacturer">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: equipment.manufacturer.id } }">{{
-                  equipment.manufacturer.description
+                  equipment.manufacturer.orgName
                 }}</router-link>
               </div>
             </td>

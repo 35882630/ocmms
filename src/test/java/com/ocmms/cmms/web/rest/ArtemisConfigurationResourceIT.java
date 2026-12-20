@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.ArtemisConfigurationRepository;
 import com.ocmms.cmms.service.dto.ArtemisConfigurationDTO;
 import com.ocmms.cmms.service.mapper.ArtemisConfigurationMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -52,6 +53,18 @@ class ArtemisConfigurationResourceIT {
     private static final Boolean DEFAULT_ENABLED = false;
     private static final Boolean UPDATED_ENABLED = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/artemis-configurations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -90,7 +103,11 @@ class ArtemisConfigurationResourceIT {
             .appKey(DEFAULT_APP_KEY)
             .appSecret(DEFAULT_APP_SECRET)
             .pageSize(DEFAULT_PAGE_SIZE)
-            .enabled(DEFAULT_ENABLED);
+            .enabled(DEFAULT_ENABLED)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -106,7 +123,11 @@ class ArtemisConfigurationResourceIT {
             .appKey(UPDATED_APP_KEY)
             .appSecret(UPDATED_APP_SECRET)
             .pageSize(UPDATED_PAGE_SIZE)
-            .enabled(UPDATED_ENABLED);
+            .enabled(UPDATED_ENABLED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -186,7 +207,11 @@ class ArtemisConfigurationResourceIT {
             .andExpect(jsonPath("$.[*].appKey").value(hasItem(DEFAULT_APP_KEY)))
             .andExpect(jsonPath("$.[*].appSecret").value(hasItem(DEFAULT_APP_SECRET)))
             .andExpect(jsonPath("$.[*].pageSize").value(hasItem(DEFAULT_PAGE_SIZE)))
-            .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)));
+            .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -206,7 +231,11 @@ class ArtemisConfigurationResourceIT {
             .andExpect(jsonPath("$.appKey").value(DEFAULT_APP_KEY))
             .andExpect(jsonPath("$.appSecret").value(DEFAULT_APP_SECRET))
             .andExpect(jsonPath("$.pageSize").value(DEFAULT_PAGE_SIZE))
-            .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED));
+            .andExpect(jsonPath("$.enabled").value(DEFAULT_ENABLED))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -516,6 +545,193 @@ class ArtemisConfigurationResourceIT {
         defaultArtemisConfigurationFiltering("enabled.specified=true", "enabled.specified=false");
     }
 
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdBy equals to
+        defaultArtemisConfigurationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdBy in
+        defaultArtemisConfigurationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdBy is not null
+        defaultArtemisConfigurationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdBy contains
+        defaultArtemisConfigurationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdBy does not contain
+        defaultArtemisConfigurationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdDate equals to
+        defaultArtemisConfigurationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdDate in
+        defaultArtemisConfigurationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where createdDate is not null
+        defaultArtemisConfigurationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedBy equals to
+        defaultArtemisConfigurationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedBy in
+        defaultArtemisConfigurationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedBy is not null
+        defaultArtemisConfigurationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedBy contains
+        defaultArtemisConfigurationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedBy does not contain
+        defaultArtemisConfigurationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedDate equals to
+        defaultArtemisConfigurationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedDate in
+        defaultArtemisConfigurationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllArtemisConfigurationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedArtemisConfiguration = artemisConfigurationRepository.saveAndFlush(artemisConfiguration);
+
+        // Get all the artemisConfigurationList where lastModifiedDate is not null
+        defaultArtemisConfigurationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultArtemisConfigurationFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultArtemisConfigurationShouldBeFound(shouldBeFound);
         defaultArtemisConfigurationShouldNotBeFound(shouldNotBeFound);
@@ -535,7 +751,11 @@ class ArtemisConfigurationResourceIT {
             .andExpect(jsonPath("$.[*].appKey").value(hasItem(DEFAULT_APP_KEY)))
             .andExpect(jsonPath("$.[*].appSecret").value(hasItem(DEFAULT_APP_SECRET)))
             .andExpect(jsonPath("$.[*].pageSize").value(hasItem(DEFAULT_PAGE_SIZE)))
-            .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)));
+            .andExpect(jsonPath("$.[*].enabled").value(hasItem(DEFAULT_ENABLED)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restArtemisConfigurationMockMvc
@@ -591,7 +811,11 @@ class ArtemisConfigurationResourceIT {
             .appKey(UPDATED_APP_KEY)
             .appSecret(UPDATED_APP_SECRET)
             .pageSize(UPDATED_PAGE_SIZE)
-            .enabled(UPDATED_ENABLED);
+            .enabled(UPDATED_ENABLED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ArtemisConfigurationDTO artemisConfigurationDTO = artemisConfigurationMapper.toDto(updatedArtemisConfiguration);
 
         restArtemisConfigurationMockMvc
@@ -681,7 +905,15 @@ class ArtemisConfigurationResourceIT {
         ArtemisConfiguration partialUpdatedArtemisConfiguration = new ArtemisConfiguration();
         partialUpdatedArtemisConfiguration.setId(artemisConfiguration.getId());
 
-        partialUpdatedArtemisConfiguration.path(UPDATED_PATH).host(UPDATED_HOST).appSecret(UPDATED_APP_SECRET).enabled(UPDATED_ENABLED);
+        partialUpdatedArtemisConfiguration
+            .path(UPDATED_PATH)
+            .host(UPDATED_HOST)
+            .appSecret(UPDATED_APP_SECRET)
+            .enabled(UPDATED_ENABLED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restArtemisConfigurationMockMvc
             .perform(
@@ -718,7 +950,11 @@ class ArtemisConfigurationResourceIT {
             .appKey(UPDATED_APP_KEY)
             .appSecret(UPDATED_APP_SECRET)
             .pageSize(UPDATED_PAGE_SIZE)
-            .enabled(UPDATED_ENABLED);
+            .enabled(UPDATED_ENABLED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restArtemisConfigurationMockMvc
             .perform(

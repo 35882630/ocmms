@@ -108,6 +108,64 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="water-intensity-createdBy">{{ t$('ocmmsApp.waterIntensity.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="water-intensity-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="water-intensity-createdDate">{{ t$('ocmmsApp.waterIntensity.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="water-intensity-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="water-intensity-lastModifiedBy">{{
+              t$('ocmmsApp.waterIntensity.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="water-intensity-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="water-intensity-lastModifiedDate">{{
+              t$('ocmmsApp.waterIntensity.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="water-intensity-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="water-intensity">{{ t$('ocmmsApp.waterIntensity.plantSection') }}</label>
             <select
               class="form-select"

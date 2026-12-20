@@ -88,6 +88,22 @@
               <span>{{ t$('ocmmsApp.observationHazardous.status') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="status"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.observationHazardous.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.observationHazardous.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.observationHazardous.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.observationHazardous.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('submitter.fullName')">
               <span>{{ t$('ocmmsApp.observationHazardous.submitter') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="submitter.fullName"></jhi-sort-indicator>
@@ -132,6 +148,10 @@
             <td>{{ t$('ocmmsApp.IncidentCategory.' + observationHazardous.category) }}</td>
             <td>{{ t$('ocmmsApp.IncidentType.' + observationHazardous.type) }}</td>
             <td>{{ t$('ocmmsApp.ObservationStatus.' + observationHazardous.status) }}</td>
+            <td>{{ observationHazardous.createdBy }}</td>
+            <td>{{ formatDateShort(observationHazardous.createdDate) || '' }}</td>
+            <td>{{ observationHazardous.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(observationHazardous.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="observationHazardous.submitter">
                 <router-link

@@ -66,6 +66,14 @@ public class SolarInverterCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter lastCommunicationAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter stationId;
 
     private Boolean distinct;
@@ -85,6 +93,10 @@ public class SolarInverterCriteria implements Serializable, Criteria {
         this.commissionedAt = other.optionalCommissionedAt().map(LocalDateFilter::copy).orElse(null);
         this.status = other.optionalStatus().map(SolarInverterStatusFilter::copy).orElse(null);
         this.lastCommunicationAt = other.optionalLastCommunicationAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.stationId = other.optionalStationId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
@@ -322,6 +334,82 @@ public class SolarInverterCriteria implements Serializable, Criteria {
         this.lastCommunicationAt = lastCommunicationAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getStationId() {
         return stationId;
     }
@@ -382,6 +470,10 @@ public class SolarInverterCriteria implements Serializable, Criteria {
             Objects.equals(commissionedAt, that.commissionedAt) &&
             Objects.equals(status, that.status) &&
             Objects.equals(lastCommunicationAt, that.lastCommunicationAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(stationId, that.stationId) &&
             Objects.equals(distinct, that.distinct)
         );
@@ -402,6 +494,10 @@ public class SolarInverterCriteria implements Serializable, Criteria {
             commissionedAt,
             status,
             lastCommunicationAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             stationId,
             distinct
         );
@@ -423,6 +519,10 @@ public class SolarInverterCriteria implements Serializable, Criteria {
             optionalCommissionedAt().map(f -> "commissionedAt=" + f + ", ").orElse("") +
             optionalStatus().map(f -> "status=" + f + ", ").orElse("") +
             optionalLastCommunicationAt().map(f -> "lastCommunicationAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalStationId().map(f -> "stationId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";

@@ -82,6 +82,10 @@ class SolarPowerStationCriteriaTest {
         solarPowerStationCriteria.commissionedAt();
         solarPowerStationCriteria.timezone();
         solarPowerStationCriteria.status();
+        solarPowerStationCriteria.createdBy();
+        solarPowerStationCriteria.createdDate();
+        solarPowerStationCriteria.lastModifiedBy();
+        solarPowerStationCriteria.lastModifiedDate();
         solarPowerStationCriteria.distinct();
     }
 
@@ -99,6 +103,10 @@ class SolarPowerStationCriteriaTest {
                 condition.apply(criteria.getCommissionedAt()) &&
                 condition.apply(criteria.getTimezone()) &&
                 condition.apply(criteria.getStatus()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -121,6 +129,10 @@ class SolarPowerStationCriteriaTest {
                 condition.apply(criteria.getCommissionedAt(), copy.getCommissionedAt()) &&
                 condition.apply(criteria.getTimezone(), copy.getTimezone()) &&
                 condition.apply(criteria.getStatus(), copy.getStatus()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

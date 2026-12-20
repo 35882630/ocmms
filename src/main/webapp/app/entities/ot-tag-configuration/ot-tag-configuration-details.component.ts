@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOtTagConfiguration } from '@/shared/model/ot-tag-configuration.model';
 
 import OtTagConfigurationService from './ot-tag-configuration.service';
@@ -10,6 +11,7 @@ import OtTagConfigurationService from './ot-tag-configuration.service';
 export default defineComponent({
   name: 'OtTagConfigurationDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const otTagConfigurationService = inject('otTagConfigurationService', () => new OtTagConfigurationService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       otTagConfiguration,
 
       previousState,

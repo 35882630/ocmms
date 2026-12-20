@@ -51,11 +51,11 @@ import tools.jackson.databind.ObjectMapper;
 @WithMockUser
 class OrganizationMemberResourceIT {
 
+    private static final String DEFAULT_PERSON_ID = "AAAAAAAAAA";
+    private static final String UPDATED_PERSON_ID = "BBBBBBBBBB";
+
     private static final String DEFAULT_DEPARTMENT = "AAAAAAAAAA";
     private static final String UPDATED_DEPARTMENT = "BBBBBBBBBB";
-
-    private static final String DEFAULT_PERSONNEL_ID = "AAAAAAAAAA";
-    private static final String UPDATED_PERSONNEL_ID = "BBBBBBBBBB";
 
     private static final String DEFAULT_FULL_NAME = "AAAAAAAAAA";
     private static final String UPDATED_FULL_NAME = "BBBBBBBBBB";
@@ -80,8 +80,20 @@ class OrganizationMemberResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
-    private static final MemberType DEFAULT_MEMBER_TYPE = MemberType.CONTRACTOR;
-    private static final MemberType UPDATED_MEMBER_TYPE = MemberType.FTE;
+    private static final MemberType DEFAULT_MEMBER_TYPE = MemberType.CUSTOMER;
+    private static final MemberType UPDATED_MEMBER_TYPE = MemberType.EMPLOYEE;
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/organization-members";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -125,14 +137,18 @@ class OrganizationMemberResourceIT {
      */
     public static OrganizationMember createEntity() {
         return new OrganizationMember()
+            .personId(DEFAULT_PERSON_ID)
             .department(DEFAULT_DEPARTMENT)
-            .personnelId(DEFAULT_PERSONNEL_ID)
             .fullName(DEFAULT_FULL_NAME)
             .phone(DEFAULT_PHONE)
             .enrollmentDate(DEFAULT_ENROLLMENT_DATE)
             .resignationDate(DEFAULT_RESIGNATION_DATE)
             .memo(DEFAULT_MEMO)
-            .memberType(DEFAULT_MEMBER_TYPE);
+            .memberType(DEFAULT_MEMBER_TYPE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -143,14 +159,18 @@ class OrganizationMemberResourceIT {
      */
     public static OrganizationMember createUpdatedEntity() {
         return new OrganizationMember()
+            .personId(UPDATED_PERSON_ID)
             .department(UPDATED_DEPARTMENT)
-            .personnelId(UPDATED_PERSONNEL_ID)
             .fullName(UPDATED_FULL_NAME)
             .phone(UPDATED_PHONE)
             .enrollmentDate(UPDATED_ENROLLMENT_DATE)
             .resignationDate(UPDATED_RESIGNATION_DATE)
             .memo(UPDATED_MEMO)
-            .memberType(UPDATED_MEMBER_TYPE);
+            .memberType(UPDATED_MEMBER_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -223,14 +243,18 @@ class OrganizationMemberResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(organizationMember.getId().intValue())))
+            .andExpect(jsonPath("$.[*].personId").value(hasItem(DEFAULT_PERSON_ID)))
             .andExpect(jsonPath("$.[*].department").value(hasItem(DEFAULT_DEPARTMENT)))
-            .andExpect(jsonPath("$.[*].personnelId").value(hasItem(DEFAULT_PERSONNEL_ID)))
             .andExpect(jsonPath("$.[*].fullName").value(hasItem(DEFAULT_FULL_NAME)))
             .andExpect(jsonPath("$.[*].phone").value(hasItem(DEFAULT_PHONE)))
             .andExpect(jsonPath("$.[*].enrollmentDate").value(hasItem(sameInstant(DEFAULT_ENROLLMENT_DATE))))
             .andExpect(jsonPath("$.[*].resignationDate").value(hasItem(sameInstant(DEFAULT_RESIGNATION_DATE))))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].memberType").value(hasItem(DEFAULT_MEMBER_TYPE.toString())));
+            .andExpect(jsonPath("$.[*].memberType").value(hasItem(DEFAULT_MEMBER_TYPE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -262,14 +286,18 @@ class OrganizationMemberResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(organizationMember.getId().intValue()))
+            .andExpect(jsonPath("$.personId").value(DEFAULT_PERSON_ID))
             .andExpect(jsonPath("$.department").value(DEFAULT_DEPARTMENT))
-            .andExpect(jsonPath("$.personnelId").value(DEFAULT_PERSONNEL_ID))
             .andExpect(jsonPath("$.fullName").value(DEFAULT_FULL_NAME))
             .andExpect(jsonPath("$.phone").value(DEFAULT_PHONE))
             .andExpect(jsonPath("$.enrollmentDate").value(sameInstant(DEFAULT_ENROLLMENT_DATE)))
             .andExpect(jsonPath("$.resignationDate").value(sameInstant(DEFAULT_RESIGNATION_DATE)))
             .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
-            .andExpect(jsonPath("$.memberType").value(DEFAULT_MEMBER_TYPE.toString()));
+            .andExpect(jsonPath("$.memberType").value(DEFAULT_MEMBER_TYPE.toString()))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -285,6 +313,59 @@ class OrganizationMemberResourceIT {
         defaultOrganizationMemberFiltering("id.greaterThanOrEqual=" + id, "id.greaterThan=" + id);
 
         defaultOrganizationMemberFiltering("id.lessThanOrEqual=" + id, "id.lessThan=" + id);
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByPersonIdIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where personId equals to
+        defaultOrganizationMemberFiltering("personId.equals=" + DEFAULT_PERSON_ID, "personId.equals=" + UPDATED_PERSON_ID);
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByPersonIdIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where personId in
+        defaultOrganizationMemberFiltering(
+            "personId.in=" + DEFAULT_PERSON_ID + "," + UPDATED_PERSON_ID,
+            "personId.in=" + UPDATED_PERSON_ID
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByPersonIdIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where personId is not null
+        defaultOrganizationMemberFiltering("personId.specified=true", "personId.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByPersonIdContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where personId contains
+        defaultOrganizationMemberFiltering("personId.contains=" + DEFAULT_PERSON_ID, "personId.contains=" + UPDATED_PERSON_ID);
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByPersonIdNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where personId does not contain
+        defaultOrganizationMemberFiltering("personId.doesNotContain=" + UPDATED_PERSON_ID, "personId.doesNotContain=" + DEFAULT_PERSON_ID);
     }
 
     @Test
@@ -340,62 +421,6 @@ class OrganizationMemberResourceIT {
         defaultOrganizationMemberFiltering(
             "department.doesNotContain=" + UPDATED_DEPARTMENT,
             "department.doesNotContain=" + DEFAULT_DEPARTMENT
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllOrganizationMembersByPersonnelIdIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
-
-        // Get all the organizationMemberList where personnelId equals to
-        defaultOrganizationMemberFiltering("personnelId.equals=" + DEFAULT_PERSONNEL_ID, "personnelId.equals=" + UPDATED_PERSONNEL_ID);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrganizationMembersByPersonnelIdIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
-
-        // Get all the organizationMemberList where personnelId in
-        defaultOrganizationMemberFiltering(
-            "personnelId.in=" + DEFAULT_PERSONNEL_ID + "," + UPDATED_PERSONNEL_ID,
-            "personnelId.in=" + UPDATED_PERSONNEL_ID
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllOrganizationMembersByPersonnelIdIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
-
-        // Get all the organizationMemberList where personnelId is not null
-        defaultOrganizationMemberFiltering("personnelId.specified=true", "personnelId.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllOrganizationMembersByPersonnelIdContainsSomething() throws Exception {
-        // Initialize the database
-        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
-
-        // Get all the organizationMemberList where personnelId contains
-        defaultOrganizationMemberFiltering("personnelId.contains=" + DEFAULT_PERSONNEL_ID, "personnelId.contains=" + UPDATED_PERSONNEL_ID);
-    }
-
-    @Test
-    @Transactional
-    void getAllOrganizationMembersByPersonnelIdNotContainsSomething() throws Exception {
-        // Initialize the database
-        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
-
-        // Get all the organizationMemberList where personnelId does not contain
-        defaultOrganizationMemberFiltering(
-            "personnelId.doesNotContain=" + UPDATED_PERSONNEL_ID,
-            "personnelId.doesNotContain=" + DEFAULT_PERSONNEL_ID
         );
     }
 
@@ -763,6 +788,193 @@ class OrganizationMemberResourceIT {
 
     @Test
     @Transactional
+    void getAllOrganizationMembersByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdBy equals to
+        defaultOrganizationMemberFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdBy in
+        defaultOrganizationMemberFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdBy is not null
+        defaultOrganizationMemberFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdBy contains
+        defaultOrganizationMemberFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdBy does not contain
+        defaultOrganizationMemberFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdDate equals to
+        defaultOrganizationMemberFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdDate in
+        defaultOrganizationMemberFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where createdDate is not null
+        defaultOrganizationMemberFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedBy equals to
+        defaultOrganizationMemberFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedBy in
+        defaultOrganizationMemberFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedBy is not null
+        defaultOrganizationMemberFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedBy contains
+        defaultOrganizationMemberFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedBy does not contain
+        defaultOrganizationMemberFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedDate equals to
+        defaultOrganizationMemberFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedDate in
+        defaultOrganizationMemberFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOrganizationMembersByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOrganizationMember = organizationMemberRepository.saveAndFlush(organizationMember);
+
+        // Get all the organizationMemberList where lastModifiedDate is not null
+        defaultOrganizationMemberFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllOrganizationMembersByUserIsEqualToSomething() throws Exception {
         User user;
         if (TestUtil.findAll(em, User.class).isEmpty()) {
@@ -819,14 +1031,18 @@ class OrganizationMemberResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(organizationMember.getId().intValue())))
+            .andExpect(jsonPath("$.[*].personId").value(hasItem(DEFAULT_PERSON_ID)))
             .andExpect(jsonPath("$.[*].department").value(hasItem(DEFAULT_DEPARTMENT)))
-            .andExpect(jsonPath("$.[*].personnelId").value(hasItem(DEFAULT_PERSONNEL_ID)))
             .andExpect(jsonPath("$.[*].fullName").value(hasItem(DEFAULT_FULL_NAME)))
             .andExpect(jsonPath("$.[*].phone").value(hasItem(DEFAULT_PHONE)))
             .andExpect(jsonPath("$.[*].enrollmentDate").value(hasItem(sameInstant(DEFAULT_ENROLLMENT_DATE))))
             .andExpect(jsonPath("$.[*].resignationDate").value(hasItem(sameInstant(DEFAULT_RESIGNATION_DATE))))
             .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
-            .andExpect(jsonPath("$.[*].memberType").value(hasItem(DEFAULT_MEMBER_TYPE.toString())));
+            .andExpect(jsonPath("$.[*].memberType").value(hasItem(DEFAULT_MEMBER_TYPE.toString())))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restOrganizationMemberMockMvc
@@ -875,14 +1091,18 @@ class OrganizationMemberResourceIT {
         // Disconnect from session so that the updates on updatedOrganizationMember are not directly saved in db
         em.detach(updatedOrganizationMember);
         updatedOrganizationMember
+            .personId(UPDATED_PERSON_ID)
             .department(UPDATED_DEPARTMENT)
-            .personnelId(UPDATED_PERSONNEL_ID)
             .fullName(UPDATED_FULL_NAME)
             .phone(UPDATED_PHONE)
             .enrollmentDate(UPDATED_ENROLLMENT_DATE)
             .resignationDate(UPDATED_RESIGNATION_DATE)
             .memo(UPDATED_MEMO)
-            .memberType(UPDATED_MEMBER_TYPE);
+            .memberType(UPDATED_MEMBER_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         OrganizationMemberDTO organizationMemberDTO = organizationMemberMapper.toDto(updatedOrganizationMember);
 
         restOrganizationMemberMockMvc
@@ -973,9 +1193,12 @@ class OrganizationMemberResourceIT {
         partialUpdatedOrganizationMember.setId(organizationMember.getId());
 
         partialUpdatedOrganizationMember
-            .personnelId(UPDATED_PERSONNEL_ID)
+            .department(UPDATED_DEPARTMENT)
             .enrollmentDate(UPDATED_ENROLLMENT_DATE)
-            .memberType(UPDATED_MEMBER_TYPE);
+            .memberType(UPDATED_MEMBER_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOrganizationMemberMockMvc
             .perform(
@@ -1007,14 +1230,18 @@ class OrganizationMemberResourceIT {
         partialUpdatedOrganizationMember.setId(organizationMember.getId());
 
         partialUpdatedOrganizationMember
+            .personId(UPDATED_PERSON_ID)
             .department(UPDATED_DEPARTMENT)
-            .personnelId(UPDATED_PERSONNEL_ID)
             .fullName(UPDATED_FULL_NAME)
             .phone(UPDATED_PHONE)
             .enrollmentDate(UPDATED_ENROLLMENT_DATE)
             .resignationDate(UPDATED_RESIGNATION_DATE)
             .memo(UPDATED_MEMO)
-            .memberType(UPDATED_MEMBER_TYPE);
+            .memberType(UPDATED_MEMBER_TYPE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOrganizationMemberMockMvc
             .perform(

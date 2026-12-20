@@ -48,6 +48,22 @@
               <span>{{ t$('ocmmsApp.regulatoryType.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.regulatoryType.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.regulatoryType.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.regulatoryType.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.regulatoryType.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('parentType.description')">
               <span>{{ t$('ocmmsApp.regulatoryType.parentType') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="parentType.description"></jhi-sort-indicator>
@@ -66,6 +82,10 @@
             <td>{{ regulatoryType.description }}</td>
             <td>{{ regulatoryType.root }}</td>
             <td>{{ regulatoryType.memo }}</td>
+            <td>{{ regulatoryType.createdBy }}</td>
+            <td>{{ formatDateShort(regulatoryType.createdDate) || '' }}</td>
+            <td>{{ regulatoryType.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(regulatoryType.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="regulatoryType.parentType">
                 <router-link :to="{ name: 'RegulatoryTypeView', params: { regulatoryTypeId: regulatoryType.parentType.id } }">{{

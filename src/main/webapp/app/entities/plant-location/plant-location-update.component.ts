@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import OrganizationService from '@/entities/organization/organization.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { type IOrganization } from '@/shared/model/organization.model';
 import { type IPlantLocation, PlantLocation } from '@/shared/model/plant-location.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrievePlantLocation = async plantLocationId => {
       try {
         const res = await plantLocationService().find(plantLocationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         plantLocation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -59,6 +61,10 @@ export default defineComponent({
     const validationRules = {
       code: {},
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       organization: {},
     };
     const v$ = useVuelidate(validationRules, plantLocation as any);
@@ -73,6 +79,7 @@ export default defineComponent({
       currentLanguage,
       organizations,
       v$,
+      ...useDateFormat({ entityRef: plantLocation }),
       t$,
     };
   },

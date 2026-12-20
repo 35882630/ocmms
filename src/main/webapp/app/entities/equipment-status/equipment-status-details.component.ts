@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IEquipmentStatus } from '@/shared/model/equipment-status.model';
 
 import EquipmentStatusService from './equipment-status.service';
@@ -10,6 +11,7 @@ import EquipmentStatusService from './equipment-status.service';
 export default defineComponent({
   name: 'EquipmentStatusDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const equipmentStatusService = inject('equipmentStatusService', () => new EquipmentStatusService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       equipmentStatus,
 
       previousState,

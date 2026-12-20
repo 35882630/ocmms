@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IWarehouse } from '@/shared/model/warehouse.model';
 
 import WarehouseService from './warehouse.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'Warehouse',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const warehouseService = inject('warehouseService', () => new WarehouseService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveWarehouses,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

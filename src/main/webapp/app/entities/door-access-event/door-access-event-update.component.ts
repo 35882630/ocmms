@@ -30,6 +30,8 @@ export default defineComponent({
         const res = await doorAccessEventService().find(doorAccessEventId);
         res.eventTime = new Date(res.eventTime);
         res.receiveTime = new Date(res.receiveTime);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         doorAccessEvent.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -63,6 +65,10 @@ export default defineComponent({
       receiveTime: {},
       eventAlarm: {},
       inAndOutType: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, doorAccessEvent as any);
     v$.value.$validate();

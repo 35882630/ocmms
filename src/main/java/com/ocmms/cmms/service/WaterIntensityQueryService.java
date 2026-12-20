@@ -90,6 +90,10 @@ public class WaterIntensityQueryService extends QueryService<WaterIntensity> {
                     buildRangeSpecification(criteria.getPeriodEnd(), WaterIntensity_.periodEnd),
                     buildRangeSpecification(criteria.getConsumptionM3(), WaterIntensity_.consumptionM3),
                     buildRangeSpecification(criteria.getProductionQuantity(), WaterIntensity_.productionQuantity),
+                    buildStringSpecification(criteria.getCreatedBy(), WaterIntensity_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WaterIntensity_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WaterIntensity_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WaterIntensity_.lastModifiedDate),
                     buildSpecification(criteria.getPlantSectionId(), root ->
                         root.join(WaterIntensity_.plantSection, JoinType.LEFT).get(PlantSection_.id)
                     ),

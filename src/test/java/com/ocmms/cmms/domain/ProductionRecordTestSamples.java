@@ -15,7 +15,9 @@ public class ProductionRecordTestSamples {
             .recordCode("recordCode1")
             .productCode("productCode1")
             .productName("productName1")
-            .memo("memo1");
+            .memo("memo1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static ProductionRecord getProductionRecordSample2() {
@@ -24,7 +26,9 @@ public class ProductionRecordTestSamples {
             .recordCode("recordCode2")
             .productCode("productCode2")
             .productName("productName2")
-            .memo("memo2");
+            .memo("memo2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static ProductionRecord getProductionRecordRandomSampleGenerator() {
@@ -33,6 +37,8 @@ public class ProductionRecordTestSamples {
             .recordCode(UUID.randomUUID().toString())
             .productCode(UUID.randomUUID().toString())
             .productName(UUID.randomUUID().toString())
-            .memo(UUID.randomUUID().toString());
+            .memo(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

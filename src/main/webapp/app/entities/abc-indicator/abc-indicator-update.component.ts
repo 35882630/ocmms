@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { AbcIndicator, type IAbcIndicator } from '@/shared/model/abc-indicator.model';
 
 import AbcIndicatorService from './abc-indicator.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveAbcIndicator = async abcIndicatorId => {
       try {
         const res = await abcIndicatorService().find(abcIndicatorId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         abcIndicator.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -45,6 +47,10 @@ export default defineComponent({
       description: {},
       status: {},
       indicator: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, abcIndicator as any);
     v$.value.$validate();
@@ -57,6 +63,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: abcIndicator }),
       t$,
     };
   },

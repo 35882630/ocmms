@@ -82,6 +82,10 @@ class ElectricityConsumptionCriteriaTest {
         electricityConsumptionCriteria.currentReading();
         electricityConsumptionCriteria.consumptionKwh();
         electricityConsumptionCriteria.recordQuality();
+        electricityConsumptionCriteria.createdBy();
+        electricityConsumptionCriteria.createdDate();
+        electricityConsumptionCriteria.lastModifiedBy();
+        electricityConsumptionCriteria.lastModifiedDate();
         electricityConsumptionCriteria.meterId();
         electricityConsumptionCriteria.plantSectionId();
         electricityConsumptionCriteria.uomId();
@@ -103,6 +107,10 @@ class ElectricityConsumptionCriteriaTest {
                 condition.apply(criteria.getCurrentReading()) &&
                 condition.apply(criteria.getConsumptionKwh()) &&
                 condition.apply(criteria.getRecordQuality()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMeterId()) &&
                 condition.apply(criteria.getPlantSectionId()) &&
                 condition.apply(criteria.getUomId()) &&
@@ -129,6 +137,10 @@ class ElectricityConsumptionCriteriaTest {
                 condition.apply(criteria.getCurrentReading(), copy.getCurrentReading()) &&
                 condition.apply(criteria.getConsumptionKwh(), copy.getConsumptionKwh()) &&
                 condition.apply(criteria.getRecordQuality(), copy.getRecordQuality()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMeterId(), copy.getMeterId()) &&
                 condition.apply(criteria.getPlantSectionId(), copy.getPlantSectionId()) &&
                 condition.apply(criteria.getUomId(), copy.getUomId()) &&

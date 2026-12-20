@@ -88,6 +88,10 @@ public class EffectiveCapabilityQueryService extends QueryService<EffectiveCapab
                     buildRangeSpecification(criteria.getDataRecordTime(), EffectiveCapability_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), EffectiveCapability_.resultValue),
                     buildStringSpecification(criteria.getMemo(), EffectiveCapability_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), EffectiveCapability_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), EffectiveCapability_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), EffectiveCapability_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), EffectiveCapability_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root ->
                         root.join(EffectiveCapability_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)
                     ),

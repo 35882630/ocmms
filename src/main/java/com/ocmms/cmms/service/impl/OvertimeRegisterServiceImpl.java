@@ -46,6 +46,7 @@ public class OvertimeRegisterServiceImpl implements OvertimeRegisterService {
     public OvertimeRegisterDTO update(OvertimeRegisterDTO overtimeRegisterDTO) {
         LOG.debug("Request to update OvertimeRegister : {}", overtimeRegisterDTO);
         OvertimeRegister overtimeRegister = overtimeRegisterMapper.toEntity(overtimeRegisterDTO);
+        overtimeRegister.setIsPersisted();
         overtimeRegister = overtimeRegisterRepository.save(overtimeRegister);
         return overtimeRegisterMapper.toDto(overtimeRegister);
     }

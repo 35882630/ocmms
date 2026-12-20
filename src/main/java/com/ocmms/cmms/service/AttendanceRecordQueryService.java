@@ -100,6 +100,10 @@ public class AttendanceRecordQueryService extends QueryService<AttendanceRecord>
                     buildSpecification(criteria.getStatus(), AttendanceRecord_.status),
                     buildSpecification(criteria.getSource(), AttendanceRecord_.source),
                     buildStringSpecification(criteria.getCorrectionReason(), AttendanceRecord_.correctionReason),
+                    buildStringSpecification(criteria.getCreatedBy(), AttendanceRecord_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), AttendanceRecord_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), AttendanceRecord_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AttendanceRecord_.lastModifiedDate),
                     buildSpecification(criteria.getMemberId(), root ->
                         root.join(AttendanceRecord_.member, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

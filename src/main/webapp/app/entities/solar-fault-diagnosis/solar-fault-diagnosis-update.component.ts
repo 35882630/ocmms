@@ -50,6 +50,8 @@ export default defineComponent({
         res.detectedAt = new Date(res.detectedAt);
         res.lastDetectedAt = new Date(res.lastDetectedAt);
         res.resolvedAt = new Date(res.resolvedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarFaultDiagnosis.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -105,6 +107,10 @@ export default defineComponent({
       },
       recommendation: {},
       evidence: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       inverter: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

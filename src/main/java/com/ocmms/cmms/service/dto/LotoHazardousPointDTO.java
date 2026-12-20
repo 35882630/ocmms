@@ -2,6 +2,7 @@ package com.ocmms.cmms.service.dto;
 
 import com.ocmms.cmms.domain.enumeration.LotoStatus;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -31,6 +32,14 @@ public class LotoHazardousPointDTO implements Serializable {
     private LotoStatus status;
 
     private Long version;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private LotoPotentialHazardousDTO lotoPotentialHazardous;
 
@@ -122,6 +131,38 @@ public class LotoHazardousPointDTO implements Serializable {
         this.version = version;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LotoPotentialHazardousDTO getLotoPotentialHazardous() {
         return lotoPotentialHazardous;
     }
@@ -197,6 +238,10 @@ public class LotoHazardousPointDTO implements Serializable {
             ", energyRelease='" + getEnergyRelease() + "'" +
             ", status='" + getStatus() + "'" +
             ", version=" + getVersion() +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", lotoPotentialHazardous=" + getLotoPotentialHazardous() +
             ", developedBy=" + getDevelopedBy() +
             ", reviewedBy=" + getReviewedBy() +

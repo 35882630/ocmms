@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.EquipmentStatusRepository;
 import com.ocmms.cmms.service.dto.EquipmentStatusDTO;
 import com.ocmms.cmms.service.mapper.EquipmentStatusMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -42,6 +43,18 @@ class EquipmentStatusResourceIT {
 
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/equipment-statuses";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -75,7 +88,14 @@ class EquipmentStatusResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static EquipmentStatus createEntity() {
-        return new EquipmentStatus().code(DEFAULT_CODE).description(DEFAULT_DESCRIPTION).memo(DEFAULT_MEMO);
+        return new EquipmentStatus()
+            .code(DEFAULT_CODE)
+            .description(DEFAULT_DESCRIPTION)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -85,7 +105,14 @@ class EquipmentStatusResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static EquipmentStatus createUpdatedEntity() {
-        return new EquipmentStatus().code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        return new EquipmentStatus()
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -157,7 +184,11 @@ class EquipmentStatusResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(equipmentStatus.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -174,7 +205,11 @@ class EquipmentStatusResourceIT {
             .andExpect(jsonPath("$.id").value(equipmentStatus.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -348,6 +383,190 @@ class EquipmentStatusResourceIT {
         defaultEquipmentStatusFiltering("memo.doesNotContain=" + UPDATED_MEMO, "memo.doesNotContain=" + DEFAULT_MEMO);
     }
 
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdBy equals to
+        defaultEquipmentStatusFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdBy in
+        defaultEquipmentStatusFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdBy is not null
+        defaultEquipmentStatusFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdBy contains
+        defaultEquipmentStatusFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdBy does not contain
+        defaultEquipmentStatusFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdDate equals to
+        defaultEquipmentStatusFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdDate in
+        defaultEquipmentStatusFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where createdDate is not null
+        defaultEquipmentStatusFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedBy equals to
+        defaultEquipmentStatusFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedBy in
+        defaultEquipmentStatusFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedBy is not null
+        defaultEquipmentStatusFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedBy contains
+        defaultEquipmentStatusFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedBy does not contain
+        defaultEquipmentStatusFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedDate equals to
+        defaultEquipmentStatusFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedDate in
+        defaultEquipmentStatusFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllEquipmentStatusesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedEquipmentStatus = equipmentStatusRepository.saveAndFlush(equipmentStatus);
+
+        // Get all the equipmentStatusList where lastModifiedDate is not null
+        defaultEquipmentStatusFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultEquipmentStatusFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultEquipmentStatusShouldBeFound(shouldBeFound);
         defaultEquipmentStatusShouldNotBeFound(shouldNotBeFound);
@@ -364,7 +583,11 @@ class EquipmentStatusResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(equipmentStatus.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restEquipmentStatusMockMvc
@@ -412,7 +635,14 @@ class EquipmentStatusResourceIT {
         EquipmentStatus updatedEquipmentStatus = equipmentStatusRepository.findById(equipmentStatus.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedEquipmentStatus are not directly saved in db
         em.detach(updatedEquipmentStatus);
-        updatedEquipmentStatus.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        updatedEquipmentStatus
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         EquipmentStatusDTO equipmentStatusDTO = equipmentStatusMapper.toDto(updatedEquipmentStatus);
 
         restEquipmentStatusMockMvc
@@ -502,7 +732,12 @@ class EquipmentStatusResourceIT {
         EquipmentStatus partialUpdatedEquipmentStatus = new EquipmentStatus();
         partialUpdatedEquipmentStatus.setId(equipmentStatus.getId());
 
-        partialUpdatedEquipmentStatus.code(UPDATED_CODE).memo(UPDATED_MEMO);
+        partialUpdatedEquipmentStatus
+            .code(UPDATED_CODE)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEquipmentStatusMockMvc
             .perform(
@@ -533,7 +768,14 @@ class EquipmentStatusResourceIT {
         EquipmentStatus partialUpdatedEquipmentStatus = new EquipmentStatus();
         partialUpdatedEquipmentStatus.setId(equipmentStatus.getId());
 
-        partialUpdatedEquipmentStatus.code(UPDATED_CODE).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        partialUpdatedEquipmentStatus
+            .code(UPDATED_CODE)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restEquipmentStatusMockMvc
             .perform(

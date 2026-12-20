@@ -16,24 +16,22 @@
             <span>{{ t$('global.menu.home') }}</span>
           </span>
         </b-nav-item>
-        <b-nav-item-dropdown
-          :no-size="true"
-          end
-          id="entity-menu"
-          v-if="authenticated"
-          active-class="active"
-          class="pointer"
+        <b-nav-item to="/dashboard-carousel">
+          <font-awesome-icon icon="th-list" />
+          <span>{{ t$('global.dashboardCarousel.label') }}</span>
+        </b-nav-item>
+        <b-nav-item
+          v-if="authenticated && visibleEntityMenuEntries.length > 0"
+          href="#"
+          :aria-expanded="entityMenuOpen"
+          aria-controls="entity-data-drawer"
+          aria-haspopup="dialog"
+          @click.prevent="entityMenuOpen = true"
           data-cy="entity"
         >
-          <template #button-content>
-            <span class="navbar-dropdown-menu">
-              <font-awesome-icon icon="th-list" />
-              <span class="no-bold">{{ t$('global.menu.entities.main') }}</span>
-            </span>
-          </template>
-          <entities-menu></entities-menu>
-          <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
-        </b-nav-item-dropdown>
+          <font-awesome-icon icon="th-list" />
+          <span class="no-bold">{{ t$('global.menu.entities.main') }}</span>
+        </b-nav-item>
         <b-nav-item-dropdown
           id="admin-menu"
           v-if="hasAnyAuthority('ROLE_ADMIN') && authenticated"
@@ -51,6 +49,22 @@
           <b-dropdown-item to="/admin/user-management" active-class="active">
             <font-awesome-icon icon="users" />
             <span>{{ t$('global.menu.admin.userManagement') }}</span>
+          </b-dropdown-item>
+          <b-dropdown-item to="/admin/entity-menu" active-class="active">
+            <font-awesome-icon icon="cogs" />
+            <span>{{ t$('global.menu.admin.entityMenu') }}</span>
+          </b-dropdown-item>
+          <b-dropdown-item to="/admin/translations" active-class="active">
+            <font-awesome-icon icon="flag" />
+            <span>{{ t$('global.translationManagement.title') }}</span>
+          </b-dropdown-item>
+          <b-dropdown-item to="/admin/table-configuration" active-class="active">
+            <font-awesome-icon icon="th-list" />
+            <span>{{ t$('global.tableConfiguration.title') }}</span>
+          </b-dropdown-item>
+          <b-dropdown-item to="/admin/dashboard-carousel" active-class="active">
+            <font-awesome-icon icon="th-list" />
+            <span>{{ t$('global.dashboardCarousel.settingsTitle') }}</span>
           </b-dropdown-item>
           <b-dropdown-item to="/admin/tracker" active-class="active">
             <font-awesome-icon icon="eye" />
@@ -128,6 +142,23 @@
       </b-navbar-nav>
     </b-collapse>
   </b-navbar>
+  <b-offcanvas
+    v-if="authenticated && visibleEntityMenuEntries.length > 0"
+    id="entity-data-drawer"
+    v-model="entityMenuOpen"
+    placement="start"
+    :title="t$('global.menu.entities.drawerTitle')"
+    :header-close-label="t$('global.menu.entities.closeDrawer')"
+    width="min(72rem, 100vw)"
+    body-class="entity-directory-drawer__body"
+  >
+    <entity-directory
+      :configuration="visibleEntityMenuConfiguration"
+      :entries="visibleEntityMenuEntries"
+      @select="entityMenuOpen = false"
+    />
+    <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
+  </b-offcanvas>
 </template>
 
 <script lang="ts" src="./jhi-navbar.component.ts"></script>
@@ -143,17 +174,16 @@
 }
 
 .navbar .navbar-nav .nav-item {
-  margin-right: 0.5rem;
+  margin-right: 0;
+}
+
+.navbar .navbar-nav {
+  align-items: center;
+  gap: 0.25rem;
 }
 
 @media screen and (min-width: 768px) {
   .jh-navbar-toggler {
-    display: none;
-  }
-}
-
-@media screen and (min-width: 768px) and (max-width: 1150px) {
-  span span {
     display: none;
   }
 }

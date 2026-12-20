@@ -18,6 +18,7 @@ import com.ocmms.cmms.service.dto.ElectricalWorkPermitDTO;
 import com.ocmms.cmms.service.mapper.ElectricalWorkPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -67,6 +68,18 @@ class ElectricalWorkPermitResourceIT {
     private static final Boolean DEFAULT_ARC_FLASH_PPE_AVAILABLE = false;
     private static final Boolean UPDATED_ARC_FLASH_PPE_AVAILABLE = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/electrical-work-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -112,7 +125,11 @@ class ElectricalWorkPermitResourceIT {
             .lotoApplied(DEFAULT_LOTO_APPLIED)
             .absenceOfVoltageVerified(DEFAULT_ABSENCE_OF_VOLTAGE_VERIFIED)
             .groundingApplied(DEFAULT_GROUNDING_APPLIED)
-            .arcFlashPpeAvailable(DEFAULT_ARC_FLASH_PPE_AVAILABLE);
+            .arcFlashPpeAvailable(DEFAULT_ARC_FLASH_PPE_AVAILABLE)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -140,7 +157,11 @@ class ElectricalWorkPermitResourceIT {
             .lotoApplied(UPDATED_LOTO_APPLIED)
             .absenceOfVoltageVerified(UPDATED_ABSENCE_OF_VOLTAGE_VERIFIED)
             .groundingApplied(UPDATED_GROUNDING_APPLIED)
-            .arcFlashPpeAvailable(UPDATED_ARC_FLASH_PPE_AVAILABLE);
+            .arcFlashPpeAvailable(UPDATED_ARC_FLASH_PPE_AVAILABLE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -351,7 +372,11 @@ class ElectricalWorkPermitResourceIT {
             .andExpect(jsonPath("$.[*].lotoApplied").value(hasItem(DEFAULT_LOTO_APPLIED)))
             .andExpect(jsonPath("$.[*].absenceOfVoltageVerified").value(hasItem(DEFAULT_ABSENCE_OF_VOLTAGE_VERIFIED)))
             .andExpect(jsonPath("$.[*].groundingApplied").value(hasItem(DEFAULT_GROUNDING_APPLIED)))
-            .andExpect(jsonPath("$.[*].arcFlashPpeAvailable").value(hasItem(DEFAULT_ARC_FLASH_PPE_AVAILABLE)));
+            .andExpect(jsonPath("$.[*].arcFlashPpeAvailable").value(hasItem(DEFAULT_ARC_FLASH_PPE_AVAILABLE)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -389,7 +414,11 @@ class ElectricalWorkPermitResourceIT {
             .andExpect(jsonPath("$.lotoApplied").value(DEFAULT_LOTO_APPLIED))
             .andExpect(jsonPath("$.absenceOfVoltageVerified").value(DEFAULT_ABSENCE_OF_VOLTAGE_VERIFIED))
             .andExpect(jsonPath("$.groundingApplied").value(DEFAULT_GROUNDING_APPLIED))
-            .andExpect(jsonPath("$.arcFlashPpeAvailable").value(DEFAULT_ARC_FLASH_PPE_AVAILABLE));
+            .andExpect(jsonPath("$.arcFlashPpeAvailable").value(DEFAULT_ARC_FLASH_PPE_AVAILABLE))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -420,7 +449,11 @@ class ElectricalWorkPermitResourceIT {
             .lotoApplied(UPDATED_LOTO_APPLIED)
             .absenceOfVoltageVerified(UPDATED_ABSENCE_OF_VOLTAGE_VERIFIED)
             .groundingApplied(UPDATED_GROUNDING_APPLIED)
-            .arcFlashPpeAvailable(UPDATED_ARC_FLASH_PPE_AVAILABLE);
+            .arcFlashPpeAvailable(UPDATED_ARC_FLASH_PPE_AVAILABLE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ElectricalWorkPermitDTO electricalWorkPermitDTO = electricalWorkPermitMapper.toDto(updatedElectricalWorkPermit);
 
         restElectricalWorkPermitMockMvc
@@ -510,7 +543,13 @@ class ElectricalWorkPermitResourceIT {
         ElectricalWorkPermit partialUpdatedElectricalWorkPermit = new ElectricalWorkPermit();
         partialUpdatedElectricalWorkPermit.setId(electricalWorkPermit.getId());
 
-        partialUpdatedElectricalWorkPermit.isolationVerified(UPDATED_ISOLATION_VERIFIED).lotoApplied(UPDATED_LOTO_APPLIED);
+        partialUpdatedElectricalWorkPermit
+            .isolationVerified(UPDATED_ISOLATION_VERIFIED)
+            .lotoApplied(UPDATED_LOTO_APPLIED)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restElectricalWorkPermitMockMvc
             .perform(
@@ -548,7 +587,11 @@ class ElectricalWorkPermitResourceIT {
             .lotoApplied(UPDATED_LOTO_APPLIED)
             .absenceOfVoltageVerified(UPDATED_ABSENCE_OF_VOLTAGE_VERIFIED)
             .groundingApplied(UPDATED_GROUNDING_APPLIED)
-            .arcFlashPpeAvailable(UPDATED_ARC_FLASH_PPE_AVAILABLE);
+            .arcFlashPpeAvailable(UPDATED_ARC_FLASH_PPE_AVAILABLE)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restElectricalWorkPermitMockMvc
             .perform(

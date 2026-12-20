@@ -23,7 +23,9 @@ public class OtTagConfigurationTestSamples {
             .description("description1")
             .singleValue("singleValue1")
             .capacity("capacity1")
-            .dataType("dataType1");
+            .dataType("dataType1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static OtTagConfiguration getOtTagConfigurationSample2() {
@@ -38,7 +40,9 @@ public class OtTagConfigurationTestSamples {
             .description("description2")
             .singleValue("singleValue2")
             .capacity("capacity2")
-            .dataType("dataType2");
+            .dataType("dataType2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static OtTagConfiguration getOtTagConfigurationRandomSampleGenerator() {
@@ -53,6 +57,8 @@ public class OtTagConfigurationTestSamples {
             .description(UUID.randomUUID().toString())
             .singleValue(UUID.randomUUID().toString())
             .capacity(UUID.randomUUID().toString())
-            .dataType(UUID.randomUUID().toString());
+            .dataType(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -56,6 +56,18 @@
               <span>{{ t$('ocmmsApp.maintenanceExecutionItem.notes') }}</span>
             </th>
             <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceExecutionItem.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceExecutionItem.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceExecutionItem.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceExecutionItem.lastModifiedDate') }}</span>
+            </th>
+            <th scope="col">
               <span>{{ t$('ocmmsApp.maintenanceExecutionItem.execution') }}</span>
             </th>
             <th scope="col">
@@ -86,6 +98,10 @@
             <td>{{ maintenanceExecutionItem.actualResult }}</td>
             <td>{{ t$('ocmmsApp.MaintenanceResultStatus.' + maintenanceExecutionItem.resultStatus) }}</td>
             <td>{{ maintenanceExecutionItem.notes }}</td>
+            <td>{{ maintenanceExecutionItem.createdBy }}</td>
+            <td>{{ formatDateShort(maintenanceExecutionItem.createdDate) || '' }}</td>
+            <td>{{ maintenanceExecutionItem.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(maintenanceExecutionItem.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="maintenanceExecutionItem.execution">
                 <router-link

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261212120000-material-stock" author="copilot">
+        <createTable tableName="stock_location">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="code" type="varchar(255)"><constraints nullable="false" unique="true"/></column>
+            <column name="description" type="varchar(255)"/>
+            <column name="warehouse_id" type="bigint"><constraints nullable="false" referencedTableName="warehouse" referencedColumnNames="id" foreignKeyName="fk_stock_location_warehouse"/></column>
+        </createTable>
+        <createTable tableName="material_stock_balance">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="material_id" type="bigint"><constraints nullable="false" referencedTableName="material_inventory" referencedColumnNames="id" foreignKeyName="fk_stock_balance_material"/></column>
+            <column name="location_id" type="bigint"><constraints nullable="false" referencedTableName="stock_location" referencedColumnNames="id" foreignKeyName="fk_stock_balance_location"/></column>
+            <column name="quantity" type="decimal(21,2)"><constraints nullable="false"/></column>
+            <column name="revision" type="bigint"><constraints nullable="false"/></column>
+        </createTable>
+        <addUniqueConstraint tableName="material_stock_balance" columnNames="material_id,location_id" constraintName="uk_stock_balance_material_location"/>
+        <createTable tableName="material_stock_document">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="kind" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="status" type="varchar(16)"><constraints nullable="false"/></column>
+        </createTable>
+        <createTable tableName="material_stock_line">
+            <column name="id" type="bigint" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="document_id" type="bigint"><constraints nullable="false" referencedTableName="material_stock_document" referencedColumnNames="id" foreignKeyName="fk_stock_line_document"/></column>
+            <column name="material_id" type="bigint"><constraints nullable="false" referencedTableName="material_inventory" referencedColumnNames="id" foreignKeyName="fk_stock_line_material"/></column>
+            <column name="location_id" type="bigint"><constraints nullable="false" referencedTableName="stock_location" referencedColumnNames="id" foreignKeyName="fk_stock_line_location"/></column>
+            <column name="quantity" type="decimal(21,2)"><constraints nullable="false"/></column>
+            <column name="procurement_id" type="bigint"><constraints referencedTableName="procurement_information" referencedColumnNames="id" foreignKeyName="fk_stock_line_procurement"/></column>
+            <column name="snapshot_quantity" type="decimal(21,2)"/>
+            <column name="snapshot_revision" type="bigint"/>
+            <column name="posted_delta" type="decimal(21,2)"/>
+        </createTable>
+        <addUniqueConstraint tableName="material_stock_line" columnNames="document_id,material_id,location_id" constraintName="uk_stock_line_document_material_location"/>
+    </changeSet>
+</databaseChangeLog>

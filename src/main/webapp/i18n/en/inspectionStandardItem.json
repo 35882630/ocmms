@@ -28,6 +28,10 @@
       "upperLimit": "Upper Limit",
       "sequenceNumber": "Sequence Number",
       "mandatory": "Mandatory",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "standard": "Standard"
     }
   }

@@ -44,6 +44,7 @@ public class LotoPotentialHazardousServiceImpl implements LotoPotentialHazardous
     public LotoPotentialHazardousDTO update(LotoPotentialHazardousDTO lotoPotentialHazardousDTO) {
         LOG.debug("Request to update LotoPotentialHazardous : {}", lotoPotentialHazardousDTO);
         LotoPotentialHazardous lotoPotentialHazardous = lotoPotentialHazardousMapper.toEntity(lotoPotentialHazardousDTO);
+        lotoPotentialHazardous.setIsPersisted();
         lotoPotentialHazardous = lotoPotentialHazardousRepository.save(lotoPotentialHazardous);
         return lotoPotentialHazardousMapper.toDto(lotoPotentialHazardous);
     }

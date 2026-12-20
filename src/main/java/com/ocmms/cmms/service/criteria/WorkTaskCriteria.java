@@ -36,11 +36,15 @@ public class WorkTaskCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter actualCompletionDate;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter observationHazardousId;
-
-    private LongFilter functionalLocationId;
-
-    private LongFilter equipmentId;
 
     private LongFilter workTaskPriorityId;
 
@@ -49,6 +53,10 @@ public class WorkTaskCriteria implements Serializable, Criteria {
     private LongFilter observationStatusId;
 
     private LongFilter approverId;
+
+    private LongFilter functionalLocationId;
+
+    private LongFilter equipmentId;
 
     private LongFilter workTaskCategoriesId;
 
@@ -63,13 +71,17 @@ public class WorkTaskCriteria implements Serializable, Criteria {
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
         this.plannedCompletionDate = other.optionalPlannedCompletionDate().map(ZonedDateTimeFilter::copy).orElse(null);
         this.actualCompletionDate = other.optionalActualCompletionDate().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.observationHazardousId = other.optionalObservationHazardousId().map(LongFilter::copy).orElse(null);
-        this.functionalLocationId = other.optionalFunctionalLocationId().map(LongFilter::copy).orElse(null);
-        this.equipmentId = other.optionalEquipmentId().map(LongFilter::copy).orElse(null);
         this.workTaskPriorityId = other.optionalWorkTaskPriorityId().map(LongFilter::copy).orElse(null);
         this.ownerId = other.optionalOwnerId().map(LongFilter::copy).orElse(null);
         this.observationStatusId = other.optionalObservationStatusId().map(LongFilter::copy).orElse(null);
         this.approverId = other.optionalApproverId().map(LongFilter::copy).orElse(null);
+        this.functionalLocationId = other.optionalFunctionalLocationId().map(LongFilter::copy).orElse(null);
+        this.equipmentId = other.optionalEquipmentId().map(LongFilter::copy).orElse(null);
         this.workTaskCategoriesId = other.optionalWorkTaskCategoriesId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
@@ -193,6 +205,82 @@ public class WorkTaskCriteria implements Serializable, Criteria {
         this.actualCompletionDate = actualCompletionDate;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getObservationHazardousId() {
         return observationHazardousId;
     }
@@ -210,44 +298,6 @@ public class WorkTaskCriteria implements Serializable, Criteria {
 
     public void setObservationHazardousId(LongFilter observationHazardousId) {
         this.observationHazardousId = observationHazardousId;
-    }
-
-    public LongFilter getFunctionalLocationId() {
-        return functionalLocationId;
-    }
-
-    public Optional<LongFilter> optionalFunctionalLocationId() {
-        return Optional.ofNullable(functionalLocationId);
-    }
-
-    public LongFilter functionalLocationId() {
-        if (functionalLocationId == null) {
-            setFunctionalLocationId(new LongFilter());
-        }
-        return functionalLocationId;
-    }
-
-    public void setFunctionalLocationId(LongFilter functionalLocationId) {
-        this.functionalLocationId = functionalLocationId;
-    }
-
-    public LongFilter getEquipmentId() {
-        return equipmentId;
-    }
-
-    public Optional<LongFilter> optionalEquipmentId() {
-        return Optional.ofNullable(equipmentId);
-    }
-
-    public LongFilter equipmentId() {
-        if (equipmentId == null) {
-            setEquipmentId(new LongFilter());
-        }
-        return equipmentId;
-    }
-
-    public void setEquipmentId(LongFilter equipmentId) {
-        this.equipmentId = equipmentId;
     }
 
     public LongFilter getWorkTaskPriorityId() {
@@ -326,6 +376,44 @@ public class WorkTaskCriteria implements Serializable, Criteria {
         this.approverId = approverId;
     }
 
+    public LongFilter getFunctionalLocationId() {
+        return functionalLocationId;
+    }
+
+    public Optional<LongFilter> optionalFunctionalLocationId() {
+        return Optional.ofNullable(functionalLocationId);
+    }
+
+    public LongFilter functionalLocationId() {
+        if (functionalLocationId == null) {
+            setFunctionalLocationId(new LongFilter());
+        }
+        return functionalLocationId;
+    }
+
+    public void setFunctionalLocationId(LongFilter functionalLocationId) {
+        this.functionalLocationId = functionalLocationId;
+    }
+
+    public LongFilter getEquipmentId() {
+        return equipmentId;
+    }
+
+    public Optional<LongFilter> optionalEquipmentId() {
+        return Optional.ofNullable(equipmentId);
+    }
+
+    public LongFilter equipmentId() {
+        if (equipmentId == null) {
+            setEquipmentId(new LongFilter());
+        }
+        return equipmentId;
+    }
+
+    public void setEquipmentId(LongFilter equipmentId) {
+        this.equipmentId = equipmentId;
+    }
+
     public LongFilter getWorkTaskCategoriesId() {
         return workTaskCategoriesId;
     }
@@ -380,13 +468,17 @@ public class WorkTaskCriteria implements Serializable, Criteria {
             Objects.equals(memo, that.memo) &&
             Objects.equals(plannedCompletionDate, that.plannedCompletionDate) &&
             Objects.equals(actualCompletionDate, that.actualCompletionDate) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(observationHazardousId, that.observationHazardousId) &&
-            Objects.equals(functionalLocationId, that.functionalLocationId) &&
-            Objects.equals(equipmentId, that.equipmentId) &&
             Objects.equals(workTaskPriorityId, that.workTaskPriorityId) &&
             Objects.equals(ownerId, that.ownerId) &&
             Objects.equals(observationStatusId, that.observationStatusId) &&
             Objects.equals(approverId, that.approverId) &&
+            Objects.equals(functionalLocationId, that.functionalLocationId) &&
+            Objects.equals(equipmentId, that.equipmentId) &&
             Objects.equals(workTaskCategoriesId, that.workTaskCategoriesId) &&
             Objects.equals(distinct, that.distinct)
         );
@@ -401,13 +493,17 @@ public class WorkTaskCriteria implements Serializable, Criteria {
             memo,
             plannedCompletionDate,
             actualCompletionDate,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             observationHazardousId,
-            functionalLocationId,
-            equipmentId,
             workTaskPriorityId,
             ownerId,
             observationStatusId,
             approverId,
+            functionalLocationId,
+            equipmentId,
             workTaskCategoriesId,
             distinct
         );
@@ -423,13 +519,17 @@ public class WorkTaskCriteria implements Serializable, Criteria {
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
             optionalPlannedCompletionDate().map(f -> "plannedCompletionDate=" + f + ", ").orElse("") +
             optionalActualCompletionDate().map(f -> "actualCompletionDate=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalObservationHazardousId().map(f -> "observationHazardousId=" + f + ", ").orElse("") +
-            optionalFunctionalLocationId().map(f -> "functionalLocationId=" + f + ", ").orElse("") +
-            optionalEquipmentId().map(f -> "equipmentId=" + f + ", ").orElse("") +
             optionalWorkTaskPriorityId().map(f -> "workTaskPriorityId=" + f + ", ").orElse("") +
             optionalOwnerId().map(f -> "ownerId=" + f + ", ").orElse("") +
             optionalObservationStatusId().map(f -> "observationStatusId=" + f + ", ").orElse("") +
             optionalApproverId().map(f -> "approverId=" + f + ", ").orElse("") +
+            optionalFunctionalLocationId().map(f -> "functionalLocationId=" + f + ", ").orElse("") +
+            optionalEquipmentId().map(f -> "equipmentId=" + f + ", ").orElse("") +
             optionalWorkTaskCategoriesId().map(f -> "workTaskCategoriesId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";

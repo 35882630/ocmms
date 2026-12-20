@@ -93,6 +93,10 @@ public class ProcessAlarmChangeLogQueryService extends QueryService<ProcessAlarm
                     buildStringSpecification(criteria.getChangeReason(), ProcessAlarmChangeLog_.changeReason),
                     buildRangeSpecification(criteria.getChangeDate(), ProcessAlarmChangeLog_.changeDate),
                     buildStringSpecification(criteria.getMemo(), ProcessAlarmChangeLog_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProcessAlarmChangeLog_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProcessAlarmChangeLog_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProcessAlarmChangeLog_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProcessAlarmChangeLog_.lastModifiedDate),
                     buildSpecification(criteria.getReleasedById(), root ->
                         root.join(ProcessAlarmChangeLog_.releasedBy, JoinType.LEFT).get(OrganizationMember_.id)
                     ),

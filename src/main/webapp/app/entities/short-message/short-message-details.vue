@@ -43,6 +43,30 @@
             <span>{{ shortMessage.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.shortMessage.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ shortMessage.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.shortMessage.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="shortMessage.createdDate">{{ formatDateLong(shortMessage.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.shortMessage.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ shortMessage.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.shortMessage.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="shortMessage.lastModifiedDate">{{ formatDateLong(shortMessage.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.shortMessage.submitter') }}</span>
           </dt>
           <dd>

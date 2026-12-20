@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Stop old application writers before running this migration and deploy the new application afterwards. -->
+    <changeSet id="20261208200000-1" author="copilot">
+        <createTable tableName="rel_work_task__functional_location">
+            <column name="work_task_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="functional_location_id" type="bigint"><constraints nullable="false"/></column>
+        </createTable>
+        <addPrimaryKey tableName="rel_work_task__functional_location" columnNames="work_task_id, functional_location_id" constraintName="pk_wt_location"/>
+        <addForeignKeyConstraint baseTableName="rel_work_task__functional_location" baseColumnNames="work_task_id"
+                                 constraintName="fk_wt_location_task" referencedTableName="work_task" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="rel_work_task__functional_location" baseColumnNames="functional_location_id"
+                                 constraintName="fk_wt_location_location" referencedTableName="functional_location" referencedColumnNames="id"/>
+        <createTable tableName="rel_work_task__equipment">
+            <column name="work_task_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="equipment_id" type="bigint"><constraints nullable="false"/></column>
+        </createTable>
+        <addPrimaryKey tableName="rel_work_task__equipment" columnNames="work_task_id, equipment_id" constraintName="pk_wt_equipment"/>
+        <addForeignKeyConstraint baseTableName="rel_work_task__equipment" baseColumnNames="work_task_id"
+                                 constraintName="fk_wt_equipment_task" referencedTableName="work_task" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="rel_work_task__equipment" baseColumnNames="equipment_id"
+                                 constraintName="fk_wt_equipment_equipment" referencedTableName="equipment" referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="20261208200000-2" author="copilot">
+        <sql>INSERT INTO rel_work_task__functional_location (work_task_id, functional_location_id)
+             SELECT id, functional_location_id FROM work_task WHERE functional_location_id IS NOT NULL</sql>
+        <sql>INSERT INTO rel_work_task__equipment (work_task_id, equipment_id)
+             SELECT id, equipment_id FROM work_task WHERE equipment_id IS NOT NULL</sql>
+    </changeSet>
+
+    <changeSet id="20261208200000-3" author="copilot">
+        <preConditions onFail="HALT">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM work_task w WHERE w.functional_location_id IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM rel_work_task__functional_location r WHERE r.work_task_id = w.id AND r.functional_location_id = w.functional_location_id)</sqlCheck>
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM work_task w WHERE w.equipment_id IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM rel_work_task__equipment r WHERE r.work_task_id = w.id AND r.equipment_id = w.equipment_id)</sqlCheck>
+        </preConditions>
+        <dropForeignKeyConstraint baseTableName="work_task" constraintName="fk_work_task__functional_location_id"/>
+        <dropForeignKeyConstraint baseTableName="work_task" constraintName="fk_work_task__equipment_id"/>
+        <dropColumn tableName="work_task" columnName="functional_location_id"/>
+        <dropColumn tableName="work_task" columnName="equipment_id"/>
+    </changeSet>
+</databaseChangeLog>

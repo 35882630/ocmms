@@ -89,6 +89,10 @@ public class ProjectSummaryQueryService extends QueryService<ProjectSummary> {
                     buildSpecification(criteria.getOverallStatus(), ProjectSummary_.overallStatus),
                     buildRangeSpecification(criteria.getFinalCost(), ProjectSummary_.finalCost),
                     buildRangeSpecification(criteria.getReportedAt(), ProjectSummary_.reportedAt),
+                    buildStringSpecification(criteria.getCreatedBy(), ProjectSummary_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProjectSummary_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProjectSummary_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProjectSummary_.lastModifiedDate),
                     buildSpecification(criteria.getProjectId(), root -> root.join(ProjectSummary_.project, JoinType.LEFT).get(Project_.id)),
                     buildSpecification(criteria.getReportedById(), root ->
                         root.join(ProjectSummary_.reportedBy, JoinType.LEFT).get(OrganizationMember_.id)

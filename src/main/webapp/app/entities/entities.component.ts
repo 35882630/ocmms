@@ -137,6 +137,19 @@ import MaintenanceExecutionService from './maintenance-execution/maintenance-exe
 import MaintenanceExecutionItemService from './maintenance-execution-item/maintenance-execution-item.service';
 import FixedAssetInventoryService from './fixed-asset-inventory/fixed-asset-inventory.service';
 import FixedAssetInventoryItemService from './fixed-asset-inventory-item/fixed-asset-inventory-item.service';
+import MaterialStockBalanceService from './material-stock-balance/material-stock-balance.service';
+import MaterialStockDocumentService from './material-stock-document/material-stock-document.service';
+import MaterialStockLineService from './material-stock-line/material-stock-line.service';
+import MaterialStockReconciliationService from './material-stock-reconciliation/material-stock-reconciliation.service';
+import StockLocationService from './stock-location/stock-location.service';
+import DashboardCarouselService from './dashboard-carousel/dashboard-carousel.service';
+import MenuItemService from './menu-item/menu-item.service';
+import TableColumnService from './table-column/table-column.service';
+import LanguageTranslationService from './language-translation/language-translation.service';
+import MaterialInstockService from './material-instock/material-instock.service';
+import MaterialOutstockService from './material-outstock/material-outstock.service';
+import MaterialInventoryCountService from './material-inventory-count/material-inventory-count.service';
+import MaterialInventoryCountItemService from './material-inventory-count-item/material-inventory-count-item.service';
 // jhipster-needle-add-entity-service-to-entities-component-import - JHipster will import entities services here
 
 export default defineComponent({
@@ -278,6 +291,19 @@ export default defineComponent({
     provide('maintenanceExecutionItemService', () => new MaintenanceExecutionItemService());
     provide('fixedAssetInventoryService', () => new FixedAssetInventoryService());
     provide('fixedAssetInventoryItemService', () => new FixedAssetInventoryItemService());
+    provide('materialStockBalanceService', () => new MaterialStockBalanceService());
+    provide('materialStockDocumentService', () => new MaterialStockDocumentService());
+    provide('materialStockLineService', () => new MaterialStockLineService());
+    provide('materialStockReconciliationService', () => new MaterialStockReconciliationService());
+    provide('stockLocationService', () => new StockLocationService());
+    provide('dashboardCarouselService', () => new DashboardCarouselService());
+    provide('menuItemService', () => new MenuItemService());
+    provide('tableColumnService', () => new TableColumnService());
+    provide('languageTranslationService', () => new LanguageTranslationService());
+    provide('materialInstockService', () => new MaterialInstockService());
+    provide('materialOutstockService', () => new MaterialOutstockService());
+    provide('materialInventoryCountService', () => new MaterialInventoryCountService());
+    provide('materialInventoryCountItemService', () => new MaterialInventoryCountItemService());
     // jhipster-needle-add-entity-service-to-entities-component - JHipster will import entities services here
   },
 });

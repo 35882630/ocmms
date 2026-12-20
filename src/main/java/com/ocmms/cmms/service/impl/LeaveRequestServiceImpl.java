@@ -43,6 +43,7 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
     public LeaveRequestDTO update(LeaveRequestDTO leaveRequestDTO) {
         LOG.debug("Request to update LeaveRequest : {}", leaveRequestDTO);
         LeaveRequest leaveRequest = leaveRequestMapper.toEntity(leaveRequestDTO);
+        leaveRequest.setIsPersisted();
         leaveRequest = leaveRequestRepository.save(leaveRequest);
         return leaveRequestMapper.toDto(leaveRequest);
     }

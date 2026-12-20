@@ -95,6 +95,10 @@ public class ProcessOrderQueryService extends QueryService<ProcessOrder> {
                     buildRangeSpecification(criteria.getQuantity(), ProcessOrder_.quantity),
                     buildStringSpecification(criteria.getTrademark(), ProcessOrder_.trademark),
                     buildStringSpecification(criteria.getMemo(), ProcessOrder_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), ProcessOrder_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), ProcessOrder_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), ProcessOrder_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), ProcessOrder_.lastModifiedDate),
                     buildSpecification(criteria.getUnitOfMeasureId(), root ->
                         root.join(ProcessOrder_.unitOfMeasure, JoinType.LEFT).get(UnitOfMeasure_.id)
                     ),

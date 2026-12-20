@@ -18,6 +18,30 @@
           <dd>
             <span>{{ observationStatus.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationStatus.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ observationStatus.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationStatus.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="observationStatus.createdDate">{{ formatDateLong(observationStatus.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationStatus.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ observationStatus.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationStatus.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="observationStatus.lastModifiedDate">{{ formatDateLong(observationStatus.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

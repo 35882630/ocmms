@@ -46,6 +46,7 @@ public class WorkPermitRiskAnalysisServiceImpl implements WorkPermitRiskAnalysis
     public WorkPermitRiskAnalysisDTO update(WorkPermitRiskAnalysisDTO workPermitRiskAnalysisDTO) {
         LOG.debug("Request to update WorkPermitRiskAnalysis : {}", workPermitRiskAnalysisDTO);
         WorkPermitRiskAnalysis workPermitRiskAnalysis = workPermitRiskAnalysisMapper.toEntity(workPermitRiskAnalysisDTO);
+        workPermitRiskAnalysis.setIsPersisted();
         workPermitRiskAnalysis = workPermitRiskAnalysisRepository.save(workPermitRiskAnalysis);
         return workPermitRiskAnalysisMapper.toDto(workPermitRiskAnalysis);
     }

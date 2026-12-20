@@ -59,6 +59,64 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="regulatory-type-createdBy">{{ t$('ocmmsApp.regulatoryType.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="regulatory-type-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="regulatory-type-createdDate">{{ t$('ocmmsApp.regulatoryType.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="regulatory-type-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="regulatory-type-lastModifiedBy">{{
+              t$('ocmmsApp.regulatoryType.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="regulatory-type-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="regulatory-type-lastModifiedDate">{{
+              t$('ocmmsApp.regulatoryType.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="regulatory-type-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="regulatory-type">{{ t$('ocmmsApp.regulatoryType.parentType') }}</label>
             <select
               class="form-select"

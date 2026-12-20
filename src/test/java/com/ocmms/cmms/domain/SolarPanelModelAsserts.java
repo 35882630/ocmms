@@ -93,7 +93,9 @@ public class SolarPanelModelAsserts {
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getPowerTemperatureCoefficientPctPerC())
             )
-            .satisfies(a -> assertThat(a.getWarrantyYears()).as("check warrantyYears").isEqualTo(expected.getWarrantyYears()));
+            .satisfies(a -> assertThat(a.getWarrantyYears()).as("check warrantyYears").isEqualTo(expected.getWarrantyYears()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

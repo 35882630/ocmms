@@ -22,6 +22,10 @@ export interface IObservationHazardous {
   category?: keyof typeof IncidentCategory | null;
   type?: keyof typeof IncidentType | null;
   status?: keyof typeof ObservationStatus | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   submitter?: IOrganizationMember | null;
   owner?: IOrganizationMember | null;
   functionalLocation?: IFunctionalLocation | null;
@@ -46,6 +50,10 @@ export class ObservationHazardous implements IObservationHazardous {
     public category?: keyof typeof IncidentCategory | null,
     public type?: keyof typeof IncidentType | null,
     public status?: keyof typeof ObservationStatus | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public submitter?: IOrganizationMember | null,
     public owner?: IOrganizationMember | null,
     public functionalLocation?: IFunctionalLocation | null,

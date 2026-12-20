@@ -10,6 +10,10 @@ export interface IWorkPermitApproval {
   comment?: string | null;
   assignedAt?: Date;
   decidedAt?: Date | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   workPermit?: IWorkPermit;
   reviewer?: IOrganizationMember;
   actionBy?: IOrganizationMember | null;
@@ -24,6 +28,10 @@ export class WorkPermitApproval implements IWorkPermitApproval {
     public comment?: string | null,
     public assignedAt?: Date,
     public decidedAt?: Date | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public workPermit?: IWorkPermit,
     public reviewer?: IOrganizationMember,
     public actionBy?: IOrganizationMember | null,

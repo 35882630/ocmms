@@ -27,6 +27,10 @@
       "controlledAreaEstablished": "Controlled Area Established",
       "radiationSafetyOfficer": "Radiation Safety Officer",
       "emergencyPlan": "Emergency Plan",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

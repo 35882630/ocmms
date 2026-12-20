@@ -52,7 +52,9 @@ public class PpeTypeAsserts {
             .satisfies(a -> assertThat(a.getCategory()).as("check category").isEqualTo(expected.getCategory()))
             .satisfies(a -> assertThat(a.getDescription()).as("check description").isEqualTo(expected.getDescription()))
             .satisfies(a -> assertThat(a.getStandard()).as("check standard").isEqualTo(expected.getStandard()))
-            .satisfies(a -> assertThat(a.getActive()).as("check active").isEqualTo(expected.getActive()));
+            .satisfies(a -> assertThat(a.getActive()).as("check active").isEqualTo(expected.getActive()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

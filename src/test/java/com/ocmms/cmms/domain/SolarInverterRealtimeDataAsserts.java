@@ -150,7 +150,9 @@ public class SolarInverterRealtimeDataAsserts {
                 assertThat(a.getCommunicationStatus()).as("check communicationStatus").isEqualTo(expected.getCommunicationStatus())
             )
             .satisfies(a -> assertThat(a.getFaultCode()).as("check faultCode").isEqualTo(expected.getFaultCode()))
-            .satisfies(a -> assertThat(a.getDataQuality()).as("check dataQuality").isEqualTo(expected.getDataQuality()));
+            .satisfies(a -> assertThat(a.getDataQuality()).as("check dataQuality").isEqualTo(expected.getDataQuality()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

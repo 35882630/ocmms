@@ -2,6 +2,8 @@ package com.ocmms.cmms.service;
 
 import com.ocmms.cmms.service.dto.OrganizationDTO;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /**
  * Service Interface for managing {@link com.ocmms.cmms.domain.Organization}.
@@ -30,6 +32,14 @@ public interface OrganizationService {
      * @return the persisted entity.
      */
     Optional<OrganizationDTO> partialUpdate(OrganizationDTO organizationDTO);
+
+    /**
+     * Get all the organizations with eager load of many-to-many relationships.
+     *
+     * @param pageable the pagination information.
+     * @return the list of entities.
+     */
+    Page<OrganizationDTO> findAllWithEagerRelationships(Pageable pageable);
 
     /**
      * Get the "id" organization.

@@ -88,17 +88,33 @@
               <span>{{ t$('ocmmsApp.fixedAsset.disposedDate') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="disposedDate"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('assetStatus.code')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.fixedAsset.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.fixedAsset.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.fixedAsset.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.fixedAsset.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('assetStatus.description')">
               <span>{{ t$('ocmmsApp.fixedAsset.assetStatus') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="assetStatus.code"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="assetStatus.description"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('assetType.code')">
+            <th scope="col" @click="changeOrder('assetType.description')">
               <span>{{ t$('ocmmsApp.fixedAsset.assetType') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="assetType.code"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="assetType.description"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('organization.description')">
+            <th scope="col" @click="changeOrder('organization.orgName')">
               <span>{{ t$('ocmmsApp.fixedAsset.organization') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.description"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="organization.orgName"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('focalPoint.fullName')">
               <span>{{ t$('ocmmsApp.fixedAsset.focalPoint') }}</span>
@@ -108,9 +124,9 @@
               <span>{{ t$('ocmmsApp.fixedAsset.capitalizedCurrency') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="capitalizedCurrency.code"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('costCenter.code')">
+            <th scope="col" @click="changeOrder('costCenter.description')">
               <span>{{ t$('ocmmsApp.fixedAsset.costCenter') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="costCenter.code"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="costCenter.description"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -134,24 +150,28 @@
             <td>{{ fixedAsset.room }}</td>
             <td>{{ fixedAsset.memo }}</td>
             <td>{{ fixedAsset.disposedDate }}</td>
+            <td>{{ fixedAsset.createdBy }}</td>
+            <td>{{ formatDateShort(fixedAsset.createdDate) || '' }}</td>
+            <td>{{ fixedAsset.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(fixedAsset.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="fixedAsset.assetStatus">
                 <router-link :to="{ name: 'AssetStatusView', params: { assetStatusId: fixedAsset.assetStatus.id } }">{{
-                  fixedAsset.assetStatus.code
+                  fixedAsset.assetStatus.description
                 }}</router-link>
               </div>
             </td>
             <td>
               <div v-if="fixedAsset.assetType">
                 <router-link :to="{ name: 'AssetTypeView', params: { assetTypeId: fixedAsset.assetType.id } }">{{
-                  fixedAsset.assetType.code
+                  fixedAsset.assetType.description
                 }}</router-link>
               </div>
             </td>
             <td>
               <div v-if="fixedAsset.organization">
                 <router-link :to="{ name: 'OrganizationView', params: { organizationId: fixedAsset.organization.id } }">{{
-                  fixedAsset.organization.description
+                  fixedAsset.organization.orgName
                 }}</router-link>
               </div>
             </td>
@@ -172,7 +192,7 @@
             <td>
               <div v-if="fixedAsset.costCenter">
                 <router-link :to="{ name: 'CostCenterView', params: { costCenterId: fixedAsset.costCenter.id } }">{{
-                  fixedAsset.costCenter.code
+                  fixedAsset.costCenter.description
                 }}</router-link>
               </div>
             </td>

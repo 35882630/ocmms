@@ -44,6 +44,7 @@ public class SolarPowerStationServiceImpl implements SolarPowerStationService {
     public SolarPowerStationDTO update(SolarPowerStationDTO solarPowerStationDTO) {
         LOG.debug("Request to update SolarPowerStation : {}", solarPowerStationDTO);
         SolarPowerStation solarPowerStation = solarPowerStationMapper.toEntity(solarPowerStationDTO);
+        solarPowerStation.setIsPersisted();
         solarPowerStation = solarPowerStationRepository.save(solarPowerStation);
         return solarPowerStationMapper.toDto(solarPowerStation);
     }

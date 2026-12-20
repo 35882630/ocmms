@@ -1,0 +1,37 @@
+{
+  "ocmmsApp": {
+    "tableColumn": {
+      "home": {
+        "title": "Table Columns",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Table Column",
+        "createOrEditLabel": "Create or edit a Table Column",
+        "notFound": "No Table Columns found"
+      },
+      "created": "A new Table Column is created with identifier { param }",
+      "updated": "A Table Column is updated with identifier { param }",
+      "deleted": "A Table Column is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Table Column { id }?"
+      },
+      "detail": {
+        "title": "Table Column"
+      },
+      "id": "ID",
+      "entityRoute": "Entity Route",
+      "tableName": "Table Name",
+      "fieldName": "Field Name",
+      "displayField": "Display Field",
+      "sortField": "Sort Field",
+      "labelKey": "Label Key",
+      "sortable": "Sortable",
+      "defaultVisible": "Default Visible",
+      "width": "Width",
+      "displayOrder": "Display Order",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

@@ -96,6 +96,10 @@ public class WorkPermitRiskAnalysisQueryService extends QueryService<WorkPermitR
                     buildStringSpecification(criteria.getResponsiblePerson(), WorkPermitRiskAnalysis_.responsiblePerson),
                     buildSpecification(criteria.getControlVerified(), WorkPermitRiskAnalysis_.controlVerified),
                     buildRangeSpecification(criteria.getReviewedAt(), WorkPermitRiskAnalysis_.reviewedAt),
+                    buildStringSpecification(criteria.getCreatedBy(), WorkPermitRiskAnalysis_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), WorkPermitRiskAnalysis_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), WorkPermitRiskAnalysis_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), WorkPermitRiskAnalysis_.lastModifiedDate),
                     buildSpecification(criteria.getWorkPermitId(), root ->
                         root.join(WorkPermitRiskAnalysis_.workPermit, JoinType.LEFT).get(WorkPermit_.id)
                     ),

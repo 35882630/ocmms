@@ -79,6 +79,30 @@
             <span v-if="projectSummary.reportedAt">{{ formatDateLong(projectSummary.reportedAt) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.projectSummary.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectSummary.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectSummary.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectSummary.createdDate">{{ formatDateLong(projectSummary.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectSummary.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ projectSummary.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.projectSummary.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="projectSummary.lastModifiedDate">{{ formatDateLong(projectSummary.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.projectSummary.project') }}</span>
           </dt>
           <dd>

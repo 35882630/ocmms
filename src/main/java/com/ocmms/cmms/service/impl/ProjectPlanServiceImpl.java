@@ -43,6 +43,7 @@ public class ProjectPlanServiceImpl implements ProjectPlanService {
     public ProjectPlanDTO update(ProjectPlanDTO projectPlanDTO) {
         LOG.debug("Request to update ProjectPlan : {}", projectPlanDTO);
         ProjectPlan projectPlan = projectPlanMapper.toEntity(projectPlanDTO);
+        projectPlan.setIsPersisted();
         projectPlan = projectPlanRepository.save(projectPlan);
         return projectPlanMapper.toDto(projectPlan);
     }

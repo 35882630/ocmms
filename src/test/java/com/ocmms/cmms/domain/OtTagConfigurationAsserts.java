@@ -57,7 +57,9 @@ public class OtTagConfigurationAsserts {
             .satisfies(a -> assertThat(a.getDescription()).as("check description").isEqualTo(expected.getDescription()))
             .satisfies(a -> assertThat(a.getSingleValue()).as("check singleValue").isEqualTo(expected.getSingleValue()))
             .satisfies(a -> assertThat(a.getCapacity()).as("check capacity").isEqualTo(expected.getCapacity()))
-            .satisfies(a -> assertThat(a.getDataType()).as("check dataType").isEqualTo(expected.getDataType()));
+            .satisfies(a -> assertThat(a.getDataType()).as("check dataType").isEqualTo(expected.getDataType()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

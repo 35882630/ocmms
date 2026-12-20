@@ -16,6 +16,10 @@ export interface IProductionRecord {
   scrapQuantity?: number | null;
   recordedAt?: Date;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   productionShiftSchedule?: IProductionShiftSchedule | null;
   plantSection?: IPlantSection;
   unit?: IUnitOfMeasure;
@@ -36,6 +40,10 @@ export class ProductionRecord implements IProductionRecord {
     public scrapQuantity?: number | null,
     public recordedAt?: Date,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public productionShiftSchedule?: IProductionShiftSchedule | null,
     public plantSection?: IPlantSection,
     public unit?: IUnitOfMeasure,

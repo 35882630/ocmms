@@ -17,6 +17,7 @@ import com.ocmms.cmms.service.ProductLabelTemplateService;
 import com.ocmms.cmms.service.dto.ProductLabelTemplateDTO;
 import com.ocmms.cmms.service.mapper.ProductLabelTemplateMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -63,6 +64,18 @@ class ProductLabelTemplateResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/product-label-templates";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -107,7 +120,11 @@ class ProductLabelTemplateResourceIT {
             .labelBarcodeText(DEFAULT_LABEL_BARCODE_TEXT)
             .labelDesc(DEFAULT_LABEL_DESC)
             .code(DEFAULT_CODE)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -123,7 +140,11 @@ class ProductLabelTemplateResourceIT {
             .labelBarcodeText(UPDATED_LABEL_BARCODE_TEXT)
             .labelDesc(UPDATED_LABEL_DESC)
             .code(UPDATED_CODE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -203,7 +224,11 @@ class ProductLabelTemplateResourceIT {
             .andExpect(jsonPath("$.[*].labelBarcodeText").value(hasItem(DEFAULT_LABEL_BARCODE_TEXT)))
             .andExpect(jsonPath("$.[*].labelDesc").value(hasItem(DEFAULT_LABEL_DESC)))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -240,7 +265,11 @@ class ProductLabelTemplateResourceIT {
             .andExpect(jsonPath("$.labelBarcodeText").value(DEFAULT_LABEL_BARCODE_TEXT))
             .andExpect(jsonPath("$.labelDesc").value(DEFAULT_LABEL_DESC))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -602,6 +631,193 @@ class ProductLabelTemplateResourceIT {
 
     @Test
     @Transactional
+    void getAllProductLabelTemplatesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdBy equals to
+        defaultProductLabelTemplateFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdBy in
+        defaultProductLabelTemplateFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdBy is not null
+        defaultProductLabelTemplateFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdBy contains
+        defaultProductLabelTemplateFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdBy does not contain
+        defaultProductLabelTemplateFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdDate equals to
+        defaultProductLabelTemplateFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdDate in
+        defaultProductLabelTemplateFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where createdDate is not null
+        defaultProductLabelTemplateFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedBy equals to
+        defaultProductLabelTemplateFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedBy in
+        defaultProductLabelTemplateFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedBy is not null
+        defaultProductLabelTemplateFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedBy contains
+        defaultProductLabelTemplateFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedBy does not contain
+        defaultProductLabelTemplateFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedDate equals to
+        defaultProductLabelTemplateFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedDate in
+        defaultProductLabelTemplateFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProductLabelTemplatesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProductLabelTemplate = productLabelTemplateRepository.saveAndFlush(productLabelTemplate);
+
+        // Get all the productLabelTemplateList where lastModifiedDate is not null
+        defaultProductLabelTemplateFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProductLabelTemplatesByDevelopedByIsEqualToSomething() throws Exception {
         OrganizationMember developedBy;
         if (TestUtil.findAll(em, OrganizationMember.class).isEmpty()) {
@@ -685,7 +901,11 @@ class ProductLabelTemplateResourceIT {
             .andExpect(jsonPath("$.[*].labelBarcodeText").value(hasItem(DEFAULT_LABEL_BARCODE_TEXT)))
             .andExpect(jsonPath("$.[*].labelDesc").value(hasItem(DEFAULT_LABEL_DESC)))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProductLabelTemplateMockMvc
@@ -741,7 +961,11 @@ class ProductLabelTemplateResourceIT {
             .labelBarcodeText(UPDATED_LABEL_BARCODE_TEXT)
             .labelDesc(UPDATED_LABEL_DESC)
             .code(UPDATED_CODE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProductLabelTemplateDTO productLabelTemplateDTO = productLabelTemplateMapper.toDto(updatedProductLabelTemplate);
 
         restProductLabelTemplateMockMvc
@@ -868,7 +1092,11 @@ class ProductLabelTemplateResourceIT {
             .labelBarcodeText(UPDATED_LABEL_BARCODE_TEXT)
             .labelDesc(UPDATED_LABEL_DESC)
             .code(UPDATED_CODE)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProductLabelTemplateMockMvc
             .perform(

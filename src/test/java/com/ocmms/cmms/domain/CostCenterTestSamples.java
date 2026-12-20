@@ -10,17 +10,19 @@ public class CostCenterTestSamples {
     private static final AtomicLong longCount = new AtomicLong(random.nextInt() + 2L * Integer.MAX_VALUE);
 
     public static CostCenter getCostCenterSample1() {
-        return new CostCenter().id(1L).code("code1").description("description1");
+        return new CostCenter().id(1L).code("code1").description("description1").createdBy("createdBy1").lastModifiedBy("lastModifiedBy1");
     }
 
     public static CostCenter getCostCenterSample2() {
-        return new CostCenter().id(2L).code("code2").description("description2");
+        return new CostCenter().id(2L).code("code2").description("description2").createdBy("createdBy2").lastModifiedBy("lastModifiedBy2");
     }
 
     public static CostCenter getCostCenterRandomSampleGenerator() {
         return new CostCenter()
             .id(longCount.incrementAndGet())
             .code(UUID.randomUUID().toString())
-            .description(UUID.randomUUID().toString());
+            .description(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -61,7 +61,9 @@ public class OverhaulStandardStepAsserts {
                     .as("check estimatedDurationHours")
                     .usingComparator(bigDecimalCompareTo)
                     .isEqualTo(expected.getEstimatedDurationHours())
-            );
+            )
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

@@ -140,6 +140,14 @@ public class RfidTagCriteria implements Serializable, Criteria {
 
     private RfidEventTypeFilter lastEventType;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter equipmentId;
 
     private LongFilter materialInventoryId;
@@ -168,6 +176,10 @@ public class RfidTagCriteria implements Serializable, Criteria {
         this.lastSeenAt = other.optionalLastSeenAt().map(ZonedDateTimeFilter::copy).orElse(null);
         this.lastSignalStrength = other.optionalLastSignalStrength().map(IntegerFilter::copy).orElse(null);
         this.lastEventType = other.optionalLastEventType().map(RfidEventTypeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.equipmentId = other.optionalEquipmentId().map(LongFilter::copy).orElse(null);
         this.materialInventoryId = other.optionalMaterialInventoryId().map(LongFilter::copy).orElse(null);
         this.fixedAssetId = other.optionalFixedAssetId().map(LongFilter::copy).orElse(null);
@@ -428,6 +440,82 @@ public class RfidTagCriteria implements Serializable, Criteria {
         this.lastEventType = lastEventType;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getEquipmentId() {
         return equipmentId;
     }
@@ -565,6 +653,10 @@ public class RfidTagCriteria implements Serializable, Criteria {
             Objects.equals(lastSeenAt, that.lastSeenAt) &&
             Objects.equals(lastSignalStrength, that.lastSignalStrength) &&
             Objects.equals(lastEventType, that.lastEventType) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(equipmentId, that.equipmentId) &&
             Objects.equals(materialInventoryId, that.materialInventoryId) &&
             Objects.equals(fixedAssetId, that.fixedAssetId) &&
@@ -590,6 +682,10 @@ public class RfidTagCriteria implements Serializable, Criteria {
             lastSeenAt,
             lastSignalStrength,
             lastEventType,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             equipmentId,
             materialInventoryId,
             fixedAssetId,
@@ -616,6 +712,10 @@ public class RfidTagCriteria implements Serializable, Criteria {
             optionalLastSeenAt().map(f -> "lastSeenAt=" + f + ", ").orElse("") +
             optionalLastSignalStrength().map(f -> "lastSignalStrength=" + f + ", ").orElse("") +
             optionalLastEventType().map(f -> "lastEventType=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalEquipmentId().map(f -> "equipmentId=" + f + ", ").orElse("") +
             optionalMaterialInventoryId().map(f -> "materialInventoryId=" + f + ", ").orElse("") +
             optionalFixedAssetId().map(f -> "fixedAssetId=" + f + ", ").orElse("") +

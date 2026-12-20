@@ -43,6 +43,7 @@ public class WorkTaskServiceImpl implements WorkTaskService {
     public WorkTaskDTO update(WorkTaskDTO workTaskDTO) {
         LOG.debug("Request to update WorkTask : {}", workTaskDTO);
         WorkTask workTask = workTaskMapper.toEntity(workTaskDTO);
+        workTask.setIsPersisted();
         workTask = workTaskRepository.save(workTask);
         return workTaskMapper.toDto(workTask);
     }

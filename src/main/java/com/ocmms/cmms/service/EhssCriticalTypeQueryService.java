@@ -89,6 +89,10 @@ public class EhssCriticalTypeQueryService extends QueryService<EhssCriticalType>
                     buildStringSpecification(criteria.getDescription(), EhssCriticalType_.description),
                     buildStringSpecification(criteria.getRiskMatrix(), EhssCriticalType_.riskMatrix),
                     buildStringSpecification(criteria.getMemo(), EhssCriticalType_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), EhssCriticalType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), EhssCriticalType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), EhssCriticalType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), EhssCriticalType_.lastModifiedDate),
                     buildSpecification(criteria.getParentCriticalTypeId(), root ->
                         root.join(EhssCriticalType_.parentCriticalType, JoinType.LEFT).get(EhssCriticalType_.id)
                     )

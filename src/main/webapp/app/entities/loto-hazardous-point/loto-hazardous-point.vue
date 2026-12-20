@@ -68,6 +68,22 @@
               <span>{{ t$('ocmmsApp.lotoHazardousPoint.version') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="version"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.lotoHazardousPoint.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.lotoHazardousPoint.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.lotoHazardousPoint.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.lotoHazardousPoint.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('lotoPotentialHazardous.code')">
               <span>{{ t$('ocmmsApp.lotoHazardousPoint.lotoPotentialHazardous') }}</span>
               <jhi-sort-indicator
@@ -107,6 +123,10 @@
             <td>{{ lotoHazardousPoint.energyRelease }}</td>
             <td>{{ t$('ocmmsApp.LotoStatus.' + lotoHazardousPoint.status) }}</td>
             <td>{{ lotoHazardousPoint.version }}</td>
+            <td>{{ lotoHazardousPoint.createdBy }}</td>
+            <td>{{ formatDateShort(lotoHazardousPoint.createdDate) || '' }}</td>
+            <td>{{ lotoHazardousPoint.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(lotoHazardousPoint.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="lotoHazardousPoint.lotoPotentialHazardous">
                 <router-link

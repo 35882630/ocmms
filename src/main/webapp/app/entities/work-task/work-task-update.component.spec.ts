@@ -60,12 +60,6 @@ describe('Component Tests', () => {
           observationHazardousService: () => ({
             retrieve: vi.fn().mockResolvedValue({}),
           }),
-          functionalLocationService: () => ({
-            retrieve: vi.fn().mockResolvedValue({}),
-          }),
-          equipmentService: () => ({
-            retrieve: vi.fn().mockResolvedValue({}),
-          }),
           workTaskPriorityService: () => ({
             retrieve: vi.fn().mockResolvedValue({}),
           }),
@@ -73,6 +67,12 @@ describe('Component Tests', () => {
             retrieve: vi.fn().mockResolvedValue({}),
           }),
           observationStatusService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+          functionalLocationService: () => ({
+            retrieve: vi.fn().mockResolvedValue({}),
+          }),
+          equipmentService: () => ({
             retrieve: vi.fn().mockResolvedValue({}),
           }),
           workTaskCategoryService: () => ({

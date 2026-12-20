@@ -75,7 +75,11 @@ public class AlarmPriorityQueryService extends QueryService<AlarmPriority> {
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), AlarmPriority_.id),
                     buildStringSpecification(criteria.getCode(), AlarmPriority_.code),
-                    buildStringSpecification(criteria.getDescription(), AlarmPriority_.description)
+                    buildStringSpecification(criteria.getDescription(), AlarmPriority_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), AlarmPriority_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), AlarmPriority_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), AlarmPriority_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AlarmPriority_.lastModifiedDate)
                 )
             );
         }

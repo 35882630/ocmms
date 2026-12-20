@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.CurrencyRepository;
 import com.ocmms.cmms.service.dto.CurrencyDTO;
 import com.ocmms.cmms.service.mapper.CurrencyMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -42,6 +43,18 @@ class CurrencyResourceIT {
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
 
     private static final String ENTITY_API_URL = "/api/currencies";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -75,7 +88,14 @@ class CurrencyResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Currency createEntity() {
-        return new Currency().code(DEFAULT_CODE).showabled(DEFAULT_SHOWABLED).description(DEFAULT_DESCRIPTION);
+        return new Currency()
+            .code(DEFAULT_CODE)
+            .showabled(DEFAULT_SHOWABLED)
+            .description(DEFAULT_DESCRIPTION)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -85,7 +105,14 @@ class CurrencyResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Currency createUpdatedEntity() {
-        return new Currency().code(UPDATED_CODE).showabled(UPDATED_SHOWABLED).description(UPDATED_DESCRIPTION);
+        return new Currency()
+            .code(UPDATED_CODE)
+            .showabled(UPDATED_SHOWABLED)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -174,7 +201,11 @@ class CurrencyResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(currency.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].showabled").value(hasItem(DEFAULT_SHOWABLED)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -191,7 +222,11 @@ class CurrencyResourceIT {
             .andExpect(jsonPath("$.id").value(currency.getId().intValue()))
             .andExpect(jsonPath("$.code").value(DEFAULT_CODE))
             .andExpect(jsonPath("$.showabled").value(DEFAULT_SHOWABLED))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION));
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -342,6 +377,184 @@ class CurrencyResourceIT {
         defaultCurrencyFiltering("description.doesNotContain=" + UPDATED_DESCRIPTION, "description.doesNotContain=" + DEFAULT_DESCRIPTION);
     }
 
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdBy equals to
+        defaultCurrencyFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdBy in
+        defaultCurrencyFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdBy is not null
+        defaultCurrencyFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdBy contains
+        defaultCurrencyFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdBy does not contain
+        defaultCurrencyFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdDate equals to
+        defaultCurrencyFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdDate in
+        defaultCurrencyFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where createdDate is not null
+        defaultCurrencyFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedBy equals to
+        defaultCurrencyFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedBy in
+        defaultCurrencyFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedBy is not null
+        defaultCurrencyFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedBy contains
+        defaultCurrencyFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedBy does not contain
+        defaultCurrencyFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedDate equals to
+        defaultCurrencyFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedDate in
+        defaultCurrencyFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllCurrenciesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedCurrency = currencyRepository.saveAndFlush(currency);
+
+        // Get all the currencyList where lastModifiedDate is not null
+        defaultCurrencyFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultCurrencyFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultCurrencyShouldBeFound(shouldBeFound);
         defaultCurrencyShouldNotBeFound(shouldNotBeFound);
@@ -358,7 +571,11 @@ class CurrencyResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(currency.getId().intValue())))
             .andExpect(jsonPath("$.[*].code").value(hasItem(DEFAULT_CODE)))
             .andExpect(jsonPath("$.[*].showabled").value(hasItem(DEFAULT_SHOWABLED)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)));
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restCurrencyMockMvc
@@ -406,7 +623,14 @@ class CurrencyResourceIT {
         Currency updatedCurrency = currencyRepository.findById(currency.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedCurrency are not directly saved in db
         em.detach(updatedCurrency);
-        updatedCurrency.code(UPDATED_CODE).showabled(UPDATED_SHOWABLED).description(UPDATED_DESCRIPTION);
+        updatedCurrency
+            .code(UPDATED_CODE)
+            .showabled(UPDATED_SHOWABLED)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         CurrencyDTO currencyDTO = currencyMapper.toDto(updatedCurrency);
 
         restCurrencyMockMvc
@@ -496,6 +720,8 @@ class CurrencyResourceIT {
         Currency partialUpdatedCurrency = new Currency();
         partialUpdatedCurrency.setId(currency.getId());
 
+        partialUpdatedCurrency.createdBy(UPDATED_CREATED_BY).createdDate(UPDATED_CREATED_DATE).lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
+
         restCurrencyMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedCurrency.getId())
@@ -522,7 +748,14 @@ class CurrencyResourceIT {
         Currency partialUpdatedCurrency = new Currency();
         partialUpdatedCurrency.setId(currency.getId());
 
-        partialUpdatedCurrency.code(UPDATED_CODE).showabled(UPDATED_SHOWABLED).description(UPDATED_DESCRIPTION);
+        partialUpdatedCurrency
+            .code(UPDATED_CODE)
+            .showabled(UPDATED_SHOWABLED)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restCurrencyMockMvc
             .perform(

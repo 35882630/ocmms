@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { DashboardTopic, type IDashboardTopic } from '@/shared/model/dashboard-topic.model';
 import { Topic } from '@/shared/model/enumerations/topic.model';
 
@@ -30,6 +30,8 @@ export default defineComponent({
     const retrieveDashboardTopic = async dashboardTopicId => {
       try {
         const res = await dashboardTopicService().find(dashboardTopicId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         dashboardTopic.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -49,6 +51,10 @@ export default defineComponent({
       topic: {},
       enabled: {},
       cronExpression: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, dashboardTopic as any);
     v$.value.$validate();
@@ -62,6 +68,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: dashboardTopic }),
       t$,
     };
   },

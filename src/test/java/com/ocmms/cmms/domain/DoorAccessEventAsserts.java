@@ -81,7 +81,9 @@ public class DoorAccessEventAsserts {
                     .isEqualTo(expected.getReceiveTime())
             )
             .satisfies(a -> assertThat(a.getEventAlarm()).as("check eventAlarm").isEqualTo(expected.getEventAlarm()))
-            .satisfies(a -> assertThat(a.getInAndOutType()).as("check inAndOutType").isEqualTo(expected.getInAndOutType()));
+            .satisfies(a -> assertThat(a.getInAndOutType()).as("check inAndOutType").isEqualTo(expected.getInAndOutType()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

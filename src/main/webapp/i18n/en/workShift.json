@@ -25,7 +25,11 @@
       "endTime": "End Time",
       "breakMinutes": "Break Minutes",
       "crossesMidnight": "Crosses Midnight",
-      "active": "Active"
+      "active": "Active",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

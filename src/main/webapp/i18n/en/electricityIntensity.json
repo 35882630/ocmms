@@ -25,6 +25,10 @@
       "periodEnd": "Period End",
       "consumptionKwh": "Consumption Kwh",
       "productionQuantity": "Production Quantity",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "plantSection": "Plant Section",
       "uom": "Uom",
       "dashboardSubTopic": "Dashboard Sub Topic"

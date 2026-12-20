@@ -4,6 +4,7 @@ import static com.ocmms.cmms.domain.AbcIndicatorTestSamples.*;
 import static com.ocmms.cmms.domain.InstockTypeTestSamples.*;
 import static com.ocmms.cmms.domain.MaterialCategoryTestSamples.*;
 import static com.ocmms.cmms.domain.MaterialDisciplineTestSamples.*;
+import static com.ocmms.cmms.domain.MaterialInstockTestSamples.*;
 import static com.ocmms.cmms.domain.MaterialInventoryTestSamples.*;
 import static com.ocmms.cmms.domain.MaterialTypeTestSamples.*;
 import static com.ocmms.cmms.domain.OrganizationMemberTestSamples.*;
@@ -12,6 +13,8 @@ import static com.ocmms.cmms.domain.UnspscCodeTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ocmms.cmms.web.rest.TestUtil;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class MaterialInventoryTest {
@@ -124,5 +127,27 @@ class MaterialInventoryTest {
 
         materialInventory.unspscCode(null);
         assertThat(materialInventory.getUnspscCode()).isNull();
+    }
+
+    @Test
+    void materialInstockTest() {
+        MaterialInventory materialInventory = getMaterialInventoryRandomSampleGenerator();
+        MaterialInstock materialInstockBack = getMaterialInstockRandomSampleGenerator();
+
+        materialInventory.addMaterialInstock(materialInstockBack);
+        assertThat(materialInventory.getMaterialInstocks()).containsOnly(materialInstockBack);
+        assertThat(materialInstockBack.getMaterialInventory()).isEqualTo(materialInventory);
+
+        materialInventory.removeMaterialInstock(materialInstockBack);
+        assertThat(materialInventory.getMaterialInstocks()).doesNotContain(materialInstockBack);
+        assertThat(materialInstockBack.getMaterialInventory()).isNull();
+
+        materialInventory.materialInstocks(new HashSet<>(Set.of(materialInstockBack)));
+        assertThat(materialInventory.getMaterialInstocks()).containsOnly(materialInstockBack);
+        assertThat(materialInstockBack.getMaterialInventory()).isEqualTo(materialInventory);
+
+        materialInventory.setMaterialInstocks(new HashSet<>());
+        assertThat(materialInventory.getMaterialInstocks()).doesNotContain(materialInstockBack);
+        assertThat(materialInstockBack.getMaterialInventory()).isNull();
     }
 }

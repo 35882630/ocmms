@@ -80,6 +80,10 @@ class DocumentCriteriaTest {
         documentCriteria.nodeType();
         documentCriteria.sortOrder();
         documentCriteria.currentVersion();
+        documentCriteria.createdBy();
+        documentCriteria.createdDate();
+        documentCriteria.lastModifiedBy();
+        documentCriteria.lastModifiedDate();
         documentCriteria.parentId();
         documentCriteria.ownerId();
         documentCriteria.childrenId();
@@ -99,6 +103,10 @@ class DocumentCriteriaTest {
                 condition.apply(criteria.getNodeType()) &&
                 condition.apply(criteria.getSortOrder()) &&
                 condition.apply(criteria.getCurrentVersion()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getParentId()) &&
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getChildrenId()) &&
@@ -120,6 +128,10 @@ class DocumentCriteriaTest {
                 condition.apply(criteria.getNodeType(), copy.getNodeType()) &&
                 condition.apply(criteria.getSortOrder(), copy.getSortOrder()) &&
                 condition.apply(criteria.getCurrentVersion(), copy.getCurrentVersion()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getParentId(), copy.getParentId()) &&
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getChildrenId(), copy.getChildrenId()) &&

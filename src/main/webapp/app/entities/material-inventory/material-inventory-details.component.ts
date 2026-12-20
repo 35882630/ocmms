@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IMaterialInventory } from '@/shared/model/material-inventory.model';
 
 import MaterialInventoryService from './material-inventory.service';
@@ -10,6 +11,7 @@ import MaterialInventoryService from './material-inventory.service';
 export default defineComponent({
   name: 'MaterialInventoryDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const materialInventoryService = inject('materialInventoryService', () => new MaterialInventoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       materialInventory,
 
       previousState,

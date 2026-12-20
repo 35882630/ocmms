@@ -121,6 +121,30 @@
             <span>{{ solarInverterRealtimeData.dataQuality }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.solarInverterRealtimeData.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarInverterRealtimeData.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarInverterRealtimeData.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarInverterRealtimeData.createdDate">{{ formatDateLong(solarInverterRealtimeData.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarInverterRealtimeData.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarInverterRealtimeData.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarInverterRealtimeData.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarInverterRealtimeData.lastModifiedDate">{{ formatDateLong(solarInverterRealtimeData.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.solarInverterRealtimeData.inverter') }}</span>
           </dt>
           <dd>

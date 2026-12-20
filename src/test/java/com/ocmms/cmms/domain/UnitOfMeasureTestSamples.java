@@ -17,7 +17,9 @@ public class UnitOfMeasureTestSamples {
             .system("system1")
             .type("type1")
             .description("description1")
-            .measurement("measurement1");
+            .measurement("measurement1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static UnitOfMeasure getUnitOfMeasureSample2() {
@@ -28,7 +30,9 @@ public class UnitOfMeasureTestSamples {
             .system("system2")
             .type("type2")
             .description("description2")
-            .measurement("measurement2");
+            .measurement("measurement2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static UnitOfMeasure getUnitOfMeasureRandomSampleGenerator() {
@@ -39,6 +43,8 @@ public class UnitOfMeasureTestSamples {
             .system(UUID.randomUUID().toString())
             .type(UUID.randomUUID().toString())
             .description(UUID.randomUUID().toString())
-            .measurement(UUID.randomUUID().toString());
+            .measurement(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

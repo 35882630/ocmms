@@ -55,7 +55,9 @@ public class UnspscCodeAsserts {
                 assertThat(a.getEnglishDescription()).as("check englishDescription").isEqualTo(expected.getEnglishDescription())
             )
             .satisfies(a -> assertThat(a.getMemo()).as("check memo").isEqualTo(expected.getMemo()))
-            .satisfies(a -> assertThat(a.getRoot()).as("check root").isEqualTo(expected.getRoot()));
+            .satisfies(a -> assertThat(a.getRoot()).as("check root").isEqualTo(expected.getRoot()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

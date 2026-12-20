@@ -46,6 +46,7 @@ public class ProjectResourceAllocationServiceImpl implements ProjectResourceAllo
     public ProjectResourceAllocationDTO update(ProjectResourceAllocationDTO projectResourceAllocationDTO) {
         LOG.debug("Request to update ProjectResourceAllocation : {}", projectResourceAllocationDTO);
         ProjectResourceAllocation projectResourceAllocation = projectResourceAllocationMapper.toEntity(projectResourceAllocationDTO);
+        projectResourceAllocation.setIsPersisted();
         projectResourceAllocation = projectResourceAllocationRepository.save(projectResourceAllocation);
         return projectResourceAllocationMapper.toDto(projectResourceAllocation);
     }

@@ -85,6 +85,10 @@ public class PlantSectionQueryService extends QueryService<PlantSection> {
                     buildStringSpecification(criteria.getCode(), PlantSection_.code),
                     buildStringSpecification(criteria.getSectionPhoneNumber(), PlantSection_.sectionPhoneNumber),
                     buildStringSpecification(criteria.getMemo(), PlantSection_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), PlantSection_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), PlantSection_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), PlantSection_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), PlantSection_.lastModifiedDate),
                     buildSpecification(criteria.getOrganizationId(), root ->
                         root.join(PlantSection_.organization, JoinType.LEFT).get(Organization_.id)
                     )

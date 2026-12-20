@@ -43,6 +43,8 @@ export default defineComponent({
       try {
         const res = await workHourSummaryService().find(workHourSummaryId);
         res.calculatedAt = new Date(res.calculatedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workHourSummary.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -91,6 +93,10 @@ export default defineComponent({
       calculatedAt: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       member: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

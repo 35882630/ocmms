@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import axios from 'axios';
+import dayjs from 'dayjs';
 
+import { DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { RegulatoryType } from '@/shared/model/regulatory-type.model';
 
 import RegulatoryTypeService from './regulatory-type.service';
@@ -27,15 +29,21 @@ describe('Service Tests', () => {
   describe('RegulatoryType Service', () => {
     let service: RegulatoryTypeService;
     let elemDefault;
+    let currentDate: Date;
 
     beforeEach(() => {
       service = new RegulatoryTypeService();
-      elemDefault = new RegulatoryType(123, 'AAAAAAA', 'AAAAAAA', false, 'AAAAAAA');
+      currentDate = new Date();
+      elemDefault = new RegulatoryType(123, 'AAAAAAA', 'AAAAAAA', false, 'AAAAAAA', 'AAAAAAA', currentDate, 'AAAAAAA', currentDate);
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { ...elemDefault };
+        const returnedFromService = {
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -54,8 +62,13 @@ describe('Service Tests', () => {
       });
 
       it('should create a RegulatoryType', async () => {
-        const returnedFromService = { id: 123, ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -75,9 +88,19 @@ describe('Service Tests', () => {
       });
 
       it('should update a RegulatoryType', async () => {
-        const returnedFromService = { code: 'BBBBBB', description: 'BBBBBB', root: true, memo: 'BBBBBB', ...elemDefault };
+        const returnedFromService = {
+          code: 'BBBBBB',
+          description: 'BBBBBB',
+          root: true,
+          memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -97,10 +120,16 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a RegulatoryType', async () => {
-        const patchObject = { code: 'BBBBBB', description: 'BBBBBB', root: true, ...new RegulatoryType() };
+        const patchObject = {
+          code: 'BBBBBB',
+          description: 'BBBBBB',
+          root: true,
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...new RegulatoryType(),
+        };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -120,8 +149,18 @@ describe('Service Tests', () => {
       });
 
       it('should return a list of RegulatoryType', async () => {
-        const returnedFromService = { code: 'BBBBBB', description: 'BBBBBB', root: true, memo: 'BBBBBB', ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          code: 'BBBBBB',
+          description: 'BBBBBB',
+          root: true,
+          memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

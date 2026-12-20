@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IOnSiteHeadCount } from '@/shared/model/on-site-head-count.model';
 
 import OnSiteHeadCountService from './on-site-head-count.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'OnSiteHeadCount',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const onSiteHeadCountService = inject('onSiteHeadCountService', () => new OnSiteHeadCountService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveOnSiteHeadCounts,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

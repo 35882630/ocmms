@@ -91,12 +91,36 @@
             <span>{{ equipment.disposedDate }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.equipment.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipment.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipment.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipment.createdDate">{{ formatDateLong(equipment.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipment.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ equipment.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipment.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="equipment.lastModifiedDate">{{ formatDateLong(equipment.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.equipment.manufacturer') }}</span>
           </dt>
           <dd>
             <div v-if="equipment.manufacturer">
               <router-link :to="{ name: 'OrganizationView', params: { organizationId: equipment.manufacturer.id } }">{{
-                equipment.manufacturer.description
+                equipment.manufacturer.orgName
               }}</router-link>
             </div>
           </dd>
@@ -220,6 +244,15 @@
                 equipment.materialInventory.code
               }}</router-link>
             </div>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.equipment.workTask') }}</span>
+          </dt>
+          <dd>
+            <span v-for="(workTask, i) in equipment.workTasks" :key="workTask.id"
+              >{{ i > 0 ? ', ' : '' }}
+              <router-link :to="{ name: 'WorkTaskView', params: { workTaskId: workTask.id } }">{{ workTask.id }}</router-link>
+            </span>
           </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">

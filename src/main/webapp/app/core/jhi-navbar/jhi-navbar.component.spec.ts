@@ -1,33 +1,74 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { computed } from 'vue';
-import { type Router } from 'vue-router';
+import { computed, ref } from 'vue';
+import { routerKey } from 'vue-router';
 
 import { createTestingPinia } from '@pinia/testing';
-import { shallowMount } from '@vue/test-utils';
+import { flushPromises, shallowMount } from '@vue/test-utils';
 
 import { useLoginModal } from '@/account/login-modal';
-import { createRouter } from '@/router';
 import { useStore } from '@/store';
 
 import JhiNavbar from './jhi-navbar.vue';
+import type { EntityMenuConfiguration } from './entity-menu-data';
 
 type JhiNavbarComponentType = InstanceType<typeof JhiNavbar>;
 
 const pinia = createTestingPinia({ stubActions: false });
 const store = useStore();
+const createTestRouter = () => {
+  const currentRoute = ref({ path: '/' });
+  return {
+    currentRoute,
+    push: vi.fn(async (path: string) => {
+      currentRoute.value = { path };
+    }),
+  };
+};
 
 describe('JhiNavbar', () => {
   let jhiNavbar: JhiNavbarComponentType;
   let login: ReturnType<typeof useLoginModal>;
   const accountService = { hasAnyAuthorityAndCheckAuth: vi.fn().mockImplementation(() => Promise.resolve(true)) };
+  const menuConfiguration: EntityMenuConfiguration = {
+    groups: [{ id: 1, code: 'assets', labelKey: 'groups.assets', authorities: '', displayOrder: 0, active: true }],
+    subgroups: [
+      {
+        id: 1,
+        code: 'records',
+        groupId: 1,
+        groupCode: 'assets',
+        labelKey: 'subgroups.records',
+        authorities: '',
+        displayOrder: 0,
+        active: true,
+      },
+    ],
+    entries: [
+      {
+        id: 1,
+        path: '/asset-status',
+        labelKey: 'entities.assetStatus',
+        subgroupId: 1,
+        subgroupCode: 'records',
+        groupCode: 'assets',
+        authorities: 'ROLE_USER',
+        displayOrder: 0,
+        newWindow: false,
+        active: true,
+      },
+    ],
+  };
+  const entityMenuService = { getVisibleConfiguration: vi.fn().mockResolvedValue(menuConfiguration) };
+  const alertService = { showError: vi.fn(), showHttpError: vi.fn() };
   const changeLanguage = vi.fn();
-  let router: Router;
+  let router: ReturnType<typeof createTestRouter>;
 
   beforeEach(() => {
-    router = createRouter();
+    store.logout();
+    router = createTestRouter();
     const wrapper = shallowMount(JhiNavbar, {
       global: {
-        plugins: [pinia, router],
+        plugins: [pinia],
         stubs: {
           'font-awesome-icon': true,
           'b-navbar': true,
@@ -40,9 +81,12 @@ describe('JhiNavbar', () => {
           'b-navbar-brand': true,
         },
         provide: {
+          [routerKey]: router,
           currentLanguage: computed(() => 'foo'),
           changeLanguage,
           accountService,
+          entityMenuService,
+          alertService,
         },
       },
     });
@@ -52,8 +96,21 @@ describe('JhiNavbar', () => {
 
   it('should not have user data set', () => {
     expect(jhiNavbar.authenticated).toBeFalsy();
+    expect(jhiNavbar.visibleEntityMenuEntries).toHaveLength(0);
     expect(jhiNavbar.openAPIEnabled).toBeFalsy();
     expect(jhiNavbar.inProduction).toBeFalsy();
+  });
+
+  it('should filter data directory entries by account authorities', async () => {
+    store.setAuthentication({ login: 'test', authorities: ['ROLE_USER'] });
+    await flushPromises();
+
+    expect(jhiNavbar.visibleEntityMenuEntries.map(entry => entry.path)).toContain('/asset-status');
+
+    store.setAuthentication({ login: 'test', authorities: ['ROLE_ADMIN'] });
+    await flushPromises();
+
+    expect(jhiNavbar.visibleEntityMenuEntries.map(entry => entry.path)).not.toContain('/asset-status');
   });
 
   it('should have user data set after authentication', () => {

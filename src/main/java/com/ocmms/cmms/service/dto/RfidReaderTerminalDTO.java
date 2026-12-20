@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.RfidProtocol;
 import com.ocmms.cmms.domain.enumeration.RfidTerminalType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
@@ -49,6 +50,14 @@ public class RfidReaderTerminalDTO implements Serializable {
     private Boolean enabled;
 
     private ZonedDateTime lastHeartbeatAt;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private WarehouseDTO warehouse;
 
@@ -182,6 +191,38 @@ public class RfidReaderTerminalDTO implements Serializable {
         this.lastHeartbeatAt = lastHeartbeatAt;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public WarehouseDTO getWarehouse() {
         return warehouse;
     }
@@ -239,6 +280,10 @@ public class RfidReaderTerminalDTO implements Serializable {
             ", firmwareVersion='" + getFirmwareVersion() + "'" +
             ", enabled='" + getEnabled() + "'" +
             ", lastHeartbeatAt='" + getLastHeartbeatAt() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", warehouse=" + getWarehouse() +
             ", functionalLocation=" + getFunctionalLocation() +
             "}";

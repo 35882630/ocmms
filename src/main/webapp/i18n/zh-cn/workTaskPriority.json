@@ -21,7 +21,11 @@
       "priority": "Priority",
       "schedule": "Schedule",
       "complete": "Complete",
-      "description": "Description"
+      "description": "Description",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

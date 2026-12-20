@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ICurrency } from '@/shared/model/currency.model';
 
 import CurrencyService from './currency.service';
@@ -10,6 +11,7 @@ import CurrencyService from './currency.service';
 export default defineComponent({
   name: 'CurrencyDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const currencyService = inject('currencyService', () => new CurrencyService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       currency,
 
       previousState,

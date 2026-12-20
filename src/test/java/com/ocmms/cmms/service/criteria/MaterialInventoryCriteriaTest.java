@@ -72,11 +72,7 @@ class MaterialInventoryCriteriaTest {
 
     private static void setAllFilters(MaterialInventoryCriteria materialInventoryCriteria) {
         materialInventoryCriteria.id();
-        materialInventoryCriteria.totalInstocked();
-        materialInventoryCriteria.currentStock();
         materialInventoryCriteria.availableStock();
-        materialInventoryCriteria.minStock();
-        materialInventoryCriteria.maxStock();
         materialInventoryCriteria.reorderStock();
         materialInventoryCriteria.shelfLifeDay();
         materialInventoryCriteria.useLife();
@@ -87,11 +83,12 @@ class MaterialInventoryCriteriaTest {
         materialInventoryCriteria.longDescription();
         materialInventoryCriteria.hazardousMaterial();
         materialInventoryCriteria.instockRequirement();
-        materialInventoryCriteria.totalOutstocked();
-        materialInventoryCriteria.avgUnitPrice();
         materialInventoryCriteria.safetyStock();
-        materialInventoryCriteria.onOrderQuantity();
-        materialInventoryCriteria.toOrderQuantity();
+        materialInventoryCriteria.materialStatus();
+        materialInventoryCriteria.createdBy();
+        materialInventoryCriteria.createdDate();
+        materialInventoryCriteria.lastModifiedBy();
+        materialInventoryCriteria.lastModifiedDate();
         materialInventoryCriteria.ownerId();
         materialInventoryCriteria.abcIndicatorId();
         materialInventoryCriteria.unitOfMeasureId();
@@ -100,6 +97,7 @@ class MaterialInventoryCriteriaTest {
         materialInventoryCriteria.materialCategoryId();
         materialInventoryCriteria.instockTypeId();
         materialInventoryCriteria.unspscCodeId();
+        materialInventoryCriteria.materialInstockId();
         materialInventoryCriteria.distinct();
     }
 
@@ -107,11 +105,7 @@ class MaterialInventoryCriteriaTest {
         return new Condition<>(
             criteria ->
                 condition.apply(criteria.getId()) &&
-                condition.apply(criteria.getTotalInstocked()) &&
-                condition.apply(criteria.getCurrentStock()) &&
                 condition.apply(criteria.getAvailableStock()) &&
-                condition.apply(criteria.getMinStock()) &&
-                condition.apply(criteria.getMaxStock()) &&
                 condition.apply(criteria.getReorderStock()) &&
                 condition.apply(criteria.getShelfLifeDay()) &&
                 condition.apply(criteria.getUseLife()) &&
@@ -122,11 +116,12 @@ class MaterialInventoryCriteriaTest {
                 condition.apply(criteria.getLongDescription()) &&
                 condition.apply(criteria.getHazardousMaterial()) &&
                 condition.apply(criteria.getInstockRequirement()) &&
-                condition.apply(criteria.getTotalOutstocked()) &&
-                condition.apply(criteria.getAvgUnitPrice()) &&
                 condition.apply(criteria.getSafetyStock()) &&
-                condition.apply(criteria.getOnOrderQuantity()) &&
-                condition.apply(criteria.getToOrderQuantity()) &&
+                condition.apply(criteria.getMaterialStatus()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getOwnerId()) &&
                 condition.apply(criteria.getAbcIndicatorId()) &&
                 condition.apply(criteria.getUnitOfMeasureId()) &&
@@ -135,6 +130,7 @@ class MaterialInventoryCriteriaTest {
                 condition.apply(criteria.getMaterialCategoryId()) &&
                 condition.apply(criteria.getInstockTypeId()) &&
                 condition.apply(criteria.getUnspscCodeId()) &&
+                condition.apply(criteria.getMaterialInstockId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -147,11 +143,7 @@ class MaterialInventoryCriteriaTest {
         return new Condition<>(
             criteria ->
                 condition.apply(criteria.getId(), copy.getId()) &&
-                condition.apply(criteria.getTotalInstocked(), copy.getTotalInstocked()) &&
-                condition.apply(criteria.getCurrentStock(), copy.getCurrentStock()) &&
                 condition.apply(criteria.getAvailableStock(), copy.getAvailableStock()) &&
-                condition.apply(criteria.getMinStock(), copy.getMinStock()) &&
-                condition.apply(criteria.getMaxStock(), copy.getMaxStock()) &&
                 condition.apply(criteria.getReorderStock(), copy.getReorderStock()) &&
                 condition.apply(criteria.getShelfLifeDay(), copy.getShelfLifeDay()) &&
                 condition.apply(criteria.getUseLife(), copy.getUseLife()) &&
@@ -162,11 +154,12 @@ class MaterialInventoryCriteriaTest {
                 condition.apply(criteria.getLongDescription(), copy.getLongDescription()) &&
                 condition.apply(criteria.getHazardousMaterial(), copy.getHazardousMaterial()) &&
                 condition.apply(criteria.getInstockRequirement(), copy.getInstockRequirement()) &&
-                condition.apply(criteria.getTotalOutstocked(), copy.getTotalOutstocked()) &&
-                condition.apply(criteria.getAvgUnitPrice(), copy.getAvgUnitPrice()) &&
                 condition.apply(criteria.getSafetyStock(), copy.getSafetyStock()) &&
-                condition.apply(criteria.getOnOrderQuantity(), copy.getOnOrderQuantity()) &&
-                condition.apply(criteria.getToOrderQuantity(), copy.getToOrderQuantity()) &&
+                condition.apply(criteria.getMaterialStatus(), copy.getMaterialStatus()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getOwnerId(), copy.getOwnerId()) &&
                 condition.apply(criteria.getAbcIndicatorId(), copy.getAbcIndicatorId()) &&
                 condition.apply(criteria.getUnitOfMeasureId(), copy.getUnitOfMeasureId()) &&
@@ -175,6 +168,7 @@ class MaterialInventoryCriteriaTest {
                 condition.apply(criteria.getMaterialCategoryId(), copy.getMaterialCategoryId()) &&
                 condition.apply(criteria.getInstockTypeId(), copy.getInstockTypeId()) &&
                 condition.apply(criteria.getUnspscCodeId(), copy.getUnspscCodeId()) &&
+                condition.apply(criteria.getMaterialInstockId(), copy.getMaterialInstockId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

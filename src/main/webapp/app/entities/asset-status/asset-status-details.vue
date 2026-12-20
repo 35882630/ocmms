@@ -18,6 +18,30 @@
           <dd>
             <span>{{ assetStatus.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.assetStatus.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ assetStatus.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.assetStatus.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="assetStatus.createdDate">{{ formatDateLong(assetStatus.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.assetStatus.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ assetStatus.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.assetStatus.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="assetStatus.lastModifiedDate">{{ formatDateLong(assetStatus.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

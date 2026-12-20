@@ -7,11 +7,11 @@
   "dto": "mapstruct",
   "fields": [
     {
-      "fieldName": "department",
+      "fieldName": "personId",
       "fieldType": "String"
     },
     {
-      "fieldName": "personnelId",
+      "fieldName": "department",
       "fieldType": "String"
     },
     {
@@ -37,7 +37,23 @@
     {
       "fieldName": "memberType",
       "fieldType": "MemberType",
-      "fieldValues": "CONTRACTOR,FTE,OUTSOURCED,SUPPLIER"
+      "fieldValues": "CUSTOMER,EMPLOYEE,CONTRACTOR,SUPPLIER"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
@@ -53,7 +69,7 @@
       "relationshipWithBuiltInEntity": true
     },
     {
-      "otherEntityField": "description",
+      "otherEntityField": "orgName",
       "otherEntityName": "organization",
       "relationshipName": "organization",
       "relationshipSide": "left",

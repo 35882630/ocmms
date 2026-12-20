@@ -72,14 +72,18 @@ class OrganizationMemberCriteriaTest {
 
     private static void setAllFilters(OrganizationMemberCriteria organizationMemberCriteria) {
         organizationMemberCriteria.id();
+        organizationMemberCriteria.personId();
         organizationMemberCriteria.department();
-        organizationMemberCriteria.personnelId();
         organizationMemberCriteria.fullName();
         organizationMemberCriteria.phone();
         organizationMemberCriteria.enrollmentDate();
         organizationMemberCriteria.resignationDate();
         organizationMemberCriteria.memo();
         organizationMemberCriteria.memberType();
+        organizationMemberCriteria.createdBy();
+        organizationMemberCriteria.createdDate();
+        organizationMemberCriteria.lastModifiedBy();
+        organizationMemberCriteria.lastModifiedDate();
         organizationMemberCriteria.userId();
         organizationMemberCriteria.organizationId();
         organizationMemberCriteria.distinct();
@@ -89,14 +93,18 @@ class OrganizationMemberCriteriaTest {
         return new Condition<>(
             criteria ->
                 condition.apply(criteria.getId()) &&
+                condition.apply(criteria.getPersonId()) &&
                 condition.apply(criteria.getDepartment()) &&
-                condition.apply(criteria.getPersonnelId()) &&
                 condition.apply(criteria.getFullName()) &&
                 condition.apply(criteria.getPhone()) &&
                 condition.apply(criteria.getEnrollmentDate()) &&
                 condition.apply(criteria.getResignationDate()) &&
                 condition.apply(criteria.getMemo()) &&
                 condition.apply(criteria.getMemberType()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getUserId()) &&
                 condition.apply(criteria.getOrganizationId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -111,14 +119,18 @@ class OrganizationMemberCriteriaTest {
         return new Condition<>(
             criteria ->
                 condition.apply(criteria.getId(), copy.getId()) &&
+                condition.apply(criteria.getPersonId(), copy.getPersonId()) &&
                 condition.apply(criteria.getDepartment(), copy.getDepartment()) &&
-                condition.apply(criteria.getPersonnelId(), copy.getPersonnelId()) &&
                 condition.apply(criteria.getFullName(), copy.getFullName()) &&
                 condition.apply(criteria.getPhone(), copy.getPhone()) &&
                 condition.apply(criteria.getEnrollmentDate(), copy.getEnrollmentDate()) &&
                 condition.apply(criteria.getResignationDate(), copy.getResignationDate()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
                 condition.apply(criteria.getMemberType(), copy.getMemberType()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getUserId(), copy.getUserId()) &&
                 condition.apply(criteria.getOrganizationId(), copy.getOrganizationId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

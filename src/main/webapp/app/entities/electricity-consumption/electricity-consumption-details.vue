@@ -67,6 +67,30 @@
             <span>{{ t$('ocmmsApp.ConsumptionRecordQuality.' + electricityConsumption.recordQuality) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.electricityConsumption.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ electricityConsumption.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricityConsumption.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="electricityConsumption.createdDate">{{ formatDateLong(electricityConsumption.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricityConsumption.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ electricityConsumption.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.electricityConsumption.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="electricityConsumption.lastModifiedDate">{{ formatDateLong(electricityConsumption.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.electricityConsumption.meter') }}</span>
           </dt>
           <dd>

@@ -14,9 +14,12 @@ import static com.ocmms.cmms.domain.PlantSectionTestSamples.*;
 import static com.ocmms.cmms.domain.ProcurementInformationTestSamples.*;
 import static com.ocmms.cmms.domain.RegulatoryTypeTestSamples.*;
 import static com.ocmms.cmms.domain.UnitOfMeasureTestSamples.*;
+import static com.ocmms.cmms.domain.WorkTaskTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ocmms.cmms.web.rest.TestUtil;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class EquipmentTest {
@@ -189,5 +192,27 @@ class EquipmentTest {
 
         equipment.materialInventory(null);
         assertThat(equipment.getMaterialInventory()).isNull();
+    }
+
+    @Test
+    void workTaskTest() {
+        Equipment equipment = getEquipmentRandomSampleGenerator();
+        WorkTask workTaskBack = getWorkTaskRandomSampleGenerator();
+
+        equipment.addWorkTask(workTaskBack);
+        assertThat(equipment.getWorkTasks()).containsOnly(workTaskBack);
+        assertThat(workTaskBack.getEquipments()).containsOnly(equipment);
+
+        equipment.removeWorkTask(workTaskBack);
+        assertThat(equipment.getWorkTasks()).doesNotContain(workTaskBack);
+        assertThat(workTaskBack.getEquipments()).doesNotContain(equipment);
+
+        equipment.workTasks(new HashSet<>(Set.of(workTaskBack)));
+        assertThat(equipment.getWorkTasks()).containsOnly(workTaskBack);
+        assertThat(workTaskBack.getEquipments()).containsOnly(equipment);
+
+        equipment.setWorkTasks(new HashSet<>());
+        assertThat(equipment.getWorkTasks()).doesNotContain(workTaskBack);
+        assertThat(workTaskBack.getEquipments()).doesNotContain(equipment);
     }
 }

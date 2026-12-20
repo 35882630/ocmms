@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import axios from 'axios';
+import dayjs from 'dayjs';
 
+import { DATE_TIME_FORMAT } from '@/shared/composables/date-format';
 import { Organization } from '@/shared/model/organization.model';
 
 import OrganizationService from './organization.service';
@@ -27,15 +29,37 @@ describe('Service Tests', () => {
   describe('Organization Service', () => {
     let service: OrganizationService;
     let elemDefault;
+    let currentDate: Date;
 
     beforeEach(() => {
       service = new OrganizationService();
-      elemDefault = new Organization(123, 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', false);
+      currentDate = new Date();
+      elemDefault = new Organization(
+        123,
+        'AAAAAAA',
+        'AAAAAAA',
+        'AAAAAAA',
+        'AAAAAAA',
+        'AAAAAAA',
+        false,
+        false,
+        'COMPANY',
+        'SUPPLIER',
+        false,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
+      );
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { ...elemDefault };
+        const returnedFromService = {
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -54,8 +78,13 @@ describe('Service Tests', () => {
       });
 
       it('should create a Organization', async () => {
-        const returnedFromService = { id: 123, ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -77,15 +106,23 @@ describe('Service Tests', () => {
       it('should update a Organization', async () => {
         const returnedFromService = {
           code: 'BBBBBB',
-          description: 'BBBBBB',
+          orgName: 'BBBBBB',
           address: 'BBBBBB',
           phone: 'BBBBBB',
           mail: 'BBBBBB',
+          isSubOrg: true,
           disabled: true,
+          organizationLevel: 'BBBBBB',
+          organizationType: 'BBBBBB',
+          root: true,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -105,10 +142,21 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a Organization', async () => {
-        const patchObject = { code: 'BBBBBB', phone: 'BBBBBB', mail: 'BBBBBB', ...new Organization() };
+        const patchObject = {
+          code: 'BBBBBB',
+          phone: 'BBBBBB',
+          mail: 'BBBBBB',
+          disabled: true,
+          organizationLevel: 'BBBBBB',
+          organizationType: 'BBBBBB',
+          root: true,
+          createdBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...new Organization(),
+        };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -130,14 +178,22 @@ describe('Service Tests', () => {
       it('should return a list of Organization', async () => {
         const returnedFromService = {
           code: 'BBBBBB',
-          description: 'BBBBBB',
+          orgName: 'BBBBBB',
           address: 'BBBBBB',
           phone: 'BBBBBB',
           mail: 'BBBBBB',
+          isSubOrg: true,
           disabled: true,
+          organizationLevel: 'BBBBBB',
+          organizationType: 'BBBBBB',
+          root: true,
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { ...returnedFromService };
+        const expected = { createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

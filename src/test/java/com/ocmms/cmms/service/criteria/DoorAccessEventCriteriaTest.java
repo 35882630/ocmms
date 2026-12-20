@@ -92,6 +92,10 @@ class DoorAccessEventCriteriaTest {
         doorAccessEventCriteria.receiveTime();
         doorAccessEventCriteria.eventAlarm();
         doorAccessEventCriteria.inAndOutType();
+        doorAccessEventCriteria.createdBy();
+        doorAccessEventCriteria.createdDate();
+        doorAccessEventCriteria.lastModifiedBy();
+        doorAccessEventCriteria.lastModifiedDate();
         doorAccessEventCriteria.distinct();
     }
 
@@ -119,6 +123,10 @@ class DoorAccessEventCriteriaTest {
                 condition.apply(criteria.getReceiveTime()) &&
                 condition.apply(criteria.getEventAlarm()) &&
                 condition.apply(criteria.getInAndOutType()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -151,6 +159,10 @@ class DoorAccessEventCriteriaTest {
                 condition.apply(criteria.getReceiveTime(), copy.getReceiveTime()) &&
                 condition.apply(criteria.getEventAlarm(), copy.getEventAlarm()) &&
                 condition.apply(criteria.getInAndOutType(), copy.getInAndOutType()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

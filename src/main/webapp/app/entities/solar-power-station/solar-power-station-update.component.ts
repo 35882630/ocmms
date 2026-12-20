@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { SolarStationStatus } from '@/shared/model/enumerations/solar-station-status.model';
 import { type ISolarPowerStation, SolarPowerStation } from '@/shared/model/solar-power-station.model';
 
@@ -30,6 +30,8 @@ export default defineComponent({
     const retrieveSolarPowerStation = async solarPowerStationId => {
       try {
         const res = await solarPowerStationService().find(solarPowerStationId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         solarPowerStation.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -63,6 +65,10 @@ export default defineComponent({
       status: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, solarPowerStation as any);
     v$.value.$validate();
@@ -76,6 +82,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: solarPowerStation }),
       t$,
     };
   },

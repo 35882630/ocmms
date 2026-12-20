@@ -62,7 +62,9 @@ public class WorkShiftAsserts {
             )
             .satisfies(a -> assertThat(a.getBreakMinutes()).as("check breakMinutes").isEqualTo(expected.getBreakMinutes()))
             .satisfies(a -> assertThat(a.getCrossesMidnight()).as("check crossesMidnight").isEqualTo(expected.getCrossesMidnight()))
-            .satisfies(a -> assertThat(a.getActive()).as("check active").isEqualTo(expected.getActive()));
+            .satisfies(a -> assertThat(a.getActive()).as("check active").isEqualTo(expected.getActive()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

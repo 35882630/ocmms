@@ -91,6 +91,30 @@
             <span>{{ t$('ocmmsApp.ObservationStatus.' + observationHazardous.status) }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.observationHazardous.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ observationHazardous.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationHazardous.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="observationHazardous.createdDate">{{ formatDateLong(observationHazardous.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationHazardous.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ observationHazardous.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.observationHazardous.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="observationHazardous.lastModifiedDate">{{ formatDateLong(observationHazardous.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.observationHazardous.submitter') }}</span>
           </dt>
           <dd>

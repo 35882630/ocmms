@@ -85,6 +85,18 @@ class WaterConsumptionResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/water-consumptions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -131,7 +143,11 @@ class WaterConsumptionResourceIT {
             .currentReading(DEFAULT_CURRENT_READING)
             .consumptionM3(DEFAULT_CONSUMPTION_M_3)
             .recordQuality(DEFAULT_RECORD_QUALITY)
-            .memo(DEFAULT_MEMO);
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         UtilityMeter utilityMeter;
         if (TestUtil.findAll(em, UtilityMeter.class).isEmpty()) {
@@ -170,7 +186,11 @@ class WaterConsumptionResourceIT {
             .currentReading(UPDATED_CURRENT_READING)
             .consumptionM3(UPDATED_CONSUMPTION_M_3)
             .recordQuality(UPDATED_RECORD_QUALITY)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         UtilityMeter utilityMeter;
         if (TestUtil.findAll(em, UtilityMeter.class).isEmpty()) {
@@ -353,7 +373,11 @@ class WaterConsumptionResourceIT {
             .andExpect(jsonPath("$.[*].currentReading").value(hasItem(sameNumber(DEFAULT_CURRENT_READING))))
             .andExpect(jsonPath("$.[*].consumptionM3").value(hasItem(sameNumber(DEFAULT_CONSUMPTION_M_3))))
             .andExpect(jsonPath("$.[*].recordQuality").value(hasItem(DEFAULT_RECORD_QUALITY.toString())))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -392,7 +416,11 @@ class WaterConsumptionResourceIT {
             .andExpect(jsonPath("$.currentReading").value(sameNumber(DEFAULT_CURRENT_READING)))
             .andExpect(jsonPath("$.consumptionM3").value(sameNumber(DEFAULT_CONSUMPTION_M_3)))
             .andExpect(jsonPath("$.recordQuality").value(DEFAULT_RECORD_QUALITY.toString()))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1011,6 +1039,193 @@ class WaterConsumptionResourceIT {
 
     @Test
     @Transactional
+    void getAllWaterConsumptionsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdBy equals to
+        defaultWaterConsumptionFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdBy in
+        defaultWaterConsumptionFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdBy is not null
+        defaultWaterConsumptionFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdBy contains
+        defaultWaterConsumptionFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdBy does not contain
+        defaultWaterConsumptionFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdDate equals to
+        defaultWaterConsumptionFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdDate in
+        defaultWaterConsumptionFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where createdDate is not null
+        defaultWaterConsumptionFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedBy equals to
+        defaultWaterConsumptionFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedBy in
+        defaultWaterConsumptionFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedBy is not null
+        defaultWaterConsumptionFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedBy contains
+        defaultWaterConsumptionFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedBy does not contain
+        defaultWaterConsumptionFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedDate equals to
+        defaultWaterConsumptionFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedDate in
+        defaultWaterConsumptionFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllWaterConsumptionsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedWaterConsumption = waterConsumptionRepository.saveAndFlush(waterConsumption);
+
+        // Get all the waterConsumptionList where lastModifiedDate is not null
+        defaultWaterConsumptionFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllWaterConsumptionsByMeterIsEqualToSomething() throws Exception {
         UtilityMeter meter;
         if (TestUtil.findAll(em, UtilityMeter.class).isEmpty()) {
@@ -1074,7 +1289,11 @@ class WaterConsumptionResourceIT {
             .andExpect(jsonPath("$.[*].currentReading").value(hasItem(sameNumber(DEFAULT_CURRENT_READING))))
             .andExpect(jsonPath("$.[*].consumptionM3").value(hasItem(sameNumber(DEFAULT_CONSUMPTION_M_3))))
             .andExpect(jsonPath("$.[*].recordQuality").value(hasItem(DEFAULT_RECORD_QUALITY.toString())))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restWaterConsumptionMockMvc
@@ -1130,7 +1349,11 @@ class WaterConsumptionResourceIT {
             .currentReading(UPDATED_CURRENT_READING)
             .consumptionM3(UPDATED_CONSUMPTION_M_3)
             .recordQuality(UPDATED_RECORD_QUALITY)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         WaterConsumptionDTO waterConsumptionDTO = waterConsumptionMapper.toDto(updatedWaterConsumption);
 
         restWaterConsumptionMockMvc
@@ -1265,7 +1488,11 @@ class WaterConsumptionResourceIT {
             .currentReading(UPDATED_CURRENT_READING)
             .consumptionM3(UPDATED_CONSUMPTION_M_3)
             .recordQuality(UPDATED_RECORD_QUALITY)
-            .memo(UPDATED_MEMO);
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restWaterConsumptionMockMvc
             .perform(

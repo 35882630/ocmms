@@ -50,6 +50,18 @@
               <span>{{ t$('ocmmsApp.maintenanceStandardItem.estimatedDurationHours') }}</span>
             </th>
             <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceStandardItem.createdBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceStandardItem.createdDate') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceStandardItem.lastModifiedBy') }}</span>
+            </th>
+            <th scope="col">
+              <span>{{ t$('ocmmsApp.maintenanceStandardItem.lastModifiedDate') }}</span>
+            </th>
+            <th scope="col">
               <span>{{ t$('ocmmsApp.maintenanceStandardItem.standard') }}</span>
             </th>
             <th scope="col"></th>
@@ -69,6 +81,10 @@
             <td>{{ maintenanceStandardItem.acceptanceCriteria }}</td>
             <td>{{ maintenanceStandardItem.mandatory }}</td>
             <td>{{ maintenanceStandardItem.estimatedDurationHours }}</td>
+            <td>{{ maintenanceStandardItem.createdBy }}</td>
+            <td>{{ formatDateShort(maintenanceStandardItem.createdDate) || '' }}</td>
+            <td>{{ maintenanceStandardItem.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(maintenanceStandardItem.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="maintenanceStandardItem.standard">
                 <router-link

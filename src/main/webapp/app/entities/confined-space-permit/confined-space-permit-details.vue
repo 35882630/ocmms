@@ -55,6 +55,30 @@
             <span>{{ confinedSpacePermit.isolationVerified }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.confinedSpacePermit.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ confinedSpacePermit.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.confinedSpacePermit.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="confinedSpacePermit.createdDate">{{ formatDateLong(confinedSpacePermit.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.confinedSpacePermit.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ confinedSpacePermit.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.confinedSpacePermit.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="confinedSpacePermit.lastModifiedDate">{{ formatDateLong(confinedSpacePermit.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.confinedSpacePermit.workPermit') }}</span>
           </dt>
           <dd>

@@ -5,6 +5,7 @@ import com.ocmms.cmms.domain.enumeration.ProjectResourceType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Objects;
 
@@ -45,6 +46,14 @@ public class ProjectResourceAllocationDTO implements Serializable {
 
     @NotNull
     private ProjectResourceStatus status;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private ProjectDTO project;
@@ -169,6 +178,38 @@ public class ProjectResourceAllocationDTO implements Serializable {
         this.status = status;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public ProjectDTO getProject() {
         return project;
     }
@@ -248,6 +289,10 @@ public class ProjectResourceAllocationDTO implements Serializable {
             ", assignedFrom='" + getAssignedFrom() + "'" +
             ", assignedTo='" + getAssignedTo() + "'" +
             ", status='" + getStatus() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", project=" + getProject() +
             ", projectTask=" + getProjectTask() +
             ", member=" + getMember() +

@@ -25,6 +25,30 @@
             <span>{{ customerVoice.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.customerVoice.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ customerVoice.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.customerVoice.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="customerVoice.createdDate">{{ formatDateLong(customerVoice.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.customerVoice.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ customerVoice.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.customerVoice.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="customerVoice.lastModifiedDate">{{ formatDateLong(customerVoice.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.customerVoice.uom') }}</span>
           </dt>
           <dd>

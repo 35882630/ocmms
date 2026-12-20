@@ -43,6 +43,8 @@ export default defineComponent({
       try {
         const res = await documentVersionService().find(documentVersionId);
         res.createdAt = new Date(res.createdAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         documentVersion.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -100,6 +102,10 @@ export default defineComponent({
       createdAt: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       document: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

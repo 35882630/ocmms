@@ -24,6 +24,7 @@ import com.ocmms.cmms.service.dto.ProjectTaskDTO;
 import com.ocmms.cmms.service.mapper.ProjectTaskMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
@@ -122,6 +123,18 @@ class ProjectTaskResourceIT {
     private static final BigDecimal UPDATED_ACTUAL_COST = new BigDecimal(2);
     private static final BigDecimal SMALLER_ACTUAL_COST = new BigDecimal(1 - 1);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/project-tasks";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -179,7 +192,11 @@ class ProjectTaskResourceIT {
             .estimatedHours(DEFAULT_ESTIMATED_HOURS)
             .actualHours(DEFAULT_ACTUAL_HOURS)
             .plannedCost(DEFAULT_PLANNED_COST)
-            .actualCost(DEFAULT_ACTUAL_COST);
+            .actualCost(DEFAULT_ACTUAL_COST)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -229,7 +246,11 @@ class ProjectTaskResourceIT {
             .estimatedHours(UPDATED_ESTIMATED_HOURS)
             .actualHours(UPDATED_ACTUAL_HOURS)
             .plannedCost(UPDATED_PLANNED_COST)
-            .actualCost(UPDATED_ACTUAL_COST);
+            .actualCost(UPDATED_ACTUAL_COST)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -440,7 +461,11 @@ class ProjectTaskResourceIT {
             .andExpect(jsonPath("$.[*].estimatedHours").value(hasItem(sameNumber(DEFAULT_ESTIMATED_HOURS))))
             .andExpect(jsonPath("$.[*].actualHours").value(hasItem(sameNumber(DEFAULT_ACTUAL_HOURS))))
             .andExpect(jsonPath("$.[*].plannedCost").value(hasItem(sameNumber(DEFAULT_PLANNED_COST))))
-            .andExpect(jsonPath("$.[*].actualCost").value(hasItem(sameNumber(DEFAULT_ACTUAL_COST))));
+            .andExpect(jsonPath("$.[*].actualCost").value(hasItem(sameNumber(DEFAULT_ACTUAL_COST))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -490,7 +515,11 @@ class ProjectTaskResourceIT {
             .andExpect(jsonPath("$.estimatedHours").value(sameNumber(DEFAULT_ESTIMATED_HOURS)))
             .andExpect(jsonPath("$.actualHours").value(sameNumber(DEFAULT_ACTUAL_HOURS)))
             .andExpect(jsonPath("$.plannedCost").value(sameNumber(DEFAULT_PLANNED_COST)))
-            .andExpect(jsonPath("$.actualCost").value(sameNumber(DEFAULT_ACTUAL_COST)));
+            .andExpect(jsonPath("$.actualCost").value(sameNumber(DEFAULT_ACTUAL_COST)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -1716,6 +1745,187 @@ class ProjectTaskResourceIT {
 
     @Test
     @Transactional
+    void getAllProjectTasksByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdBy equals to
+        defaultProjectTaskFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdBy in
+        defaultProjectTaskFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdBy is not null
+        defaultProjectTaskFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdBy contains
+        defaultProjectTaskFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdBy does not contain
+        defaultProjectTaskFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdDate equals to
+        defaultProjectTaskFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdDate in
+        defaultProjectTaskFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where createdDate is not null
+        defaultProjectTaskFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedBy equals to
+        defaultProjectTaskFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedBy in
+        defaultProjectTaskFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedBy is not null
+        defaultProjectTaskFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedBy contains
+        defaultProjectTaskFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedBy does not contain
+        defaultProjectTaskFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedDate equals to
+        defaultProjectTaskFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedDate in
+        defaultProjectTaskFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllProjectTasksByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedProjectTask = projectTaskRepository.saveAndFlush(projectTask);
+
+        // Get all the projectTaskList where lastModifiedDate is not null
+        defaultProjectTaskFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllProjectTasksByProjectIsEqualToSomething() throws Exception {
         Project project;
         if (TestUtil.findAll(em, Project.class).isEmpty()) {
@@ -1834,7 +2044,11 @@ class ProjectTaskResourceIT {
             .andExpect(jsonPath("$.[*].estimatedHours").value(hasItem(sameNumber(DEFAULT_ESTIMATED_HOURS))))
             .andExpect(jsonPath("$.[*].actualHours").value(hasItem(sameNumber(DEFAULT_ACTUAL_HOURS))))
             .andExpect(jsonPath("$.[*].plannedCost").value(hasItem(sameNumber(DEFAULT_PLANNED_COST))))
-            .andExpect(jsonPath("$.[*].actualCost").value(hasItem(sameNumber(DEFAULT_ACTUAL_COST))));
+            .andExpect(jsonPath("$.[*].actualCost").value(hasItem(sameNumber(DEFAULT_ACTUAL_COST))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restProjectTaskMockMvc
@@ -1901,7 +2115,11 @@ class ProjectTaskResourceIT {
             .estimatedHours(UPDATED_ESTIMATED_HOURS)
             .actualHours(UPDATED_ACTUAL_HOURS)
             .plannedCost(UPDATED_PLANNED_COST)
-            .actualCost(UPDATED_ACTUAL_COST);
+            .actualCost(UPDATED_ACTUAL_COST)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         ProjectTaskDTO projectTaskDTO = projectTaskMapper.toDto(updatedProjectTask);
 
         restProjectTaskMockMvc
@@ -1999,7 +2217,9 @@ class ProjectTaskResourceIT {
             .plannedFinish(UPDATED_PLANNED_FINISH)
             .baselineStart(UPDATED_BASELINE_START)
             .actualFinish(UPDATED_ACTUAL_FINISH)
-            .estimatedHours(UPDATED_ESTIMATED_HOURS);
+            .estimatedHours(UPDATED_ESTIMATED_HOURS)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectTaskMockMvc
             .perform(
@@ -2049,7 +2269,11 @@ class ProjectTaskResourceIT {
             .estimatedHours(UPDATED_ESTIMATED_HOURS)
             .actualHours(UPDATED_ACTUAL_HOURS)
             .plannedCost(UPDATED_PLANNED_COST)
-            .actualCost(UPDATED_ACTUAL_COST);
+            .actualCost(UPDATED_ACTUAL_COST)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restProjectTaskMockMvc
             .perform(

@@ -75,7 +75,11 @@ public class AssetTypeQueryService extends QueryService<AssetType> {
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), AssetType_.id),
                     buildStringSpecification(criteria.getCode(), AssetType_.code),
-                    buildStringSpecification(criteria.getDescription(), AssetType_.description)
+                    buildStringSpecification(criteria.getDescription(), AssetType_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), AssetType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), AssetType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), AssetType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), AssetType_.lastModifiedDate)
                 )
             );
         }

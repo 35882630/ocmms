@@ -44,6 +44,7 @@ public class MaterialDisciplineServiceImpl implements MaterialDisciplineService 
     public MaterialDisciplineDTO update(MaterialDisciplineDTO materialDisciplineDTO) {
         LOG.debug("Request to update MaterialDiscipline : {}", materialDisciplineDTO);
         MaterialDiscipline materialDiscipline = materialDisciplineMapper.toEntity(materialDisciplineDTO);
+        materialDiscipline.setIsPersisted();
         materialDiscipline = materialDisciplineRepository.save(materialDiscipline);
         return materialDisciplineMapper.toDto(materialDiscipline);
     }

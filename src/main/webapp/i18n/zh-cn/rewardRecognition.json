@@ -23,6 +23,10 @@
       "avatar": "Avatar",
       "enabled": "Enabled",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "member": "Member",
       "release": "Release"
     }

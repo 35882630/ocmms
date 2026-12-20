@@ -52,6 +52,22 @@
               <span>{{ t$('ocmmsApp.ehssCriticalType.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.ehssCriticalType.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.ehssCriticalType.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.ehssCriticalType.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.ehssCriticalType.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('parentCriticalType.description')">
               <span>{{ t$('ocmmsApp.ehssCriticalType.parentCriticalType') }}</span>
               <jhi-sort-indicator
@@ -75,6 +91,10 @@
             <td>{{ ehssCriticalType.description }}</td>
             <td>{{ ehssCriticalType.riskMatrix }}</td>
             <td>{{ ehssCriticalType.memo }}</td>
+            <td>{{ ehssCriticalType.createdBy }}</td>
+            <td>{{ formatDateShort(ehssCriticalType.createdDate) || '' }}</td>
+            <td>{{ ehssCriticalType.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(ehssCriticalType.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="ehssCriticalType.parentCriticalType">
                 <router-link

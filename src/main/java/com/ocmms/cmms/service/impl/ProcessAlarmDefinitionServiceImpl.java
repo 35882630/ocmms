@@ -46,6 +46,7 @@ public class ProcessAlarmDefinitionServiceImpl implements ProcessAlarmDefinition
     public ProcessAlarmDefinitionDTO update(ProcessAlarmDefinitionDTO processAlarmDefinitionDTO) {
         LOG.debug("Request to update ProcessAlarmDefinition : {}", processAlarmDefinitionDTO);
         ProcessAlarmDefinition processAlarmDefinition = processAlarmDefinitionMapper.toEntity(processAlarmDefinitionDTO);
+        processAlarmDefinition.setIsPersisted();
         processAlarmDefinition = processAlarmDefinitionRepository.save(processAlarmDefinition);
         return processAlarmDefinitionMapper.toDto(processAlarmDefinition);
     }

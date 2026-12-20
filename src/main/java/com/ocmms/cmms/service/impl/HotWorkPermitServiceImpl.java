@@ -43,6 +43,7 @@ public class HotWorkPermitServiceImpl implements HotWorkPermitService {
     public HotWorkPermitDTO update(HotWorkPermitDTO hotWorkPermitDTO) {
         LOG.debug("Request to update HotWorkPermit : {}", hotWorkPermitDTO);
         HotWorkPermit hotWorkPermit = hotWorkPermitMapper.toEntity(hotWorkPermitDTO);
+        hotWorkPermit.setIsPersisted();
         hotWorkPermit = hotWorkPermitRepository.save(hotWorkPermit);
         return hotWorkPermitMapper.toDto(hotWorkPermit);
     }

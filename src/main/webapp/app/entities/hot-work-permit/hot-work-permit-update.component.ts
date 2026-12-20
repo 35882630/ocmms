@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import WorkPermitService from '@/entities/work-permit/work-permit.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { HotWorkPermit, type IHotWorkPermit } from '@/shared/model/hot-work-permit.model';
 import { type IWorkPermit } from '@/shared/model/work-permit.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveHotWorkPermit = async hotWorkPermitId => {
       try {
         const res = await hotWorkPermitService().find(hotWorkPermitId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         hotWorkPermit.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -77,6 +79,10 @@ export default defineComponent({
       fireBlanketUsed: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -93,6 +99,7 @@ export default defineComponent({
       currentLanguage,
       workPermits,
       v$,
+      ...useDateFormat({ entityRef: hotWorkPermit }),
       t$,
     };
   },

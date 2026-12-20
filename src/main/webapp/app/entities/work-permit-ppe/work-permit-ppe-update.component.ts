@@ -47,6 +47,8 @@ export default defineComponent({
       try {
         const res = await workPermitPpeService().find(workPermitPpeId);
         res.verifiedAt = new Date(res.verifiedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workPermitPpe.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -89,6 +91,10 @@ export default defineComponent({
       },
       verificationNote: {},
       verifiedAt: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       workPermit: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

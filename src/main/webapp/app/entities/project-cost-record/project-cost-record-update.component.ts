@@ -63,6 +63,8 @@ export default defineComponent({
       try {
         const res = await projectCostRecordService().find(projectCostRecordId);
         res.recordedAt = new Date(res.recordedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         projectCostRecord.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -128,6 +130,10 @@ export default defineComponent({
       recordedAt: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       project: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

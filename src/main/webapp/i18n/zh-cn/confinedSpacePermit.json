@@ -26,6 +26,10 @@
       "attendantName": "Attendant Name",
       "rescuePlan": "Rescue Plan",
       "isolationVerified": "Isolation Verified",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

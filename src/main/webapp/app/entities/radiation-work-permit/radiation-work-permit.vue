@@ -72,6 +72,22 @@
               <span>{{ t$('ocmmsApp.radiationWorkPermit.emergencyPlan') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="emergencyPlan"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.radiationWorkPermit.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.radiationWorkPermit.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.radiationWorkPermit.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.radiationWorkPermit.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('workPermit.permitNumber')">
               <span>{{ t$('ocmmsApp.radiationWorkPermit.workPermit') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="workPermit.permitNumber"></jhi-sort-indicator>
@@ -95,6 +111,10 @@
             <td>{{ radiationWorkPermit.controlledAreaEstablished }}</td>
             <td>{{ radiationWorkPermit.radiationSafetyOfficer }}</td>
             <td>{{ radiationWorkPermit.emergencyPlan }}</td>
+            <td>{{ radiationWorkPermit.createdBy }}</td>
+            <td>{{ formatDateShort(radiationWorkPermit.createdDate) || '' }}</td>
+            <td>{{ radiationWorkPermit.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(radiationWorkPermit.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="radiationWorkPermit.workPermit">
                 <router-link :to="{ name: 'WorkPermitView', params: { workPermitId: radiationWorkPermit.workPermit.id } }">{{

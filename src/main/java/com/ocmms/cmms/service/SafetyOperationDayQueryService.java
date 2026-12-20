@@ -81,7 +81,11 @@ public class SafetyOperationDayQueryService extends QueryService<SafetyOperation
                     buildRangeSpecification(criteria.getStartDay(), SafetyOperationDay_.startDay),
                     buildRangeSpecification(criteria.getDays(), SafetyOperationDay_.days),
                     buildRangeSpecification(criteria.getEndDay(), SafetyOperationDay_.endDay),
-                    buildStringSpecification(criteria.getMemo(), SafetyOperationDay_.memo)
+                    buildStringSpecification(criteria.getMemo(), SafetyOperationDay_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), SafetyOperationDay_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), SafetyOperationDay_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), SafetyOperationDay_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), SafetyOperationDay_.lastModifiedDate)
                 )
             );
         }

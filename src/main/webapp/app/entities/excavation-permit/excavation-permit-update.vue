@@ -143,6 +143,64 @@
             </div>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="excavation-permit-createdBy">{{ t$('ocmmsApp.excavationPermit.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="excavation-permit-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="excavation-permit-createdDate">{{ t$('ocmmsApp.excavationPermit.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="excavation-permit-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="excavation-permit-lastModifiedBy">{{
+              t$('ocmmsApp.excavationPermit.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="excavation-permit-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="excavation-permit-lastModifiedDate">{{
+              t$('ocmmsApp.excavationPermit.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="excavation-permit-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="excavation-permit">{{ t$('ocmmsApp.excavationPermit.workPermit') }}</label>
             <select
               class="form-select"

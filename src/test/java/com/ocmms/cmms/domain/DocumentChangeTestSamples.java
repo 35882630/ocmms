@@ -23,7 +23,9 @@ public class DocumentChangeTestSamples {
             .previousVersionNumber(1)
             .currentVersionNumber(1)
             .previousContentHash("previousContentHash1")
-            .currentContentHash("currentContentHash1");
+            .currentContentHash("currentContentHash1")
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static DocumentChange getDocumentChangeSample2() {
@@ -38,7 +40,9 @@ public class DocumentChangeTestSamples {
             .previousVersionNumber(2)
             .currentVersionNumber(2)
             .previousContentHash("previousContentHash2")
-            .currentContentHash("currentContentHash2");
+            .currentContentHash("currentContentHash2")
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static DocumentChange getDocumentChangeRandomSampleGenerator() {
@@ -53,6 +57,8 @@ public class DocumentChangeTestSamples {
             .previousVersionNumber(intCount.incrementAndGet())
             .currentVersionNumber(intCount.incrementAndGet())
             .previousContentHash(UUID.randomUUID().toString())
-            .currentContentHash(UUID.randomUUID().toString());
+            .currentContentHash(UUID.randomUUID().toString())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { EhssCriticalType, type IEhssCriticalType } from '@/shared/model/ehss-critical-type.model';
 
 import EhssCriticalTypeService from './ehss-critical-type.service';
@@ -30,6 +30,8 @@ export default defineComponent({
     const retrieveEhssCriticalType = async ehssCriticalTypeId => {
       try {
         const res = await ehssCriticalTypeService().find(ehssCriticalTypeId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         ehssCriticalType.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -58,6 +60,10 @@ export default defineComponent({
       description: {},
       riskMatrix: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       parentCriticalType: {},
     };
     const v$ = useVuelidate(validationRules, ehssCriticalType as any);
@@ -72,6 +78,7 @@ export default defineComponent({
       currentLanguage,
       ehssCriticalTypes,
       v$,
+      ...useDateFormat({ entityRef: ehssCriticalType }),
       t$,
     };
   },

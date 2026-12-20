@@ -13,6 +13,10 @@ export interface IInspectionStandardItem {
   upperLimit?: number | null;
   sequenceNumber?: number;
   mandatory?: boolean;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   standard?: IInspectionStandard;
 }
 
@@ -29,6 +33,10 @@ export class InspectionStandardItem implements IInspectionStandardItem {
     public upperLimit?: number | null,
     public sequenceNumber?: number,
     public mandatory?: boolean,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public standard?: IInspectionStandard,
   ) {
     this.mandatory = this.mandatory ?? false;

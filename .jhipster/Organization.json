@@ -12,7 +12,7 @@
       "fieldValidateRules": ["required", "unique"]
     },
     {
-      "fieldName": "description",
+      "fieldName": "orgName",
       "fieldType": "String"
     },
     {
@@ -30,14 +30,64 @@
       "fieldType": "String"
     },
     {
+      "fieldName": "isSubOrg",
+      "fieldType": "Boolean"
+    },
+    {
       "fieldName": "disabled",
       "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "organizationLevel",
+      "fieldType": "OrganizationLevel",
+      "fieldValues": "COMPANY,DEPARTMENT,SHIFT_TEAM"
+    },
+    {
+      "fieldName": "organizationType",
+      "fieldType": "OrganizationType",
+      "fieldValues": "SUPPLIER,CUSTOMER,GOVERNMENT,OTHER,COMPANY"
+    },
+    {
+      "fieldName": "root",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "createdBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
     }
   ],
   "jpaMetamodelFiltering": true,
   "name": "Organization",
   "pagination": "pagination",
-  "relationships": [],
+  "relationships": [
+    {
+      "otherEntityField": "orgName",
+      "otherEntityName": "organization",
+      "otherEntityRelationshipName": "childOrganizations",
+      "relationshipName": "parentOrganization",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "organization",
+      "otherEntityRelationshipName": "parentOrganization",
+      "relationshipName": "childOrganizations",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
   "searchEngine": "no",
   "service": "serviceImpl"
 }

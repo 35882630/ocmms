@@ -16,11 +16,13 @@ import com.ocmms.cmms.domain.Organization;
 import com.ocmms.cmms.domain.OrganizationMember;
 import com.ocmms.cmms.domain.PlantLocation;
 import com.ocmms.cmms.domain.PlantSection;
+import com.ocmms.cmms.domain.WorkTask;
 import com.ocmms.cmms.repository.FunctionalLocationRepository;
 import com.ocmms.cmms.service.FunctionalLocationService;
 import com.ocmms.cmms.service.dto.FunctionalLocationDTO;
 import com.ocmms.cmms.service.mapper.FunctionalLocationMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -61,6 +63,18 @@ class FunctionalLocationResourceIT {
     private static final String DEFAULT_MEMO = "AAAAAAAAAA";
     private static final String UPDATED_MEMO = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/functional-locations";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -99,7 +113,15 @@ class FunctionalLocationResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static FunctionalLocation createEntity() {
-        return new FunctionalLocation().root(DEFAULT_ROOT).tag(DEFAULT_TAG).description(DEFAULT_DESCRIPTION).memo(DEFAULT_MEMO);
+        return new FunctionalLocation()
+            .root(DEFAULT_ROOT)
+            .tag(DEFAULT_TAG)
+            .description(DEFAULT_DESCRIPTION)
+            .memo(DEFAULT_MEMO)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -109,7 +131,15 @@ class FunctionalLocationResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static FunctionalLocation createUpdatedEntity() {
-        return new FunctionalLocation().root(UPDATED_ROOT).tag(UPDATED_TAG).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        return new FunctionalLocation()
+            .root(UPDATED_ROOT)
+            .tag(UPDATED_TAG)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -185,7 +215,11 @@ class FunctionalLocationResourceIT {
             .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
             .andExpect(jsonPath("$.[*].tag").value(hasItem(DEFAULT_TAG)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -220,7 +254,11 @@ class FunctionalLocationResourceIT {
             .andExpect(jsonPath("$.root").value(DEFAULT_ROOT))
             .andExpect(jsonPath("$.tag").value(DEFAULT_TAG))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO));
+            .andExpect(jsonPath("$.memo").value(DEFAULT_MEMO))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -426,6 +464,193 @@ class FunctionalLocationResourceIT {
 
     @Test
     @Transactional
+    void getAllFunctionalLocationsByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdBy equals to
+        defaultFunctionalLocationFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdBy in
+        defaultFunctionalLocationFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdBy is not null
+        defaultFunctionalLocationFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdBy contains
+        defaultFunctionalLocationFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdBy does not contain
+        defaultFunctionalLocationFiltering(
+            "createdBy.doesNotContain=" + UPDATED_CREATED_BY,
+            "createdBy.doesNotContain=" + DEFAULT_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdDate equals to
+        defaultFunctionalLocationFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdDate in
+        defaultFunctionalLocationFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where createdDate is not null
+        defaultFunctionalLocationFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedBy equals to
+        defaultFunctionalLocationFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedBy in
+        defaultFunctionalLocationFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedBy is not null
+        defaultFunctionalLocationFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedBy contains
+        defaultFunctionalLocationFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedBy does not contain
+        defaultFunctionalLocationFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedDate equals to
+        defaultFunctionalLocationFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedDate in
+        defaultFunctionalLocationFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedFunctionalLocation = functionalLocationRepository.saveAndFlush(functionalLocation);
+
+        // Get all the functionalLocationList where lastModifiedDate is not null
+        defaultFunctionalLocationFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllFunctionalLocationsByAbcIndicatorIsEqualToSomething() throws Exception {
         AbcIndicator abcIndicator;
         if (TestUtil.findAll(em, AbcIndicator.class).isEmpty()) {
@@ -556,6 +781,28 @@ class FunctionalLocationResourceIT {
         defaultFunctionalLocationShouldNotBeFound("parentLocationId.equals=" + (parentLocationId + 1));
     }
 
+    @Test
+    @Transactional
+    void getAllFunctionalLocationsByWorkTaskIsEqualToSomething() throws Exception {
+        WorkTask workTask;
+        if (TestUtil.findAll(em, WorkTask.class).isEmpty()) {
+            functionalLocationRepository.saveAndFlush(functionalLocation);
+            workTask = WorkTaskResourceIT.createEntity();
+        } else {
+            workTask = TestUtil.findAll(em, WorkTask.class).getFirst();
+        }
+        em.persist(workTask);
+        em.flush();
+        functionalLocation.addWorkTask(workTask);
+        functionalLocationRepository.saveAndFlush(functionalLocation);
+        Long workTaskId = workTask.getId();
+        // Get all the functionalLocationList where workTask equals to workTaskId
+        defaultFunctionalLocationShouldBeFound("workTaskId.equals=" + workTaskId);
+
+        // Get all the functionalLocationList where workTask equals to (workTaskId + 1)
+        defaultFunctionalLocationShouldNotBeFound("workTaskId.equals=" + (workTaskId + 1));
+    }
+
     private void defaultFunctionalLocationFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultFunctionalLocationShouldBeFound(shouldBeFound);
         defaultFunctionalLocationShouldNotBeFound(shouldNotBeFound);
@@ -573,7 +820,11 @@ class FunctionalLocationResourceIT {
             .andExpect(jsonPath("$.[*].root").value(hasItem(DEFAULT_ROOT)))
             .andExpect(jsonPath("$.[*].tag").value(hasItem(DEFAULT_TAG)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)));
+            .andExpect(jsonPath("$.[*].memo").value(hasItem(DEFAULT_MEMO)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restFunctionalLocationMockMvc
@@ -621,7 +872,15 @@ class FunctionalLocationResourceIT {
         FunctionalLocation updatedFunctionalLocation = functionalLocationRepository.findById(functionalLocation.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedFunctionalLocation are not directly saved in db
         em.detach(updatedFunctionalLocation);
-        updatedFunctionalLocation.root(UPDATED_ROOT).tag(UPDATED_TAG).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        updatedFunctionalLocation
+            .root(UPDATED_ROOT)
+            .tag(UPDATED_TAG)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         FunctionalLocationDTO functionalLocationDTO = functionalLocationMapper.toDto(updatedFunctionalLocation);
 
         restFunctionalLocationMockMvc
@@ -711,7 +970,7 @@ class FunctionalLocationResourceIT {
         FunctionalLocation partialUpdatedFunctionalLocation = new FunctionalLocation();
         partialUpdatedFunctionalLocation.setId(functionalLocation.getId());
 
-        partialUpdatedFunctionalLocation.root(UPDATED_ROOT);
+        partialUpdatedFunctionalLocation.root(UPDATED_ROOT).createdBy(UPDATED_CREATED_BY).lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restFunctionalLocationMockMvc
             .perform(
@@ -742,7 +1001,15 @@ class FunctionalLocationResourceIT {
         FunctionalLocation partialUpdatedFunctionalLocation = new FunctionalLocation();
         partialUpdatedFunctionalLocation.setId(functionalLocation.getId());
 
-        partialUpdatedFunctionalLocation.root(UPDATED_ROOT).tag(UPDATED_TAG).description(UPDATED_DESCRIPTION).memo(UPDATED_MEMO);
+        partialUpdatedFunctionalLocation
+            .root(UPDATED_ROOT)
+            .tag(UPDATED_TAG)
+            .description(UPDATED_DESCRIPTION)
+            .memo(UPDATED_MEMO)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restFunctionalLocationMockMvc
             .perform(

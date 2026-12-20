@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.UnitOfMeasureRepository;
 import com.ocmms.cmms.service.dto.UnitOfMeasureDTO;
 import com.ocmms.cmms.service.mapper.UnitOfMeasureMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -52,6 +53,18 @@ class UnitOfMeasureResourceIT {
     private static final String DEFAULT_MEASUREMENT = "AAAAAAAAAA";
     private static final String UPDATED_MEASUREMENT = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/unit-of-measures";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -90,7 +103,11 @@ class UnitOfMeasureResourceIT {
             .system(DEFAULT_SYSTEM)
             .type(DEFAULT_TYPE)
             .description(DEFAULT_DESCRIPTION)
-            .measurement(DEFAULT_MEASUREMENT);
+            .measurement(DEFAULT_MEASUREMENT)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -106,7 +123,11 @@ class UnitOfMeasureResourceIT {
             .system(UPDATED_SYSTEM)
             .type(UPDATED_TYPE)
             .description(UPDATED_DESCRIPTION)
-            .measurement(UPDATED_MEASUREMENT);
+            .measurement(UPDATED_MEASUREMENT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -181,7 +202,11 @@ class UnitOfMeasureResourceIT {
             .andExpect(jsonPath("$.[*].system").value(hasItem(DEFAULT_SYSTEM)))
             .andExpect(jsonPath("$.[*].type").value(hasItem(DEFAULT_TYPE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].measurement").value(hasItem(DEFAULT_MEASUREMENT)));
+            .andExpect(jsonPath("$.[*].measurement").value(hasItem(DEFAULT_MEASUREMENT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -201,7 +226,11 @@ class UnitOfMeasureResourceIT {
             .andExpect(jsonPath("$.system").value(DEFAULT_SYSTEM))
             .andExpect(jsonPath("$.type").value(DEFAULT_TYPE))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.measurement").value(DEFAULT_MEASUREMENT));
+            .andExpect(jsonPath("$.measurement").value(DEFAULT_MEASUREMENT))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -531,6 +560,190 @@ class UnitOfMeasureResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdBy equals to
+        defaultUnitOfMeasureFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdBy in
+        defaultUnitOfMeasureFiltering(
+            "createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY,
+            "createdBy.in=" + UPDATED_CREATED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdBy is not null
+        defaultUnitOfMeasureFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdBy contains
+        defaultUnitOfMeasureFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdBy does not contain
+        defaultUnitOfMeasureFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdDate equals to
+        defaultUnitOfMeasureFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdDate in
+        defaultUnitOfMeasureFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where createdDate is not null
+        defaultUnitOfMeasureFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedBy equals to
+        defaultUnitOfMeasureFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedBy in
+        defaultUnitOfMeasureFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedBy is not null
+        defaultUnitOfMeasureFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedBy contains
+        defaultUnitOfMeasureFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedBy does not contain
+        defaultUnitOfMeasureFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedDate equals to
+        defaultUnitOfMeasureFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedDate in
+        defaultUnitOfMeasureFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllUnitOfMeasuresByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedUnitOfMeasure = unitOfMeasureRepository.saveAndFlush(unitOfMeasure);
+
+        // Get all the unitOfMeasureList where lastModifiedDate is not null
+        defaultUnitOfMeasureFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultUnitOfMeasureFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultUnitOfMeasureShouldBeFound(shouldBeFound);
         defaultUnitOfMeasureShouldNotBeFound(shouldNotBeFound);
@@ -550,7 +763,11 @@ class UnitOfMeasureResourceIT {
             .andExpect(jsonPath("$.[*].system").value(hasItem(DEFAULT_SYSTEM)))
             .andExpect(jsonPath("$.[*].type").value(hasItem(DEFAULT_TYPE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].measurement").value(hasItem(DEFAULT_MEASUREMENT)));
+            .andExpect(jsonPath("$.[*].measurement").value(hasItem(DEFAULT_MEASUREMENT)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restUnitOfMeasureMockMvc
@@ -604,7 +821,11 @@ class UnitOfMeasureResourceIT {
             .system(UPDATED_SYSTEM)
             .type(UPDATED_TYPE)
             .description(UPDATED_DESCRIPTION)
-            .measurement(UPDATED_MEASUREMENT);
+            .measurement(UPDATED_MEASUREMENT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         UnitOfMeasureDTO unitOfMeasureDTO = unitOfMeasureMapper.toDto(updatedUnitOfMeasure);
 
         restUnitOfMeasureMockMvc
@@ -694,7 +915,12 @@ class UnitOfMeasureResourceIT {
         UnitOfMeasure partialUpdatedUnitOfMeasure = new UnitOfMeasure();
         partialUpdatedUnitOfMeasure.setId(unitOfMeasure.getId());
 
-        partialUpdatedUnitOfMeasure.unit(UPDATED_UNIT).description(UPDATED_DESCRIPTION);
+        partialUpdatedUnitOfMeasure
+            .unit(UPDATED_UNIT)
+            .description(UPDATED_DESCRIPTION)
+            .createdBy(UPDATED_CREATED_BY)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restUnitOfMeasureMockMvc
             .perform(
@@ -731,7 +957,11 @@ class UnitOfMeasureResourceIT {
             .system(UPDATED_SYSTEM)
             .type(UPDATED_TYPE)
             .description(UPDATED_DESCRIPTION)
-            .measurement(UPDATED_MEASUREMENT);
+            .measurement(UPDATED_MEASUREMENT)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restUnitOfMeasureMockMvc
             .perform(

@@ -68,7 +68,9 @@ public class WorkAtHeightPermitAsserts {
                     .as("check scaffoldInspectionValid")
                     .isEqualTo(expected.getScaffoldInspectionValid())
             )
-            .satisfies(a -> assertThat(a.getRescuePlan()).as("check rescuePlan").isEqualTo(expected.getRescuePlan()));
+            .satisfies(a -> assertThat(a.getRescuePlan()).as("check rescuePlan").isEqualTo(expected.getRescuePlan()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

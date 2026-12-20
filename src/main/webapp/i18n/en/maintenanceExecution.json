@@ -31,6 +31,10 @@
       "followUpRequired": "Follow Up Required",
       "followUpDescription": "Follow Up Description",
       "signoffNotes": "Signoff Notes",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "plan": "Plan",
       "executedBy": "Executed By"
     }

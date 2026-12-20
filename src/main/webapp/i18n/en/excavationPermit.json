@@ -25,6 +25,10 @@
       "shoringInstalled": "Shoring Installed",
       "barricadesInstalled": "Barricades Installed",
       "permitToDigObtained": "Permit To Dig Obtained",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workPermit": "Work Permit"
     }
   }

@@ -44,9 +44,9 @@
               <span>{{ t$('ocmmsApp.onSiteHeadCount.orgName') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="orgName"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('orgGroupIndexCode')">
-              <span>{{ t$('ocmmsApp.onSiteHeadCount.orgGroupIndexCode') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="orgGroupIndexCode"></jhi-sort-indicator>
+            <th scope="col" @click="changeOrder('personType')">
+              <span>{{ t$('ocmmsApp.onSiteHeadCount.personType') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="personType"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('orgCount')">
               <span>{{ t$('ocmmsApp.onSiteHeadCount.orgCount') }}</span>
@@ -55,6 +55,22 @@
             <th scope="col" @click="changeOrder('memo')">
               <span>{{ t$('ocmmsApp.onSiteHeadCount.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.onSiteHeadCount.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.onSiteHeadCount.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.onSiteHeadCount.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.onSiteHeadCount.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
             </th>
             <th scope="col"></th>
           </tr>
@@ -69,9 +85,13 @@
             <td>{{ onSiteHeadCount.orgIndexCode }}</td>
             <td>{{ onSiteHeadCount.orgGroupName }}</td>
             <td>{{ onSiteHeadCount.orgName }}</td>
-            <td>{{ onSiteHeadCount.orgGroupIndexCode }}</td>
+            <td>{{ t$('ocmmsApp.PersonType.' + onSiteHeadCount.personType) }}</td>
             <td>{{ onSiteHeadCount.orgCount }}</td>
             <td>{{ onSiteHeadCount.memo }}</td>
+            <td>{{ onSiteHeadCount.createdBy }}</td>
+            <td>{{ formatDateShort(onSiteHeadCount.createdDate) || '' }}</td>
+            <td>{{ onSiteHeadCount.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(onSiteHeadCount.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

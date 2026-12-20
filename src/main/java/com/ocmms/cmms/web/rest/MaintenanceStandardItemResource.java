@@ -89,6 +89,7 @@ public class MaintenanceStandardItemResource {
             throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
         }
 
+        maintenanceStandardItem.setIsPersisted();
         maintenanceStandardItem = maintenanceStandardItemRepository.save(maintenanceStandardItem);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, maintenanceStandardItem.getId().toString()))
@@ -135,6 +136,10 @@ public class MaintenanceStandardItemResource {
                     existingMaintenanceStandardItem::setEstimatedDurationHours,
                     maintenanceStandardItem.getEstimatedDurationHours()
                 );
+                updateIfPresent(existingMaintenanceStandardItem::setCreatedBy, maintenanceStandardItem.getCreatedBy());
+                updateIfPresent(existingMaintenanceStandardItem::setCreatedDate, maintenanceStandardItem.getCreatedDate());
+                updateIfPresent(existingMaintenanceStandardItem::setLastModifiedBy, maintenanceStandardItem.getLastModifiedBy());
+                updateIfPresent(existingMaintenanceStandardItem::setLastModifiedDate, maintenanceStandardItem.getLastModifiedDate());
 
                 return existingMaintenanceStandardItem;
             })

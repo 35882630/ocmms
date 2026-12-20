@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IPlantSection } from '@/shared/model/plant-section.model';
 
 import PlantSectionService from './plant-section.service';
@@ -10,6 +11,7 @@ import PlantSectionService from './plant-section.service';
 export default defineComponent({
   name: 'PlantSectionDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const plantSectionService = inject('plantSectionService', () => new PlantSectionService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       plantSection,
 
       previousState,

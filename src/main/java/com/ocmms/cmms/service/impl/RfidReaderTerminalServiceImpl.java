@@ -46,6 +46,7 @@ public class RfidReaderTerminalServiceImpl implements RfidReaderTerminalService 
     public RfidReaderTerminalDTO update(RfidReaderTerminalDTO rfidReaderTerminalDTO) {
         LOG.debug("Request to update RfidReaderTerminal : {}", rfidReaderTerminalDTO);
         RfidReaderTerminal rfidReaderTerminal = rfidReaderTerminalMapper.toEntity(rfidReaderTerminalDTO);
+        rfidReaderTerminal.setIsPersisted();
         rfidReaderTerminal = rfidReaderTerminalRepository.save(rfidReaderTerminal);
         return rfidReaderTerminalMapper.toDto(rfidReaderTerminal);
     }

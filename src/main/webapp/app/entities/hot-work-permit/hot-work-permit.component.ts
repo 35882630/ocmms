@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IHotWorkPermit } from '@/shared/model/hot-work-permit.model';
 
 import HotWorkPermitService from './hot-work-permit.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'HotWorkPermit',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const hotWorkPermitService = inject('hotWorkPermitService', () => new HotWorkPermitService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveHotWorkPermits,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

@@ -78,7 +78,11 @@ public class IncidentSeverityQueryService extends QueryService<IncidentSeverity>
                     Boolean.TRUE.equals(criteria.getDistinct()) ? distinct(criteria.getDistinct()) : Specification.unrestricted(),
                     buildRangeSpecification(criteria.getId(), IncidentSeverity_.id),
                     buildStringSpecification(criteria.getCode(), IncidentSeverity_.code),
-                    buildStringSpecification(criteria.getDescription(), IncidentSeverity_.description)
+                    buildStringSpecification(criteria.getDescription(), IncidentSeverity_.description),
+                    buildStringSpecification(criteria.getCreatedBy(), IncidentSeverity_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), IncidentSeverity_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), IncidentSeverity_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), IncidentSeverity_.lastModifiedDate)
                 )
             );
         }

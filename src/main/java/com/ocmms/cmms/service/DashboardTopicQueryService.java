@@ -79,7 +79,11 @@ public class DashboardTopicQueryService extends QueryService<DashboardTopic> {
                     buildStringSpecification(criteria.getDescription(), DashboardTopic_.description),
                     buildSpecification(criteria.getTopic(), DashboardTopic_.topic),
                     buildSpecification(criteria.getEnabled(), DashboardTopic_.enabled),
-                    buildStringSpecification(criteria.getCronExpression(), DashboardTopic_.cronExpression)
+                    buildStringSpecification(criteria.getCronExpression(), DashboardTopic_.cronExpression),
+                    buildStringSpecification(criteria.getCreatedBy(), DashboardTopic_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DashboardTopic_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DashboardTopic_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DashboardTopic_.lastModifiedDate)
                 )
             );
         }

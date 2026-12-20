@@ -359,6 +359,68 @@
             ></textarea>
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-inventory-item-createdBy">{{
+              t$('ocmmsApp.fixedAssetInventoryItem.createdBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="fixed-asset-inventory-item-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-inventory-item-createdDate">{{
+              t$('ocmmsApp.fixedAssetInventoryItem.createdDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="fixed-asset-inventory-item-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-inventory-item-lastModifiedBy">{{
+              t$('ocmmsApp.fixedAssetInventoryItem.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="fixed-asset-inventory-item-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fixed-asset-inventory-item-lastModifiedDate">{{
+              t$('ocmmsApp.fixedAssetInventoryItem.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="fixed-asset-inventory-item-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="fixed-asset-inventory-item">{{
               t$('ocmmsApp.fixedAssetInventoryItem.inventory')
             }}</label>

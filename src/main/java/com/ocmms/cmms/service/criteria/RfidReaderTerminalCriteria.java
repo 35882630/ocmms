@@ -92,6 +92,14 @@ public class RfidReaderTerminalCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter lastHeartbeatAt;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter warehouseId;
 
     private LongFilter functionalLocationId;
@@ -117,6 +125,10 @@ public class RfidReaderTerminalCriteria implements Serializable, Criteria {
         this.firmwareVersion = other.optionalFirmwareVersion().map(StringFilter::copy).orElse(null);
         this.enabled = other.optionalEnabled().map(BooleanFilter::copy).orElse(null);
         this.lastHeartbeatAt = other.optionalLastHeartbeatAt().map(ZonedDateTimeFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.warehouseId = other.optionalWarehouseId().map(LongFilter::copy).orElse(null);
         this.functionalLocationId = other.optionalFunctionalLocationId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -431,6 +443,82 @@ public class RfidReaderTerminalCriteria implements Serializable, Criteria {
         this.lastHeartbeatAt = lastHeartbeatAt;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getWarehouseId() {
         return warehouseId;
     }
@@ -514,6 +602,10 @@ public class RfidReaderTerminalCriteria implements Serializable, Criteria {
             Objects.equals(firmwareVersion, that.firmwareVersion) &&
             Objects.equals(enabled, that.enabled) &&
             Objects.equals(lastHeartbeatAt, that.lastHeartbeatAt) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(warehouseId, that.warehouseId) &&
             Objects.equals(functionalLocationId, that.functionalLocationId) &&
             Objects.equals(distinct, that.distinct)
@@ -539,6 +631,10 @@ public class RfidReaderTerminalCriteria implements Serializable, Criteria {
             firmwareVersion,
             enabled,
             lastHeartbeatAt,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             warehouseId,
             functionalLocationId,
             distinct
@@ -565,6 +661,10 @@ public class RfidReaderTerminalCriteria implements Serializable, Criteria {
             optionalFirmwareVersion().map(f -> "firmwareVersion=" + f + ", ").orElse("") +
             optionalEnabled().map(f -> "enabled=" + f + ", ").orElse("") +
             optionalLastHeartbeatAt().map(f -> "lastHeartbeatAt=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalWarehouseId().map(f -> "warehouseId=" + f + ", ").orElse("") +
             optionalFunctionalLocationId().map(f -> "functionalLocationId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

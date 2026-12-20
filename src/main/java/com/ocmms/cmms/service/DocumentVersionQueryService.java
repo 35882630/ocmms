@@ -93,6 +93,10 @@ public class DocumentVersionQueryService extends QueryService<DocumentVersion> {
                     buildStringSpecification(criteria.getSha256(), DocumentVersion_.sha256),
                     buildStringSpecification(criteria.getChangeSummary(), DocumentVersion_.changeSummary),
                     buildRangeSpecification(criteria.getCreatedAt(), DocumentVersion_.createdAt),
+                    buildStringSpecification(criteria.getCreatedBy(), DocumentVersion_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DocumentVersion_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DocumentVersion_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DocumentVersion_.lastModifiedDate),
                     buildSpecification(criteria.getDocumentId(), root ->
                         root.join(DocumentVersion_.document, JoinType.LEFT).get(Document_.id)
                     ),

@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ISpecialEquipment } from '@/shared/model/special-equipment.model';
 
 import SpecialEquipmentService from './special-equipment.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'SpecialEquipment',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const specialEquipmentService = inject('specialEquipmentService', () => new SpecialEquipmentService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveSpecialEquipments,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

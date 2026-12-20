@@ -33,6 +33,10 @@
       "summary": "Summary",
       "recommendation": "Recommendation",
       "evidence": "Evidence",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "inverter": "Inverter",
       "dcArray": "Dc Array"
     }

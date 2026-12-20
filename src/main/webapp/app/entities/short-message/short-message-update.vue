@@ -97,6 +97,62 @@
             />
           </div>
           <div class="mb-3">
+            <label class="form-control-label" for="short-message-createdBy">{{ t$('ocmmsApp.shortMessage.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="short-message-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="short-message-createdDate">{{ t$('ocmmsApp.shortMessage.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="short-message-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="short-message-lastModifiedBy">{{ t$('ocmmsApp.shortMessage.lastModifiedBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="short-message-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="short-message-lastModifiedDate">{{
+              t$('ocmmsApp.shortMessage.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="short-message-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
             <label class="form-control-label" for="short-message">{{ t$('ocmmsApp.shortMessage.submitter') }}</label>
             <select class="form-select" id="short-message-submitter" data-cy="submitter" name="submitter" v-model="shortMessage.submitter">
               <option :value="null"></option>

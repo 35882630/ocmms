@@ -37,6 +37,10 @@
       "communicationStatus": "Communication Status",
       "faultCode": "Fault Code",
       "dataQuality": "Data Quality",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "inverter": "Inverter"
     }
   }

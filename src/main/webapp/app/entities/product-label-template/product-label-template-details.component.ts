@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProductLabelTemplate } from '@/shared/model/product-label-template.model';
 
 import ProductLabelTemplateService from './product-label-template.service';
@@ -10,6 +11,7 @@ import ProductLabelTemplateService from './product-label-template.service';
 export default defineComponent({
   name: 'ProductLabelTemplateDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const productLabelTemplateService = inject('productLabelTemplateService', () => new ProductLabelTemplateService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       productLabelTemplate,
 
       previousState,

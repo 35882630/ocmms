@@ -85,6 +85,10 @@ public class RegulatoryTypeQueryService extends QueryService<RegulatoryType> {
                     buildStringSpecification(criteria.getDescription(), RegulatoryType_.description),
                     buildSpecification(criteria.getRoot(), RegulatoryType_.root),
                     buildStringSpecification(criteria.getMemo(), RegulatoryType_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), RegulatoryType_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), RegulatoryType_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), RegulatoryType_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), RegulatoryType_.lastModifiedDate),
                     buildSpecification(criteria.getParentTypeId(), root ->
                         root.join(RegulatoryType_.parentType, JoinType.LEFT).get(RegulatoryType_.id)
                     )

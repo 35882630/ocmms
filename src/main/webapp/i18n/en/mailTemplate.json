@@ -24,6 +24,10 @@
       "name": "Name",
       "recepientAddress": "Recepient Address",
       "copyAddress": "Copy Address",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "reportTemplate": "Report Template"
     }
   }

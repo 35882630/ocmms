@@ -38,6 +38,14 @@ public class ProcessAlarmChangeLogCriteria implements Serializable, Criteria {
 
     private StringFilter memo;
 
+    private StringFilter createdBy;
+
+    private InstantFilter createdDate;
+
+    private StringFilter lastModifiedBy;
+
+    private InstantFilter lastModifiedDate;
+
     private LongFilter releasedById;
 
     private LongFilter reviewedById;
@@ -58,6 +66,10 @@ public class ProcessAlarmChangeLogCriteria implements Serializable, Criteria {
         this.changeReason = other.optionalChangeReason().map(StringFilter::copy).orElse(null);
         this.changeDate = other.optionalChangeDate().map(LocalDateFilter::copy).orElse(null);
         this.memo = other.optionalMemo().map(StringFilter::copy).orElse(null);
+        this.createdBy = other.optionalCreatedBy().map(StringFilter::copy).orElse(null);
+        this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
+        this.lastModifiedBy = other.optionalLastModifiedBy().map(StringFilter::copy).orElse(null);
+        this.lastModifiedDate = other.optionalLastModifiedDate().map(InstantFilter::copy).orElse(null);
         this.releasedById = other.optionalReleasedById().map(LongFilter::copy).orElse(null);
         this.reviewedById = other.optionalReviewedById().map(LongFilter::copy).orElse(null);
         this.developedById = other.optionalDevelopedById().map(LongFilter::copy).orElse(null);
@@ -203,6 +215,82 @@ public class ProcessAlarmChangeLogCriteria implements Serializable, Criteria {
         this.memo = memo;
     }
 
+    public StringFilter getCreatedBy() {
+        return createdBy;
+    }
+
+    public Optional<StringFilter> optionalCreatedBy() {
+        return Optional.ofNullable(createdBy);
+    }
+
+    public StringFilter createdBy() {
+        if (createdBy == null) {
+            setCreatedBy(new StringFilter());
+        }
+        return createdBy;
+    }
+
+    public void setCreatedBy(StringFilter createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public InstantFilter getCreatedDate() {
+        return createdDate;
+    }
+
+    public Optional<InstantFilter> optionalCreatedDate() {
+        return Optional.ofNullable(createdDate);
+    }
+
+    public InstantFilter createdDate() {
+        if (createdDate == null) {
+            setCreatedDate(new InstantFilter());
+        }
+        return createdDate;
+    }
+
+    public void setCreatedDate(InstantFilter createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public StringFilter getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public Optional<StringFilter> optionalLastModifiedBy() {
+        return Optional.ofNullable(lastModifiedBy);
+    }
+
+    public StringFilter lastModifiedBy() {
+        if (lastModifiedBy == null) {
+            setLastModifiedBy(new StringFilter());
+        }
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(StringFilter lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public InstantFilter getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public Optional<InstantFilter> optionalLastModifiedDate() {
+        return Optional.ofNullable(lastModifiedDate);
+    }
+
+    public InstantFilter lastModifiedDate() {
+        if (lastModifiedDate == null) {
+            setLastModifiedDate(new InstantFilter());
+        }
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(InstantFilter lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public LongFilter getReleasedById() {
         return releasedById;
     }
@@ -315,6 +403,10 @@ public class ProcessAlarmChangeLogCriteria implements Serializable, Criteria {
             Objects.equals(changeReason, that.changeReason) &&
             Objects.equals(changeDate, that.changeDate) &&
             Objects.equals(memo, that.memo) &&
+            Objects.equals(createdBy, that.createdBy) &&
+            Objects.equals(createdDate, that.createdDate) &&
+            Objects.equals(lastModifiedBy, that.lastModifiedBy) &&
+            Objects.equals(lastModifiedDate, that.lastModifiedDate) &&
             Objects.equals(releasedById, that.releasedById) &&
             Objects.equals(reviewedById, that.reviewedById) &&
             Objects.equals(developedById, that.developedById) &&
@@ -333,6 +425,10 @@ public class ProcessAlarmChangeLogCriteria implements Serializable, Criteria {
             changeReason,
             changeDate,
             memo,
+            createdBy,
+            createdDate,
+            lastModifiedBy,
+            lastModifiedDate,
             releasedById,
             reviewedById,
             developedById,
@@ -352,6 +448,10 @@ public class ProcessAlarmChangeLogCriteria implements Serializable, Criteria {
             optionalChangeReason().map(f -> "changeReason=" + f + ", ").orElse("") +
             optionalChangeDate().map(f -> "changeDate=" + f + ", ").orElse("") +
             optionalMemo().map(f -> "memo=" + f + ", ").orElse("") +
+            optionalCreatedBy().map(f -> "createdBy=" + f + ", ").orElse("") +
+            optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
+            optionalLastModifiedBy().map(f -> "lastModifiedBy=" + f + ", ").orElse("") +
+            optionalLastModifiedDate().map(f -> "lastModifiedDate=" + f + ", ").orElse("") +
             optionalReleasedById().map(f -> "releasedById=" + f + ", ").orElse("") +
             optionalReviewedById().map(f -> "reviewedById=" + f + ", ").orElse("") +
             optionalDevelopedById().map(f -> "developedById=" + f + ", ").orElse("") +

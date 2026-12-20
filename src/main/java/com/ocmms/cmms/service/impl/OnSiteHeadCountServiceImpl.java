@@ -41,6 +41,7 @@ public class OnSiteHeadCountServiceImpl implements OnSiteHeadCountService {
     public OnSiteHeadCountDTO update(OnSiteHeadCountDTO onSiteHeadCountDTO) {
         LOG.debug("Request to update OnSiteHeadCount : {}", onSiteHeadCountDTO);
         OnSiteHeadCount onSiteHeadCount = onSiteHeadCountMapper.toEntity(onSiteHeadCountDTO);
+        onSiteHeadCount.setIsPersisted();
         onSiteHeadCount = onSiteHeadCountRepository.save(onSiteHeadCount);
         return onSiteHeadCountMapper.toDto(onSiteHeadCount);
     }

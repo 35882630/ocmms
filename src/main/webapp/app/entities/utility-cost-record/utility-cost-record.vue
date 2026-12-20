@@ -84,6 +84,22 @@
               <span>{{ t$('ocmmsApp.utilityCostRecord.memo') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="memo"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.utilityCostRecord.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.utilityCostRecord.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.utilityCostRecord.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.utilityCostRecord.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('meter.meterCode')">
               <span>{{ t$('ocmmsApp.utilityCostRecord.meter') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="meter.meterCode"></jhi-sort-indicator>
@@ -115,6 +131,10 @@
             <td>{{ utilityCostRecord.invoiceNumber }}</td>
             <td>{{ formatDateShort(utilityCostRecord.recordedAt) || '' }}</td>
             <td>{{ utilityCostRecord.memo }}</td>
+            <td>{{ utilityCostRecord.createdBy }}</td>
+            <td>{{ formatDateShort(utilityCostRecord.createdDate) || '' }}</td>
+            <td>{{ utilityCostRecord.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(utilityCostRecord.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="utilityCostRecord.meter">
                 <router-link :to="{ name: 'UtilityMeterView', params: { utilityMeterId: utilityCostRecord.meter.id } }">{{

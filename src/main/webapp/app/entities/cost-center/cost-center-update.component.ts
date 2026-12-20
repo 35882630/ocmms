@@ -6,7 +6,7 @@ import { useVuelidate } from '@vuelidate/core';
 
 import OrganizationService from '@/entities/organization/organization.service';
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { CostCenter, type ICostCenter } from '@/shared/model/cost-center.model';
 import { type IOrganization } from '@/shared/model/organization.model';
 
@@ -34,6 +34,8 @@ export default defineComponent({
     const retrieveCostCenter = async costCenterId => {
       try {
         const res = await costCenterService().find(costCenterId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         costCenter.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -61,6 +63,10 @@ export default defineComponent({
         required: validations.required(t$('entity.validation.required').toString()),
       },
       description: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       organization: {},
     };
     const v$ = useVuelidate(validationRules, costCenter as any);
@@ -75,6 +81,7 @@ export default defineComponent({
       currentLanguage,
       organizations,
       v$,
+      ...useDateFormat({ entityRef: costCenter }),
       t$,
     };
   },

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IEquipmentCategory } from '@/shared/model/equipment-category.model';
 
 import EquipmentCategoryService from './equipment-category.service';
@@ -10,6 +11,7 @@ import EquipmentCategoryService from './equipment-category.service';
 export default defineComponent({
   name: 'EquipmentCategoryDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const equipmentCategoryService = inject('equipmentCategoryService', () => new EquipmentCategoryService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       equipmentCategory,
 
       previousState,

@@ -52,17 +52,29 @@
               <span>{{ t$('ocmmsApp.workTask.actualCompletionDate') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="actualCompletionDate"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('observationHazardous.code')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.workTask.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.workTask.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.workTask.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.workTask.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('observationHazardous.description')">
               <span>{{ t$('ocmmsApp.workTask.observationHazardous') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="observationHazardous.code"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('functionalLocation.tag')">
-              <span>{{ t$('ocmmsApp.workTask.functionalLocation') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="functionalLocation.tag"></jhi-sort-indicator>
-            </th>
-            <th scope="col" @click="changeOrder('equipment.tag')">
-              <span>{{ t$('ocmmsApp.workTask.equipment') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="equipment.tag"></jhi-sort-indicator>
+              <jhi-sort-indicator
+                :current-order="propOrder"
+                :reverse="reverse"
+                field-name="observationHazardous.description"
+              ></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('workTaskPriority.priority')">
               <span>{{ t$('ocmmsApp.workTask.workTaskPriority') }}</span>
@@ -93,26 +105,16 @@
             <td>{{ workTask.memo }}</td>
             <td>{{ formatDateShort(workTask.plannedCompletionDate) || '' }}</td>
             <td>{{ formatDateShort(workTask.actualCompletionDate) || '' }}</td>
+            <td>{{ workTask.createdBy }}</td>
+            <td>{{ formatDateShort(workTask.createdDate) || '' }}</td>
+            <td>{{ workTask.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(workTask.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="workTask.observationHazardous">
                 <router-link
                   :to="{ name: 'ObservationHazardousView', params: { observationHazardousId: workTask.observationHazardous.id } }"
-                  >{{ workTask.observationHazardous.code }}</router-link
+                  >{{ workTask.observationHazardous.description }}</router-link
                 >
-              </div>
-            </td>
-            <td>
-              <div v-if="workTask.functionalLocation">
-                <router-link :to="{ name: 'FunctionalLocationView', params: { functionalLocationId: workTask.functionalLocation.id } }">{{
-                  workTask.functionalLocation.tag
-                }}</router-link>
-              </div>
-            </td>
-            <td>
-              <div v-if="workTask.equipment">
-                <router-link :to="{ name: 'EquipmentView', params: { equipmentId: workTask.equipment.id } }">{{
-                  workTask.equipment.tag
-                }}</router-link>
               </div>
             </td>
             <td>

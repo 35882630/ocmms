@@ -80,6 +80,22 @@
               <span>{{ t$('ocmmsApp.solarPanelModel.warrantyYears') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="warrantyYears"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.solarPanelModel.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.solarPanelModel.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.solarPanelModel.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.solarPanelModel.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -101,6 +117,10 @@
             <td>{{ solarPanelModel.maxPowerCurrentA }}</td>
             <td>{{ solarPanelModel.powerTemperatureCoefficientPctPerC }}</td>
             <td>{{ solarPanelModel.warrantyYears }}</td>
+            <td>{{ solarPanelModel.createdBy }}</td>
+            <td>{{ formatDateShort(solarPanelModel.createdDate) || '' }}</td>
+            <td>{{ solarPanelModel.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(solarPanelModel.lastModifiedDate) || '' }}</td>
             <td class="text-end">
               <div class="btn-group">
                 <router-link

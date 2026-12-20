@@ -84,6 +84,10 @@ class RfidTagCriteriaTest {
         rfidTagCriteria.lastSeenAt();
         rfidTagCriteria.lastSignalStrength();
         rfidTagCriteria.lastEventType();
+        rfidTagCriteria.createdBy();
+        rfidTagCriteria.createdDate();
+        rfidTagCriteria.lastModifiedBy();
+        rfidTagCriteria.lastModifiedDate();
         rfidTagCriteria.equipmentId();
         rfidTagCriteria.materialInventoryId();
         rfidTagCriteria.fixedAssetId();
@@ -108,6 +112,10 @@ class RfidTagCriteriaTest {
                 condition.apply(criteria.getLastSeenAt()) &&
                 condition.apply(criteria.getLastSignalStrength()) &&
                 condition.apply(criteria.getLastEventType()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getEquipmentId()) &&
                 condition.apply(criteria.getMaterialInventoryId()) &&
                 condition.apply(criteria.getFixedAssetId()) &&
@@ -134,6 +142,10 @@ class RfidTagCriteriaTest {
                 condition.apply(criteria.getLastSeenAt(), copy.getLastSeenAt()) &&
                 condition.apply(criteria.getLastSignalStrength(), copy.getLastSignalStrength()) &&
                 condition.apply(criteria.getLastEventType(), copy.getLastEventType()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getEquipmentId(), copy.getEquipmentId()) &&
                 condition.apply(criteria.getMaterialInventoryId(), copy.getMaterialInventoryId()) &&
                 condition.apply(criteria.getFixedAssetId(), copy.getFixedAssetId()) &&

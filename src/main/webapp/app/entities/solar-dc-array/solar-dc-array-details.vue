@@ -61,6 +61,30 @@
             <span>{{ solarDcArray.active }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.solarDcArray.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarDcArray.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarDcArray.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarDcArray.createdDate">{{ formatDateLong(solarDcArray.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarDcArray.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarDcArray.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarDcArray.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarDcArray.lastModifiedDate">{{ formatDateLong(solarDcArray.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.solarDcArray.inverter') }}</span>
           </dt>
           <dd>

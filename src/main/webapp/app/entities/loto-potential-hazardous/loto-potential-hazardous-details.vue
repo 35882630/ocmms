@@ -18,6 +18,30 @@
           <dd>
             <span>{{ lotoPotentialHazardous.description }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoPotentialHazardous.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoPotentialHazardous.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoPotentialHazardous.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoPotentialHazardous.createdDate">{{ formatDateLong(lotoPotentialHazardous.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoPotentialHazardous.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoPotentialHazardous.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoPotentialHazardous.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoPotentialHazardous.lastModifiedDate">{{ formatDateLong(lotoPotentialHazardous.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

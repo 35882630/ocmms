@@ -4,6 +4,7 @@ import com.ocmms.cmms.domain.enumeration.AttendanceSource;
 import com.ocmms.cmms.domain.enumeration.AttendanceStatus;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.Objects;
@@ -43,6 +44,14 @@ public class AttendanceRecordDTO implements Serializable {
     private AttendanceSource source;
 
     private String correctionReason;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     @NotNull
     private OrganizationMemberDTO member;
@@ -159,6 +168,38 @@ public class AttendanceRecordDTO implements Serializable {
         this.correctionReason = correctionReason;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public OrganizationMemberDTO getMember() {
         return member;
     }
@@ -237,6 +278,10 @@ public class AttendanceRecordDTO implements Serializable {
             ", status='" + getStatus() + "'" +
             ", source='" + getSource() + "'" +
             ", correctionReason='" + getCorrectionReason() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", member=" + getMember() +
             ", shiftAssignment=" + getShiftAssignment() +
             ", leaveRequest=" + getLeaveRequest() +

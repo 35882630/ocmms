@@ -47,12 +47,21 @@ describe('Service Tests', () => {
         'AAAAAAA',
         false,
         currentDate,
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
+        const returnedFromService = {
+          reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -71,8 +80,14 @@ describe('Service Tests', () => {
       });
 
       it('should create a WorkPermitRiskAnalysis', async () => {
-        const returnedFromService = { id: 123, reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT), ...elemDefault };
-        const expected = { reviewedAt: currentDate, ...returnedFromService };
+        const returnedFromService = {
+          id: 123,
+          reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { reviewedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
 
         axiosStub.post.mockResolvedValue({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -104,10 +119,14 @@ describe('Service Tests', () => {
           responsiblePerson: 'BBBBBB',
           controlVerified: true,
           reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
-        const expected = { reviewedAt: currentDate, ...returnedFromService };
+        const expected = { reviewedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -132,11 +151,14 @@ describe('Service Tests', () => {
           severity: 'BBBBBB',
           residualRiskLevel: 'BBBBBB',
           reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...new WorkPermitRiskAnalysis(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { reviewedAt: currentDate, ...returnedFromService };
+        const expected = { reviewedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -168,9 +190,13 @@ describe('Service Tests', () => {
           responsiblePerson: 'BBBBBB',
           controlVerified: true,
           reviewedAt: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
-        const expected = { reviewedAt: currentDate, ...returnedFromService };
+        const expected = { reviewedAt: currentDate, createdDate: currentDate, lastModifiedDate: currentDate, ...returnedFromService };
         axiosStub.get.mockResolvedValue([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

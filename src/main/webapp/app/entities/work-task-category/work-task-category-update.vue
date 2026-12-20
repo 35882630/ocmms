@@ -34,6 +34,78 @@
               v-model="v$.description.$model"
             />
           </div>
+          <div class="mb-3 form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              name="showInDropdown"
+              id="work-task-category-showInDropdown"
+              data-cy="showInDropdown"
+              :class="{ valid: !v$.showInDropdown.$invalid, invalid: v$.showInDropdown.$invalid }"
+              v-model="v$.showInDropdown.$model"
+            />
+            <label class="form-check-label" for="work-task-category-showInDropdown">{{
+              t$('ocmmsApp.workTaskCategory.showInDropdown')
+            }}</label>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-task-category-createdBy">{{ t$('ocmmsApp.workTaskCategory.createdBy') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="createdBy"
+              id="work-task-category-createdBy"
+              data-cy="createdBy"
+              :class="{ valid: !v$.createdBy.$invalid, invalid: v$.createdBy.$invalid }"
+              v-model="v$.createdBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-task-category-createdDate">{{ t$('ocmmsApp.workTaskCategory.createdDate') }}</label>
+            <div class="d-flex">
+              <input
+                id="work-task-category-createdDate"
+                data-cy="createdDate"
+                type="datetime-local"
+                class="form-control"
+                name="createdDate"
+                :class="{ valid: !v$.createdDate.$invalid, invalid: v$.createdDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.createdDate.$model)"
+                @change="updateInstantField('createdDate', $event)"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-task-category-lastModifiedBy">{{
+              t$('ocmmsApp.workTaskCategory.lastModifiedBy')
+            }}</label>
+            <input
+              type="text"
+              class="form-control"
+              name="lastModifiedBy"
+              id="work-task-category-lastModifiedBy"
+              data-cy="lastModifiedBy"
+              :class="{ valid: !v$.lastModifiedBy.$invalid, invalid: v$.lastModifiedBy.$invalid }"
+              v-model="v$.lastModifiedBy.$model"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="work-task-category-lastModifiedDate">{{
+              t$('ocmmsApp.workTaskCategory.lastModifiedDate')
+            }}</label>
+            <div class="d-flex">
+              <input
+                id="work-task-category-lastModifiedDate"
+                data-cy="lastModifiedDate"
+                type="datetime-local"
+                class="form-control"
+                name="lastModifiedDate"
+                :class="{ valid: !v$.lastModifiedDate.$invalid, invalid: v$.lastModifiedDate.$invalid }"
+                :value="convertDateTimeFromServer(v$.lastModifiedDate.$model)"
+                @change="updateInstantField('lastModifiedDate', $event)"
+              />
+            </div>
+          </div>
           <div class="mb-3">
             <label for="work-task-category">{{ t$('ocmmsApp.workTaskCategory.workTask') }}</label>
             <select

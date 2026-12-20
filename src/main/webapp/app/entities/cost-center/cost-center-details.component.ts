@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type ICostCenter } from '@/shared/model/cost-center.model';
 
 import CostCenterService from './cost-center.service';
@@ -10,6 +11,7 @@ import CostCenterService from './cost-center.service';
 export default defineComponent({
   name: 'CostCenterDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const costCenterService = inject('costCenterService', () => new CostCenterService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -33,6 +35,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       costCenter,
 
       previousState,

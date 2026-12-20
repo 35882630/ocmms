@@ -32,6 +32,8 @@ export default defineComponent({
         const res = await workShiftService().find(workShiftId);
         res.startTime = new Date(res.startTime);
         res.endTime = new Date(res.endTime);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         workShift.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -70,6 +72,10 @@ export default defineComponent({
       active: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, workShift as any);
     v$.value.$validate();

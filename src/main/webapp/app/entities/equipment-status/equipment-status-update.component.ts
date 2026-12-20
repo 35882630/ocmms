@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
 
 import { useAlertService } from '@/shared/alert/alert.service';
-import { useValidation } from '@/shared/composables';
+import { useDateFormat, useValidation } from '@/shared/composables';
 import { EquipmentStatus, type IEquipmentStatus } from '@/shared/model/equipment-status.model';
 
 import EquipmentStatusService from './equipment-status.service';
@@ -28,6 +28,8 @@ export default defineComponent({
     const retrieveEquipmentStatus = async equipmentStatusId => {
       try {
         const res = await equipmentStatusService().find(equipmentStatusId);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         equipmentStatus.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -44,6 +46,10 @@ export default defineComponent({
       code: {},
       description: {},
       memo: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, equipmentStatus as any);
     v$.value.$validate();
@@ -56,6 +62,7 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       v$,
+      ...useDateFormat({ entityRef: equipmentStatus }),
       t$,
     };
   },

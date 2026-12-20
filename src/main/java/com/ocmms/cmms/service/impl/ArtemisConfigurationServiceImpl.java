@@ -44,6 +44,7 @@ public class ArtemisConfigurationServiceImpl implements ArtemisConfigurationServ
     public ArtemisConfigurationDTO update(ArtemisConfigurationDTO artemisConfigurationDTO) {
         LOG.debug("Request to update ArtemisConfiguration : {}", artemisConfigurationDTO);
         ArtemisConfiguration artemisConfiguration = artemisConfigurationMapper.toEntity(artemisConfigurationDTO);
+        artemisConfiguration.setIsPersisted();
         artemisConfiguration = artemisConfigurationRepository.save(artemisConfiguration);
         return artemisConfigurationMapper.toDto(artemisConfiguration);
     }

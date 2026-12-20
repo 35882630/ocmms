@@ -18,6 +18,10 @@ export interface IDocumentChange {
   currentContentHash?: string | null;
   beforeMetadata?: string | null;
   afterMetadata?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   document?: IDocument;
   documentVersion?: IDocumentVersion | null;
   changedBy?: IOrganizationMember;
@@ -40,6 +44,10 @@ export class DocumentChange implements IDocumentChange {
     public currentContentHash?: string | null,
     public beforeMetadata?: string | null,
     public afterMetadata?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public document?: IDocument,
     public documentVersion?: IDocumentVersion | null,
     public changedBy?: IOrganizationMember,

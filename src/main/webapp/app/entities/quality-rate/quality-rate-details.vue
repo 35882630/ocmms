@@ -25,6 +25,30 @@
             <span>{{ qualityRate.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.qualityRate.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ qualityRate.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.qualityRate.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="qualityRate.createdDate">{{ formatDateLong(qualityRate.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.qualityRate.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ qualityRate.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.qualityRate.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="qualityRate.lastModifiedDate">{{ formatDateLong(qualityRate.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.qualityRate.uom') }}</span>
           </dt>
           <dd>

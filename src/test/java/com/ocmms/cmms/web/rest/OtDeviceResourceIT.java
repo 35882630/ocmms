@@ -13,6 +13,7 @@ import com.ocmms.cmms.repository.OtDeviceRepository;
 import com.ocmms.cmms.service.dto.OtDeviceDTO;
 import com.ocmms.cmms.service.mapper.OtDeviceMapper;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -61,6 +62,18 @@ class OtDeviceResourceIT {
     private static final String DEFAULT_PASSWORD = "AAAAAAAAAA";
     private static final String UPDATED_PASSWORD = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/ot-devices";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -102,7 +115,11 @@ class OtDeviceResourceIT {
             .location(DEFAULT_LOCATION)
             .subnetMask(DEFAULT_SUBNET_MASK)
             .userName(DEFAULT_USER_NAME)
-            .password(DEFAULT_PASSWORD);
+            .password(DEFAULT_PASSWORD)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -121,7 +138,11 @@ class OtDeviceResourceIT {
             .location(UPDATED_LOCATION)
             .subnetMask(UPDATED_SUBNET_MASK)
             .userName(UPDATED_USER_NAME)
-            .password(UPDATED_PASSWORD);
+            .password(UPDATED_PASSWORD)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -199,7 +220,11 @@ class OtDeviceResourceIT {
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].subnetMask").value(hasItem(DEFAULT_SUBNET_MASK)))
             .andExpect(jsonPath("$.[*].userName").value(hasItem(DEFAULT_USER_NAME)))
-            .andExpect(jsonPath("$.[*].password").value(hasItem(DEFAULT_PASSWORD)));
+            .andExpect(jsonPath("$.[*].password").value(hasItem(DEFAULT_PASSWORD)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -222,7 +247,11 @@ class OtDeviceResourceIT {
             .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
             .andExpect(jsonPath("$.subnetMask").value(DEFAULT_SUBNET_MASK))
             .andExpect(jsonPath("$.userName").value(DEFAULT_USER_NAME))
-            .andExpect(jsonPath("$.password").value(DEFAULT_PASSWORD));
+            .andExpect(jsonPath("$.password").value(DEFAULT_PASSWORD))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -696,6 +725,184 @@ class OtDeviceResourceIT {
         defaultOtDeviceFiltering("password.doesNotContain=" + UPDATED_PASSWORD, "password.doesNotContain=" + DEFAULT_PASSWORD);
     }
 
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdBy equals to
+        defaultOtDeviceFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdBy in
+        defaultOtDeviceFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdBy is not null
+        defaultOtDeviceFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdBy contains
+        defaultOtDeviceFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdBy does not contain
+        defaultOtDeviceFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdDate equals to
+        defaultOtDeviceFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdDate in
+        defaultOtDeviceFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where createdDate is not null
+        defaultOtDeviceFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedBy equals to
+        defaultOtDeviceFiltering("lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY, "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedBy in
+        defaultOtDeviceFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedBy is not null
+        defaultOtDeviceFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedBy contains
+        defaultOtDeviceFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedBy does not contain
+        defaultOtDeviceFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedDate equals to
+        defaultOtDeviceFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedDate in
+        defaultOtDeviceFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllOtDevicesByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedOtDevice = otDeviceRepository.saveAndFlush(otDevice);
+
+        // Get all the otDeviceList where lastModifiedDate is not null
+        defaultOtDeviceFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultOtDeviceFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultOtDeviceShouldBeFound(shouldBeFound);
         defaultOtDeviceShouldNotBeFound(shouldNotBeFound);
@@ -718,7 +925,11 @@ class OtDeviceResourceIT {
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].subnetMask").value(hasItem(DEFAULT_SUBNET_MASK)))
             .andExpect(jsonPath("$.[*].userName").value(hasItem(DEFAULT_USER_NAME)))
-            .andExpect(jsonPath("$.[*].password").value(hasItem(DEFAULT_PASSWORD)));
+            .andExpect(jsonPath("$.[*].password").value(hasItem(DEFAULT_PASSWORD)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restOtDeviceMockMvc
@@ -775,7 +986,11 @@ class OtDeviceResourceIT {
             .location(UPDATED_LOCATION)
             .subnetMask(UPDATED_SUBNET_MASK)
             .userName(UPDATED_USER_NAME)
-            .password(UPDATED_PASSWORD);
+            .password(UPDATED_PASSWORD)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         OtDeviceDTO otDeviceDTO = otDeviceMapper.toDto(updatedOtDevice);
 
         restOtDeviceMockMvc
@@ -870,7 +1085,10 @@ class OtDeviceResourceIT {
             .ipAddress(UPDATED_IP_ADDRESS)
             .memo(UPDATED_MEMO)
             .location(UPDATED_LOCATION)
-            .subnetMask(UPDATED_SUBNET_MASK);
+            .subnetMask(UPDATED_SUBNET_MASK)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOtDeviceMockMvc
             .perform(
@@ -907,7 +1125,11 @@ class OtDeviceResourceIT {
             .location(UPDATED_LOCATION)
             .subnetMask(UPDATED_SUBNET_MASK)
             .userName(UPDATED_USER_NAME)
-            .password(UPDATED_PASSWORD);
+            .password(UPDATED_PASSWORD)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restOtDeviceMockMvc
             .perform(

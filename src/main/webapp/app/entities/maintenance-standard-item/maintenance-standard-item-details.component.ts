@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { type IMaintenanceStandardItem } from '@/shared/model/maintenance-standard-item.model';
 
@@ -11,6 +12,7 @@ import MaintenanceStandardItemService from './maintenance-standard-item.service'
 export default defineComponent({
   name: 'MaintenanceStandardItemDetails',
   setup() {
+    const dateFormat = useDateFormat();
     const maintenanceStandardItemService = inject('maintenanceStandardItemService', () => new MaintenanceStandardItemService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -36,6 +38,7 @@ export default defineComponent({
     }
 
     return {
+      ...dateFormat,
       maintenanceStandardItem,
 
       ...dataUtils,

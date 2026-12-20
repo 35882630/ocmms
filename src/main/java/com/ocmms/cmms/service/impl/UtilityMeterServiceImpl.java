@@ -43,6 +43,7 @@ public class UtilityMeterServiceImpl implements UtilityMeterService {
     public UtilityMeterDTO update(UtilityMeterDTO utilityMeterDTO) {
         LOG.debug("Request to update UtilityMeter : {}", utilityMeterDTO);
         UtilityMeter utilityMeter = utilityMeterMapper.toEntity(utilityMeterDTO);
+        utilityMeter.setIsPersisted();
         utilityMeter = utilityMeterRepository.save(utilityMeter);
         return utilityMeterMapper.toDto(utilityMeter);
     }

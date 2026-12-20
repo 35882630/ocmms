@@ -2,6 +2,7 @@ import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useDateFormat } from '@/shared/composables';
 import { type IProductLabelTemplate } from '@/shared/model/product-label-template.model';
 
 import ProductLabelTemplateService from './product-label-template.service';
@@ -10,6 +11,7 @@ export default defineComponent({
   name: 'ProductLabelTemplate',
   setup() {
     const { t: t$ } = useI18n();
+    const dateFormat = useDateFormat();
     const productLabelTemplateService = inject('productLabelTemplateService', () => new ProductLabelTemplateService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
@@ -116,6 +118,7 @@ export default defineComponent({
       isFetching,
       retrieveProductLabelTemplates,
       clear,
+      ...dateFormat,
       removeId,
       removeEntity,
       prepareRemove,

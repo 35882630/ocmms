@@ -16,6 +16,7 @@ import com.ocmms.cmms.domain.enumeration.InspectionMethod;
 import com.ocmms.cmms.repository.InspectionStandardItemRepository;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -73,6 +74,18 @@ class InspectionStandardItemResourceIT {
     private static final Boolean DEFAULT_MANDATORY = false;
     private static final Boolean UPDATED_MANDATORY = true;
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/inspection-standard-items";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -115,7 +128,11 @@ class InspectionStandardItemResourceIT {
             .lowerLimit(DEFAULT_LOWER_LIMIT)
             .upperLimit(DEFAULT_UPPER_LIMIT)
             .sequenceNumber(DEFAULT_SEQUENCE_NUMBER)
-            .mandatory(DEFAULT_MANDATORY);
+            .mandatory(DEFAULT_MANDATORY)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         InspectionStandard inspectionStandard;
         if (TestUtil.findAll(em, InspectionStandard.class).isEmpty()) {
@@ -146,7 +163,11 @@ class InspectionStandardItemResourceIT {
             .lowerLimit(UPDATED_LOWER_LIMIT)
             .upperLimit(UPDATED_UPPER_LIMIT)
             .sequenceNumber(UPDATED_SEQUENCE_NUMBER)
-            .mandatory(UPDATED_MANDATORY);
+            .mandatory(UPDATED_MANDATORY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         InspectionStandard inspectionStandard;
         if (TestUtil.findAll(em, InspectionStandard.class).isEmpty()) {
@@ -316,7 +337,11 @@ class InspectionStandardItemResourceIT {
             .andExpect(jsonPath("$.[*].lowerLimit").value(hasItem(sameNumber(DEFAULT_LOWER_LIMIT))))
             .andExpect(jsonPath("$.[*].upperLimit").value(hasItem(sameNumber(DEFAULT_UPPER_LIMIT))))
             .andExpect(jsonPath("$.[*].sequenceNumber").value(hasItem(DEFAULT_SEQUENCE_NUMBER)))
-            .andExpect(jsonPath("$.[*].mandatory").value(hasItem(DEFAULT_MANDATORY)));
+            .andExpect(jsonPath("$.[*].mandatory").value(hasItem(DEFAULT_MANDATORY)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -357,7 +382,11 @@ class InspectionStandardItemResourceIT {
             .andExpect(jsonPath("$.lowerLimit").value(sameNumber(DEFAULT_LOWER_LIMIT)))
             .andExpect(jsonPath("$.upperLimit").value(sameNumber(DEFAULT_UPPER_LIMIT)))
             .andExpect(jsonPath("$.sequenceNumber").value(DEFAULT_SEQUENCE_NUMBER))
-            .andExpect(jsonPath("$.mandatory").value(DEFAULT_MANDATORY));
+            .andExpect(jsonPath("$.mandatory").value(DEFAULT_MANDATORY))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -391,7 +420,11 @@ class InspectionStandardItemResourceIT {
             .lowerLimit(UPDATED_LOWER_LIMIT)
             .upperLimit(UPDATED_UPPER_LIMIT)
             .sequenceNumber(UPDATED_SEQUENCE_NUMBER)
-            .mandatory(UPDATED_MANDATORY);
+            .mandatory(UPDATED_MANDATORY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restInspectionStandardItemMockMvc
             .perform(
@@ -476,7 +509,8 @@ class InspectionStandardItemResourceIT {
             .unit(UPDATED_UNIT)
             .lowerLimit(UPDATED_LOWER_LIMIT)
             .upperLimit(UPDATED_UPPER_LIMIT)
-            .sequenceNumber(UPDATED_SEQUENCE_NUMBER);
+            .sequenceNumber(UPDATED_SEQUENCE_NUMBER)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restInspectionStandardItemMockMvc
             .perform(
@@ -517,7 +551,11 @@ class InspectionStandardItemResourceIT {
             .lowerLimit(UPDATED_LOWER_LIMIT)
             .upperLimit(UPDATED_UPPER_LIMIT)
             .sequenceNumber(UPDATED_SEQUENCE_NUMBER)
-            .mandatory(UPDATED_MANDATORY);
+            .mandatory(UPDATED_MANDATORY)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restInspectionStandardItemMockMvc
             .perform(

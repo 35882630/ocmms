@@ -85,6 +85,10 @@ class UtilityCostRecordCriteriaTest {
         utilityCostRecordCriteria.invoiceNumber();
         utilityCostRecordCriteria.recordedAt();
         utilityCostRecordCriteria.memo();
+        utilityCostRecordCriteria.createdBy();
+        utilityCostRecordCriteria.createdDate();
+        utilityCostRecordCriteria.lastModifiedBy();
+        utilityCostRecordCriteria.lastModifiedDate();
         utilityCostRecordCriteria.meterId();
         utilityCostRecordCriteria.currencyId();
         utilityCostRecordCriteria.distinct();
@@ -107,6 +111,10 @@ class UtilityCostRecordCriteriaTest {
                 condition.apply(criteria.getInvoiceNumber()) &&
                 condition.apply(criteria.getRecordedAt()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getMeterId()) &&
                 condition.apply(criteria.getCurrencyId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -134,6 +142,10 @@ class UtilityCostRecordCriteriaTest {
                 condition.apply(criteria.getInvoiceNumber(), copy.getInvoiceNumber()) &&
                 condition.apply(criteria.getRecordedAt(), copy.getRecordedAt()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getMeterId(), copy.getMeterId()) &&
                 condition.apply(criteria.getCurrencyId(), copy.getCurrencyId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

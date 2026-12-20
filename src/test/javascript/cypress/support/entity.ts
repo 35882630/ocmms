@@ -46,8 +46,24 @@ Cypress.Commands.add('setFieldImageAsBytesOfEntity', (fieldName: string, fileNam
 });
 
 Cypress.Commands.add('setFieldSelectToLastOfEntity', (fieldName: string) => {
-  return cy.get(`[data-cy="${fieldName}"]`).then(select => {
-    const selectSize = (select[0] as HTMLSelectElement)?.options?.length || Number(select.attr('size')) || 0;
+  return cy.get(`[data-cy="${fieldName}"]`).then(field => {
+    if (!field.is('select')) {
+      const searchSelect = field.closest('[data-search-select]');
+      if (searchSelect.length > 0) {
+        return cy
+          .wrap(searchSelect)
+          .find('[role="option"]')
+          .then(options => {
+            if (options.length > 0) {
+              return cy.wrap(options[options.length - 1]).click();
+            }
+            return cy.wrap(field).type('{downarrow}');
+          });
+      }
+      return cy.wrap(field).type('{downarrow}');
+    }
+
+    const selectSize = (field[0] as HTMLSelectElement)?.options?.length || Number(field.attr('size')) || 0;
     if (selectSize > 0) {
       return cy.get(`[data-cy="${fieldName}"] option`).then((options: JQuery) => {
         const elements = [...options].map((o: HTMLElement) => (o as HTMLOptionElement).label);

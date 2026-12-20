@@ -99,6 +99,10 @@ public class DashboardSubTopicQueryService extends QueryService<DashboardSubTopi
                     buildStringSpecification(criteria.getServiceClass(), DashboardSubTopic_.serviceClass),
                     buildSpecification(criteria.getPeriodType(), DashboardSubTopic_.periodType),
                     buildSpecification(criteria.getChartType(), DashboardSubTopic_.chartType),
+                    buildStringSpecification(criteria.getCreatedBy(), DashboardSubTopic_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), DashboardSubTopic_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), DashboardSubTopic_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), DashboardSubTopic_.lastModifiedDate),
                     buildSpecification(criteria.getDashboardTopicId(), root ->
                         root.join(DashboardSubTopic_.dashboardTopic, JoinType.LEFT).get(DashboardTopic_.id)
                     ),

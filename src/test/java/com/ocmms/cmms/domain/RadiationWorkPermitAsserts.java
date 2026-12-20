@@ -73,7 +73,9 @@ public class RadiationWorkPermitAsserts {
             .satisfies(a ->
                 assertThat(a.getRadiationSafetyOfficer()).as("check radiationSafetyOfficer").isEqualTo(expected.getRadiationSafetyOfficer())
             )
-            .satisfies(a -> assertThat(a.getEmergencyPlan()).as("check emergencyPlan").isEqualTo(expected.getEmergencyPlan()));
+            .satisfies(a -> assertThat(a.getEmergencyPlan()).as("check emergencyPlan").isEqualTo(expected.getEmergencyPlan()))
+            .satisfies(a -> assertThat(a.getCreatedBy()).as("check createdBy").isEqualTo(expected.getCreatedBy()))
+            .satisfies(a -> assertThat(a.getCreatedDate()).as("check createdDate").isEqualTo(expected.getCreatedDate()));
     }
 
     /**

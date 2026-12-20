@@ -34,6 +34,8 @@ export default defineComponent({
       try {
         const res = await inspectionStandardService().find(inspectionStandardId);
         res.approvedAt = new Date(res.approvedAt);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         inspectionStandard.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -69,6 +71,10 @@ export default defineComponent({
       validTo: {},
       approvedAt: {},
       notes: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
     };
     const v$ = useVuelidate(validationRules, inspectionStandard as any);
     v$.value.$validate();

@@ -19,6 +19,7 @@ import com.ocmms.cmms.service.dto.RadiationWorkPermitDTO;
 import com.ocmms.cmms.service.mapper.RadiationWorkPermitMapper;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -74,6 +75,18 @@ class RadiationWorkPermitResourceIT {
     private static final String DEFAULT_EMERGENCY_PLAN = "AAAAAAAAAA";
     private static final String UPDATED_EMERGENCY_PLAN = "BBBBBBBBBB";
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/radiation-work-permits";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -121,7 +134,11 @@ class RadiationWorkPermitResourceIT {
             .radiationSurveyCompleted(DEFAULT_RADIATION_SURVEY_COMPLETED)
             .controlledAreaEstablished(DEFAULT_CONTROLLED_AREA_ESTABLISHED)
             .radiationSafetyOfficer(DEFAULT_RADIATION_SAFETY_OFFICER)
-            .emergencyPlan(DEFAULT_EMERGENCY_PLAN);
+            .emergencyPlan(DEFAULT_EMERGENCY_PLAN)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -151,7 +168,11 @@ class RadiationWorkPermitResourceIT {
             .radiationSurveyCompleted(UPDATED_RADIATION_SURVEY_COMPLETED)
             .controlledAreaEstablished(UPDATED_CONTROLLED_AREA_ESTABLISHED)
             .radiationSafetyOfficer(UPDATED_RADIATION_SAFETY_OFFICER)
-            .emergencyPlan(UPDATED_EMERGENCY_PLAN);
+            .emergencyPlan(UPDATED_EMERGENCY_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         // Add required entity
         WorkPermit workPermit;
         if (TestUtil.findAll(em, WorkPermit.class).isEmpty()) {
@@ -396,7 +417,11 @@ class RadiationWorkPermitResourceIT {
             .andExpect(jsonPath("$.[*].radiationSurveyCompleted").value(hasItem(DEFAULT_RADIATION_SURVEY_COMPLETED)))
             .andExpect(jsonPath("$.[*].controlledAreaEstablished").value(hasItem(DEFAULT_CONTROLLED_AREA_ESTABLISHED)))
             .andExpect(jsonPath("$.[*].radiationSafetyOfficer").value(hasItem(DEFAULT_RADIATION_SAFETY_OFFICER)))
-            .andExpect(jsonPath("$.[*].emergencyPlan").value(hasItem(DEFAULT_EMERGENCY_PLAN)));
+            .andExpect(jsonPath("$.[*].emergencyPlan").value(hasItem(DEFAULT_EMERGENCY_PLAN)))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -436,7 +461,11 @@ class RadiationWorkPermitResourceIT {
             .andExpect(jsonPath("$.radiationSurveyCompleted").value(DEFAULT_RADIATION_SURVEY_COMPLETED))
             .andExpect(jsonPath("$.controlledAreaEstablished").value(DEFAULT_CONTROLLED_AREA_ESTABLISHED))
             .andExpect(jsonPath("$.radiationSafetyOfficer").value(DEFAULT_RADIATION_SAFETY_OFFICER))
-            .andExpect(jsonPath("$.emergencyPlan").value(DEFAULT_EMERGENCY_PLAN));
+            .andExpect(jsonPath("$.emergencyPlan").value(DEFAULT_EMERGENCY_PLAN))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -467,7 +496,11 @@ class RadiationWorkPermitResourceIT {
             .radiationSurveyCompleted(UPDATED_RADIATION_SURVEY_COMPLETED)
             .controlledAreaEstablished(UPDATED_CONTROLLED_AREA_ESTABLISHED)
             .radiationSafetyOfficer(UPDATED_RADIATION_SAFETY_OFFICER)
-            .emergencyPlan(UPDATED_EMERGENCY_PLAN);
+            .emergencyPlan(UPDATED_EMERGENCY_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         RadiationWorkPermitDTO radiationWorkPermitDTO = radiationWorkPermitMapper.toDto(updatedRadiationWorkPermit);
 
         restRadiationWorkPermitMockMvc
@@ -560,7 +593,9 @@ class RadiationWorkPermitResourceIT {
         partialUpdatedRadiationWorkPermit
             .radiationSurveyCompleted(UPDATED_RADIATION_SURVEY_COMPLETED)
             .controlledAreaEstablished(UPDATED_CONTROLLED_AREA_ESTABLISHED)
-            .radiationSafetyOfficer(UPDATED_RADIATION_SAFETY_OFFICER);
+            .radiationSafetyOfficer(UPDATED_RADIATION_SAFETY_OFFICER)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY);
 
         restRadiationWorkPermitMockMvc
             .perform(
@@ -600,7 +635,11 @@ class RadiationWorkPermitResourceIT {
             .radiationSurveyCompleted(UPDATED_RADIATION_SURVEY_COMPLETED)
             .controlledAreaEstablished(UPDATED_CONTROLLED_AREA_ESTABLISHED)
             .radiationSafetyOfficer(UPDATED_RADIATION_SAFETY_OFFICER)
-            .emergencyPlan(UPDATED_EMERGENCY_PLAN);
+            .emergencyPlan(UPDATED_EMERGENCY_PLAN)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restRadiationWorkPermitMockMvc
             .perform(

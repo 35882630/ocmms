@@ -46,6 +46,7 @@ public class FunctionalLocationServiceImpl implements FunctionalLocationService 
     public FunctionalLocationDTO update(FunctionalLocationDTO functionalLocationDTO) {
         LOG.debug("Request to update FunctionalLocation : {}", functionalLocationDTO);
         FunctionalLocation functionalLocation = functionalLocationMapper.toEntity(functionalLocationDTO);
+        functionalLocation.setIsPersisted();
         functionalLocation = functionalLocationRepository.save(functionalLocation);
         return functionalLocationMapper.toDto(functionalLocation);
     }

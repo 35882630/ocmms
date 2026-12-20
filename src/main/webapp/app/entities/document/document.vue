@@ -64,6 +64,22 @@
               <span>{{ t$('ocmmsApp.document.currentVersion') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="currentVersion"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.document.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.document.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.document.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.document.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('parent.title')">
               <span>{{ t$('ocmmsApp.document.parent') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="parent.title"></jhi-sort-indicator>
@@ -88,6 +104,10 @@
             <td>{{ t$('ocmmsApp.DocumentNodeType.' + document.nodeType) }}</td>
             <td>{{ document.sortOrder }}</td>
             <td>{{ document.currentVersion }}</td>
+            <td>{{ document.createdBy }}</td>
+            <td>{{ formatDateShort(document.createdDate) || '' }}</td>
+            <td>{{ document.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(document.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="document.parent">
                 <router-link :to="{ name: 'DocumentView', params: { documentId: document.parent.id } }">{{

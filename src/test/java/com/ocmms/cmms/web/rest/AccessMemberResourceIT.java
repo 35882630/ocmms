@@ -60,6 +60,18 @@ class AccessMemberResourceIT {
     );
     private static final ZonedDateTime SMALLER_LAST_EVENT_TIME = ZonedDateTime.ofInstant(Instant.ofEpochMilli(-1L), ZoneOffset.UTC);
 
+    private static final String DEFAULT_CREATED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_CREATED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_CREATED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_CREATED_DATE = Instant.ofEpochMilli(1796202572775L);
+
+    private static final String DEFAULT_LAST_MODIFIED_BY = "AAAAAAAAAA";
+    private static final String UPDATED_LAST_MODIFIED_BY = "BBBBBBBBBB";
+
+    private static final Instant DEFAULT_LAST_MODIFIED_DATE = Instant.ofEpochMilli(0L);
+    private static final Instant UPDATED_LAST_MODIFIED_DATE = Instant.ofEpochMilli(1796202572775L);
+
     private static final String ENTITY_API_URL = "/api/access-members";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -98,7 +110,11 @@ class AccessMemberResourceIT {
             .personId(DEFAULT_PERSON_ID)
             .personName(DEFAULT_PERSON_NAME)
             .inAndOutType(DEFAULT_IN_AND_OUT_TYPE)
-            .lastEventTime(DEFAULT_LAST_EVENT_TIME);
+            .lastEventTime(DEFAULT_LAST_EVENT_TIME)
+            .createdBy(DEFAULT_CREATED_BY)
+            .createdDate(DEFAULT_CREATED_DATE)
+            .lastModifiedBy(DEFAULT_LAST_MODIFIED_BY)
+            .lastModifiedDate(DEFAULT_LAST_MODIFIED_DATE);
     }
 
     /**
@@ -114,7 +130,11 @@ class AccessMemberResourceIT {
             .personId(UPDATED_PERSON_ID)
             .personName(UPDATED_PERSON_NAME)
             .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
-            .lastEventTime(UPDATED_LAST_EVENT_TIME);
+            .lastEventTime(UPDATED_LAST_EVENT_TIME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
     }
 
     @BeforeEach
@@ -189,7 +209,11 @@ class AccessMemberResourceIT {
             .andExpect(jsonPath("$.[*].personId").value(hasItem(DEFAULT_PERSON_ID)))
             .andExpect(jsonPath("$.[*].personName").value(hasItem(DEFAULT_PERSON_NAME)))
             .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)))
-            .andExpect(jsonPath("$.[*].lastEventTime").value(hasItem(sameInstant(DEFAULT_LAST_EVENT_TIME))));
+            .andExpect(jsonPath("$.[*].lastEventTime").value(hasItem(sameInstant(DEFAULT_LAST_EVENT_TIME))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
     }
 
     @Test
@@ -209,7 +233,11 @@ class AccessMemberResourceIT {
             .andExpect(jsonPath("$.personId").value(DEFAULT_PERSON_ID))
             .andExpect(jsonPath("$.personName").value(DEFAULT_PERSON_NAME))
             .andExpect(jsonPath("$.inAndOutType").value(DEFAULT_IN_AND_OUT_TYPE))
-            .andExpect(jsonPath("$.lastEventTime").value(sameInstant(DEFAULT_LAST_EVENT_TIME)));
+            .andExpect(jsonPath("$.lastEventTime").value(sameInstant(DEFAULT_LAST_EVENT_TIME)))
+            .andExpect(jsonPath("$.createdBy").value(DEFAULT_CREATED_BY))
+            .andExpect(jsonPath("$.createdDate").value(DEFAULT_CREATED_DATE.toString()))
+            .andExpect(jsonPath("$.lastModifiedBy").value(DEFAULT_LAST_MODIFIED_BY))
+            .andExpect(jsonPath("$.lastModifiedDate").value(DEFAULT_LAST_MODIFIED_DATE.toString()));
     }
 
     @Test
@@ -583,6 +611,187 @@ class AccessMemberResourceIT {
         );
     }
 
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdBy equals to
+        defaultAccessMemberFiltering("createdBy.equals=" + DEFAULT_CREATED_BY, "createdBy.equals=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdBy in
+        defaultAccessMemberFiltering("createdBy.in=" + DEFAULT_CREATED_BY + "," + UPDATED_CREATED_BY, "createdBy.in=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdBy is not null
+        defaultAccessMemberFiltering("createdBy.specified=true", "createdBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdBy contains
+        defaultAccessMemberFiltering("createdBy.contains=" + DEFAULT_CREATED_BY, "createdBy.contains=" + UPDATED_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdBy does not contain
+        defaultAccessMemberFiltering("createdBy.doesNotContain=" + UPDATED_CREATED_BY, "createdBy.doesNotContain=" + DEFAULT_CREATED_BY);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdDate equals to
+        defaultAccessMemberFiltering("createdDate.equals=" + DEFAULT_CREATED_DATE, "createdDate.equals=" + UPDATED_CREATED_DATE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdDate in
+        defaultAccessMemberFiltering(
+            "createdDate.in=" + DEFAULT_CREATED_DATE + "," + UPDATED_CREATED_DATE,
+            "createdDate.in=" + UPDATED_CREATED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByCreatedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where createdDate is not null
+        defaultAccessMemberFiltering("createdDate.specified=true", "createdDate.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedByIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedBy equals to
+        defaultAccessMemberFiltering(
+            "lastModifiedBy.equals=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.equals=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedByIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedBy in
+        defaultAccessMemberFiltering(
+            "lastModifiedBy.in=" + DEFAULT_LAST_MODIFIED_BY + "," + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.in=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedByIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedBy is not null
+        defaultAccessMemberFiltering("lastModifiedBy.specified=true", "lastModifiedBy.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedByContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedBy contains
+        defaultAccessMemberFiltering(
+            "lastModifiedBy.contains=" + DEFAULT_LAST_MODIFIED_BY,
+            "lastModifiedBy.contains=" + UPDATED_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedByNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedBy does not contain
+        defaultAccessMemberFiltering(
+            "lastModifiedBy.doesNotContain=" + UPDATED_LAST_MODIFIED_BY,
+            "lastModifiedBy.doesNotContain=" + DEFAULT_LAST_MODIFIED_BY
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedDateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedDate equals to
+        defaultAccessMemberFiltering(
+            "lastModifiedDate.equals=" + DEFAULT_LAST_MODIFIED_DATE,
+            "lastModifiedDate.equals=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedDateIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedDate in
+        defaultAccessMemberFiltering(
+            "lastModifiedDate.in=" + DEFAULT_LAST_MODIFIED_DATE + "," + UPDATED_LAST_MODIFIED_DATE,
+            "lastModifiedDate.in=" + UPDATED_LAST_MODIFIED_DATE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAccessMembersByLastModifiedDateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAccessMember = accessMemberRepository.saveAndFlush(accessMember);
+
+        // Get all the accessMemberList where lastModifiedDate is not null
+        defaultAccessMemberFiltering("lastModifiedDate.specified=true", "lastModifiedDate.specified=false");
+    }
+
     private void defaultAccessMemberFiltering(String shouldBeFound, String shouldNotBeFound) throws Exception {
         defaultAccessMemberShouldBeFound(shouldBeFound);
         defaultAccessMemberShouldNotBeFound(shouldNotBeFound);
@@ -602,7 +811,11 @@ class AccessMemberResourceIT {
             .andExpect(jsonPath("$.[*].personId").value(hasItem(DEFAULT_PERSON_ID)))
             .andExpect(jsonPath("$.[*].personName").value(hasItem(DEFAULT_PERSON_NAME)))
             .andExpect(jsonPath("$.[*].inAndOutType").value(hasItem(DEFAULT_IN_AND_OUT_TYPE)))
-            .andExpect(jsonPath("$.[*].lastEventTime").value(hasItem(sameInstant(DEFAULT_LAST_EVENT_TIME))));
+            .andExpect(jsonPath("$.[*].lastEventTime").value(hasItem(sameInstant(DEFAULT_LAST_EVENT_TIME))))
+            .andExpect(jsonPath("$.[*].createdBy").value(hasItem(DEFAULT_CREATED_BY)))
+            .andExpect(jsonPath("$.[*].createdDate").value(hasItem(DEFAULT_CREATED_DATE.toString())))
+            .andExpect(jsonPath("$.[*].lastModifiedBy").value(hasItem(DEFAULT_LAST_MODIFIED_BY)))
+            .andExpect(jsonPath("$.[*].lastModifiedDate").value(hasItem(DEFAULT_LAST_MODIFIED_DATE.toString())));
 
         // Check, that the count call also returns 1
         restAccessMemberMockMvc
@@ -656,7 +869,11 @@ class AccessMemberResourceIT {
             .personId(UPDATED_PERSON_ID)
             .personName(UPDATED_PERSON_NAME)
             .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
-            .lastEventTime(UPDATED_LAST_EVENT_TIME);
+            .lastEventTime(UPDATED_LAST_EVENT_TIME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
         AccessMemberDTO accessMemberDTO = accessMemberMapper.toDto(updatedAccessMember);
 
         restAccessMemberMockMvc
@@ -746,7 +963,12 @@ class AccessMemberResourceIT {
         AccessMember partialUpdatedAccessMember = new AccessMember();
         partialUpdatedAccessMember.setId(accessMember.getId());
 
-        partialUpdatedAccessMember.lastEventTime(UPDATED_LAST_EVENT_TIME);
+        partialUpdatedAccessMember
+            .lastEventTime(UPDATED_LAST_EVENT_TIME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAccessMemberMockMvc
             .perform(
@@ -783,7 +1005,11 @@ class AccessMemberResourceIT {
             .personId(UPDATED_PERSON_ID)
             .personName(UPDATED_PERSON_NAME)
             .inAndOutType(UPDATED_IN_AND_OUT_TYPE)
-            .lastEventTime(UPDATED_LAST_EVENT_TIME);
+            .lastEventTime(UPDATED_LAST_EVENT_TIME)
+            .createdBy(UPDATED_CREATED_BY)
+            .createdDate(UPDATED_CREATED_DATE)
+            .lastModifiedBy(UPDATED_LAST_MODIFIED_BY)
+            .lastModifiedDate(UPDATED_LAST_MODIFIED_DATE);
 
         restAccessMemberMockMvc
             .perform(

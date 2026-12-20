@@ -85,6 +85,30 @@
             <span>{{ lotoLabelInformation.version }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.lotoLabelInformation.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoLabelInformation.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoLabelInformation.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoLabelInformation.createdDate">{{ formatDateLong(lotoLabelInformation.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoLabelInformation.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ lotoLabelInformation.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.lotoLabelInformation.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="lotoLabelInformation.lastModifiedDate">{{ formatDateLong(lotoLabelInformation.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.lotoLabelInformation.developedBy') }}</span>
           </dt>
           <dd>

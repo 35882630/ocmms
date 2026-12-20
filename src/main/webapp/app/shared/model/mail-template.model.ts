@@ -8,6 +8,10 @@ export interface IMailTemplate {
   name?: string | null;
   recepientAddress?: string | null;
   copyAddress?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   reportTemplates?: IReportTemplate[] | null;
 }
 
@@ -20,6 +24,10 @@ export class MailTemplate implements IMailTemplate {
     public name?: string | null,
     public recepientAddress?: string | null,
     public copyAddress?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public reportTemplates?: IReportTemplate[] | null,
   ) {}
 }

@@ -85,6 +85,30 @@
             <span>{{ rfidReadRecord.locationNameAtRead }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.rfidReadRecord.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rfidReadRecord.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidReadRecord.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rfidReadRecord.createdDate">{{ formatDateLong(rfidReadRecord.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidReadRecord.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ rfidReadRecord.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.rfidReadRecord.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="rfidReadRecord.lastModifiedDate">{{ formatDateLong(rfidReadRecord.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.rfidReadRecord.rfidTag') }}</span>
           </dt>
           <dd>

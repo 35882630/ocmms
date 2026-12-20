@@ -41,6 +41,8 @@ export default defineComponent({
         const res = await organizationMemberService().find(organizationMemberId);
         res.enrollmentDate = new Date(res.enrollmentDate);
         res.resignationDate = new Date(res.resignationDate);
+        res.createdDate = new Date(res.createdDate);
+        res.lastModifiedDate = new Date(res.lastModifiedDate);
         organizationMember.value = res;
       } catch (error) {
         alertService.showHttpError(error.response);
@@ -69,14 +71,18 @@ export default defineComponent({
     const { t: t$ } = useI18n();
     const validations = useValidation();
     const validationRules = {
+      personId: {},
       department: {},
-      personnelId: {},
       fullName: {},
       phone: {},
       enrollmentDate: {},
       resignationDate: {},
       memo: {},
       memberType: {},
+      createdBy: {},
+      createdDate: {},
+      lastModifiedBy: {},
+      lastModifiedDate: {},
       user: {},
       organization: {},
     };

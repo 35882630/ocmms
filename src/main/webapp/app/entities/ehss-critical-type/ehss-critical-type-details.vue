@@ -37,6 +37,30 @@
             <span>{{ ehssCriticalType.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.ehssCriticalType.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ ehssCriticalType.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ehssCriticalType.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="ehssCriticalType.createdDate">{{ formatDateLong(ehssCriticalType.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ehssCriticalType.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ ehssCriticalType.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.ehssCriticalType.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="ehssCriticalType.lastModifiedDate">{{ formatDateLong(ehssCriticalType.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.ehssCriticalType.parentCriticalType') }}</span>
           </dt>
           <dd>

@@ -1,0 +1,90 @@
+{
+  "annotations": {
+    "changelogDate": "20261217142934",
+    "enableAudit": true
+  },
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "entityRoute",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "tableName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "fieldName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "displayField",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "sortField",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "labelKey",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "sortable",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "defaultVisible",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "width",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "displayOrder",
+      "fieldType": "Integer"
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "columnType": "varchar(50)",
+      "fieldName": "createdBy",
+      "fieldType": "String",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "fieldName": "createdDate",
+      "fieldType": "Instant",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "columnType": "varchar(50)",
+      "fieldName": "lastModifiedBy",
+      "fieldType": "String",
+      "nullable": false,
+      "readonly": true
+    },
+    {
+      "auditField": true,
+      "autoGenerate": true,
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant",
+      "nullable": false,
+      "readonly": true
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "TableColumn",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

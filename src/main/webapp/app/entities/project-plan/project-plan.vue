@@ -76,6 +76,22 @@
               <span>{{ t$('ocmmsApp.projectPlan.changeSummary') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="changeSummary"></jhi-sort-indicator>
             </th>
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.projectPlan.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.projectPlan.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.projectPlan.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.projectPlan.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
             <th scope="col" @click="changeOrder('project.projectCode')">
               <span>{{ t$('ocmmsApp.projectPlan.project') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="project.projectCode"></jhi-sort-indicator>
@@ -103,6 +119,10 @@
             <td>{{ projectPlan.budgetBaseline }}</td>
             <td>{{ formatDateShort(projectPlan.approvedAt) || '' }}</td>
             <td>{{ projectPlan.changeSummary }}</td>
+            <td>{{ projectPlan.createdBy }}</td>
+            <td>{{ formatDateShort(projectPlan.createdDate) || '' }}</td>
+            <td>{{ projectPlan.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(projectPlan.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="projectPlan.project">
                 <router-link :to="{ name: 'ProjectView', params: { projectId: projectPlan.project.id } }">{{

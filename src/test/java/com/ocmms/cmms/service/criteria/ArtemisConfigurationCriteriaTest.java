@@ -78,6 +78,10 @@ class ArtemisConfigurationCriteriaTest {
         artemisConfigurationCriteria.appSecret();
         artemisConfigurationCriteria.pageSize();
         artemisConfigurationCriteria.enabled();
+        artemisConfigurationCriteria.createdBy();
+        artemisConfigurationCriteria.createdDate();
+        artemisConfigurationCriteria.lastModifiedBy();
+        artemisConfigurationCriteria.lastModifiedDate();
         artemisConfigurationCriteria.distinct();
     }
 
@@ -91,6 +95,10 @@ class ArtemisConfigurationCriteriaTest {
                 condition.apply(criteria.getAppSecret()) &&
                 condition.apply(criteria.getPageSize()) &&
                 condition.apply(criteria.getEnabled()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -109,6 +117,10 @@ class ArtemisConfigurationCriteriaTest {
                 condition.apply(criteria.getAppSecret(), copy.getAppSecret()) &&
                 condition.apply(criteria.getPageSize(), copy.getPageSize()) &&
                 condition.apply(criteria.getEnabled(), copy.getEnabled()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

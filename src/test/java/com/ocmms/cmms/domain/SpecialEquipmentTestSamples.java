@@ -17,7 +17,9 @@ public class SpecialEquipmentTestSamples {
             .buildUnitName("buildUnitName1")
             .buildUnitUnitCode("buildUnitUnitCode1")
             .unitName("unitName1")
-            .desUseDate(1);
+            .desUseDate(1)
+            .createdBy("createdBy1")
+            .lastModifiedBy("lastModifiedBy1");
     }
 
     public static SpecialEquipment getSpecialEquipmentSample2() {
@@ -26,7 +28,9 @@ public class SpecialEquipmentTestSamples {
             .buildUnitName("buildUnitName2")
             .buildUnitUnitCode("buildUnitUnitCode2")
             .unitName("unitName2")
-            .desUseDate(2);
+            .desUseDate(2)
+            .createdBy("createdBy2")
+            .lastModifiedBy("lastModifiedBy2");
     }
 
     public static SpecialEquipment getSpecialEquipmentRandomSampleGenerator() {
@@ -35,6 +39,8 @@ public class SpecialEquipmentTestSamples {
             .buildUnitName(UUID.randomUUID().toString())
             .buildUnitUnitCode(UUID.randomUUID().toString())
             .unitName(UUID.randomUUID().toString())
-            .desUseDate(intCount.incrementAndGet());
+            .desUseDate(intCount.incrementAndGet())
+            .createdBy(UUID.randomUUID().toString())
+            .lastModifiedBy(UUID.randomUUID().toString());
     }
 }

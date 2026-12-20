@@ -84,6 +84,10 @@ class ProcessOrderCriteriaTest {
         processOrderCriteria.quantity();
         processOrderCriteria.trademark();
         processOrderCriteria.memo();
+        processOrderCriteria.createdBy();
+        processOrderCriteria.createdDate();
+        processOrderCriteria.lastModifiedBy();
+        processOrderCriteria.lastModifiedDate();
         processOrderCriteria.unitOfMeasureId();
         processOrderCriteria.customerId();
         processOrderCriteria.productLabelTemplateId();
@@ -106,6 +110,10 @@ class ProcessOrderCriteriaTest {
                 condition.apply(criteria.getQuantity()) &&
                 condition.apply(criteria.getTrademark()) &&
                 condition.apply(criteria.getMemo()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getUnitOfMeasureId()) &&
                 condition.apply(criteria.getCustomerId()) &&
                 condition.apply(criteria.getProductLabelTemplateId()) &&
@@ -133,6 +141,10 @@ class ProcessOrderCriteriaTest {
                 condition.apply(criteria.getQuantity(), copy.getQuantity()) &&
                 condition.apply(criteria.getTrademark(), copy.getTrademark()) &&
                 condition.apply(criteria.getMemo(), copy.getMemo()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getUnitOfMeasureId(), copy.getUnitOfMeasureId()) &&
                 condition.apply(criteria.getCustomerId(), copy.getCustomerId()) &&
                 condition.apply(criteria.getProductLabelTemplateId(), copy.getProductLabelTemplateId()) &&

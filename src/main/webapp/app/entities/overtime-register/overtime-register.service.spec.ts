@@ -52,6 +52,10 @@ describe('Service Tests', () => {
         currentDate,
         currentDate,
         'AAAAAAA',
+        'AAAAAAA',
+        currentDate,
+        'AAAAAAA',
+        currentDate,
       );
     });
 
@@ -64,6 +68,8 @@ describe('Service Tests', () => {
           requestDate: dayjs(currentDate).format(DATE_FORMAT),
           requestApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           confirmApproveDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         axiosStub.get.mockResolvedValue({ data: returnedFromService });
@@ -92,6 +98,8 @@ describe('Service Tests', () => {
           requestDate: dayjs(currentDate).format(DATE_FORMAT),
           requestApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           confirmApproveDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -101,6 +109,8 @@ describe('Service Tests', () => {
           requestDate: currentDate,
           requestApproveDate: currentDate,
           confirmApproveDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
 
@@ -139,6 +149,10 @@ describe('Service Tests', () => {
           requestApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           confirmApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
 
@@ -149,6 +163,8 @@ describe('Service Tests', () => {
           requestDate: currentDate,
           requestApproveDate: currentDate,
           confirmApproveDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.put.mockResolvedValue({ data: returnedFromService });
@@ -181,6 +197,8 @@ describe('Service Tests', () => {
           requestDate: dayjs(currentDate).format(DATE_FORMAT),
           requestApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           confirmApproveDate: dayjs(currentDate).format(DATE_FORMAT),
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
           ...new OvertimeRegister(),
         };
         const returnedFromService = Object.assign(patchObject, elemDefault);
@@ -192,6 +210,8 @@ describe('Service Tests', () => {
           requestDate: currentDate,
           requestApproveDate: currentDate,
           confirmApproveDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.patch.mockResolvedValue({ data: returnedFromService });
@@ -230,6 +250,10 @@ describe('Service Tests', () => {
           requestApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           confirmApproveDate: dayjs(currentDate).format(DATE_FORMAT),
           memo: 'BBBBBB',
+          createdBy: 'BBBBBB',
+          createdDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
+          lastModifiedBy: 'BBBBBB',
+          lastModifiedDate: dayjs(currentDate).format(DATE_TIME_FORMAT),
           ...elemDefault,
         };
         const expected = {
@@ -239,6 +263,8 @@ describe('Service Tests', () => {
           requestDate: currentDate,
           requestApproveDate: currentDate,
           confirmApproveDate: currentDate,
+          createdDate: currentDate,
+          lastModifiedDate: currentDate,
           ...returnedFromService,
         };
         axiosStub.get.mockResolvedValue([returnedFromService]);

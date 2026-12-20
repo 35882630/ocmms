@@ -30,7 +30,11 @@
       "validFrom": "Valid From",
       "validTo": "Valid To",
       "approvedAt": "Approved At",
-      "notes": "Notes"
+      "notes": "Notes",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
     }
   }
 }

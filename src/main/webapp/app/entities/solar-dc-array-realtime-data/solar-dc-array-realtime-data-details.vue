@@ -43,6 +43,30 @@
             <span>{{ solarDcArrayRealtimeData.alarmCode }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarDcArrayRealtimeData.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarDcArrayRealtimeData.createdDate">{{ formatDateLong(solarDcArrayRealtimeData.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ solarDcArrayRealtimeData.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="solarDcArrayRealtimeData.lastModifiedDate">{{ formatDateLong(solarDcArrayRealtimeData.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.solarDcArrayRealtimeData.dcArray') }}</span>
           </dt>
           <dd>

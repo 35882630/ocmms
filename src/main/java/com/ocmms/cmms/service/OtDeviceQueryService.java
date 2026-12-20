@@ -82,7 +82,11 @@ public class OtDeviceQueryService extends QueryService<OtDevice> {
                     buildStringSpecification(criteria.getLocation(), OtDevice_.location),
                     buildStringSpecification(criteria.getSubnetMask(), OtDevice_.subnetMask),
                     buildStringSpecification(criteria.getUserName(), OtDevice_.userName),
-                    buildStringSpecification(criteria.getPassword(), OtDevice_.password)
+                    buildStringSpecification(criteria.getPassword(), OtDevice_.password),
+                    buildStringSpecification(criteria.getCreatedBy(), OtDevice_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), OtDevice_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), OtDevice_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), OtDevice_.lastModifiedDate)
                 )
             );
         }

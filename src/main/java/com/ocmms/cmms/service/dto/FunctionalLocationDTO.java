@@ -1,7 +1,10 @@
 package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
+import java.time.Instant;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A DTO for the {@link com.ocmms.cmms.domain.FunctionalLocation} entity.
@@ -19,6 +22,14 @@ public class FunctionalLocationDTO implements Serializable {
 
     private String memo;
 
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
+
     private AbcIndicatorDTO abcIndicator;
 
     private OrganizationDTO organization;
@@ -30,6 +41,8 @@ public class FunctionalLocationDTO implements Serializable {
     private OrganizationMemberDTO owner;
 
     private FunctionalLocationDTO parentLocation;
+
+    private Set<WorkTaskDTO> workTasks = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -69,6 +82,38 @@ public class FunctionalLocationDTO implements Serializable {
 
     public void setMemo(String memo) {
         this.memo = memo;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
     }
 
     public AbcIndicatorDTO getAbcIndicator() {
@@ -119,6 +164,14 @@ public class FunctionalLocationDTO implements Serializable {
         this.parentLocation = parentLocation;
     }
 
+    public Set<WorkTaskDTO> getWorkTasks() {
+        return workTasks;
+    }
+
+    public void setWorkTasks(Set<WorkTaskDTO> workTasks) {
+        this.workTasks = workTasks;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -149,12 +202,17 @@ public class FunctionalLocationDTO implements Serializable {
             ", tag='" + getTag() + "'" +
             ", description='" + getDescription() + "'" +
             ", memo='" + getMemo() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", abcIndicator=" + getAbcIndicator() +
             ", organization=" + getOrganization() +
             ", plantSection=" + getPlantSection() +
             ", plantLocation=" + getPlantLocation() +
             ", owner=" + getOwner() +
             ", parentLocation=" + getParentLocation() +
+            ", workTasks=" + getWorkTasks() +
             "}";
     }
 }

@@ -72,6 +72,30 @@
           <dd>
             <span>{{ inspectionStandard.notes }}</span>
           </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandard.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ inspectionStandard.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandard.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="inspectionStandard.createdDate">{{ formatDateLong(inspectionStandard.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandard.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ inspectionStandard.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.inspectionStandard.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="inspectionStandard.lastModifiedDate">{{ formatDateLong(inspectionStandard.lastModifiedDate) }}</span>
+          </dd>
         </dl>
         <button type="submit" @click.prevent="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;<span>{{ t$('entity.action.back') }}</span>

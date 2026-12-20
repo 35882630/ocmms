@@ -1,5 +1,6 @@
 import { type Component, defineComponent, provide } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 
 import { BApp } from 'bootstrap-vue-next';
 import { storeToRefs } from 'pinia';
@@ -28,6 +29,7 @@ export default defineComponent({
     return {
       loginModalOpen,
       t$: useI18n().t,
+      route: useRoute(),
     };
   },
 });

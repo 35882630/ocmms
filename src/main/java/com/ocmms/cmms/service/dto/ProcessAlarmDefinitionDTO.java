@@ -2,6 +2,7 @@ package com.ocmms.cmms.service.dto;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Objects;
 
 /**
@@ -41,6 +42,14 @@ public class ProcessAlarmDefinitionDTO implements Serializable {
     private String memo;
 
     private String alarmAction;
+
+    private String createdBy;
+
+    private Instant createdDate;
+
+    private String lastModifiedBy;
+
+    private Instant lastModifiedDate;
 
     private OtDeviceDTO otDevice;
 
@@ -174,6 +183,38 @@ public class ProcessAlarmDefinitionDTO implements Serializable {
         this.alarmAction = alarmAction;
     }
 
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Instant getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Instant lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
     public OtDeviceDTO getOtDevice() {
         return otDevice;
     }
@@ -231,6 +272,10 @@ public class ProcessAlarmDefinitionDTO implements Serializable {
             ", recommendAction='" + getRecommendAction() + "'" +
             ", memo='" + getMemo() + "'" +
             ", alarmAction='" + getAlarmAction() + "'" +
+            ", createdBy='" + getCreatedBy() + "'" +
+            ", createdDate='" + getCreatedDate() + "'" +
+            ", lastModifiedBy='" + getLastModifiedBy() + "'" +
+            ", lastModifiedDate='" + getLastModifiedDate() + "'" +
             ", otDevice=" + getOtDevice() +
             ", equipment=" + getEquipment() +
             "}";

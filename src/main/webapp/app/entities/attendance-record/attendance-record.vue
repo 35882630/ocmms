@@ -80,9 +80,25 @@
               <span>{{ t$('ocmmsApp.attendanceRecord.correctionReason') }}</span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="correctionReason"></jhi-sort-indicator>
             </th>
-            <th scope="col" @click="changeOrder('member.personnelId')">
+            <th scope="col" @click="changeOrder('createdBy')">
+              <span>{{ t$('ocmmsApp.attendanceRecord.createdBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('createdDate')">
+              <span>{{ t$('ocmmsApp.attendanceRecord.createdDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="createdDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedBy')">
+              <span>{{ t$('ocmmsApp.attendanceRecord.lastModifiedBy') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedBy"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('lastModifiedDate')">
+              <span>{{ t$('ocmmsApp.attendanceRecord.lastModifiedDate') }}</span>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="lastModifiedDate"></jhi-sort-indicator>
+            </th>
+            <th scope="col" @click="changeOrder('member.fullName')">
               <span>{{ t$('ocmmsApp.attendanceRecord.member') }}</span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="member.personnelId"></jhi-sort-indicator>
+              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" field-name="member.fullName"></jhi-sort-indicator>
             </th>
             <th scope="col" @click="changeOrder('shiftAssignment.assignmentCode')">
               <span>{{ t$('ocmmsApp.attendanceRecord.shiftAssignment') }}</span>
@@ -126,10 +142,14 @@
             <td>{{ t$('ocmmsApp.AttendanceStatus.' + attendanceRecord.status) }}</td>
             <td>{{ t$('ocmmsApp.AttendanceSource.' + attendanceRecord.source) }}</td>
             <td>{{ attendanceRecord.correctionReason }}</td>
+            <td>{{ attendanceRecord.createdBy }}</td>
+            <td>{{ formatDateShort(attendanceRecord.createdDate) || '' }}</td>
+            <td>{{ attendanceRecord.lastModifiedBy }}</td>
+            <td>{{ formatDateShort(attendanceRecord.lastModifiedDate) || '' }}</td>
             <td>
               <div v-if="attendanceRecord.member">
                 <router-link :to="{ name: 'OrganizationMemberView', params: { organizationMemberId: attendanceRecord.member.id } }">{{
-                  attendanceRecord.member.personnelId
+                  attendanceRecord.member.fullName
                 }}</router-link>
               </div>
             </td>

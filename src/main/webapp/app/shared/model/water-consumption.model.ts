@@ -12,6 +12,10 @@ export interface IWaterConsumption {
   consumptionM3?: number;
   recordQuality?: keyof typeof ConsumptionRecordQuality;
   memo?: string | null;
+  createdBy?: string | null;
+  createdDate?: Date | null;
+  lastModifiedBy?: string | null;
+  lastModifiedDate?: Date | null;
   meter?: IUtilityMeter;
   unit?: IUnitOfMeasure;
 }
@@ -27,6 +31,10 @@ export class WaterConsumption implements IWaterConsumption {
     public consumptionM3?: number,
     public recordQuality?: keyof typeof ConsumptionRecordQuality,
     public memo?: string | null,
+    public createdBy?: string | null,
+    public createdDate?: Date | null,
+    public lastModifiedBy?: string | null,
+    public lastModifiedDate?: Date | null,
     public meter?: IUtilityMeter,
     public unit?: IUnitOfMeasure,
   ) {}

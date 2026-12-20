@@ -88,6 +88,10 @@ public class TotalFinishedGoodsQueryService extends QueryService<TotalFinishedGo
                     buildRangeSpecification(criteria.getDataRecordTime(), TotalFinishedGoods_.dataRecordTime),
                     buildRangeSpecification(criteria.getResultValue(), TotalFinishedGoods_.resultValue),
                     buildStringSpecification(criteria.getMemo(), TotalFinishedGoods_.memo),
+                    buildStringSpecification(criteria.getCreatedBy(), TotalFinishedGoods_.createdBy),
+                    buildRangeSpecification(criteria.getCreatedDate(), TotalFinishedGoods_.createdDate),
+                    buildStringSpecification(criteria.getLastModifiedBy(), TotalFinishedGoods_.lastModifiedBy),
+                    buildRangeSpecification(criteria.getLastModifiedDate(), TotalFinishedGoods_.lastModifiedDate),
                     buildSpecification(criteria.getUomId(), root ->
                         root.join(TotalFinishedGoods_.uom, JoinType.LEFT).get(UnitOfMeasure_.id)
                     ),

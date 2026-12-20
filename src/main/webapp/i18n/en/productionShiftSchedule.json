@@ -25,6 +25,10 @@
       "plannedQuantity": "Planned Quantity",
       "status": "Status",
       "memo": "Memo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
       "workShift": "Work Shift",
       "plantSection": "Plant Section",
       "processOrder": "Process Order"

@@ -77,6 +77,10 @@ class SpecialEquipmentCriteriaTest {
         specialEquipmentCriteria.buildUnitUnitCode();
         specialEquipmentCriteria.unitName();
         specialEquipmentCriteria.desUseDate();
+        specialEquipmentCriteria.createdBy();
+        specialEquipmentCriteria.createdDate();
+        specialEquipmentCriteria.lastModifiedBy();
+        specialEquipmentCriteria.lastModifiedDate();
         specialEquipmentCriteria.distinct();
     }
 
@@ -89,6 +93,10 @@ class SpecialEquipmentCriteriaTest {
                 condition.apply(criteria.getBuildUnitUnitCode()) &&
                 condition.apply(criteria.getUnitName()) &&
                 condition.apply(criteria.getDesUseDate()) &&
+                condition.apply(criteria.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
         );
@@ -106,6 +114,10 @@ class SpecialEquipmentCriteriaTest {
                 condition.apply(criteria.getBuildUnitUnitCode(), copy.getBuildUnitUnitCode()) &&
                 condition.apply(criteria.getUnitName(), copy.getUnitName()) &&
                 condition.apply(criteria.getDesUseDate(), copy.getDesUseDate()) &&
+                condition.apply(criteria.getCreatedBy(), copy.getCreatedBy()) &&
+                condition.apply(criteria.getCreatedDate(), copy.getCreatedDate()) &&
+                condition.apply(criteria.getLastModifiedBy(), copy.getLastModifiedBy()) &&
+                condition.apply(criteria.getLastModifiedDate(), copy.getLastModifiedDate()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"
         );

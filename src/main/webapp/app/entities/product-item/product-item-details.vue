@@ -25,6 +25,30 @@
             <span>{{ productItem.memo }}</span>
           </dd>
           <dt>
+            <span>{{ t$('ocmmsApp.productItem.createdBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productItem.createdBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productItem.createdDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productItem.createdDate">{{ formatDateLong(productItem.createdDate) }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productItem.lastModifiedBy') }}</span>
+          </dt>
+          <dd>
+            <span>{{ productItem.lastModifiedBy }}</span>
+          </dd>
+          <dt>
+            <span>{{ t$('ocmmsApp.productItem.lastModifiedDate') }}</span>
+          </dt>
+          <dd>
+            <span v-if="productItem.lastModifiedDate">{{ formatDateLong(productItem.lastModifiedDate) }}</span>
+          </dd>
+          <dt>
             <span>{{ t$('ocmmsApp.productItem.uom') }}</span>
           </dt>
           <dd>
