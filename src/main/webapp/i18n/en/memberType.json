@@ -4,7 +4,9 @@
       "null": "",
       "CUSTOMER": "CUSTOMER",
       "EMPLOYEE": "EMPLOYEE",
+      "FTE": "FTE",
       "CONTRACTOR": "CONTRACTOR",
+      "OUTSOURCED": "OUTSOURCED",
       "SUPPLIER": "SUPPLIER"
     }
   }

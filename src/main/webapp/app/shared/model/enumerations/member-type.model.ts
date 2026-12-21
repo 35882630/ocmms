@@ -3,7 +3,11 @@ export enum MemberType {
 
   EMPLOYEE = 'EMPLOYEE',
 
+  FTE = 'FTE',
+
   CONTRACTOR = 'CONTRACTOR',
+
+  OUTSOURCED = 'OUTSOURCED',
 
   SUPPLIER = 'SUPPLIER',
 }

@@ -6,6 +6,8 @@ package com.ocmms.cmms.domain.enumeration;
 public enum MemberType {
     CUSTOMER,
     EMPLOYEE,
+    FTE,
     CONTRACTOR,
+    OUTSOURCED,
     SUPPLIER,
 }
