@@ -605,15 +605,7 @@ class MenuItemResourceIT {
     @Test
     @Transactional
     void getAllMenuItemsByMenuItemIsEqualToSomething() throws Exception {
-        MenuItem menuItem;
-        if (TestUtil.findAll(em, MenuItem.class).isEmpty()) {
-            menuItemRepository.saveAndFlush(menuItem);
-            menuItem = MenuItemResourceIT.createEntity();
-        } else {
-            menuItem = TestUtil.findAll(em, MenuItem.class).getFirst();
-        }
-        em.persist(menuItem);
-        em.flush();
+        MenuItem menuItem = menuItemRepository.saveAndFlush(MenuItemResourceIT.createEntity());
         menuItem.setMenuItem(menuItem);
         menuItemRepository.saveAndFlush(menuItem);
         Long menuItemId = menuItem.getId();

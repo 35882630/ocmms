@@ -1,6 +1,7 @@
 package com.ocmms.cmms.repository;
 
 import com.ocmms.cmms.domain.Organization;
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import org.javers.spring.annotation.JaversSpringDataAuditable;
@@ -16,6 +17,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 @JaversSpringDataAuditable
 public interface OrganizationRepository extends JpaRepository<Organization, Long>, JpaSpecificationExecutor<Organization> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select organization from Organization organization where organization.id = :id")
+    Optional<Organization> findForHierarchyUpdate(@Param("id") Long id);
+
     default Optional<Organization> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

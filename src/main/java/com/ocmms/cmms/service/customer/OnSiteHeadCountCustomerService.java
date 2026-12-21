@@ -1,8 +1,10 @@
 package com.ocmms.cmms.service.customer;
 
+import com.ocmms.cmms.domain.enumeration.PersonType;
 import com.ocmms.cmms.service.OnSiteHeadCountQueryService;
 import com.ocmms.cmms.service.OnSiteHeadCountService;
 import com.ocmms.cmms.service.criteria.OnSiteHeadCountCriteria;
+import com.ocmms.cmms.service.criteria.OnSiteHeadCountCriteria.PersonTypeFilter;
 import com.ocmms.cmms.service.dto.AccessMemberDTO;
 import com.ocmms.cmms.service.dto.DashboardSubTopicDTO;
 import com.ocmms.cmms.service.dto.OnSiteHeadCountDTO;
@@ -48,6 +50,9 @@ public class OnSiteHeadCountCustomerService implements SubTopicDataService {
         LOG.info("Updating on-site head count for orgIndexCode: {}", accessMemberDTO.getOrgIndexCode());
         OnSiteHeadCountCriteria onSiteHeadCountCriteria = new OnSiteHeadCountCriteria();
         onSiteHeadCountCriteria.setOrgIndexCode(orgIndexCodeFilter);
+        PersonTypeFilter personTypeFilter = new PersonTypeFilter();
+        personTypeFilter.setEquals(PersonType.FTE);
+        onSiteHeadCountCriteria.setPersonType(personTypeFilter);
 
         Pageable page = PageRequest.of(0, 1);
         List<OnSiteHeadCountDTO> onSiteHeadCountDTOS = onSiteHeadCountQueryService
@@ -64,13 +69,14 @@ public class OnSiteHeadCountCustomerService implements SubTopicDataService {
             return onSiteHeadCountService.update(onSiteHeadCountDTO);
         } else {
             OnSiteHeadCountDTO onSiteHeadCountDTO = new OnSiteHeadCountDTO();
-            if (accessMemberDTO.getInAndOutType().equals("1")) {
+            if ("1".equals(accessMemberDTO.getInAndOutType())) {
                 onSiteHeadCountDTO.setOrgCount(1);
             } else {
                 onSiteHeadCountDTO.setOrgCount(0);
             }
             onSiteHeadCountDTO.setOrgName(accessMemberDTO.getOrgName());
             onSiteHeadCountDTO.setOrgIndexCode(accessMemberDTO.getOrgIndexCode());
+            onSiteHeadCountDTO.setPersonType(PersonType.FTE);
             LOG.info(
                 "Updated new member on-site head count for orgIndexCode: {} count {}",
                 accessMemberDTO.getOrgIndexCode(),
@@ -126,7 +132,7 @@ public class OnSiteHeadCountCustomerService implements SubTopicDataService {
                         e -> safe(e.getOrgName()),
                         LinkedHashMap::new,
                         Collectors.groupingBy(
-                            e -> safe(e.getPersonType().name()),
+                            e -> e.getPersonType() == null ? "" : e.getPersonType().name(),
                             LinkedHashMap::new,
                             Collectors.summingInt(e -> e.getOrgCount() == null ? 0 : e.getOrgCount())
                         )

@@ -5,15 +5,14 @@ import com.ocmms.cmms.service.AccessMemberService;
 import com.ocmms.cmms.service.criteria.AccessMemberCriteria;
 import com.ocmms.cmms.service.dto.AccessMemberDTO;
 import com.ocmms.cmms.service.dto.DoorAccessEventDTO;
-import java.time.ZonedDateTime;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import tech.jhipster.service.filter.StringFilter;
-import tech.jhipster.service.filter.ZonedDateTimeFilter;
 
 @Service
 public class AccessMemberCustomerService {
@@ -32,21 +31,15 @@ public class AccessMemberCustomerService {
         StringFilter orgIndexCodeFilter = new StringFilter();
         orgIndexCodeFilter.setEquals(orgIndexCode);
 
-        //ZonedDateTime dateTime = ZonedDateTime.now().minusDays(1);
-        //ZonedDateTimeFilter lastEventTimeFilter = new ZonedDateTimeFilter();
-        //lastEventTimeFilter.setGreaterThanOrEqual(dateTime);
-
         StringFilter inAndOutTypeFilter = new StringFilter();
         inAndOutTypeFilter.setEquals("1");
 
         AccessMemberCriteria accessMemberCriteria = new AccessMemberCriteria();
         accessMemberCriteria.setOrgIndexCode(orgIndexCodeFilter);
-        //accessMemberCriteria.setLastEventTime(lastEventTimeFilter);
         accessMemberCriteria.setInAndOutType(inAndOutTypeFilter);
         long count = accessMemberQueryService.countByCriteria(accessMemberCriteria);
         LOG.info("Org on-site member count for orgIndexCode {}: {}", orgIndexCode, count);
         return count;
-        // return accessMemberQueryService.countByCriteria(accessMemberCriteria);
     }
 
     public AccessMemberDTO updateAccessMemberStatus(DoorAccessEventDTO doorAccessEvent) {
@@ -54,24 +47,28 @@ public class AccessMemberCustomerService {
         personIdFilter.setEquals(doorAccessEvent.getPersonId());
         AccessMemberCriteria accessMemberCriteria = new AccessMemberCriteria();
         accessMemberCriteria.setPersonId(personIdFilter);
-        //Sort sort = Sort.by(Direction.DESC, "eventTime");
 
-        Pageable page = PageRequest.of(0, 1);
+        Pageable page = PageRequest.of(0, 1, Sort.by(Sort.Order.desc("lastEventTime").nullsLast(), Sort.Order.desc("id")));
         List<AccessMemberDTO> accessMemberDTOS = accessMemberQueryService.findByCriteria(accessMemberCriteria, page).getContent();
         if (!accessMemberDTOS.isEmpty()) {
             AccessMemberDTO accessMemberDTO = accessMemberDTOS.getFirst();
-            accessMemberDTO.setInAndOutType(doorAccessEvent.getInAndOutType());
-            accessMemberDTO.setOrgName(doorAccessEvent.getOrgName());
-            accessMemberDTO.setOrgIndexCode(doorAccessEvent.getOrgIndexCode());
+            applyDoorAccessEvent(accessMemberDTO, doorAccessEvent);
             return accessMemberService.update(accessMemberDTO);
         } else {
             AccessMemberDTO accessMemberDTO = new AccessMemberDTO();
-            accessMemberDTO.setInAndOutType(doorAccessEvent.getInAndOutType());
-            accessMemberDTO.setOrgName(doorAccessEvent.getOrgName());
-            accessMemberDTO.setOrgIndexCode(doorAccessEvent.getOrgIndexCode());
             accessMemberDTO.setPersonId(doorAccessEvent.getPersonId());
-            accessMemberDTO.setPersonName(doorAccessEvent.getPersonName());
+            applyDoorAccessEvent(accessMemberDTO, doorAccessEvent);
             return accessMemberService.save(accessMemberDTO);
+        }
+    }
+
+    private void applyDoorAccessEvent(AccessMemberDTO accessMemberDTO, DoorAccessEventDTO doorAccessEvent) {
+        accessMemberDTO.setInAndOutType(doorAccessEvent.getInAndOutType());
+        accessMemberDTO.setOrgName(doorAccessEvent.getOrgName());
+        accessMemberDTO.setOrgIndexCode(doorAccessEvent.getOrgIndexCode());
+        accessMemberDTO.setPersonName(doorAccessEvent.getPersonName());
+        if (doorAccessEvent.getEventTime() != null) {
+            accessMemberDTO.setLastEventTime(doorAccessEvent.getEventTime());
         }
     }
 }

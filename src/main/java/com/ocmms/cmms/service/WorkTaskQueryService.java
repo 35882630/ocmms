@@ -79,6 +79,15 @@ public class WorkTaskQueryService extends QueryService<WorkTask> {
             }
             return null;
         });
+        if (
+            criteria != null &&
+            (criteria.getFunctionalLocationId() != null || criteria.getEquipmentId() != null || criteria.getWorkTaskCategoriesId() != null)
+        ) {
+            specification = specification.and((root, query, builder) -> {
+                query.distinct(true);
+                return null;
+            });
+        }
         if (criteria != null) {
             // This has to be called first, because the distinct method returns null
             specification = specification.and(

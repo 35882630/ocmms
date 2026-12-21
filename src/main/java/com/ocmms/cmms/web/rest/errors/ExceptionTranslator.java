@@ -2,6 +2,7 @@ package com.ocmms.cmms.web.rest.errors;
 
 import static org.springframework.core.annotation.AnnotatedElementUtils.findMergedAnnotation;
 
+import com.ocmms.cmms.service.OrganizationHierarchyException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.net.URI;
@@ -88,6 +89,13 @@ public class ExceptionTranslator extends ResponseEntityExceptionHandler {
     }
 
     private ProblemDetailWithCause getProblemDetailWithCause(Throwable ex) {
+        if (ex instanceof OrganizationHierarchyException hierarchyException) {
+            return (ProblemDetailWithCause) new BadRequestAlertException(
+                hierarchyException.getMessage(),
+                "organization",
+                hierarchyException.getErrorKey()
+            ).getBody();
+        }
         if (
             ex instanceof com.ocmms.cmms.service.UsernameAlreadyUsedException
         ) return (ProblemDetailWithCause) new LoginAlreadyUsedException().getBody();

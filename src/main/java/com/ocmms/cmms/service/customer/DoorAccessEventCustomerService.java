@@ -151,7 +151,7 @@ public class DoorAccessEventCustomerService {
         }
     }
 
-    //@Scheduled(cron = "0/5 * * * * ?")
+    @Scheduled(cron = "0/5 * * * * ?")
     //@Scheduled(cron="0 0/1 * * * *")
     //@Scheduled(cron = "0 9 17 31 5 ?")
     //@Scheduled(cron = "0 0 5-20 * * ? *")

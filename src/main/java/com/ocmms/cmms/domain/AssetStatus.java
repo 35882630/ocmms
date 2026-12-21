@@ -14,6 +14,25 @@ import org.springframework.data.domain.Persistable;
  */
 @Entity
 @Table(name = "asset_status")
+@EntityDisplay(
+    route = "asset-status",
+    table = "asset_status",
+    labelKey = "ocmmsApp.assetStatus.home.title",
+    zh = "资产状态",
+    en = "Asset status",
+    columns = {
+        @ColumnDisplay(
+            field = "code",
+            displayField = "code",
+            sortField = "code",
+            labelKey = "ocmmsApp.assetStatus.code",
+            zh = "状态编码",
+            en = "Status code",
+            sortable = true,
+            order = 1
+        ),
+    }
+)
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 @JsonIgnoreProperties(value = { "new" })
 @SuppressWarnings("common-java:DuplicatedBlocks")

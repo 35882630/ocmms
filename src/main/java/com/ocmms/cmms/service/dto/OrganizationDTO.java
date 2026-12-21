@@ -5,7 +5,9 @@ import com.ocmms.cmms.domain.enumeration.OrganizationType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.LinkedHashSet;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A DTO for the {@link com.ocmms.cmms.domain.Organization} entity.
@@ -46,6 +48,8 @@ public class OrganizationDTO implements Serializable {
     private Instant lastModifiedDate;
 
     private OrganizationDTO parentOrganization;
+
+    private Set<OrganizationDTO> childOrganizations = new LinkedHashSet<>();
 
     public Long getId() {
         return id;
@@ -173,6 +177,14 @@ public class OrganizationDTO implements Serializable {
 
     public void setParentOrganization(OrganizationDTO parentOrganization) {
         this.parentOrganization = parentOrganization;
+    }
+
+    public Set<OrganizationDTO> getChildOrganizations() {
+        return childOrganizations;
+    }
+
+    public void setChildOrganizations(Set<OrganizationDTO> childOrganizations) {
+        this.childOrganizations = childOrganizations;
     }
 
     @Override

@@ -36,7 +36,7 @@ public class WorkTaskCategory extends AbstractAuditingEntity<Long> implements Se
     private String description;
 
     @Column(name = "show_in_dropdown")
-    private Boolean showInDropdown;
+    private Boolean showInDropdown = Boolean.TRUE;
 
     @Column(name = "created_by")
     private String createdBy;

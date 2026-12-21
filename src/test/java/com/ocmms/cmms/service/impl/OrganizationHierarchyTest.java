@@ -7,10 +7,10 @@ import static org.mockito.Mockito.*;
 
 import com.ocmms.cmms.domain.Organization;
 import com.ocmms.cmms.repository.OrganizationRepository;
+import com.ocmms.cmms.service.OrganizationHierarchyException;
 import com.ocmms.cmms.service.dto.OrganizationDTO;
 import com.ocmms.cmms.service.mapper.OrganizationMapper;
 import com.ocmms.cmms.service.mapper.OrganizationMapperImpl;
-import com.ocmms.cmms.web.rest.errors.BadRequestAlertException;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,7 +35,7 @@ class OrganizationHierarchyTest {
         dto.setParentOrganization(parent);
 
         assertThatThrownBy(() -> service.save(dto))
-            .isInstanceOf(BadRequestAlertException.class)
+            .isInstanceOf(OrganizationHierarchyException.class)
             .hasMessageContaining("root");
         verify(repository, never()).save(any());
     }
@@ -58,7 +58,7 @@ class OrganizationHierarchyTest {
         dto.setParentOrganization(parentDto);
 
         assertThatThrownBy(() -> service.update(dto))
-            .isInstanceOf(BadRequestAlertException.class)
+            .isInstanceOf(OrganizationHierarchyException.class)
             .hasMessageContaining("cycle");
         verify(repository, never()).save(any());
     }
@@ -73,7 +73,7 @@ class OrganizationHierarchyTest {
         patch.setRoot(true);
 
         assertThatThrownBy(() -> service.partialUpdate(patch))
-            .isInstanceOf(BadRequestAlertException.class)
+            .isInstanceOf(OrganizationHierarchyException.class)
             .hasMessageContaining("root");
         verify(repository, never()).save(any());
     }

@@ -323,6 +323,10 @@ public class Organization extends AbstractAuditingEntity<Long> implements Serial
         return this.childOrganizationses;
     }
 
+    public Set<Organization> getChildOrganizations() {
+        return this.childOrganizationses;
+    }
+
     public void setChildOrganizationses(Set<Organization> organizations) {
         if (this.childOrganizationses != null) {
             this.childOrganizationses.forEach(i -> i.setParentOrganization(null));
